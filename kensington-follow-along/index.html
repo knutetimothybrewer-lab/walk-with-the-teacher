@@ -170,6 +170,9 @@ td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-we
 
 <main id="main" class="wrap">
 
+  <!-- RESUME -->
+  <section id="resume" class="panel" hidden aria-labelledby="resTitle"></section>
+
   <!-- START -->
   <section id="start" class="panel" aria-labelledby="sTitle">
     <h1 id="sTitle">Kensington: A Follow-Along Guide</h1>
@@ -181,7 +184,7 @@ td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-we
       <span id="skipNote"></span>
     </div>
 
-    <p><b>How scoring works:</b> a correct answer on your first try earns full credit, your second try earns 75%, your third try earns 50%, and after that there’s no credit. Questions marked “Your view” aren’t scored.</p>
+    <p><b>How scoring works:</b> a correct answer on your first try earns full credit, your second try earns 75%, your third try earns 50%, and after that there’s no credit. Questions marked “Your view” aren’t scored. The whole guide is worth 20 points, no matter how many questions you answer.</p>
 
     <form id="startForm" autocomplete="off">
       <div class="field">
@@ -210,7 +213,7 @@ td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-we
       </fieldset>
 
       <button class="btn" type="submit">Start the guide &#9654;</button>
-      <p class="fine" style="margin-top:12px">Your answers stay in this browser tab and aren’t sent anywhere. If you refresh or close the page you’ll start over. At the end you can copy your results to turn in.</p>
+      <p class="fine" style="margin-top:12px">Your progress saves automatically in this browser, so you can close the page and come back later on the same device. Don’t clear your browsing data or use a private window until you’re done. Nothing is sent anywhere. At the end you can copy your results to turn in.</p>
     </form>
   </section>
 
@@ -603,7 +606,7 @@ var ALL=RAW.map(function(r,i){
 var SKIPS=CONFIG.skipRanges.map(function(r){return {from:sec(r.from),to:sec(r.to),why:r.why||'sensitive material'};});
 
 /* ============ STATE ============ */
-var S={name:'',period:'',pace:'all',manual:false,autoPause:true,qs:[],i:0,phase:'wait',picks:{},tries:{},credit:{}};
+var S={name:'',period:'',pace:'all',manual:false,autoPause:true,qs:[],i:0,phase:'wait',picks:{},tries:{},credit:{},finished:false,startAt:0};
 var player=null,playerReady=false,pollId=null,noteTimer=null;
 
 /* ============ START SCREEN ============ */
@@ -627,19 +630,56 @@ $('#startForm').addEventListener('submit',function(e){
 
 function begin(){
   S.qs=ALL.filter(function(q){return S.pace==='all'||q.key;}).map(function(q){
-    var items=q.opts.map(function(t,k){return {text:t,ok:k===q.a};});
+    var items=q.opts.map(function(t,k){return {text:t,ok:k===q.a,o:k};});
     if(!q.ordered)shuffle(items);
     return Object.assign({},q,{items:items});
   });
-  S.i=0;S.phase='wait';S.picks={};S.tries={};S.credit={};
-  $('#start').hidden=true;$('#session').hidden=false;
+  S.i=0;S.phase='wait';S.picks={};S.tries={};S.credit={};S.finished=false;
+  save();
+  enter(0);
+}
+function enter(startAt){
+  S.startAt=startAt||0;
+  $('#start').hidden=true;$('#resume').hidden=true;$('#session').hidden=false;
   $('#stats').hidden=false;$('#bar').hidden=false;
   $('#livePause').checked=S.autoPause;
-  $('#livePause').addEventListener('change',function(){S.autoPause=this.checked;});
   if(S.manual){useManual('Manual mode: play the video on your own screen or in another tab.');}
   else{useEmbedded();}
   renderAll();
   window.scrollTo(0,0);
+}
+$('#livePause').addEventListener('change',function(){S.autoPause=this.checked;save();});
+
+/* ============ SAVE / RESUME (localStorage) ============ */
+var KEY='kensington-follow-along:'+CONFIG.videoId;
+var SIG=ALL.map(function(q){return q.t;}).join(',');
+var saveWarned=false;
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify({sig:SIG,name:S.name,period:S.period,pace:S.pace,manual:S.manual,autoPause:S.autoPause,
+      order:S.qs.map(function(q){return {id:q.id,o:q.items.map(function(it){return it.o;})};}),
+      i:S.i,phase:S.phase,picks:S.picks,tries:S.tries,credit:S.credit,finished:!!S.finished,at:Date.now()}));
+  }catch(e){
+    if(!saveWarned){saveWarned=true;try{note('Your progress can’t be saved in this browser (private window or blocked storage). Finish in one sitting.');}catch(e2){}}
+  }
+}
+function loadSaved(){
+  try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.sig===SIG&&d.order&&d.order.length)return d;}catch(e){}
+  return null;
+}
+function clearSave(){try{localStorage.removeItem(KEY);}catch(e){}}
+function restore(d){
+  var qs=[];
+  for(var j=0;j<d.order.length;j++){
+    var o=d.order[j];
+    var q=ALL.filter(function(x){return x.id===o.id;})[0];
+    if(!q)return false;
+    qs.push(Object.assign({},q,{items:o.o.map(function(k){return {text:q.opts[k],ok:k===q.a,o:k};})}));
+  }
+  S.name=d.name;S.period=d.period||'';S.pace=d.pace;S.manual=!!d.manual;S.autoPause=d.autoPause!==false;
+  S.qs=qs;S.i=Math.min(d.i||0,qs.length-1);S.picks=d.picks||{};S.tries=d.tries||{};S.credit=d.credit||{};S.finished=!!d.finished;
+  S.phase=(d.phase==='done'&&S.picks[qs[S.i].id]!==undefined)?'done':'wait';
+  return true;
 }
 
 /* ============ VIDEO ============ */
@@ -657,6 +697,7 @@ function useEmbedded(){
 function makePlayer(){
   if(S.manual)return;
   var vars={rel:0,playsinline:1,modestbranding:1};
+  if(S.startAt>0)vars.start=Math.floor(S.startAt);
   if(/^https?:/.test(location.protocol))vars.origin=location.origin;
   player=new YT.Player('player',{videoId:CONFIG.videoId,playerVars:vars,events:{
     onReady:function(){playerReady=true;pollId=setInterval(tick,400);},
@@ -703,10 +744,11 @@ function reveal(){
 }
 /* Scoring: 1st try 100%, 2nd 75%, 3rd 50%, 4th none. After 3 wrong tries the answer is shown (no credit). */
 var CREDIT=[1,0.75,0.5];
+var TOTAL_POINTS=20;
 function fp(x){return String(Math.round(x*100)/100);}
 function pick(k){
   var q=S.qs[S.i];if(S.phase!=='ready'||!q.items[k])return;
-  if(q.type==='reflect'){S.picks[q.id]=k;S.phase='done';renderAll();var b0=$('#nextBtn');if(b0)b0.focus();return;}
+  if(q.type==='reflect'){S.picks[q.id]=k;S.phase='done';save();renderAll();var b0=$('#nextBtn');if(b0)b0.focus();return;}
   var w=S.tries[q.id]||(S.tries[q.id]=[]);
   if(w.indexOf(k)>-1)return;
   if(q.items[k].ok){S.picks[q.id]=k;S.credit[q.id]=CREDIT[w.length];S.phase='done';}
@@ -714,6 +756,7 @@ function pick(k){
     w.push(k);
     if(w.length>=3){S.picks[q.id]=q.items.findIndex(function(x){return x.ok;});S.credit[q.id]=0;S.phase='done';}
   }
+  save();
   renderAll();
   if(S.phase==='done'){var nb=$('#nextBtn');if(nb)nb.focus();}
 }
@@ -723,7 +766,7 @@ function attemptsText(q){
 }
 function next(){
   if(S.i>=S.qs.length-1){finish();return;}
-  S.i++;S.phase='wait';
+  S.i++;S.phase='wait';save();
   if(player&&playerReady&&!S.manual){try{player.playVideo();}catch(e){}}
   renderAll();
   tick();
@@ -731,19 +774,21 @@ function next(){
 
 /* ============ RENDER ============ */
 function score(){
-  var c=0,n=0;
+  var c=0,n=0,total=0;
   S.qs.forEach(function(q){
     if(q.type==='reflect')return;
+    total++;
     if(S.picks[q.id]!==undefined){n++;c+=S.credit[q.id]||0;}
   });
-  return {c:c,n:n};
+  /* The guide is always worth TOTAL_POINTS, however many questions there are. */
+  return {c:c,n:n,total:total,per:total?TOTAL_POINTS/total:0,p:total?c/total*TOTAL_POINTS:0};
 }
 function renderAll(){renderCard();renderStats();}
 function renderStats(){
   var sc=score();
   var answered=S.qs.filter(function(q){return S.picks[q.id]!==undefined;}).length;
   $('#statQ').textContent=Math.min(S.i+1,S.qs.length)+'/'+S.qs.length;
-  $('#statScore').textContent=fp(sc.c)+'/'+sc.n;
+  $('#statScore').textContent=fp(sc.p)+'/'+TOTAL_POINTS;
   $('#barFill').style.width=(answered/S.qs.length*100)+'%';
 }
 function renderCard(focus){
@@ -814,11 +859,13 @@ document.addEventListener('keydown',function(e){
 
 /* ============ RESULTS ============ */
 function finish(){
+  S.finished=true;save();
+  $('#start').hidden=true;$('#resume').hidden=true;
   if(player&&playerReady){try{player.pauseVideo();}catch(e){}}
   if(pollId){clearInterval(pollId);pollId=null;}
   $('#session').hidden=true;$('#results').hidden=false;
   $('#stats').hidden=true;$('#bar').hidden=true;
-  var sc=score(),pct=sc.n?Math.round(sc.c/sc.n*100):0;
+  var sc=score(),pct=sc.total?Math.round(sc.c/sc.total*100):0;
   var by={recall:{c:0,n:0},think:{c:0,n:0}};
   var lost=[],views=[],first=0;
   S.qs.forEach(function(q){
@@ -832,18 +879,18 @@ function finish(){
   var when=new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
   var h='<div class="report"><div><div class="kicker">Results</div><h1 id="rTitle">'+esc(S.name)+'</h1>'+
     '<p>'+esc(CONFIG.title)+(S.period?' &middot; '+esc(S.period):'')+' &middot; '+esc(when)+'</p></div>'+
-    '<div class="bigscore"><b>'+pct+'%</b><span>'+fp(sc.c)+' / '+sc.n+' points</span></div></div>'+
-    '<div class="grid"><div class="stat"><span>Total score</span><b>'+fp(sc.c)+' / '+sc.n+' ('+pct+'%)</b></div>'+
-    '<div class="stat"><span>Correct on first try</span><b>'+first+' / '+sc.n+'</b></div>'+
-    '<div class="stat"><span>Recall questions</span><b>'+fp(by.recall.c)+' / '+by.recall.n+'</b></div>'+
-    '<div class="stat"><span>Think-critically questions</span><b>'+fp(by.think.c)+' / '+by.think.n+'</b></div></div>';
-  h+='<h3>Question by question</h3><table class="breakdown"><thead><tr><th>#</th><th>Time</th><th>Topic</th><th>Result</th></tr></thead><tbody>';
+    '<div class="bigscore"><b>'+fp(sc.p)+' / '+TOTAL_POINTS+'</b><span>points ('+pct+'%)</span></div></div>'+
+    '<div class="grid"><div class="stat"><span>Total points</span><b>'+fp(sc.p)+' / '+TOTAL_POINTS+'</b></div>'+
+    '<div class="stat"><span>Correct on first try</span><b>'+first+' / '+sc.total+' questions</b></div>'+
+    '<div class="stat"><span>Recall points</span><b>'+fp(by.recall.c*sc.per)+' / '+fp(by.recall.n*sc.per)+'</b></div>'+
+    '<div class="stat"><span>Think-critically points</span><b>'+fp(by.think.c*sc.per)+' / '+fp(by.think.n*sc.per)+'</b></div></div>';
+  h+='<h3>Question by question</h3><table class="breakdown"><thead><tr><th>#</th><th>Time</th><th>Topic</th><th>Result</th><th>Points</th></tr></thead><tbody>';
   S.qs.forEach(function(q,i){
     if(S.picks[q.id]===undefined)return;
-    var txt,cls;
+    var txt,cls,pts='&ndash;';
     if(q.type==='reflect'){txt='Your view (not scored)';cls='r-view';}
-    else{var cr=S.credit[q.id]||0;txt=cr===0?'No credit (missed 3 times)':'Attempt '+((S.tries[q.id]||[]).length+1)+': '+Math.round(cr*100)+'%';cls=cr===1?'r-full':(cr>0?'r-part':'r-none');}
-    h+='<tr><td>'+(i+1)+'</td><td>'+fmt(q.t)+'</td><td>'+esc(q.ch)+'</td><td class="'+cls+'">'+txt+'</td></tr>';
+    else{var cr=S.credit[q.id]||0;txt=cr===0?'No credit (missed 3 times)':'Attempt '+((S.tries[q.id]||[]).length+1)+': '+Math.round(cr*100)+'%';cls=cr===1?'r-full':(cr>0?'r-part':'r-none');pts=fp(cr*sc.per)+' / '+fp(sc.per);}
+    h+='<tr><td>'+(i+1)+'</td><td>'+fmt(q.t)+'</td><td>'+esc(q.ch)+'</td><td class="'+cls+'">'+txt+'</td><td>'+pts+'</td></tr>';
   });
   h+='</tbody></table>';
   if(views.length){
@@ -866,11 +913,11 @@ function finish(){
   $('#results').setAttribute('tabindex','-1');$('#results').focus();window.scrollTo(0,0);
 
   var lines=[CONFIG.title+' - Follow-Along Results','Name: '+S.name+(S.period?'   Class/Period: '+S.period:''),'Date: '+date,
-    'Score: '+fp(sc.c)+'/'+sc.n+' ('+pct+'%)   First-try correct: '+first+'/'+sc.n,
-    'Recall: '+fp(by.recall.c)+'/'+by.recall.n+'   Think critically: '+fp(by.think.c)+'/'+by.think.n];
+    'Score: '+fp(sc.p)+'/'+TOTAL_POINTS+' points ('+pct+'%)   First-try correct: '+first+'/'+sc.total+' questions',
+    'Recall: '+fp(by.recall.c*sc.per)+'/'+fp(by.recall.n*sc.per)+'   Think critically: '+fp(by.think.c*sc.per)+'/'+fp(by.think.n*sc.per)];
   if(views.length){lines.push('','My viewpoints:');views.forEach(function(q){lines.push('- ('+fmt(q.t)+') '+q.q+' -> '+q.items[S.picks[q.id]].text);});}
   lines.push('','Question by question:');
-  S.qs.forEach(function(q,i){if(S.picks[q.id]===undefined)return;lines.push((i+1)+'. ('+fmt(q.t)+') '+(q.type==='reflect'?'Your view (not scored)':attemptsText(q)));});
+  S.qs.forEach(function(q,i){if(S.picks[q.id]===undefined)return;lines.push((i+1)+'. ('+fmt(q.t)+') '+(q.type==='reflect'?'Your view (not scored)':attemptsText(q)+' = '+fp((S.credit[q.id]||0)*sc.per)+' pts'));});
   if(lost.length){lines.push('','Credit lost:');lost.forEach(function(q){lines.push('- ('+fmt(q.t)+') '+q.q+' | '+attemptsText(q));});}
   var text=lines.join('\n');
   $('#copyBtn').addEventListener('click',function(){
@@ -879,8 +926,32 @@ function finish(){
     function fallbackCopy(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){$('#copyMsg').textContent='Copy didn’t work. Select the page text instead, or use Print.';}ta.remove();}
   });
   $('#printBtn').addEventListener('click',function(){window.print();});
-  $('#againBtn').addEventListener('click',function(){location.reload();});
+  $('#againBtn').addEventListener('click',function(){
+    if(!this.dataset.sure){this.dataset.sure='1';this.textContent='Click again to erase my saved results';return;}
+    clearSave();location.reload();
+  });
 }
+
+/* ============ RESUME PROMPT ON LOAD ============ */
+(function(){
+  var d=loadSaved();if(!d)return;
+  var N=d.order.length,qn=Math.min((d.i||0)+1,N);
+  $('#start').hidden=true;$('#resume').hidden=false;
+  $('#resume').innerHTML='<h1 id="resTitle">Welcome back, '+esc(d.name)+'.</h1>'+
+    '<p class="lead">'+(d.finished?'You finished this guide. Your results are saved.':'Your progress is saved. You were on question '+qn+' of '+N+'.')+'</p>'+
+    '<div class="row"><button class="btn" id="resumeBtn">'+(d.finished?'View my results':'Continue where I left off')+'</button>'+
+    '<button class="ghost" id="freshBtn">That’s not me / start over</button></div><p class="fine" id="freshMsg" role="status" style="margin-top:12px"></p>';
+  $('#resumeBtn').addEventListener('click',function(){
+    if(!restore(d)){clearSave();location.reload();return;}
+    if(S.finished){finish();return;}
+    var q=S.qs[S.i];
+    enter(S.phase==='done'?q.t:q.from);
+  });
+  $('#freshBtn').addEventListener('click',function(){
+    if(!this.dataset.sure){this.dataset.sure='1';this.textContent='Click again to erase saved progress';$('#freshMsg').textContent='This deletes the saved answers for '+d.name+' on this device.';return;}
+    clearSave();$('#resume').hidden=true;$('#start').hidden=false;
+  });
+})();
 
 })();
 </script>
