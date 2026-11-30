@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kensington Documentary: Follow-Along Guide</title>
+<style>
+:root{
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1c2230; --muted:#59627a; --line:#d9d4c7;
+  --accent:#0c5a63; --accent-h:#0a4a51; --on-accent:#ffffff;
+  --good:#14663a; --good-bg:#e4f3ea; --bad:#9a2b19; --bad-bg:#fae8e3;
+  --think:#7a4b00; --think-bg:#fdf0d8; --recall:#0c5a63; --recall-bg:#dff0f2;
+  --reflect:#4a3f8c; --reflect-bg:#ebe8fa; --note-bg:#fff7e0; --note-line:#e4cf8f;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 22px rgba(20,25,40,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12151c; --card:#1b202b; --ink:#e9ecf3; --muted:#a3adc2; --line:#2e3545;
+    --accent:#5cc2cc; --accent-h:#82d4db; --on-accent:#0b1a1d;
+    --good:#7fdca2; --good-bg:#16301f; --bad:#ff9d8a; --bad-bg:#3a1c16;
+    --think:#f3c776; --think-bg:#33270e; --recall:#7fd3db; --recall-bg:#12313a;
+    --reflect:#b9b0ff; --reflect-bg:#25214a; --note-bg:#2c2610; --note-line:#6b5b22;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:15px}
+.brand strong{display:block;line-height:1.2}
+.sub{display:block;color:var(--muted);font-size:13px}
+.stats{display:flex;gap:16px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink)}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+
+main{padding-top:22px;padding-bottom:60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:21px;line-height:1.35;margin:10px 0 14px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:18px}
+.notice{background:var(--note-bg);border:1px solid var(--note-line);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:15.5px}
+.notice strong{display:block;margin-bottom:2px}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 16px;padding:12px 16px}
+legend{padding:0 6px;font-weight:600;font-size:15px}
+label{display:block}
+.field{margin:0 0 14px}
+.field>label{font-weight:600;font-size:15px;margin-bottom:4px}
+input[type=text]{width:100%;max-width:420px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.choice input{margin-top:6px;accent-color:var(--accent)}
+.choice small{display:block;color:var(--muted)}
+.fine{color:var(--muted);font-size:14px}
+
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:11px 20px;font-weight:600;background:var(--accent);color:var(--on-accent);text-decoration:none}
+.btn:hover{background:var(--accent-h)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ghost{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.video-col{position:sticky;top:78px}
+.video-box{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.video-box iframe,.video-box>div{position:absolute;inset:0;width:100%;height:100%}
+.vtools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.vtools label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.vtools input{accent-color:var(--accent)}
+.vnote{display:none;margin-top:10px;background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:9px 12px;font-size:14px}
+.vnote.on{display:block}
+.fallback{display:grid;place-items:center;text-align:center;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:220px}
+.fallback p{max-width:44ch}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;margin-bottom:6px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.badge{border-radius:999px;padding:2px 10px;font-weight:600}
+.t-recall{background:var(--recall-bg);color:var(--recall)}
+.t-think{background:var(--think-bg);color:var(--think)}
+.t-reflect{background:var(--reflect-bg);color:var(--reflect)}
+.qn{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.when{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.when b{color:var(--ink);font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);line-height:1.4}
+.opt:hover:not([aria-disabled=true]){border-color:var(--accent);background:var(--bg)}
+.opt[aria-disabled=true]{cursor:default}
+.ltr{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--muted)}
+.otxt{flex:1}
+.mk{flex:none;font-weight:800;font-size:18px;width:20px;text-align:center}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .ltr,.opt.correct .mk{color:var(--good);border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .ltr,.opt.wrong .mk{color:var(--bad);border-color:var(--bad)}
+.opt.picked{border-color:var(--reflect);background:var(--reflect-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 16px;margin:6px 0 16px;font-size:16px}
+.fb p{margin:4px 0 0}
+.fb-good{background:var(--good-bg);border-left:5px solid var(--good)}
+.fb-bad{background:var(--bad-bg);border-left:5px solid var(--bad)}
+.fb-reflect{background:var(--reflect-bg);border-left:5px solid var(--reflect)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.end{justify-content:flex-end}
+
+.big{font-size:54px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.stat span{display:block;color:var(--muted);font-size:14px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.review{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.review li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.review .q{font-weight:600}
+.review .a{font-size:15px;color:var(--muted)}
+.review a{color:var(--accent)}
+.report{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-radius:14px;padding:22px 24px;background:var(--accent);color:var(--on-accent);margin-bottom:6px}
+.report .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;opacity:.85}
+.report h1{margin:2px 0 4px;font-size:36px;word-break:break-word}
+.report p{margin:0;opacity:.92;font-size:15.5px}
+.bigscore{text-align:right;font-variant-numeric:tabular-nums}
+.bigscore b{display:block;font-size:56px;line-height:1}
+.bigscore span{font-size:16px;opacity:.92}
+table.breakdown{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.breakdown th,table.breakdown td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.breakdown th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-weight:600}td.r-none{color:var(--bad);font-weight:600}td.r-view{color:var(--reflect);font-weight:600}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .video-col{position:static}
+  .stats{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#000}
+  .top,#start,#session,.noprint{display:none!important}
+  .panel{border:0;box-shadow:none;padding:0}
+  .stat,.review li,table.breakdown tr{break-inside:avoid}
+  .report{background:#fff!important;color:#000!important;border:2px solid #000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9654;</span>
+      <div><strong id="hTitle">Kensington Documentary</strong><span class="sub">Follow-along guide</span></div>
+    </div>
+    <div class="stats" id="stats" hidden>
+      <span>Question <b id="statQ">0/0</b></span>
+      <span>Score <b id="statScore">0/0</b></span>
+    </div>
+  </div>
+  <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- START -->
+  <section id="start" class="panel" aria-labelledby="sTitle">
+    <h1 id="sTitle">Kensington: A Follow-Along Guide</h1>
+    <p class="lead">Watch the documentary right here. The video pauses at set points and asks you a multiple-choice question about what you just saw. Pick an answer, read the explanation, then keep watching.</p>
+
+    <div class="notice" role="note">
+      <strong>Content notice</strong>
+      This documentary shows real people living with addiction and homelessness. It includes graphic wounds, strong language, drug dealing, violence, and discussion of abuse. If you need a break at any point, tell your teacher.
+      <span id="skipNote"></span>
+    </div>
+
+    <p><b>How scoring works:</b> a correct answer on your first try earns full credit, your second try earns 75%, your third try earns 50%, and after that there’s no credit. Questions marked “Your view” aren’t scored.</p>
+
+    <form id="startForm" autocomplete="off">
+      <div class="field">
+        <label for="name">Your name <span class="fine">(required)</span></label>
+        <input id="name" type="text" required maxlength="60">
+      </div>
+      <div class="field">
+        <label for="period">Class / period <span class="fine">(optional)</span></label>
+        <input id="period" type="text" maxlength="40">
+      </div>
+
+      <fieldset>
+        <legend>How many questions?</legend>
+        <label class="choice"><input type="radio" name="pace" value="all" checked>
+          <span><b id="paceAllLbl">All questions</b><small>Most thorough. The video pauses often.</small></span></label>
+        <label class="choice"><input type="radio" name="pace" value="core">
+          <span><b id="paceCoreLbl">Key questions only</b><small>Faster pace that still covers the main ideas.</small></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Options</legend>
+        <label class="choice"><input type="checkbox" id="optPause" checked>
+          <span>Pause the video automatically when a question appears</span></label>
+        <label class="choice"><input type="checkbox" id="optManual">
+          <span>Manual mode<small>Use this if the video is playing on a shared screen or in another tab. You press a button to see each question.</small></span></label>
+      </fieldset>
+
+      <button class="btn" type="submit">Start the guide &#9654;</button>
+      <p class="fine" style="margin-top:12px">Your answers stay in this browser tab and aren’t sent anywhere. If you refresh or close the page you’ll start over. At the end you can copy your results to turn in.</p>
+    </form>
+  </section>
+
+  <!-- SESSION -->
+  <section id="session" hidden aria-label="Documentary and questions">
+    <div class="layout">
+      <div class="video-col">
+        <div id="videoArea">
+          <div class="video-box"><div id="player"></div></div>
+        </div>
+        <div class="vtools" id="vtools">
+          <label><input type="checkbox" id="livePause" checked> Auto-pause for questions</label>
+          <a class="ghost" id="ytLink" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+        <div class="vnote" id="vnote" role="status"></div>
+      </div>
+      <div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="panel" hidden aria-labelledby="rTitle"></section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ TEACHER SETTINGS ============ */
+var CONFIG = {
+  videoId: '925wmb-4Yr4',
+  title: 'Kensington Documentary',
+  autoPauseDefault: true,
+
+  /* Segments the embedded player skips automatically (times are m:ss or h:mm:ss).
+     Delete a line to show that part. Uncomment a line to skip it.
+     Students who choose "manual mode" and watch elsewhere are not affected. */
+  skipRanges: [
+    { from: '53:56', to: '54:50', why: 'a disclosure of childhood sexual abuse' }
+    // { from: '52:10', to: '52:45', why: 'a description of an attempted assault' },
+    // { from: '57:38', to: '58:58', why: 'allegations of sexual coercion by police' }
+  ]
+};
+
+/* ============ QUESTIONS ============
+   [ askAt, watchFrom, chapter, type, key(1=in "key questions"), question, [options], correctIndex (-1 = no wrong answer), explanation ]
+   type: recall | think | reflect
+   Times are when the question pops up (after the answer has been said). Options are shuffled for each student
+   unless they are all numbers. */
+var RAW = [
+['1:15','0:00','Kensington’s drug crisis','recall',1,
+ 'According to the narrator, about how many people are on the streets of Kensington on a typical day, looking for their next high?',
+ ['40 to 80','400 to 800','4,000 to 8,000','40,000 to 80,000'],1,
+ 'The narrator says 400 to 800 people are on the streets of this North Philadelphia neighborhood on a typical day.'],
+
+['1:45','1:05','Addiction, trauma, and faith','think',0,
+ 'A man being interviewed says he doesn’t expect to stop on his own. What does he think it will probably take?',
+ ['Getting arrested','Moving to another state','Winning a court case','Switching to a different drug'],0,
+ 'He says he’ll probably “have to get arrested to stop,” and that at that point he’d like to move toward sobriety. That raises a question the film returns to: is arrest the same thing as getting help?'],
+
+['3:40','3:05','Xylazine’s devastating impact','recall',1,
+ 'What is xylazine (nicknamed “tranq”) originally made for?',
+ ['A pain reliever for people','A sedative for animals','A stimulant for athletes','A cough medicine'],1,
+ 'Xylazine is a sedative made for animals such as horses. It isn’t made for human consumption, yet the film shows it being mixed into the street drug supply.'],
+
+['4:26','4:03','Xylazine’s devastating impact','think',0,
+ 'One speaker compares tranq to a vasoconstrictor that narrows blood vessels and makes it hard for blood to circulate. What does he say follows?',
+ ['Faster wound healing','Infection, rotting skin, and sometimes amputation','Lower blood pressure and a calmer mood','Stronger immunity'],1,
+ 'He links poor circulation to infection, rotting skin, and amputation. This is a street-level explanation. Researchers are still working out exactly why xylazine wounds form, so compare it with Dr. Cartwright’s medical explanation later.'],
+
+['5:10','4:46','Xylazine’s devastating impact','think',0,
+ 'A person doing outreach says 70 to 80 percent of the people in Kensington are not from there. What kind of evidence is that?',
+ ['An official census count','A personal estimate from someone working on the street: useful, but not verified','A published research study','A police arrest record'],1,
+ 'The film doesn’t cite a source for the number. Good questions to ask any statistic: Who said it? How would they know?'],
+
+['5:50','5:16','Xylazine’s devastating impact','recall',0,
+ 'Why do people from other cities, like Baltimore, say they travel to Kensington?',
+ ['Free housing programs','Better jobs','They say the drug supply here is stronger','Court-ordered treatment'],2,
+ 'Interviewees say the supply is the draw. Keep in mind this is the users’ own perspective, not data.'],
+
+['7:30','7:10','Medical breakdown of Tranq','recall',1,
+ 'According to dermatologist Dr. Cartwright, which statement about xylazine is correct?',
+ ['It’s an opioid, just weaker than fentanyl','It’s an anesthetic meant for horses and other large animals, not an opioid','It’s a stimulant that speeds up the heart','It’s a muscle relaxant sold over the counter'],1,
+ 'Because xylazine isn’t an opioid, naloxone (Narcan) does not reverse its sedation. Responders still use naloxone because xylazine is usually mixed with an opioid like fentanyl.'],
+
+['8:10','7:42','Medical breakdown of Tranq','recall',0,
+ 'Dr. Cartwright says treatment includes IV antibiotics and “debriding” the wound. What does debriding mean?',
+ ['Covering it with a pressure bandage','Removing the dead layers of skin and tissue','Numbing it with a local anesthetic','Closing it with stitches'],1,
+ 'Debriding means taking off dead tissue, sometimes down to the bone, so the infection can’t keep spreading. Necrotizing fasciitis is the death of the fascia, the layer just under the skin.'],
+
+['8:45','8:05','Medical breakdown of Tranq','recall',1,
+ 'Which set of signs does Dr. Cartwright list for sepsis?',
+ ['Low blood pressure, rapid heart rate, higher temperature, high white blood cell count','High blood pressure, slow heart rate, low temperature, low white blood cell count','Low blood pressure, slow heart rate, low temperature, low white blood cell count','High blood pressure, rapid heart rate, normal temperature, low white blood cell count'],0,
+ 'Sepsis is a body-wide response to infection that can affect every organ. Left untreated, the film says, it has a very high death rate.'],
+
+['10:35','9:56','Anger and supply sources','recall',1,
+ 'What did Pennsylvania Governor Josh Shapiro do about xylazine, according to the film?',
+ ['Banned all animal tranquilizers across the United States','Directed the state Health Department to list xylazine as a Schedule III controlled substance','Declared Kensington a state-run treatment zone','Required every veterinarian in the state to re-license'],1,
+ 'A drug “schedule” is a legal category that controls how a substance can be made, sold, and prescribed. The film says the move made it temporarily illegal for vets to prescribe or even possess xylazine.'],
+
+['12:32','12:10','The Tranq Brothers’ monopoly','recall',0,
+ 'The narrator says a licensed veterinarian can buy a bottle of xylazine, enough to double the strength of an ounce of fentanyl, for about how much?',
+ ['$3','$33','$330','$3,300'],1,
+ 'The dealer says he pays about $300 to $700 (up to $1,000) per bottle, so the supply chain adds a huge markup. That markup is where the profit is.'],
+
+['13:32','13:08','The Tranq Brothers’ monopoly','think',0,
+ 'The dealer says he controls how much xylazine goes in each bag because “you don’t want to kill them.” What business reason best explains that?',
+ ['Dead customers can’t buy again, and repeat customers mean repeat profit','The law requires a safe dose','The cartel inspects every bag','Xylazine costs too much to use more'],0,
+ 'It’s self-interest, not safety. It’s worth asking whether keeping customers alive is the same as caring about them.'],
+
+['14:40','14:05','The Tranq Brothers’ monopoly','recall',1,
+ 'The film estimates this tranq economy brings in about how much money every day?',
+ ['$5,000','$50,000','$500,000','$5,000,000'],2,
+ 'The narrator says the brothers supply 15 to 20 blocks, each selling roughly 10,000 doses a day. Those numbers come from the dealers themselves, so treat them as claims.'],
+
+['15:20','14:53','Cartel control and violence','recall',0,
+ 'Who does the dealer say mostly works for him?',
+ ['Licensed pharmacists','Teenagers and people struggling with addiction','Retired police officers','Veterinary students'],1,
+ 'He says about 50 people work under him, typically teenagers and drug users. It’s one way the drug trade draws in vulnerable people.'],
+
+['17:12','16:49','Cartel control and violence','recall',1,
+ 'According to the film, who sets a fixed price for xylazine bottles and monitors the supply chain?',
+ ['Philadelphia police','A Mexican drug cartel, working through a broker','The Food and Drug Administration','The Tranq Brothers alone'],1,
+ 'The film says the original veterinarian sells wholesale to a broker working for a Mexican drug cartel, which sets prices and punishes anyone who cuts the product or goes around the chain. The source is the dealer’s account.'],
+
+['18:03','17:37','Chinese supply and warfare','think',1,
+ 'The narrator says a Chinese company is “funded directly by” a Wuhan research institute, then says he’ll save his analysis for a later date. How should a careful viewer treat that claim?',
+ ['As proven, because the narrator said it','As unverified until a documented source supports it','As false, because it involves China','As irrelevant to the topic'],1,
+ 'The film offers no evidence for that link. An unsupported claim isn’t automatically false, but it isn’t established either. Ask: What is the source? Can I check it?'],
+
+['18:51','18:10','Chinese supply and warfare','recall',0,
+ 'According to the film, why did powdered xylazine sold by a Chinese company threaten the cartel’s control?',
+ ['It was far more expensive','It let dealers buy online and skip the cartel as the middleman','It was legal to sell in the U.S.','It was too weak to sell'],1,
+ 'The powder could be ordered through the mail (the film mentions Telegram and WhatsApp) for about $20 a kilo, undercutting the cartel’s fixed bottle prices. The film says the cartel then threatens anyone caught buying it.'],
+
+['19:50','19:08','Chinese supply and warfare','think',1,
+ 'The narrator claims some Philadelphia homicides are “actually a proxy war between Chinese corporations and Mexican drug cartels.” Which evidence would best support that claim?',
+ ['Court or police records that tie specific killings to cartel orders','More footage of people using drugs in Kensington','The number of views the documentary gets','Another dealer repeating the same story'],0,
+ 'Strong claims need documented, checkable evidence. Here the film leans mostly on what dealers say. A dealer’s account is a lead worth investigating, not proof.'],
+
+['21:15','20:06','Profiting from human suffering','reflect',1,
+ 'You’ve now heard from the Tranq Brothers. Who do you think bears the most responsibility for the harm xylazine causes? (There’s no single right answer. Choose the one you can defend.)',
+ ['The people who sell it on the street','The suppliers at the top, including vets who sell it illegally','The systems and policies that left people vulnerable','The people who choose to use it'],-1,
+ 'Responsibility is often shared. Whichever you picked, be ready to point to one moment in the film that supports it.'],
+
+['21:57','21:17','Profiting from human suffering','recall',1,
+ 'The brothers claim tranq users “don’t go through harsh withdrawals.” How does the narrator respond, citing Dr. Cartwright?',
+ ['He agrees: withdrawal is mild','He says that’s false: coming down is so painful that users leave the hospital and start using again','He says withdrawal depends on age','He doesn’t address it'],1,
+ 'A useful check: who benefits from the claim? The dealer does, because it makes his product sound gentler. The doctor has no stake in selling xylazine.'],
+
+['22:51','22:05','Profiting from human suffering','think',1,
+ 'The dealers say, “If I don’t sell it, someone else will.” What is the main flaw in that reasoning?',
+ ['It shifts responsibility onto “the market,” even though his own choice still adds to the harm','It proves that selling is harmless','It is illegal to say','It means no one is ever responsible for anything'],0,
+ 'The narrator calls this a protective story people tell themselves to avoid guilt (a rationalization). The fact that someone else might cause harm doesn’t erase your own part in it.'],
+
+['24:18','23:41','The ethics of filming poverty','think',0,
+ 'The narrator says “poverty is pornographic.” What point is he making about the many YouTube videos filmed in Kensington?',
+ ['That filming poverty is illegal','That the forbidden and dangerous draws curious viewers, which brings creators views and money','That people in the videos are paid actors','That the videos always improve the neighborhood'],1,
+ 'Notice that he turns the question on himself and asks whether his own coverage is unethical. Good inquiry includes examining your own role.'],
+
+['25:45','25:03','Gentrification conspiracy theory','think',1,
+ 'The narrator says the Tranq Brothers “aren’t the only ones profiting from human suffering.” What comparison is he drawing?',
+ ['Dealers and some content creators both profit from others’ suffering as long as demand exists','Both are required to pay taxes','Both are licensed businesses','Both grew up in Kensington'],0,
+ 'He argues content becomes a commodity valued by engagement, not quality. Locals add that many creators don’t ask the right questions. They just record for attention.'],
+
+['27:38','26:30','Gentrification conspiracy theory','recall',1,
+ 'What is the “conspiracy theory” about Kensington that the narrator lays out?',
+ ['The city lets the open-air drug market flourish so property values drop, developers buy cheap, and enforcement later pushes people out','Temple University secretly runs the drug supply','The police stopped patrolling to save money','Cartels own most of the city’s real estate'],0,
+ 'The narrator admits it “sounds crazy” and returns to it in the second half. Later he says whether it’s true is “to be determined.”'],
+
+['28:48','28:08','History of Philadelphia','recall',0,
+ 'Kensington was once the center of which industry, and what is the term for the loss of factories that followed?',
+ ['Steel; urbanization','Textiles; deindustrialization','Shipping; gentrification','Coal; redlining'],1,
+ 'The film says factories shut down in the 1920s and ’30s and textile work moved to the American South, leaving mass unemployment and urban decay.'],
+
+['29:30','29:04','History of Philadelphia','recall',0,
+ 'What was the Great Migration?',
+ ['About 6 million Black Americans leaving the South for northern cities, including Philadelphia','European immigrants arriving by ship around 1900','White families moving from cities to suburbs','Factory workers moving to farms'],0,
+ 'The film says Black Southerners left Jim Crow and violence, but in Philadelphia they met a hostile environment during an economic decline.'],
+
+['30:53','30:30','Redlining and white flight','recall',0,
+ 'What did the GI Bill provide that helped returning veterans buy new suburban homes?',
+ ['Free land grants','Low-cost mortgages and financial aid','Guaranteed city jobs','Tax-free gasoline'],1,
+ 'The modern American suburb grew out of this. Builders like William Levitt mass-produced homes on former farmland.'],
+
+['32:09','31:25','Redlining and white flight','recall',1,
+ 'In Levittown, Pennsylvania, what happened to Black veterans who applied for homes, even though the builder worked with the VA?',
+ ['Most were approved','About 99% were denied','Half were approved','They were offered free homes elsewhere'],1,
+ 'Levittown was planned to be whites-only. The narrator notes this seems unconstitutional, but the VA could do nothing about it.'],
+
+['33:15','32:35','Redlining and white flight','think',0,
+ 'According to the film, how did redlining help segregate Philadelphia?',
+ ['It confined Black residents to neglected parts of the city while new suburbs were kept whites-only','It closed all public schools','It banned cars downtown','It built highways through the suburbs'],0,
+ 'The film says the HOLC’s practice carved up the metro area so Black residents were confined to the North, inner West, and Southeast, the most neglected parts of the city.'],
+
+['34:00','33:20','Redlining and white flight','recall',1,
+ 'Between 1940 and 1970, Philadelphia’s white population fell from 87% to 62%. What is this mass movement to the suburbs called?',
+ ['White flight','Urban renewal','The Great Migration','Deindustrialization'],0,
+ 'The narrator says that in an ideal world it would simply be called “flight,” but racial restrictions kept Black families from following.'],
+
+['34:35','34:12','The K&A gang and crack','recall',0,
+ 'In the 1970s and ’80s, what did the Irish American K&A Gang traffic at Kensington and Allegheny?',
+ ['Heroin','Methamphetamine','Fentanyl','Xylazine'],1,
+ 'The film describes them as Irish burglars and meth traffickers, and says police looked the other way even then.'],
+
+['35:05','34:35','The K&A gang and crack','recall',0,
+ 'How does the film describe the high from smoked crack cocaine?',
+ ['Slow to start and lasting hours','Intense within 5 to 10 seconds, but lasting only 5 to 10 minutes','Mild and lasting a full day','No high, only withdrawal'],1,
+ 'A very short, intense high encourages repeated use. The film links crack’s arrival in the late 1980s to open-air gang warfare and a spike in homicides.'],
+
+['35:38','35:14','The K&A gang and crack','think',1,
+ 'Why did the open-air drug market on that corner change hands in the 1990s?',
+ ['White residents, including the K&A Gang, left the city, leaving the market unattended','Police shut the market down','A new law legalized it','The cartel bought the neighborhood'],0,
+ 'Crack and heroin traffickers, mostly Black and Latino, took over the corner as more Black and Hispanic families moved into Kensington.'],
+
+['36:36','36:00','Kensington’s evolution','think',1,
+ 'A local says people now get high outside instead of in abandoned houses. What reason do the users he talked to give?',
+ ['The city gave them permits','If they overdose outside, someone will see them and give CPR or Narcan','Outdoor air strengthens the high','The abandoned houses were torn down'],1,
+ 'Being seen can mean being saved: naloxone (Narcan) reverses opioid overdoses. The speaker also notes it used to be hidden and is now “outside for everybody to see.”'],
+
+['37:17','37:00','Kensington’s evolution','recall',1,
+ 'According to the narrator, how do Philadelphia police treat public drug use versus drug dealing in Kensington?',
+ ['They arrest for both equally','They largely ignore public use but still enforce laws against dealing','They ignore both','They arrest only people who use'],1,
+ 'A local calls drug use “legal almost.” It isn’t legal. It’s tolerated. In civics, the gap between a law on the books and how it’s enforced matters.'],
+
+['38:44','38:20','Divided neighborhood tour','recall',0,
+ 'Which street does the narrator call the dividing line between the open-air drug market and the newly developed area?',
+ ['Kensington Avenue','Lehigh Avenue','Allegheny Avenue','Broad Street'],1,
+ 'Six blocks south of the corner of Kensington and Allegheny, Lehigh Avenue is where, he says, the neighborhood changes.'],
+
+['39:48','39:08','Divided neighborhood tour','think',0,
+ 'What changes does the narrator see south of Lehigh Avenue?',
+ ['Boarded-up shops and open drug use','Active construction, luxury apartments, and few addicts or police in sight','An abandoned hospital','A new treatment center'],1,
+ 'He says the area was largely torn down over about five years for luxury apartments and artisan storefronts, a “dramatic contrast” only about 10 blocks from Kensington and Allegheny.'],
+
+['41:00','40:37','The cost of gentrification','recall',0,
+ 'A new luxury building advertises a 10-year tax abatement. What is a tax abatement?',
+ ['A reduction or exemption from property taxes for a set period','A fine for paying taxes late','A refund of sales tax','A tax on luxury items'],0,
+ 'Supporters say abatements encourage development. Critics say they can speed gentrification and favor newcomers. The narrator sounds skeptical.'],
+
+['41:57','41:23','The cost of gentrification','recall',0,
+ 'A local says houses on Dolphin Street worth about $15,000 eight years ago are worth about how much now?',
+ ['$70,000','$150,000','$700,000','$7,000,000'],2,
+ 'That jump is the “cost” side of gentrification: long-time residents often can’t afford to stay as values rise. The figure is the speaker’s own estimate.'],
+
+['43:39','42:53','Forced displacement of users','recall',0,
+ 'What happened to the Conrail encampment, according to the film?',
+ ['The city expanded it','The city cleared it, and people moved above ground to Kensington and Allegheny','It became a hospital','It was bought by Temple University'],1,
+ 'The narrator says the city evacuated its two largest underground encampments around the same time. Public health workers often warn that scattering people makes them harder to reach with services.'],
+
+['45:05','44:15','Forced displacement of users','think',1,
+ 'What does the narrator conclude about the “development scheme” idea and about simply pushing the problem elsewhere?',
+ ['It’s proven, and moving people away fixes everything','Whether the scheme is real is “to be determined,” but moving the problem elsewhere is only a temporary Band-Aid','It’s false, and gentrification is the solution','He gives no view'],1,
+ 'Notice that he separates what’s unproven (the scheme) from what he argues (relocation isn’t a solution). Keeping those apart is a key media-literacy skill.'],
+
+['46:09','45:17','Sustainable urban development','think',0,
+ 'Why does the narrator play a clip of a San Francisco burglar who steals from tech workers?',
+ ['To show crime can be a reaction to rapid gentrification that disrupts a city’s economy and culture','To advertise a product','To prove Philadelphia has no crime','To show all burglars are tech workers'],0,
+ 'The burglar says he felt he had to teach those workers a lesson. Explaining a motive isn’t the same as excusing the crime.'],
+
+['47:54','47:30','Sustainable urban development','recall',0,
+ 'Why is local artist Big Banks Kenzo leaving Kensington after 27 years?',
+ ['He lost his job','He’s worried about his son’s safety','Developers evicted him','He was arrested'],1,
+ 'The narrator says tearing down older neighborhoods to build “homogenized hipster zones” erases the culture and history that made them attractive in the first place.'],
+
+['49:39','48:34','Mental health and support','think',1,
+ 'Which of these is the narrator’s opinion rather than a checkable fact?',
+ ['Temple expanded its police force','Temple runs a walking-escort program','“Safety” in this context really means keeping Temple students away from Philadelphia locals','Temple’s patrol boundary expanded to a 50-block radius'],2,
+ 'He says it’s “in my opinion.” Facts can be checked against records; interpretations need evidence. Both can belong in a documentary, but a viewer should be able to tell them apart.'],
+
+['50:36','50:15','Women’s experience on streets','recall',0,
+ 'According to the film, women make up less than what share of homeless people?',
+ ['8%','28%','58%','78%'],1,
+ 'The narrator adds that life on the street is often even rougher for women. The women interviewed say they are targeted more than men for robberies and assaults.'],
+
+['51:55','51:06','Women’s experience on streets','think',1,
+ 'Melissa says she relapsed after four years clean. Which factors does she point to?',
+ ['Losing her job during COVID and losing the routines that kept her busy and sober','Winning the lottery','Getting a new prescription','Moving to Baltimore'],0,
+ 'Work, routine, and support protect against relapse. When they disappear, risk rises, which is why recovery programs often include housing and employment help.'],
+
+['55:30','55:05','Cycle of trauma and addiction','recall',0,
+ 'When asked how many people on the street began with pharmaceutical drugs, one woman estimates about what share?',
+ ['Around 10%','About half','At least 90%','Almost none'],2,
+ 'That’s a personal estimate, not a statistic. The next question asks how it compares with the pattern the narrator describes.'],
+
+['56:52','56:05','Society’s failure and corruption','think',1,
+ 'Which pathway does the narrator say many of the homeless users he talked to followed?',
+ ['Prescribed opioids after an injury, then tolerance builds, then cost becomes a problem, then cheaper street opioids like heroin and fentanyl','Street drugs first, prescriptions later','Alcohol first, then caffeine','Stimulants only, never opioids'],0,
+ 'He generalizes from his interviews (“the vast majority”), which isn’t a scientific sample. Research does find that prescription opioids are a common starting point for many people, so the pattern is plausible, but it isn’t true of everyone.'],
+
+['1:00:06','59:41','Calls for real solutions','think',1,
+ 'Some argue zones like Kensington are necessary to “contain” the problem so it doesn’t spread through the city. How do the women respond?',
+ ['They agree completely','They understand the reasoning, but say people need real help, not just Narcan or jail, and the current approach isn’t working','They say police should expand','They say there is no problem'],1,
+ 'Compare their answer with what the film showed about enforcement (dealing is arrested, use is tolerated). Is containment the same as help?'],
+
+['1:00:45','1:00:14','Calls for real solutions','recall',0,
+ 'Why do the people interviewed say ice cream is so popular among people with addiction?',
+ ['It’s the only food nearby','They crave sweets, especially when coming off drugs','It masks the taste of drugs','Trucks give out free samples'],1,
+ 'Sugar cravings are commonly reported in early recovery. It’s a small reminder that withdrawal and recovery change the body in many ways.'],
+
+['1:02:09','1:01:56','Prohibition in Ocean City','reflect',1,
+ 'So far the film has shown a place that tolerates public drug use but enforces dealing laws. Before you see the opposite approach, what do you think would help Kensington most?',
+ ['More treatment and housing','Stricter enforcement and arrests','Prevention and education for young people','Harm reduction: wound care, syringe exchange, naloxone'],-1,
+ 'Real policy usually combines several approaches. Hold on to your answer; you’ll compare it with Ocean City next.'],
+
+['1:03:05','1:02:17','Prohibition in Ocean City','recall',1,
+ 'How does the film describe Ocean City, New Jersey?',
+ ['A casino town where drugs are legal','A dry town founded by Methodist women tied to the temperance movement, with a very low crime rate','A big city with open-air drug markets','A town with no police'],1,
+ 'The narrator calls it “reverse Kensington.” Alcohol is still banned there, and the rules are strictly enforced.'],
+
+['1:03:50','1:03:05','Prohibition in Ocean City','think',1,
+ 'Someone says, “Ocean City has low crime, so strict bans must work.” What is the best question to ask about that claim?',
+ ['What else is different, like wealth, size, or seasonal tourism, that could explain the low crime?','Is the beach nice?','Who has the best ice cream?','How many people watched the video?'],0,
+ 'This is correlation versus causation: two things happening together doesn’t prove one caused the other.']
+];
+
+/* ============ HINTS ============
+   Shown after a wrong answer (keyed by the question's pop-up time). Reflection questions have none. */
+var HINTS={
+'1:15':'It’s a range in the hundreds, not the thousands. Listen right after he says “a typical day.”',
+'1:45':'He says it will take something outside his own control, connected to the law.',
+'3:40':'“Tranq” is short for a word about calming. Who was it first made to calm?',
+'4:26':'Listen for what happens after blood can’t circulate well. The speaker names three bad outcomes for the skin and limbs.',
+'5:10':'Ask who is speaking, and whether they cite a count or a source.',
+'5:50':'Listen to the man from Baltimore. He says the drugs back home “do nothing now.”',
+'7:30':'Dr. Cartwright answers this in her first sentence, including which animals it was meant for.',
+'8:10':'What would you do to a wound full of dead tissue so the infection can’t spread? She says “take off.”',
+'8:45':'Three of the four signs go up. Only one goes down.',
+'10:35':'The governor’s action involved a legal “schedule” number and the state Health Department.',
+'12:32':'It’s a two-digit number. Compare it to the $300 to $700 the dealer pays.',
+'13:32':'Think about what a dealer needs from customers to keep making money.',
+'14:40':'Do the math the narrator sets up: thousands of doses per block, many blocks, every day. The total is six figures.',
+'15:20':'He names two groups: one defined by age, the other by their relationship to drugs.',
+'17:12':'The film says it’s a criminal group from another country, and it works through a broker.',
+'18:03':'Did the narrator show a source? A claim with no evidence is not yet established.',
+'18:51':'Think about the “middleman.” The powder lets dealers go around someone.',
+'19:50':'Which option could be checked by someone else, like a judge or a reporter?',
+'21:57':'Listen for what Dr. Cartwright says users do when they come down: they leave the hospital.',
+'22:51':'Does someone else causing harm remove your own part in it?',
+'24:18':'The narrator compares it to something forbidden that people can’t stop looking at, and says it drives views.',
+'25:45':'The word “profiting” is the clue. Who earns money from the situation?',
+'27:38':'It involves the city, property values, and developers buying low.',
+'28:48':'Textiles means cloth. The second term starts with “de-” and means losing industry.',
+'29:30':'It’s a movement of people, numbering in the millions, heading north.',
+'30:53':'What makes a home affordable? Think borrowing and money help.',
+'32:09':'The percentage is almost all of them.',
+'33:15':'Picture the map: who was boxed into which parts of the city?',
+'34:00':'The term contains the word “flight.”',
+'34:35':'The first drug market there wasn’t opioids. It’s a stimulant often made in labs.',
+'35:05':'The narrator gives two short time spans: one in seconds, one in minutes.',
+'35:38':'Who left the city in the 1990s, leaving the corner empty?',
+'36:36':'What does a person who is overdosing need, and who can only help if they see them?',
+'37:17':'One behavior is tolerated. The other still gets people locked up.',
+'38:44':'It’s six blocks south of the corner, not the avenue the corner is on.',
+'39:48':'Think of a scene very different from the drug market: building activity, and who is missing from the street.',
+'41:00':'Think about the word “abatement.” It comes from “to lessen.”',
+'41:57':'The price rose roughly fifty times over.',
+'43:39':'The city moved people out of a place that was underground.',
+'45:05':'He separates two things: one he says isn’t settled, and one he calls only temporary.',
+'46:09':'Think about how the burglar says gentrification made him feel.',
+'47:54':'The narrator ties it to a family member.',
+'49:39':'Listen for the phrase “in my opinion.”',
+'50:36':'It’s less than a third.',
+'51:55':'She lost something during COVID and couldn’t do the thing that kept her sober.',
+'55:30':'She says “oh everybody” first, then puts a number on it in the 90s.',
+'56:52':'Follow the money: what happens when the prescriptions run out?',
+'1:00:06':'They say they understand the thinking, but they use the words “legitimate help.”',
+'1:00:45':'Think about what people coming off drugs crave.',
+'1:03:05':'Think “dry”: what is banned there, and who started it?',
+'1:03:50':'Look for the option that asks about other possible causes.'
+};
+
+/* ============ HELPERS ============ */
+function sec(s){var p=String(s).split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];}
+function fmt(n){n=Math.floor(n);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):m+':'+String(s).padStart(2,'0');}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(s){return document.querySelector(s);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ytUrl(s){return 'https://www.youtube.com/watch?v='+CONFIG.videoId+'&t='+Math.floor(s)+'s';}
+var LET='ABCD';
+var TYPE={recall:['Recall','t-recall'],think:['Think critically','t-think'],reflect:['Your view','t-reflect']};
+
+var ALL=RAW.map(function(r,i){
+  return {id:i,t:sec(r[0]),from:sec(r[1]),ch:r[2],type:r[3],key:!!r[4],q:r[5],opts:r[6],a:r[7],why:r[8],hint:HINTS[r[0]]||'',
+          ordered:r[6].every(function(o){return /^[\d$]/.test(o);})};
+}).sort(function(a,b){return a.t-b.t;});
+var SKIPS=CONFIG.skipRanges.map(function(r){return {from:sec(r.from),to:sec(r.to),why:r.why||'sensitive material'};});
+
+/* ============ STATE ============ */
+var S={name:'',period:'',pace:'all',manual:false,autoPause:true,qs:[],i:0,phase:'wait',picks:{},tries:{},credit:{}};
+var player=null,playerReady=false,pollId=null,noteTimer=null;
+
+/* ============ START SCREEN ============ */
+$('#hTitle').textContent=CONFIG.title;
+$('#ytLink').href='https://www.youtube.com/watch?v='+CONFIG.videoId;
+$('#paceAllLbl').textContent='All questions ('+ALL.length+')';
+$('#paceCoreLbl').textContent='Key questions only ('+ALL.filter(function(q){return q.key;}).length+')';
+$('#optPause').checked=CONFIG.autoPauseDefault;
+if(SKIPS.length){$('#skipNote').textContent=' Your teacher has set this guide to skip '+(SKIPS.length>1?SKIPS.length+' short parts':'one short part')+' of the video with very sensitive material.';}
+
+$('#startForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  S.name=$('#name').value.trim();
+  if(!S.name){$('#name').focus();return;}
+  S.period=$('#period').value.trim();
+  S.pace=document.querySelector('input[name=pace]:checked').value;
+  S.autoPause=$('#optPause').checked;
+  S.manual=$('#optManual').checked;
+  begin();
+});
+
+function begin(){
+  S.qs=ALL.filter(function(q){return S.pace==='all'||q.key;}).map(function(q){
+    var items=q.opts.map(function(t,k){return {text:t,ok:k===q.a};});
+    if(!q.ordered)shuffle(items);
+    return Object.assign({},q,{items:items});
+  });
+  S.i=0;S.phase='wait';S.picks={};S.tries={};S.credit={};
+  $('#start').hidden=true;$('#session').hidden=false;
+  $('#stats').hidden=false;$('#bar').hidden=false;
+  $('#livePause').checked=S.autoPause;
+  $('#livePause').addEventListener('change',function(){S.autoPause=this.checked;});
+  if(S.manual){useManual('Manual mode: play the video on your own screen or in another tab.');}
+  else{useEmbedded();}
+  renderAll();
+  window.scrollTo(0,0);
+}
+
+/* ============ VIDEO ============ */
+function useEmbedded(){
+  if(location.protocol==='file:'){useManual('YouTube won’t play inside a page that was opened as a file. Open this guide from its web address (GitHub Pages) and the video will appear here.');return;}
+  if(window.YT&&window.YT.Player){makePlayer();}
+  else{
+    window.onYouTubeIframeAPIReady=makePlayer;
+    var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
+    s.onerror=function(){useManual('The video player couldn’t load on this network.');};
+    document.head.appendChild(s);
+    setTimeout(function(){if(!playerReady&&!S.manual){useManual('The video player took too long to load.');}},12000);
+  }
+}
+function makePlayer(){
+  if(S.manual)return;
+  var vars={rel:0,playsinline:1,modestbranding:1};
+  if(/^https?:/.test(location.protocol))vars.origin=location.origin;
+  player=new YT.Player('player',{videoId:CONFIG.videoId,playerVars:vars,events:{
+    onReady:function(){playerReady=true;pollId=setInterval(tick,400);},
+    onStateChange:function(e){if(e.data===0&&S.phase==='wait'&&!S.manual){reveal();}},
+    onError:function(e){useManual('This video can’t be played inside the page (error '+e.data+').');}
+  }});
+}
+function useManual(msg){
+  S.manual=true;playerReady=false;
+  if(pollId){clearInterval(pollId);pollId=null;}
+  $('#videoArea').innerHTML='<div class="fallback"><div><p><b>'+esc(msg)+'</b></p><p>Open the video, then follow the watch times shown with each question.</p><a class="btn" href="'+ytUrl(0)+'" target="_blank" rel="noopener">Open the video on YouTube</a></div></div>';
+  $('#vtools').hidden=true;
+  if($('#session').hidden===false)renderCard();
+}
+function note(msg){
+  var n=$('#vnote');n.textContent=msg;n.classList.add('on');
+  clearTimeout(noteTimer);noteTimer=setTimeout(function(){n.classList.remove('on');},7000);
+}
+function tick(){
+  if(!player||!playerReady||S.manual)return;
+  var ct;try{ct=player.getCurrentTime();}catch(e){return;}
+  for(var k=0;k<SKIPS.length;k++){
+    var r=SKIPS[k];
+    if(ct>=r.from&&ct<r.to-0.5){
+      player.seekTo(r.to,true);ct=r.to;
+      note('Skipped a short part ('+fmt(r.from)+' to '+fmt(r.to)+') that contains '+r.why+'. This is a teacher setting.');
+      break;
+    }
+  }
+  var q=S.qs[S.i];
+  if(q&&S.phase==='wait'&&ct>=q.t){reveal();}
+}
+function jump(sec_){
+  if(player&&playerReady&&!S.manual){player.seekTo(sec_,true);player.playVideo();}
+  else{window.open(ytUrl(sec_),'_blank','noopener');}
+}
+
+/* ============ FLOW ============ */
+function reveal(){
+  if(S.phase!=='wait')return;
+  S.phase='ready';
+  if(player&&playerReady&&!S.manual&&S.autoPause){try{player.pauseVideo();}catch(e){}}
+  renderCard(true);
+}
+/* Scoring: 1st try 100%, 2nd 75%, 3rd 50%, 4th none. After 3 wrong tries the answer is shown (no credit). */
+var CREDIT=[1,0.75,0.5];
+function fp(x){return String(Math.round(x*100)/100);}
+function pick(k){
+  var q=S.qs[S.i];if(S.phase!=='ready'||!q.items[k])return;
+  if(q.type==='reflect'){S.picks[q.id]=k;S.phase='done';renderAll();var b0=$('#nextBtn');if(b0)b0.focus();return;}
+  var w=S.tries[q.id]||(S.tries[q.id]=[]);
+  if(w.indexOf(k)>-1)return;
+  if(q.items[k].ok){S.picks[q.id]=k;S.credit[q.id]=CREDIT[w.length];S.phase='done';}
+  else{
+    w.push(k);
+    if(w.length>=3){S.picks[q.id]=q.items.findIndex(function(x){return x.ok;});S.credit[q.id]=0;S.phase='done';}
+  }
+  renderAll();
+  if(S.phase==='done'){var nb=$('#nextBtn');if(nb)nb.focus();}
+}
+function attemptsText(q){
+  var w=(S.tries[q.id]||[]).length,cr=S.credit[q.id]||0;
+  return cr===0?'Missed 3 times, no credit':'Correct on attempt '+(w+1)+' ('+Math.round(cr*100)+'% credit)';
+}
+function next(){
+  if(S.i>=S.qs.length-1){finish();return;}
+  S.i++;S.phase='wait';
+  if(player&&playerReady&&!S.manual){try{player.playVideo();}catch(e){}}
+  renderAll();
+  tick();
+}
+
+/* ============ RENDER ============ */
+function score(){
+  var c=0,n=0;
+  S.qs.forEach(function(q){
+    if(q.type==='reflect')return;
+    if(S.picks[q.id]!==undefined){n++;c+=S.credit[q.id]||0;}
+  });
+  return {c:c,n:n};
+}
+function renderAll(){renderCard();renderStats();}
+function renderStats(){
+  var sc=score();
+  var answered=S.qs.filter(function(q){return S.picks[q.id]!==undefined;}).length;
+  $('#statQ').textContent=Math.min(S.i+1,S.qs.length)+'/'+S.qs.length;
+  $('#statScore').textContent=fp(sc.c)+'/'+sc.n;
+  $('#barFill').style.width=(answered/S.qs.length*100)+'%';
+}
+function renderCard(focus){
+  var q=S.qs[S.i];if(!q)return;
+  var ty=TYPE[q.type];
+  var h='<div class="meta"><span class="chip">'+esc(q.ch)+'</span><span class="badge '+ty[1]+'">'+ty[0]+'</span><span class="qn">Question '+(S.i+1)+' of '+S.qs.length+'</span></div>';
+
+  if(S.phase==='wait'){
+    if(S.manual){
+      h+='<h2 id="qh" tabindex="-1">Watch from '+fmt(q.from)+' to '+fmt(q.t)+'</h2>'+
+         '<p class="when">Play the video from <b>'+fmt(q.from)+'</b>. When you reach <b>'+fmt(q.t)+'</b>, come back and press the button.</p>'+
+         '<div class="row"><a class="ghost" href="'+ytUrl(q.from)+'" target="_blank" rel="noopener">Open at '+fmt(q.from)+'</a>'+
+         '<button class="btn" data-act="show">Show the question</button></div>';
+    }else{
+      h+='<h2 id="qh" tabindex="-1">Keep watching&hellip;</h2>'+
+         '<p class="when">The next question appears at <b>'+fmt(q.t)+'</b>. Listen for the key ideas in this section.</p>'+
+         '<div class="row"><button class="ghost" data-act="show">Show the question now</button></div>';
+    }
+  }else{
+    h+='<p class="when">Covers <b>'+fmt(q.from)+'</b> to <b>'+fmt(q.t)+'</b></p>'+
+       '<h2 id="qh" tabindex="-1">'+esc(q.q)+'</h2><div class="opts" role="group" aria-label="Answer choices">';
+    q.items.forEach(function(it,k){
+      var cls='opt',mark='',srt='';
+      var tried=(S.tries[q.id]||[]).indexOf(k)>-1;
+      if(S.phase==='done'){
+        var picked=S.picks[q.id]===k;
+        if(q.type==='reflect'){if(picked){cls+=' picked';mark='&#9679;';srt='Your choice';}}
+        else if(it.ok){cls+=' correct';mark='&#10003;';srt='Correct answer';}
+        else if(tried){cls+=' wrong';mark='&#10007;';srt='Tried, incorrect';}
+        else cls+=' dim';
+      }else if(tried){cls+=' wrong';mark='&#10007;';srt='Tried, incorrect';}
+      h+='<button class="'+cls+'" data-act="pick" data-k="'+k+'" aria-disabled="'+(S.phase==='done'||tried)+'"><span class="ltr">'+LET[k]+'</span><span class="otxt">'+esc(it.text)+'</span><span class="mk" aria-hidden="true">'+mark+'</span>'+(srt?'<span class="sr">'+srt+'</span>':'')+'</button>';
+    });
+    h+='</div>';
+    if(S.phase==='done'){
+      var fb;
+      if(q.type==='reflect'){fb='<div class="fb fb-reflect" role="status"><strong>Thanks. There’s no wrong answer here.</strong><p>'+esc(q.why)+'</p></div>';}
+      else if(S.credit[q.id]>0){fb='<div class="fb fb-good" role="status"><strong>&#10003; Correct on attempt '+((S.tries[q.id]||[]).length+1)+': '+Math.round(S.credit[q.id]*100)+'% credit.</strong><p>'+esc(q.why)+'</p></div>';}
+      else{var right=q.items.findIndex(function(x){return x.ok;});fb='<div class="fb fb-bad" role="status"><strong>&#10007; The answer is '+LET[right]+'. No credit this time.</strong><p>'+esc(q.why)+'</p></div>';}
+      h+=fb;
+      var last=S.i>=S.qs.length-1;
+      h+='<div class="row end"><button class="btn" id="nextBtn" data-act="next">'+(last?'See my results':(S.manual?'Next question &rarr;':'Continue watching &#9654;'))+'</button></div>';
+    }else{
+      var nt=(S.tries[q.id]||[]).length;
+      if(nt>0){h+='<div class="fb fb-bad" role="status"><strong>&#10007; Not quite. Try again.</strong>'+(q.hint?'<p><b>&#128161; Hint:</b> '+esc(q.hint)+'</p>':'')+'<p>A correct answer now earns '+Math.round(CREDIT[nt]*100)+'% credit.'+(nt===2?' After this, the answer is shown with no credit.':'')+' Use “Re-watch this part” below if you need to.</p></div>';}
+      h+='<div class="row"><button class="ghost" data-act="rewatch">&#8634; Re-watch this part ('+fmt(q.from)+')</button><span class="fine">'+(q.type==='reflect'?'Press A, B, C, or D to choose.':(nt?'Press A, B, C, or D to try again.':'First try earns full credit. Press A, B, C, or D.'))+'</span></div>';
+    }
+  }
+  $('#card').innerHTML=h;
+  if(focus){var hh=$('#qh');if(hh)hh.focus({preventScroll:false});}
+}
+
+$('#card').addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.getAttribute('data-act');
+  if(a==='pick')pick(+b.getAttribute('data-k'));
+  else if(a==='next')next();
+  else if(a==='show')reveal();
+  else if(a==='rewatch'){var q=S.qs[S.i];jump(q.from);}
+});
+document.addEventListener('keydown',function(e){
+  if(S.phase!=='ready'||$('#session').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  var k='abcd'.indexOf(e.key.toLowerCase());
+  if(k<0&&/^[1-4]$/.test(e.key))k=+e.key-1;
+  if(k>=0)pick(k);
+});
+
+/* ============ RESULTS ============ */
+function finish(){
+  if(player&&playerReady){try{player.pauseVideo();}catch(e){}}
+  if(pollId){clearInterval(pollId);pollId=null;}
+  $('#session').hidden=true;$('#results').hidden=false;
+  $('#stats').hidden=true;$('#bar').hidden=true;
+  var sc=score(),pct=sc.n?Math.round(sc.c/sc.n*100):0;
+  var by={recall:{c:0,n:0},think:{c:0,n:0}};
+  var lost=[],views=[],first=0;
+  S.qs.forEach(function(q){
+    if(S.picks[q.id]===undefined)return;
+    if(q.type==='reflect'){views.push(q);return;}
+    var cr=S.credit[q.id]||0;
+    by[q.type].n++;by[q.type].c+=cr;
+    if(cr===1)first++;else lost.push(q);
+  });
+  var date=new Date().toLocaleDateString();
+  var when=new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+  var h='<div class="report"><div><div class="kicker">Results</div><h1 id="rTitle">'+esc(S.name)+'</h1>'+
+    '<p>'+esc(CONFIG.title)+(S.period?' &middot; '+esc(S.period):'')+' &middot; '+esc(when)+'</p></div>'+
+    '<div class="bigscore"><b>'+pct+'%</b><span>'+fp(sc.c)+' / '+sc.n+' points</span></div></div>'+
+    '<div class="grid"><div class="stat"><span>Total score</span><b>'+fp(sc.c)+' / '+sc.n+' ('+pct+'%)</b></div>'+
+    '<div class="stat"><span>Correct on first try</span><b>'+first+' / '+sc.n+'</b></div>'+
+    '<div class="stat"><span>Recall questions</span><b>'+fp(by.recall.c)+' / '+by.recall.n+'</b></div>'+
+    '<div class="stat"><span>Think-critically questions</span><b>'+fp(by.think.c)+' / '+by.think.n+'</b></div></div>';
+  h+='<h3>Question by question</h3><table class="breakdown"><thead><tr><th>#</th><th>Time</th><th>Topic</th><th>Result</th></tr></thead><tbody>';
+  S.qs.forEach(function(q,i){
+    if(S.picks[q.id]===undefined)return;
+    var txt,cls;
+    if(q.type==='reflect'){txt='Your view (not scored)';cls='r-view';}
+    else{var cr=S.credit[q.id]||0;txt=cr===0?'No credit (missed 3 times)':'Attempt '+((S.tries[q.id]||[]).length+1)+': '+Math.round(cr*100)+'%';cls=cr===1?'r-full':(cr>0?'r-part':'r-none');}
+    h+='<tr><td>'+(i+1)+'</td><td>'+fmt(q.t)+'</td><td>'+esc(q.ch)+'</td><td class="'+cls+'">'+txt+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  if(views.length){
+    h+='<h3>Your viewpoints</h3><ul class="review">';
+    views.forEach(function(q){h+='<li><div class="q">'+esc(q.q)+'</div><div class="a">You chose: '+esc(q.items[S.picks[q.id]].text)+'</div></li>';});
+    h+='</ul>';
+  }
+  h+='<h3>'+(lost.length?'Where you lost credit ('+lost.length+')':'You got every scored question right on the first try.')+'</h3>';
+  if(lost.length){
+    h+='<ul class="review">';
+    lost.forEach(function(q){
+      var right=q.items.filter(function(x){return x.ok;})[0].text;
+      h+='<li><div class="q">'+esc(q.q)+'</div><div class="a"><b>'+esc(attemptsText(q))+'</b><br>Correct answer: '+esc(right)+'<br>'+esc(q.why)+' <a href="'+ytUrl(q.from)+'" target="_blank" rel="noopener" class="noprint">Re-watch from '+fmt(q.from)+'</a></div></li>';
+    });
+    h+='</ul>';
+  }
+  h+='<div class="row noprint" style="margin-top:22px"><button class="btn" id="copyBtn">Copy my results</button><button class="ghost" id="printBtn">Print or save as PDF</button><button class="ghost" id="againBtn">Start over</button></div>'+
+     '<p class="fine noprint" id="copyMsg" role="status" style="margin-top:10px"></p>';
+  $('#results').innerHTML=h;
+  $('#results').setAttribute('tabindex','-1');$('#results').focus();window.scrollTo(0,0);
+
+  var lines=[CONFIG.title+' - Follow-Along Results','Name: '+S.name+(S.period?'   Class/Period: '+S.period:''),'Date: '+date,
+    'Score: '+fp(sc.c)+'/'+sc.n+' ('+pct+'%)   First-try correct: '+first+'/'+sc.n,
+    'Recall: '+fp(by.recall.c)+'/'+by.recall.n+'   Think critically: '+fp(by.think.c)+'/'+by.think.n];
+  if(views.length){lines.push('','My viewpoints:');views.forEach(function(q){lines.push('- ('+fmt(q.t)+') '+q.q+' -> '+q.items[S.picks[q.id]].text);});}
+  lines.push('','Question by question:');
+  S.qs.forEach(function(q,i){if(S.picks[q.id]===undefined)return;lines.push((i+1)+'. ('+fmt(q.t)+') '+(q.type==='reflect'?'Your view (not scored)':attemptsText(q)));});
+  if(lost.length){lines.push('','Credit lost:');lost.forEach(function(q){lines.push('- ('+fmt(q.t)+') '+q.q+' | '+attemptsText(q));});}
+  var text=lines.join('\n');
+  $('#copyBtn').addEventListener('click',function(){
+    function ok(){$('#copyMsg').textContent='Copied. Paste it where your teacher asked you to turn it in.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallbackCopy);}else fallbackCopy();
+    function fallbackCopy(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){$('#copyMsg').textContent='Copy didn’t work. Select the page text instead, or use Print.';}ta.remove();}
+  });
+  $('#printBtn').addEventListener('click',function(){window.print();});
+  $('#againBtn').addEventListener('click',function(){location.reload();});
+}
+
+})();
+</script>
+</body>
+</html>
