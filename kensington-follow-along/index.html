@@ -134,6 +134,39 @@ table.breakdown{width:100%;border-collapse:collapse;font-size:15px;font-variant-
 table.breakdown th,table.breakdown td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 table.breakdown th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-weight:600}td.r-none{color:var(--bad);font-weight:600}td.r-view{color:var(--reflect);font-weight:600}
+/* Question navigator */
+.qarrows{display:inline-flex;gap:4px}
+.qarrow{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;line-height:1;padding:0}
+.qarrow:hover:not([disabled]){border-color:var(--accent);color:var(--accent)}
+.qarrow[disabled]{opacity:.35;cursor:not-allowed}
+.navcard{margin-top:18px;padding:16px 18px}
+.navhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.navhead h3{margin:0;font-size:17px}
+.navsum{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.fbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fbtn small{opacity:.85;font-size:12.5px;font-variant-numeric:tabular-nums}
+.navtools{margin-bottom:10px}
+.navtools select{font:inherit;font-size:14.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.qlist{list-style:none;margin:0;padding:0 2px 0 0;display:grid;gap:6px;max-height:380px;overflow-y:auto;overscroll-behavior:contain}
+.qitem{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);line-height:1.35}
+.qitem:hover{border-color:var(--accent);background:var(--bg)}
+.qitem.cur{border-color:var(--accent);background:var(--recall-bg)}
+.qnum{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);text-align:center}
+.qtxt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px}
+.qsub{display:block;font-size:12.5px;color:var(--muted)}
+.qst{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.s-open{color:var(--muted);border:1px dashed var(--line)}
+.s-full{color:var(--good);background:var(--good-bg)}
+.s-part{color:var(--think);background:var(--think-bg)}
+.s-none{color:var(--bad);background:var(--bad-bg)}
+.s-view{color:var(--reflect);background:var(--reflect-bg)}
+.navempty{color:var(--muted);font-size:14.5px;padding:8px 2px}
+.navfoot:empty{display:none}
+.navfoot{margin-top:12px}
+.reviewnote{background:var(--recall-bg);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 [hidden]{display:none!important}
 
 @media (max-width:900px){
@@ -232,6 +265,17 @@ td.r-full{color:var(--good);font-weight:600}td.r-part{color:var(--think);font-we
       </div>
       <div>
         <div class="card" id="card"></div>
+        <section class="card navcard" id="navcard" aria-labelledby="navTitle">
+          <div class="navhead"><h3 id="navTitle">All questions</h3><span class="navsum" id="navSum"></span></div>
+          <p class="fine" style="margin:6px 0 0">Jump to any question to look back at it or answer it now. Answers you’ve already given stay locked, so your score won’t change.</p>
+          <div class="filters" role="group" aria-label="Show questions" id="navFilters"></div>
+          <div class="navtools">
+            <label class="sr" for="navTopic">Topic</label>
+            <select id="navTopic"></select>
+          </div>
+          <ul class="qlist" id="qlist" aria-label="Question list"></ul>
+          <div class="navfoot" id="navFoot"></div>
+        </section>
       </div>
     </div>
   </section>
@@ -606,7 +650,7 @@ var ALL=RAW.map(function(r,i){
 var SKIPS=CONFIG.skipRanges.map(function(r){return {from:sec(r.from),to:sec(r.to),why:r.why||'sensitive material'};});
 
 /* ============ STATE ============ */
-var S={name:'',period:'',pace:'all',manual:false,autoPause:true,qs:[],i:0,phase:'wait',picks:{},tries:{},credit:{},finished:false,startAt:0};
+var S={name:'',period:'',pace:'all',manual:false,autoPause:true,qs:[],i:0,phase:'wait',picks:{},tries:{},credit:{},finished:false,startAt:0,filter:'all',topic:''};
 var player=null,playerReady=false,pollId=null,noteTimer=null;
 
 /* ============ START SCREEN ============ */
@@ -644,6 +688,7 @@ function enter(startAt){
   $('#stats').hidden=false;$('#bar').hidden=false;
   $('#livePause').checked=S.autoPause;
   if(S.manual){useManual('Manual mode: play the video on your own screen or in another tab.');}
+  else if(player){if(playerReady&&!pollId)pollId=setInterval(tick,400);}
   else{useEmbedded();}
   renderAll();
   window.scrollTo(0,0);
@@ -748,6 +793,7 @@ var TOTAL_POINTS=20;
 function fp(x){return String(Math.round(x*100)/100);}
 function pick(k){
   var q=S.qs[S.i];if(S.phase!=='ready'||!q.items[k])return;
+  S.reviewNote=false;
   if(q.type==='reflect'){S.picks[q.id]=k;S.phase='done';save();renderAll();var b0=$('#nextBtn');if(b0)b0.focus();return;}
   var w=S.tries[q.id]||(S.tries[q.id]=[]);
   if(w.indexOf(k)>-1)return;
@@ -764,12 +810,33 @@ function attemptsText(q){
   var w=(S.tries[q.id]||[]).length,cr=S.credit[q.id]||0;
   return cr===0?'Missed 3 times, no credit':'Correct on attempt '+(w+1)+' ('+Math.round(cr*100)+'% credit)';
 }
+function isDone(q){return S.picks[q.id]!==undefined;}
+/* The next unanswered question after index `from`, wrapping to the start; -1 when all are answered. */
+function firstOpen(from){
+  for(var k=0;k<S.qs.length;k++){var j=(from+k)%S.qs.length;if(!isDone(S.qs[j]))return j;}
+  return -1;
+}
+/* "Continue" keeps the normal flow: it moves on to the next unanswered question. */
 function next(){
-  if(S.i>=S.qs.length-1){finish();return;}
-  S.i++;S.phase='wait';save();
+  var t=firstOpen(S.i+1);
+  if(t<0){finish();return;}
+  S.i=t;S.phase='wait';save();
   if(player&&playerReady&&!S.manual){try{player.playVideo();}catch(e){}}
   renderAll();
   tick();
+}
+
+/* Browse to any question. Answered ones open locked for review; unanswered ones open ready to answer. */
+function goTo(i,fromList){
+  if(i<0||i>=S.qs.length||(i===S.i&&S.phase!=='wait'))return;
+  var q=S.qs[i];
+  S.i=i;
+  S.phase=isDone(q)?'done':'ready';
+  S.reviewNote=S.phase==='done';
+  if(S.phase==='ready'&&player&&playerReady&&!S.manual&&S.autoPause){try{player.pauseVideo();}catch(e){}}
+  save();
+  renderAll(true);
+  if(fromList){var c=$('#card');if(c&&c.getBoundingClientRect().top<70)window.scrollBy(0,c.getBoundingClientRect().top-90);}
 }
 
 /* ============ RENDER ============ */
@@ -783,7 +850,7 @@ function score(){
   /* The guide is always worth TOTAL_POINTS, however many questions there are. */
   return {c:c,n:n,total:total,per:total?TOTAL_POINTS/total:0,p:total?c/total*TOTAL_POINTS:0};
 }
-function renderAll(){renderCard();renderStats();}
+function renderAll(focus){renderCard(focus);renderStats();renderNav();}
 function renderStats(){
   var sc=score();
   var answered=S.qs.filter(function(q){return S.picks[q.id]!==undefined;}).length;
@@ -794,7 +861,9 @@ function renderStats(){
 function renderCard(focus){
   var q=S.qs[S.i];if(!q)return;
   var ty=TYPE[q.type];
-  var h='<div class="meta"><span class="chip">'+esc(q.ch)+'</span><span class="badge '+ty[1]+'">'+ty[0]+'</span><span class="qn">Question '+(S.i+1)+' of '+S.qs.length+'</span></div>';
+  var h='<div class="meta"><span class="chip">'+esc(q.ch)+'</span><span class="badge '+ty[1]+'">'+ty[0]+'</span><span class="qn">Question '+(S.i+1)+' of '+S.qs.length+'</span>'+
+    '<span class="qarrows"><button class="qarrow" data-act="prev" aria-label="Previous question"'+(S.i===0?' disabled':'')+'>&#8249;</button>'+
+    '<button class="qarrow" data-act="fwd" aria-label="Next question"'+(S.i>=S.qs.length-1?' disabled':'')+'>&#8250;</button></span></div>';
 
   if(S.phase==='wait'){
     if(S.manual){
@@ -808,6 +877,7 @@ function renderCard(focus){
          '<div class="row"><button class="ghost" data-act="show">Show the question now</button></div>';
     }
   }else{
+    if(S.phase==='done'&&S.reviewNote)h+='<p class="reviewnote">You already answered this one, so it’s locked. Use the arrows or the list to move around.</p>';
     h+='<p class="when">Covers <b>'+fmt(q.from)+'</b> to <b>'+fmt(q.t)+'</b></p>'+
        '<h2 id="qh" tabindex="-1">'+esc(q.q)+'</h2><div class="opts" role="group" aria-label="Answer choices">';
     q.items.forEach(function(it,k){
@@ -829,8 +899,11 @@ function renderCard(focus){
       else if(S.credit[q.id]>0){fb='<div class="fb fb-good" role="status"><strong>&#10003; Correct on attempt '+((S.tries[q.id]||[]).length+1)+': '+Math.round(S.credit[q.id]*100)+'% credit.</strong><p>'+esc(q.why)+'</p></div>';}
       else{var right=q.items.findIndex(function(x){return x.ok;});fb='<div class="fb fb-bad" role="status"><strong>&#10007; The answer is '+LET[right]+'. No credit this time.</strong><p>'+esc(q.why)+'</p></div>';}
       h+=fb;
-      var last=S.i>=S.qs.length-1;
-      h+='<div class="row end"><button class="btn" id="nextBtn" data-act="next">'+(last?'See my results':(S.manual?'Next question &rarr;':'Continue watching &#9654;'))+'</button></div>';
+      var t=firstOpen(S.i+1),lbl;
+      if(t<0)lbl='See my results';
+      else if(t===S.i+1)lbl=S.manual?'Next question &rarr;':'Continue watching &#9654;';
+      else lbl='Go to next unanswered (Q'+(t+1)+') &rarr;';
+      h+='<div class="row end"><button class="btn" id="nextBtn" data-act="next">'+lbl+'</button></div>';
     }else{
       var nt=(S.tries[q.id]||[]).length;
       if(nt>0){h+='<div class="fb fb-bad" role="status"><strong>&#10007; Not quite. Try again.</strong>'+(q.hint?'<p><b>&#128161; Hint:</b> '+esc(q.hint)+'</p>':'')+'<p>A correct answer now earns '+Math.round(CREDIT[nt]*100)+'% credit.'+(nt===2?' After this, the answer is shown with no credit.':'')+' Use “Re-watch this part” below if you need to.</p></div>';}
@@ -841,17 +914,75 @@ function renderCard(focus){
   if(focus){var hh=$('#qh');if(hh)hh.focus({preventScroll:false});}
 }
 
+var FILTERS=[['all','All'],['open','Not answered'],['done','Answered'],['lost','Lost credit'],['view','Your view']];
+function status(q){
+  if(!isDone(q))return ['Not answered','s-open'];
+  if(q.type==='reflect')return ['Your view','s-view'];
+  var cr=S.credit[q.id]||0;
+  return cr===1?['Full credit','s-full']:(cr>0?[Math.round(cr*100)+'% credit','s-part']:['No credit','s-none']);
+}
+function matches(q,f){
+  if(f==='open')return !isDone(q);
+  if(f==='done')return isDone(q);
+  if(f==='lost')return isDone(q)&&q.type!=='reflect'&&(S.credit[q.id]||0)<1;
+  if(f==='view')return q.type==='reflect';
+  return true;
+}
+var topicsBuilt=false;
+function renderNav(){
+  if(!topicsBuilt){
+    var seen={},o='<option value="">All topics</option>';
+    S.qs.forEach(function(q){if(!seen[q.ch]){seen[q.ch]=1;o+='<option value="'+esc(q.ch)+'">'+esc(q.ch)+'</option>';}});
+    $('#navTopic').innerHTML=o;topicsBuilt=true;
+  }
+  $('#navTopic').value=S.topic;
+  var inTopic=S.qs.filter(function(q){return !S.topic||q.ch===S.topic;});
+  $('#navFilters').innerHTML=FILTERS.map(function(f){
+    var n=inTopic.filter(function(q){return matches(q,f[0]);}).length;
+    return '<button type="button" class="fbtn" data-f="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+' <small>'+n+'</small></button>';
+  }).join('');
+  var done=S.qs.filter(isDone).length;
+  $('#navSum').textContent=done+' of '+S.qs.length+' answered';
+  var h='';
+  S.qs.forEach(function(q,i){
+    if(S.topic&&q.ch!==S.topic)return;
+    if(!matches(q,S.filter))return;
+    var st=status(q),cur=i===S.i;
+    h+='<li><button type="button" class="qitem'+(cur?' cur':'')+'" data-go="'+i+'"'+(cur?' aria-current="true"':'')+'>'+
+       '<span class="qnum">'+(i+1)+'</span>'+
+       '<span><span class="qtxt">'+esc(q.q)+'</span><span class="qsub">'+fmt(q.t)+' &middot; '+esc(q.ch)+'</span></span>'+
+       '<span class="qst '+st[1]+'">'+st[0]+'</span></button></li>';
+  });
+  $('#qlist').innerHTML=h||'<li class="navempty">No questions match. Try another filter or topic.</li>';
+  var t=firstOpen(S.i);
+  $('#navFoot').innerHTML=t<0?'<button class="btn" type="button" data-act="results">See my results</button>':
+    (t!==S.i?'<button class="ghost" type="button" data-go="'+t+'">Jump to next unanswered (Q'+(t+1)+')</button>':'');
+}
+$('#navFilters').addEventListener('click',function(e){
+  var b=e.target.closest('[data-f]');if(!b)return;
+  S.filter=b.getAttribute('data-f');renderNav();
+  var nb=$('#navFilters [data-f="'+S.filter+'"]');if(nb)nb.focus();
+});
+$('#navTopic').addEventListener('change',function(){S.topic=this.value;renderNav();});
+$('#navcard').addEventListener('click',function(e){
+  var r=e.target.closest('[data-act="results"]');if(r){finish();return;}
+  var b=e.target.closest('[data-go]');if(!b)return;
+  goTo(+b.getAttribute('data-go'),true);
+});
+
 $('#card').addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b)return;
   var a=b.getAttribute('data-act');
   if(a==='pick')pick(+b.getAttribute('data-k'));
-  else if(a==='next')next();
+  else if(a==='next'){S.reviewNote=false;next();}
+  else if(a==='prev'){goTo(S.i-1);}
+  else if(a==='fwd'){goTo(S.i+1);}
   else if(a==='show')reveal();
   else if(a==='rewatch'){var q=S.qs[S.i];jump(q.from);}
 });
 document.addEventListener('keydown',function(e){
   if(S.phase!=='ready'||$('#session').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
-  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
   var k='abcd'.indexOf(e.key.toLowerCase());
   if(k<0&&/^[1-4]$/.test(e.key))k=+e.key-1;
   if(k>=0)pick(k);
@@ -907,7 +1038,7 @@ function finish(){
     });
     h+='</ul>';
   }
-  h+='<div class="row noprint" style="margin-top:22px"><button class="btn" id="copyBtn">Copy my results</button><button class="ghost" id="printBtn">Print or save as PDF</button><button class="ghost" id="againBtn">Start over</button></div>'+
+  h+='<div class="row noprint" style="margin-top:22px"><button class="btn" id="copyBtn">Copy my results</button><button class="ghost" id="reviewBtn">Review the questions</button><button class="ghost" id="printBtn">Print or save as PDF</button><button class="ghost" id="againBtn">Start over</button></div>'+
      '<p class="fine noprint" id="copyMsg" role="status" style="margin-top:10px"></p>';
   $('#results').innerHTML=h;
   $('#results').setAttribute('tabindex','-1');$('#results').focus();window.scrollTo(0,0);
@@ -926,6 +1057,10 @@ function finish(){
     function fallbackCopy(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){$('#copyMsg').textContent='Copy didn’t work. Select the page text instead, or use Print.';}ta.remove();}
   });
   $('#printBtn').addEventListener('click',function(){window.print();});
+  $('#reviewBtn').addEventListener('click',function(){
+    $('#results').hidden=true;S.i=0;S.phase='done';S.reviewNote=true;S.filter='all';S.topic='';
+    enter(S.qs[0].from);
+  });
   $('#againBtn').addEventListener('click',function(){
     if(!this.dataset.sure){this.dataset.sure='1';this.textContent='Click again to erase my saved results';return;}
     clearSave();location.reload();
