@@ -233,6 +233,27 @@ footer{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:ce
 select.cb{appearance:none;padding:0 .6rem}
 .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0}
 
+/* start screen */
+#start{position:fixed;inset:0;z-index:55;background:radial-gradient(circle at 70% 10%,rgba(79,179,255,.18),transparent 50%),rgba(5,9,18,.94);display:grid;place-items:center;padding:1rem;overflow:auto}
+#start.hide{display:none}
+#start .box{max-width:980px;width:100%;animation:pop .6s cubic-bezier(.3,1.4,.5,1)}
+#start h1{font:900 clamp(1.6rem,3.4vw,2.6rem)/1.1 var(--disp);margin:.2rem 0}
+#start .sub{color:var(--ink2);margin-bottom:1rem}
+#start h2{font:800 .8rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:1.1rem 0 .5rem}
+.lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+@media(max-width:700px){.lens,.mods{grid-template-columns:1fr}}
+.pick{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:.9rem 1rem;transition:transform .2s,border-color .2s,background .2s;color:var(--ink)}
+.pick:hover{transform:translateY(-3px);border-color:var(--ink3)}
+.pick.on{border-color:#ffd166;background:var(--panel2);box-shadow:0 0 0 4px rgba(255,209,102,.18)}
+.pick .t{font:900 1.25rem var(--disp);display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.pick .min{font:900 1.6rem var(--disp);color:#ffd166;font-variant-numeric:tabular-nums}
+.pick .min small{font-size:.55em;color:var(--ink2)}
+.pick p{margin:.3rem 0 0;color:var(--ink2);font-size:.9rem}
+.pick ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--ink2);font-size:.84rem}
+.go{margin-top:1.2rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.go .btn{font-size:1.15rem;padding:.75rem 1.8rem;--accent:#ffd166}
+
 /* help overlay */
 #help{position:fixed;inset:0;z-index:50;background:rgba(5,9,18,.78);display:none;place-items:center;padding:1rem}
 #help.show{display:grid;animation:fadein .3s}
@@ -255,7 +276,7 @@ select.cb{appearance:none;padding:0 .6rem}
       <b>🚆 The Future-Ready Line</b><span>AI Literacy for Educators · Week 7</span>
       <span class="sp"></span>
       <div class="seg" role="group" aria-label="Who presents"><button type="button" data-mode="narrator" class="on" aria-pressed="true">🎙️ Narrator</button><button type="button" data-mode="present" aria-pressed="false">🧑‍🏫 I present</button></div>
-      <div class="seg" role="group" aria-label="Length"><button type="button" data-len="full" class="on" aria-pressed="true">Full</button><button type="button" data-len="short" aria-pressed="false">Short</button></div>
+      <div class="seg" role="group" aria-label="Length"><button type="button" data-len="0" aria-pressed="false">Short</button><button type="button" data-len="1" aria-pressed="false">Medium</button><button type="button" data-len="2" class="on" aria-pressed="true">Long</button></div>
       <button class="tbtn" id="helpBtn" type="button">? How this works</button>
       <button class="tbtn" id="fsBtn" type="button">⛶ Full screen</button>
     </div>
@@ -288,11 +309,29 @@ select.cb{appearance:none;padding:0 .6rem}
   </footer>
 </div>
 <div id="tip" role="tooltip"></div>
+<div id="start" role="dialog" aria-modal="true" aria-labelledby="startT"><div class="box">
+  <div class="muted">🚆 AI Literacy for Educators · Week 7</div>
+  <h1 id="startT">The Future-Ready Line</h1>
+  <div class="sub">Six stops: future trends · organizational readiness · AI literacy initiatives · metacognitive modeling · implementing &amp; monitoring · communities of practice</div>
+  <h2>1 · How long is your session?</h2>
+  <div class="lens" role="radiogroup" aria-label="Length">
+    <button type="button" class="pick" role="radio" data-pl="0"><div class="t">Short <span class="min"></span></div><p>The essentials: every stop and every activity, with the fewest screens and 1-minute discussions.</p><ul class="ls"></ul></button>
+    <button type="button" class="pick" role="radio" data-pl="1"><div class="t">Medium <span class="min"></span></div><p>Adds the key frameworks and models, with 2-minute discussions.</p><ul class="ls"></ul></button>
+    <button type="button" class="pick" role="radio" data-pl="2"><div class="t">Long <span class="min"></span></div><p>Everything: all charts, extra data and recaps, with 3-minute discussions.</p><ul class="ls"></ul></button>
+  </div>
+  <h2>2 · Who's presenting?</h2>
+  <div class="mods" role="radiogroup" aria-label="Who presents">
+    <button type="button" class="pick" role="radio" data-pm="present"><div class="t">🧑‍🏫 I'll present</div><p>You talk; it waits for your click. Private talking points and a speaker window for your laptop. Times assume about 1½ minutes of talk per screen.</p></button>
+    <button type="button" class="pick" role="radio" data-pm="narrator"><div class="t">🎙️ Narrator runs it</div><p>Juno narrates every screen and moves on by itself, pausing for timed discussions. <label style="display:block;margin-top:.4rem;color:var(--ink)" onclick="event.stopPropagation()"><input type="checkbox" id="stVoice"> 🔈 Read narration aloud</label></p></button>
+  </div>
+  <div class="go"><button type="button" class="btn" id="startGo">Start the ride ▶</button><span class="muted sm"></span></div>
+  <p class="src">You can change length and mode any time with the switches at the top right. Times are estimates; you can always skip a discussion early.</p>
+</div></div>
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
   <h2 id="helpT" style="margin:.1rem 0 .4rem">How the Future-Ready Line works</h2>
   <ul>
     <li><b>Two modes</b> (top right). <b>🎙️ Narrator</b>: Juno narrates and the lesson runs itself. <b>🧑‍🏫 I present</b>: you do the talking; nothing moves until you press <kbd>→</kbd>. Turn on <b>📝 Notes</b> to see your talking points at the bottom, or open the <b>🗔 Speaker window</b> on your laptop while the room sees the main screen.</li>
-    <li><b>Full / Short</b> (top right): Short skips seven supporting screens and keeps every activity.</li>
+    <li><b>Short / Medium / Long</b> (top right): shorter versions skip supporting screens but keep every stop and every activity. Choosing a length on the start screen also sets the discussion timer (1, 2 or 3 minutes).</li>
     <li>In Narrator mode, press <b>▶ Play</b> and it runs itself: Juno narrates each part, the screen builds, and the train moves to the next stop.</li>
     <li>At every <b>💬 activity</b> it pauses for a timed class discussion (set the length with 💬). When the timer ends it carries on. Tap <b>Skip ▶</b> to move on sooner.</li>
     <li><b>🔈 Voice</b> reads the narration aloud through the room speakers. Captions always show.</li>
@@ -570,7 +609,7 @@ const STOPS=[
      ["📱","On-device AI & wearables","AI running on phones, laptops, earbuds and glasses, often offline.","Much harder to 'ban'. Assessment design has to assume AI is in the room."],
      ["📈","AI in assessment & analytics","Automated feedback, grading support and early-warning dashboards.","Faster feedback, but questions about bias, privacy and transparency. Humans make the final call."]]
    .map((c,i)=>`<button type="button" class="flip st" style="--i:${i}"><span class="in"><span class="f"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><small>Flip ↻</small></span><span class="f bk"><h3>${c[1]}</h3><p>${c[3]}</p><small>↻ Back</small></span></span></button>`).join("")}</div>`,init:el=>{flips(el);autoFlip(el)}},
- {say:"How do we judge a new trend? Use a lens. Before adopting anything new, ask five questions: what is the learning value, what is the evidence, who benefits or is left out, what happens to our data, and can we sustain it?",
+ {opt2:true,say:"How do we judge a new trend? Use a lens. Before adopting anything new, ask five questions: what is the learning value, what is the evidence, who benefits or is left out, what happens to our data, and can we sustain it?",
   html:`<h2 class="bt"><span class="tag">Tool</span> The trend lens: five questions before you adopt</h2><div class="grid g4" style="grid-template-columns:repeat(5,minmax(0,1fr))">
   ${[["🎯","Learning value","What learning problem does it solve?"],["🔬","Evidence","Is there research, or only marketing?"],["⚖️","Equity","Who benefits, and who could be left out?"],["🔒","Privacy","What happens to student data?"],["♻️","Sustainability","Can we afford, support and maintain it?"]].map((c,i)=>`<div class="card st" style="--i:${i}"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>`},
  {say:"Activity time. This curve is the hype cycle. New technologies often shoot up to a peak of inflated expectations, crash into a trough of disillusionment, then slowly climb to real usefulness. Choose a technology and place it on the curve. Discuss with your group where you would put it, and why.",discuss:true,
@@ -585,7 +624,7 @@ const STOPS=[
   init:el=>{hbars($(".cc1",el),{title:"Weekly hours saved, by how often teachers use AI",rows:[{label:"Weekly AI users",v:5.9},{label:"Monthly AI users",v:2.9}],max:7,suf:" h",dec:1,source:"Gallup &amp; Walton Family Foundation, 2025 (teacher estimates)."});hbars($(".cc2",el),{title:"Weekly hours saved per teacher, by school policy",rows:[{label:"School has an AI policy",v:2.3},{label:"No AI policy",v:1.7}],max:7,suf:" h",dec:1,source:"Gallup &amp; Walton Family Foundation, 2025 (teacher estimates)."})}},
  {say:"Readiness isn't enthusiasm. It has six parts: vision and policy, infrastructure and access, data privacy, staff capacity, culture and trust, and an evaluation plan. A school can be excited and still not be ready.",
   html:`<h2 class="bt"><span class="tag">Framework</span> Six dimensions of readiness</h2><div class="grid g3">${[["🧭","Vision & policy","Why are we using AI? What's allowed, and for whom?"],["🌐","Infrastructure & access","Devices, bandwidth, accounts and home access for every learner."],["🔒","Data privacy & security","Vetting tools for student data, age limits and retention."],["🧑‍🏫","Staff capacity","Time and sustained professional learning, not a single PD day."],["🤝","Culture & trust","Safe to experiment, safe to raise concerns, families included."],["📏","Evaluation plan","Success defined in advance, with a review date."]].map((c,i)=>`<div class="card st" style="--i:${i}"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>`},
- {say:"People adopt at different speeds. This is Everett Rogers' diffusion of innovations curve. Move the slider to your staff size. Then hover each section to see roughly how many of your colleagues fall into it. A readiness plan needs something for every group, including the skeptics.",
+ {opt2:true,say:"People adopt at different speeds. This is Everett Rogers' diffusion of innovations curve. Move the slider to your staff size. Then hover each section to see roughly how many of your colleagues fall into it. A readiness plan needs something for every group, including the skeptics.",
   html:`<div class="cc"></div>`,init:el=>adopters($(".cc",el))},
  {say:"Activity. Rate your own school or district on the six dimensions. Watch the readiness shape change. The tool will point to where to start. Share your weakest dimension with a partner, and one first step.",discuss:true,
   html:`<div class="cc"></div>`,init:el=>radar($(".cc",el))}
@@ -603,7 +642,7 @@ const STOPS=[
  {say:"One widely used framework is UNESCO's AI Competency Framework for Teachers. It has five dimensions, and teachers progress through three levels: acquire, deepen and create. Flip each card to see an example.",
   html:`<h2 class="bt"><span class="tag">UNESCO 2024</span> AI Competency Framework for Teachers: five dimensions</h2><div class="grid g3" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[["❤️","Human-centred mindset","AI should serve human agency and learning. People stay in charge."],["⚖️","Ethics of AI","Fairness, privacy, accountability and responsible use."],["⚙️","AI foundations & applications","How AI works, what it can and can't do, and how to use it."],["🧑‍🏫","AI pedagogy","Designing learning with, and about, AI."],["🌱","AI for professional development","Using AI to keep learning and growing as an educator."]].map((c,i)=>`<button type="button" class="flip st" style="--i:${i}"><span class="in"><span class="f"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><small>Flip ↻</small></span><span class="f bk"><p>${c[2]}</p><small>↻ Back</small></span></span></button>`).join("")}</div>
   <div class="st" style="display:flex;gap:.5rem;align-items:center;margin-top:.8rem;flex-wrap:wrap"><span class="muted">Progression levels:</span><span class="pill">1 · Acquire</span>→<span class="pill">2 · Deepen</span>→<span class="pill">3 · Create</span></div>`,init:el=>{flips(el);autoFlip(el)}},
- {say:"What does a strong initiative look like? Here's an example of a year-long plan. Notice it reaches staff, students and families, it keeps going all year, and it finishes by collecting evidence.",
+ {opt2:true,say:"What does a strong initiative look like? Here's an example of a year-long plan. Notice it reaches staff, students and families, it keeps going all year, and it finishes by collecting evidence.",
   html:`<div class="cc"></div><div class="grid g4" style="margin-top:.8rem">${[["👥","Reaches everyone","Staff, students, families and leaders."],["🧵","Embedded","Inside subjects, not a one-off assembly."],["🔁","Sustained","Ongoing, hands-on, with time built in."],["📏","Evaluated","Evidence of impact gathered and used."]].map((c,i)=>`<div class="card st" style="--i:${i+3}"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>`,init:el=>gantt($(".cc",el))},
  {say:"Activity. Match each classroom or staff example to the UNESCO dimension it builds most. Then press check. Talk through any you disagree with.",discuss:true,
   html:`<div class="ex" data-tag="💬 Match it"><div class="sa"></div></div>`,init:el=>sorter($(".sa",el),{cats:["HC","ET","FA","PE","PD"],catNames:{HC:"Human-centred",ET:"Ethics",FA:"Foundations",PE:"Pedagogy",PD:"Prof. development"},items:[
@@ -623,7 +662,7 @@ const STOPS=[
  {opt:true,say:"Notice what made that work. The teacher caught the error only because they knew the science. That's the key point. AI doesn't replace background knowledge. It makes background knowledge more important.",
   html:`<div class="grid g2"><div class="callout st" style="font-size:1.15rem">AI doesn't replace background knowledge. <b>It raises the stakes on it.</b> You can only monitor what you understand.</div>
   <div class="card st"><h3>Prompts students can borrow</h3><p>“Before I ask, I already know…”<br>“I'll trust this only if…”<br>“Something here doesn't fit because…”<br>“What I learned myself, without AI, is…”</p></div></div>`},
- {say:"How do we hand this over to students? Use gradual release: I do, we do, you do. Watch responsibility move from the teacher to the students across the unit. You can drag the slider yourself.",
+ {opt2:true,say:"How do we hand this over to students? Use gradual release: I do, we do, you do. Watch responsibility move from the teacher to the students across the unit. You can drag the slider yourself.",
   html:`<div class="cc"></div>`,init:el=>release($(".cc",el))},
  {say:"Activity. Sort each think-aloud statement into plan, monitor or evaluate. Then press check. Discuss: which move do your students skip most often?",discuss:true,
   html:`<div class="ex" data-tag="💬 Sort the think-aloud"><div class="sa"></div></div>`,init:el=>sorter($(".sa",el),{cats:["Plan","Monitor","Evaluate"],items:[
@@ -697,8 +736,8 @@ function buildMap(){
 function updMap(){const X=map._X;$("#train").style.transform=`translate(${X(cur)}px,0px)`;$("#mapdone").setAttribute("x2",X(cur));$$(".stn",map).forEach((g,i)=>{g.classList.toggle("on",i===cur);g.classList.toggle("done",i<cur);$("circle.o",g).setAttribute("r",i===cur?14:11)})}
 
 /* ================= engine ================= */
-const ST=i=>STOPS[i].steps.filter(x=>!(short&&x.opt));
-let mode="narrator",short=false,notesOn=false,notesWin=null;
+const ST=i=>STOPS[i].steps.filter(x=>!((lvl<2&&x.opt)||(lvl<1&&x.opt2)));
+let mode="narrator",lvl=2,notesOn=false,notesWin=null;
 let cur=0,shown=0,playing=false,voiceOn=false,speed=1,token=0,body=null,stage=null,typeIv=null,timerIv=null,waitT=null;
 const mainEl=$("#main"),capT=$("#capT"),live=$("#live"),prog=$("#prog"),playBtn=$("#play");
 function setAccent(c){document.documentElement.style.setProperty("--accent",c)}
@@ -765,7 +804,7 @@ $("#speed").addEventListener("change",e=>speed=+e.target.value);
 function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()}
 $("#fsBtn").addEventListener("click",fs);
 const help=$("#help");$("#helpBtn").addEventListener("click",()=>{help.classList.add("show");$("#helpClose").focus()});$("#helpClose").addEventListener("click",()=>help.classList.remove("show"));help.addEventListener("click",e=>{if(e.target===help)help.classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;if(help.classList.contains("show")){if(e.key==="Escape")help.classList.remove("show");return}
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;if(!$("#start").classList.contains("hide")){if(e.key==="Enter"&&!e.target.closest("button"))$("#startGo").click();return}if(help.classList.contains("show")){if(e.key==="Escape")help.classList.remove("show");return}
   if(e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}else if(e.key===" "&&!e.target.closest("button,[role=button]")){e.preventDefault();if(mode==="present")next();else playBtn.click()}
   else if((e.key==="n"||e.key==="N")&&mode==="present")$("#notesBtn").click()
   else if(e.key==="v"||e.key==="V")$("#voice").click();else if(e.key==="f"||e.key==="F")fs();else if(e.key==="?")$("#helpBtn").click();else if(/^[0-7]$/.test(e.key))go(+e.key)});
@@ -784,7 +823,8 @@ function setMode(m){mode=m;setPlaying(false);clearWaits();document.body.classLis
   $$("[data-mode]").forEach(b=>{b.classList.toggle("on",b.dataset.mode===m);b.setAttribute("aria-pressed",b.dataset.mode===m)});
   if(m==="narrator"){$(".cap .who").textContent="Juno · your conductor";const st=curStep();if(st)narrate(st.say,false)}else{const st=curStep();if(st)narrate(st.say,st.discuss)}}
 $$("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-$$("[data-len]").forEach(b=>b.addEventListener("click",()=>{short=b.dataset.len==="short";$$("[data-len]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});setPlaying(false);go(cur)}));
+function setLen(n,rebuild){lvl=n;$$("[data-len]").forEach(x=>{const on=+x.dataset.len===n;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});if(rebuild){setPlaying(false);go(cur)}}
+$$("[data-len]").forEach(b=>b.addEventListener("click",()=>setLen(+b.dataset.len,true)));
 $("#notesBtn").addEventListener("click",()=>{notesOn=!notesOn;const b=$("#notesBtn");b.classList.toggle("on",notesOn);b.setAttribute("aria-pressed",notesOn);presCap()});
 function nw(id,html){if(notesWin&&!notesWin.closed){const n=notesWin.document.getElementById(id);if(n)n.innerHTML=html}}
 function updNotes(){if(!notesWin||notesWin.closed)return;const st=curStep(),s=STOPS[cur];if(!st)return;
@@ -792,6 +832,17 @@ function updNotes(){if(!notesWin||notesWin.closed)return;const st=curStep(),s=ST
 $("#winBtn").addEventListener("click",()=>{notesWin=window.open("","w7speaker","width=560,height=680");if(!notesWin){alert("Your browser blocked the pop-up. Allow pop-ups for this page, or use 📝 Notes instead.");return}
   notesWin.document.open();notesWin.document.write(`<!DOCTYPE html><html><head><title>Speaker notes · Week 7</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#0b1220;color:#eef2fa;margin:0;padding:1rem 1.2rem}h1{font-size:1.1rem;margin:.2rem 0 .6rem}h1 small{color:#a9b6d3;font-weight:400}.say{font-size:1.35rem;line-height:1.5;background:#16203a;border:1px solid #2a3a63;border-radius:14px;padding:.9rem 1rem}.lab{font:800 .72rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:#a9b6d3;margin:1rem 0 .3rem}#nx{color:#a9b6d3}#act,#tm{color:#f2b134;font-weight:700;margin-top:.5rem}.b{display:flex;gap:.5rem;margin-top:1rem}button{font:800 1rem system-ui;padding:.6rem 1.2rem;border-radius:12px;border:1px solid #2a3a63;background:#16203a;color:#eef2fa;cursor:pointer}button.p{background:#ffd166;color:#0b1220;border-color:#ffd166}</style></head><body><h1 id="hd"></h1><div class="lab">Say something like</div><div class="say" id="say"></div><div id="act"></div><div id="tm"></div><div class="lab">Up next</div><div id="nx"></div><div class="b"><button onclick="opener.prev()">◀ Back</button><button class="p" onclick="opener.next()">Next ▶</button></div><p style="color:#7d8bab;font-size:.85rem">Arrow keys work in this window too. Keep this window on your laptop and the main screen on the projector.</p><script>addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();opener.next()}if(e.key==="ArrowLeft"){e.preventDefault();opener.prev()}})<\/script></body></html>`);notesWin.document.close();updNotes()});
 addEventListener("beforeunload",()=>{if(notesWin&&!notesWin.closed)notesWin.close()});
+
+/* ================= start screen ================= */
+const DISC=[60,120,180];let pickL=1,pickM="present";
+function estimate(l,m){let t=0,n=0,d=0;STOPS.forEach(s=>s.steps.forEach(x=>{if((l<2&&x.opt)||(l<1&&x.opt2))return;n++;if(x.discuss){d++;t+=DISC[l]}else t+=m==="present"?90:Math.max(4.2,x.say.split(/\s+/).length*.36+1.2)+1.4;if(x.discuss&&m==="present")t+=30;else if(x.discuss)t+=Math.max(4.2,x.say.split(/\s+/).length*.36+1.2)}));return{min:Math.round(t/60/5)*5||5,n,d}}
+function startUI(){$$("[data-pl]").forEach(b=>{const l=+b.dataset.pl,e=estimate(l,pickM);b.classList.toggle("on",l===pickL);b.setAttribute("aria-checked",l===pickL);$(".min",b).innerHTML="~"+e.min+"<small> min</small>";$(".ls",b).innerHTML=`<li>${e.n} screens · ${e.d} activities</li><li>${DISC[l]/60}-minute discussions</li>`});
+  $$("[data-pm]").forEach(b=>{b.classList.toggle("on",b.dataset.pm===pickM);b.setAttribute("aria-checked",b.dataset.pm===pickM)})}
+$$("[data-pl]").forEach(b=>b.addEventListener("click",()=>{pickL=+b.dataset.pl;startUI()}));
+$$("[data-pm]").forEach(b=>b.addEventListener("click",()=>{pickM=b.dataset.pm;startUI()}));
+$("#startGo").addEventListener("click",()=>{$("#start").classList.add("hide");setLen(pickL,false);$("#disc").value=String(DISC[pickL]);setMode(pickM);
+  if(pickM==="narrator"&&$("#stVoice").checked&&!voiceOn)$("#voice").click();go(0);if(pickM==="narrator")setTimeout(()=>setPlaying(true),900)});
+startUI();
 
 buildMap();go(0);
 setTimeout(()=>{if(!playing&&mode==="narrator"&&cur===0&&shown===1)capT.textContent+="  Press ▶ Play to begin, or ? for help."},9000);
