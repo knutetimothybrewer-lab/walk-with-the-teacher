@@ -37,6 +37,14 @@ header{padding:.55rem 1rem .2rem;display:flex;flex-direction:column;gap:.15rem}
 .brand b{font:800 1.02rem var(--disp);letter-spacing:.02em}
 .brand span{color:var(--ink2);font-size:.85rem}
 .brand .sp{flex:1}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{background:none;border:0;border-radius:999px;padding:.2rem .7rem;font-size:.8rem;color:var(--ink2);font-weight:700}
+.seg button.on{background:var(--accent);color:#0b1220}
+.pres-only{display:none!important}
+.present .pres-only{display:inline-flex!important}
+.present .narr-only{display:none!important}
+.present #next{background:var(--accent);color:#0b1220;border-color:var(--accent);min-width:110px}
+.timer.done{animation:pulse 1.4s infinite}
 .tbtn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.82rem;color:var(--ink2)}
 .tbtn:hover{color:var(--ink);border-color:var(--ink3)}
 #map{width:100%;height:74px;display:block}
@@ -246,6 +254,8 @@ select.cb{appearance:none;padding:0 .6rem}
     <div class="brand">
       <b>🚆 The Future-Ready Line</b><span>AI Literacy for Educators · Week 7</span>
       <span class="sp"></span>
+      <div class="seg" role="group" aria-label="Who presents"><button type="button" data-mode="narrator" class="on" aria-pressed="true">🎙️ Narrator</button><button type="button" data-mode="present" aria-pressed="false">🧑‍🏫 I present</button></div>
+      <div class="seg" role="group" aria-label="Length"><button type="button" data-len="full" class="on" aria-pressed="true">Full</button><button type="button" data-len="short" aria-pressed="false">Short</button></div>
       <button class="tbtn" id="helpBtn" type="button">? How this works</button>
       <button class="tbtn" id="fsBtn" type="button">⛶ Full screen</button>
     </div>
@@ -267,10 +277,12 @@ select.cb{appearance:none;padding:0 .6rem}
     <div class="ctr">
       <div class="timer" id="timer" title="Discussion timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2a3a63" stroke-width="4"/><circle class="ring" id="ring" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg><span id="tleft">1:30</span><button class="cb" id="tskip" type="button" style="height:30px;min-width:0;padding:0 .5rem;font-size:.78rem">Skip ▶</button></div>
       <button class="cb" id="prev" type="button" aria-label="Back">◀</button>
-      <button class="cb play pulse" id="play" type="button">▶ Play</button>
+      <button class="cb play pulse narr-only" id="play" type="button">▶ Play</button>
       <button class="cb" id="next" type="button" aria-label="Next">▶▶</button>
-      <button class="cb" id="voice" type="button" aria-pressed="false" title="Read narration aloud">🔈 Voice</button>
-      <select class="cb" id="speed" aria-label="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+      <button class="cb pres-only" id="notesBtn" type="button" aria-pressed="false" title="Show talking points on screen">📝 Notes</button>
+      <button class="cb pres-only" id="winBtn" type="button" title="Open speaker notes in a separate window for your laptop screen">🗔 Speaker window</button>
+      <button class="cb narr-only" id="voice" type="button" aria-pressed="false" title="Read narration aloud">🔈 Voice</button>
+      <select class="cb narr-only" id="speed" aria-label="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
       <select class="cb" id="disc" aria-label="Discussion time"><option value="60">💬 1:00</option><option value="90" selected>💬 1:30</option><option value="120">💬 2:00</option><option value="180">💬 3:00</option><option value="300">💬 5:00</option><option value="0">💬 off</option></select>
     </div>
   </footer>
@@ -279,11 +291,13 @@ select.cb{appearance:none;padding:0 .6rem}
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
   <h2 id="helpT" style="margin:.1rem 0 .4rem">How the Future-Ready Line works</h2>
   <ul>
-    <li><b>▶ Play</b> and it runs itself: Juno narrates each part, the screen builds, and the train moves to the next stop.</li>
+    <li><b>Two modes</b> (top right). <b>🎙️ Narrator</b>: Juno narrates and the lesson runs itself. <b>🧑‍🏫 I present</b>: you do the talking; nothing moves until you press <kbd>→</kbd>. Turn on <b>📝 Notes</b> to see your talking points at the bottom, or open the <b>🗔 Speaker window</b> on your laptop while the room sees the main screen.</li>
+    <li><b>Full / Short</b> (top right): Short skips seven supporting screens and keeps every activity.</li>
+    <li>In Narrator mode, press <b>▶ Play</b> and it runs itself: Juno narrates each part, the screen builds, and the train moves to the next stop.</li>
     <li>At every <b>💬 activity</b> it pauses for a timed class discussion (set the length with 💬). When the timer ends it carries on. Tap <b>Skip ▶</b> to move on sooner.</li>
     <li><b>🔈 Voice</b> reads the narration aloud through the room speakers. Captions always show.</li>
     <li>Click any station on the route map to jump there. Everything on screen (cards, charts, sliders, quizzes) can be clicked.</li>
-    <li>Keys: <kbd>Space</kbd> play/pause · <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>V</kbd> voice · <kbd>F</kbd> full screen · <kbd>0</kbd>–<kbd>7</kbd> jump to a stop · <kbd>?</kbd> this help.</li>
+    <li>Keys: <kbd>Space</kbd> play/pause · <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>V</kbd> voice · <kbd>F</kbd> full screen · <kbd>0</kbd>–<kbd>7</kbd> jump to a stop · <kbd>N</kbd> notes (I present mode) · <kbd>?</kbd> this help.</li>
     <li>Nothing is saved or sent anywhere. Real statistics name their source; anything marked <b>simulated</b> is made-up example data for practice.</li>
   </ul>
   <button class="btn" id="helpClose" type="button" style="--accent:#ffd166">Got it</button>
@@ -530,12 +544,12 @@ function exitTicket(el){
 /* ================= CONTENT ================= */
 const STOPS=[
 {short:"Departure",icon:"🚉",color:"#e8eef7",title:"Leading AI Forward: From Trends to Communities of Practice",q:"This week's journey: six stops on what comes <b>after</b> learning to use AI.",steps:[
- {say:"Welcome aboard the Future-Ready Line. I'm Juno, your conductor for week seven of AI Literacy for Educators. Today we look beyond using AI tools ourselves, to leading AI well in a school.",
+ {pres:"Welcome aboard the Future-Ready Line. This is week seven of AI Literacy for Educators. Today we look beyond using AI tools ourselves, to leading AI well in a school.",say:"Welcome aboard the Future-Ready Line. I'm Juno, your conductor for week seven of AI Literacy for Educators. Today we look beyond using AI tools ourselves, to leading AI well in a school.",
   html:`<div class="grid g2" style="align-items:center"><div><p class="lead st">So far you've built your own AI literacy. This week asks a bigger question:</p><div class="callout st" style="font-size:1.25rem">How does a <b>whole school</b> adopt AI wisely, and keep learning as the technology keeps changing?</div></div>
   <svg class="st" viewBox="0 0 300 180" style="width:100%;max-height:220px" aria-hidden="true"><g><rect x="20" y="130" width="260" height="8" rx="4" fill="#2a3a63"/><g style="animation:bob .6s infinite alternate"><rect x="60" y="70" width="150" height="56" rx="16" fill="#4fb3ff"/><rect x="80" y="82" width="28" height="20" rx="4" fill="#0b1220"/><rect x="118" y="82" width="28" height="20" rx="4" fill="#0b1220"/><rect x="156" y="82" width="28" height="20" rx="4" fill="#0b1220"/><rect x="190" y="82" width="12" height="30" rx="3" fill="#ffd166"/></g><circle cx="90" cy="130" r="10" fill="#e8eef7"/><circle cx="180" cy="130" r="10" fill="#e8eef7"/><g fill="#a9b6d3" opacity=".6"><circle cx="40" cy="60" r="6" style="animation:rise 2s infinite"/><circle cx="30" cy="44" r="9" style="animation:rise 2.4s infinite"/></g></g></svg></div>`},
  {say:"Here's the route. Six stops, one for each of this week's topics. Hover over any card for a preview, or click a station on the map at the top to jump there.",
   html:`<h2 class="bt"><span class="tag">Route</span> Today's six stops</h2><div class="grid g3 rt"></div>`,init:el=>{$(".rt",el).innerHTML=STOPS.slice(1,7).map((s,i)=>`<button type="button" class="card st" style="--i:${i};text-align:left;border-top:4px solid ${s.color}" data-go="${i+1}"><span class="ico">${s.icon}</span><h3>${i+1}. ${s.short}</h3><p>${s.blurb}</p></button>`).join("");$$("[data-go]",el).forEach(b=>b.addEventListener("click",()=>go(+b.dataset.go)))}},
- {say:"How this works: press Play and the lesson runs itself. At each activity I'll pause for a class discussion with a timer. You can also click anything on screen, from cards and charts to sliders and quizzes. Real statistics always name their source. Anything marked simulated is practice data.",
+ {opt:true,pres:"How today works: at each activity we'll pause for discussion, and there's a timer in the corner. Everything on screen can be clicked: cards, charts, sliders and quizzes. Real statistics always name their source. Anything marked simulated is practice data.",say:"How this works: press Play and the lesson runs itself. At each activity I'll pause for a class discussion with a timer. You can also click anything on screen, from cards and charts to sliders and quizzes. Real statistics always name their source. Anything marked simulated is practice data.",
   html:`<div class="grid g4"><div class="card st"><span class="ico">▶️</span><h3>Play</h3><p>It narrates, builds the screen and moves to the next stop by itself.</p></div><div class="card st"><span class="ico">💬</span><h3>Discuss</h3><p>Activities pause on a timer for pair or table talk. Skip whenever you're ready.</p></div><div class="card st"><span class="ico">👆</span><h3>Touch everything</h3><p>Cards flip, charts show values on hover, sliders change the visuals.</p></div><div class="card st"><span class="ico">📊</span><h3>Real data</h3><p>Sources are on every chart. "Simulated" means made-up practice data.</p></div></div>`},
  {say:"Before we leave the station, a warm-up. Think about your own school. Is it more excited about AI, or more worried? Talk with a neighbor, then we'll depart.",discuss:true,
   html:`<div class="ex" data-tag="💬 Warm-up"><p class="lead" style="margin:0">On a scale from <b>"mostly worried"</b> to <b>"mostly excited"</b>, where is your school on AI right now? What's one piece of evidence for your answer?</p>
@@ -545,7 +559,7 @@ const STOPS=[
 {short:"Future Trends",icon:"🔭",color:"#f2b134",blurb:"Emerging technologies, and how to tell real promise from hype.",title:"Future Trends & Emerging Technologies",q:"Which emerging AI capabilities will <b>actually</b> change teaching and learning, and which are hype?",steps:[
  {say:"Stop one: future trends. Let's start with what's already happened. Adoption has been fast. These are real survey results.",
   html:`<div class="grid g3"><div class="stat st"><div class="n" data-to="26" data-suf="%"></div><div class="l">of U.S. teens (13–17) used ChatGPT for schoolwork in 2024, <b>double</b> the 13% in 2023<div class="src">Pew Research Center, Jan 2025</div></div></div><div class="stat st"><div class="n" data-to="60" data-suf="%"></div><div class="l">of U.S. public school teachers used an AI tool for their work in the 2024–25 school year<div class="src">Gallup &amp; Walton Family Foundation, June 2025</div></div></div><div class="stat st"><div class="n" data-to="54" data-suf="%"></div><div class="l">of students said they used AI for school in 2024–25<div class="src">RAND, 2025 (as reported in news coverage)</div></div></div></div>`,init:stats},
- {say:"Here's that teen trend as a chart. In one year, the share of teens using ChatGPT for schoolwork doubled. Hover over the bars for details.",
+ {opt:true,say:"Here's that teen trend as a chart. In one year, the share of teens using ChatGPT for schoolwork doubled. Hover over the bars for details.",
   html:`<div class="cc"></div>`,init:el=>columns($(".cc",el),{title:"U.S. teens who have used ChatGPT for schoolwork",sub:"Ages 13–17, surveyed in the fall of each year",rows:[{label:"2023",v:13,tip:"Fall 2023 survey"},{label:"2024",v:26,tip:"Fall 2024 survey of 1,391 teens"}],max:35,source:`Pew Research Center, “About a quarter of U.S. teens have used ChatGPT for schoolwork, double the share in 2023” (Jan 15, 2025).`})},
  {say:"Now the emerging technologies to watch. Each card has a front and a back. The front says what it is. Flip it to see what it means for classrooms.",
   html:`<h2 class="bt"><span class="tag">Tap to flip</span> Six trends to watch</h2><div class="grid g3">
@@ -566,7 +580,7 @@ const STOPS=[
 {short:"Org. Readiness",icon:"🏗️",color:"#ef6f6c",blurb:"Is the school ready to adopt AI well, not just quickly?",title:"Organizational Readiness",q:"Is our school ready to adopt AI <b>well</b>, not just quickly?",steps:[
  {say:"Stop two: organizational readiness. Here's the core problem. Teachers are adopting AI much faster than schools are writing policy. Look at the gap in this chart, which comes from a single national survey.",
   html:`<div class="cc"></div>`,init:el=>hbars($(".cc",el),{title:"The readiness gap: use is running ahead of policy",sub:"U.S. public school teachers, spring 2025 (one survey of over 2,000 teachers)",rows:[{label:"Used an AI tool for work this school year",v:60},{label:"Use AI at least weekly",v:30,tip:"“About three in 10”"},{label:"Work at a school with an AI policy",v:19}],source:`Gallup &amp; Walton Family Foundation, “Teaching for Tomorrow” (June 2025).`})},
- {say:"And policy matters. In the same survey, teachers at schools with an AI policy reported larger time savings. Remember these are teachers' own estimates, not measured time.",
+ {opt:true,say:"And policy matters. In the same survey, teachers at schools with an AI policy reported larger time savings. Remember these are teachers' own estimates, not measured time.",
   html:`<div class="grid g2"><div class="cc1"></div><div class="cc2"></div></div><div class="callout st" style="margin-top:.8rem"><b>Read it carefully:</b> these are self-reported estimates, and the policy comparison shows an association, not proof that the policy caused the savings. Still, it suggests readiness work pays off.</div>`,
   init:el=>{hbars($(".cc1",el),{title:"Weekly hours saved, by how often teachers use AI",rows:[{label:"Weekly AI users",v:5.9},{label:"Monthly AI users",v:2.9}],max:7,suf:" h",dec:1,source:"Gallup &amp; Walton Family Foundation, 2025 (teacher estimates)."});hbars($(".cc2",el),{title:"Weekly hours saved per teacher, by school policy",rows:[{label:"School has an AI policy",v:2.3},{label:"No AI policy",v:1.7}],max:7,suf:" h",dec:1,source:"Gallup &amp; Walton Family Foundation, 2025 (teacher estimates)."})}},
  {say:"Readiness isn't enthusiasm. It has six parts: vision and policy, infrastructure and access, data privacy, staff capacity, culture and trust, and an evaluation plan. A school can be excited and still not be ready.",
@@ -584,7 +598,7 @@ const STOPS=[
  {say:"And students are mostly figuring it out alone. In RAND's twenty twenty-five surveys, more than eight in ten students said their teachers had not explicitly taught them how to use AI for schoolwork.",
   html:`<div class="grid g2" style="align-items:center"><div class="stat st"><div class="n" data-to="80" data-suf="%+"></div><div class="l">of students said teachers did <b>not</b> explicitly teach them how to use AI for schoolwork<div class="src">RAND, 2025 (as reported in news coverage)</div></div></div>
   <div class="st"><svg viewBox="0 0 300 120" style="width:100%" aria-label="Ten student icons, eight highlighted">${Array.from({length:10},(_,i)=>`<g style="animation:pop .4s ${.2+i*.12}s both;transform-origin:${15+i*29}px 60px"><circle cx="${15+i*29}" cy="45" r="9" fill="${i<8?"#4fb3ff":"#3a4a73"}"/><rect x="${5+i*29}" y="57" width="20" height="28" rx="8" fill="${i<8?"#4fb3ff":"#3a4a73"}"/></g>`).join("")}<text x="150" y="110" text-anchor="middle" fill="#a9b6d3" font-size="12">8 in 10 students: no explicit instruction</text></svg></div></div>`,init:stats},
- {say:"You don't have to start from scratch. Here's a timeline of major AI literacy frameworks. Hover each stop to see what it offers.",
+ {opt:true,say:"You don't have to start from scratch. Here's a timeline of major AI literacy frameworks. Hover each stop to see what it offers.",
   html:`<div class="cc"></div>`,init:el=>timelineFw($(".cc",el))},
  {say:"One widely used framework is UNESCO's AI Competency Framework for Teachers. It has five dimensions, and teachers progress through three levels: acquire, deepen and create. Flip each card to see an example.",
   html:`<h2 class="bt"><span class="tag">UNESCO 2024</span> AI Competency Framework for Teachers: five dimensions</h2><div class="grid g3" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[["❤️","Human-centred mindset","AI should serve human agency and learning. People stay in charge."],["⚖️","Ethics of AI","Fairness, privacy, accountability and responsible use."],["⚙️","AI foundations & applications","How AI works, what it can and can't do, and how to use it."],["🧑‍🏫","AI pedagogy","Designing learning with, and about, AI."],["🌱","AI for professional development","Using AI to keep learning and growing as an educator."]].map((c,i)=>`<button type="button" class="flip st" style="--i:${i}"><span class="in"><span class="f"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><small>Flip ↻</small></span><span class="f bk"><p>${c[2]}</p><small>↻ Back</small></span></span></button>`).join("")}</div>
@@ -606,7 +620,7 @@ const STOPS=[
   <div class="callout st" style="margin-top:.8rem"><b>Think-aloud modeling</b> means saying these moves out loud while you use AI in front of students, so they can see the invisible part of expert thinking.</div>`},
  {say:"Watch a teacher do it. The dashed purple bubbles are the teacher thinking aloud. Watch for the moment the teacher catches the AI's mistake.",
   html:`<div class="ex" data-tag="▶ Worked example · think-aloud"><div class="cd"></div></div>`,init:el=>chatDemo($(".cd",el))},
- {say:"Notice what made that work. The teacher caught the error only because they knew the science. That's the key point. AI doesn't replace background knowledge. It makes background knowledge more important.",
+ {opt:true,say:"Notice what made that work. The teacher caught the error only because they knew the science. That's the key point. AI doesn't replace background knowledge. It makes background knowledge more important.",
   html:`<div class="grid g2"><div class="callout st" style="font-size:1.15rem">AI doesn't replace background knowledge. <b>It raises the stakes on it.</b> You can only monitor what you understand.</div>
   <div class="card st"><h3>Prompts students can borrow</h3><p>“Before I ask, I already know…”<br>“I'll trust this only if…”<br>“Something here doesn't fit because…”<br>“What I learned myself, without AI, is…”</p></div></div>`},
  {say:"How do we hand this over to students? Use gradual release: I do, we do, you do. Watch responsibility move from the teacher to the students across the unit. You can drag the slider yourself.",
@@ -643,7 +657,7 @@ const STOPS=[
   <div class="grid g3" style="margin-top:.8rem">${[["🎯","Domain","A shared area of interest and commitment. For us: teaching well with AI."],["👥","Community","Relationships and trust. People help each other and share honestly, including failures."],["🛠️","Practice","Shared resources: lesson examples, prompts, protocols and stories of what worked."]].map((c,i)=>`<button type="button" class="flip st" style="--i:${i}"><span class="in"><span class="f"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><small>Flip ↻</small></span><span class="f bk"><h3>${c[1]}</h3><p>${c[2]}</p><small>↻ Back</small></span></span></button>`).join("")}</div>`,init:el=>{flips(el);autoFlip(el)}},
  {say:"Why does this matter for AI? Because AI tools change monthly, and no single PD day can keep up. A community spreads knowledge across departments. Watch what happens to these three department silos as monthly meetings add up. This is simulated, but the pattern is the point.",
   html:`<div class="cc"></div>`,init:el=>network($(".cc",el))},
- {say:"Here are routines that keep a community alive. The common thread: short, regular, and built around real classroom examples, including what failed.",
+ {opt:true,say:"Here are routines that keep a community alive. The common thread: short, regular, and built around real classroom examples, including what failed.",
   html:`<div class="grid g3">${[["🎤","Show-and-tell","Each meeting: one AI win and one AI fail."],["🐞","Error hunt","Bring an AI mistake you caught, and how you caught it."],["📂","Shared library","Prompts, lessons and student-facing guidelines that worked."],["🔍","Student work review","Look at what students actually did with AI, using a protocol."],["👀","Peer visits","Watch a colleague model AI use with a class."],["🗣️","Student voice","Invite students to explain how they really use AI."]].map((c,i)=>`<div class="card st" style="--i:${i}"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>`},
  {say:"Activity. Design a community of practice you could actually launch. Fill in the planner and create your charter. Share it with your table and borrow one good idea from someone else.",discuss:true,
   html:`<div class="cc"></div>`,init:el=>planner($(".cc",el))}
@@ -652,7 +666,7 @@ const STOPS=[
 {short:"Arrival",icon:"🏁",color:"#e8eef7",title:"Arrival: Leading AI Is a Cycle",q:"Six stops, one loop. What will <b>you</b> do next?",steps:[
  {say:"We've arrived. Notice that the six stops form a loop, not a straight line. Trends lead to readiness, readiness to literacy, literacy to modeled thinking, then to monitoring, and the community keeps it all going as new trends arrive.",
   html:`<div class="cc"></div>`,init:el=>{loopRecap($(".cc",el));confetti(70)}},
- {say:"Here are the big ideas from each stop. Flip any card to see a one-line takeaway.",
+ {opt:true,say:"Here are the big ideas from each stop. Flip any card to see a one-line takeaway.",
   html:`<div class="grid g3">${[["🔭","Future trends","Judge trends with a lens: learning value, evidence, equity, privacy and sustainability. Don't ride the hype."],["🏗️","Readiness","Use is running ahead of policy. Readiness means six dimensions, and every type of adopter."],["📚","Literacy initiatives","Reach everyone, embed it in subjects, sustain it and evaluate it. Build on existing frameworks."],["🧠","Metacognition","Plan, monitor and evaluate, out loud. Then release that thinking to students."],["📡","Monitoring","Adoption is the start. Watch learning and equity, not just usage. Use PDSA."],["🤝","Community","Domain, community, practice. Short regular routines keep learning going."]].map((c,i)=>`<button type="button" class="flip st" style="--i:${i}"><span class="in"><span class="f"><span class="ico">${c[0]}</span><h3>${c[1]}</h3><small>Flip ↻</small></span><span class="f bk"><p>${c[2]}</p><small>↻ Back</small></span></span></button>`).join("")}</div>`,init:el=>{flips(el);autoFlip(el)}},
  {say:"Last activity: your exit ticket. Add your name, choose the stop that matters most for your setting, and write one action you'll take in the next thirty days. Thanks for riding the Future-Ready Line.",discuss:true,
   html:`<div class="cc"></div>`,init:el=>exitTicket($(".cc",el))},
@@ -683,6 +697,8 @@ function buildMap(){
 function updMap(){const X=map._X;$("#train").style.transform=`translate(${X(cur)}px,0px)`;$("#mapdone").setAttribute("x2",X(cur));$$(".stn",map).forEach((g,i)=>{g.classList.toggle("on",i===cur);g.classList.toggle("done",i<cur);$("circle.o",g).setAttribute("r",i===cur?14:11)})}
 
 /* ================= engine ================= */
+const ST=i=>STOPS[i].steps.filter(x=>!(short&&x.opt));
+let mode="narrator",short=false,notesOn=false,notesWin=null;
 let cur=0,shown=0,playing=false,voiceOn=false,speed=1,token=0,body=null,stage=null,typeIv=null,timerIv=null,waitT=null;
 const mainEl=$("#main"),capT=$("#capT"),live=$("#live"),prog=$("#prog"),playBtn=$("#play");
 function setAccent(c){document.documentElement.style.setProperty("--accent",c)}
@@ -690,13 +706,13 @@ function go(i,showAll){
   i=Math.max(0,Math.min(STOPS.length-1,i));clearWaits();stopSpeech();const old=stage;
   const build=()=>{cur=i;shown=0;const s=STOPS[i];setAccent(s.color);
     stage=document.createElement("section");stage.className="stage in";stage.setAttribute("aria-label",s.title);
-    stage.innerHTML=`<div class="shead"><div class="kick"><i>${i}</i>${i===0?"Departure":i===STOPS.length-1?"Final stop":"Stop "+i+" of 6"} · ${s.icon}</div><h1>${s.title}</h1><div class="q">${s.q}</div><div class="steps">${s.steps.map(()=>"<i></i>").join("")}</div></div><div class="sbody"></div>`;
+    stage.innerHTML=`<div class="shead"><div class="kick"><i>${i}</i>${i===0?"Departure":i===STOPS.length-1?"Final stop":"Stop "+i+" of 6"} · ${s.icon}</div><h1>${s.title}</h1><div class="q">${s.q}</div><div class="steps">${ST(i).map(()=>"<i></i>").join("")}</div></div><div class="sbody"></div>`;
     mainEl.appendChild(stage);body=$(".sbody",stage);updMap();
-    if(showAll){while(shown<s.steps.length)reveal(true)}else reveal()};
+    if(showAll){while(shown<ST(i).length)reveal(true)}else reveal()};
   if(old){old.classList.add("out");setTimeout(()=>{old.remove()},450);setTimeout(build,RM?0:300)}else build();
 }
 function reveal(quiet){
-  const s=STOPS[cur];if(shown>=s.steps.length)return false;const st=s.steps[shown];
+  const s=STOPS[cur],sts=ST(cur);if(shown>=sts.length)return false;const st=sts[shown];
   $$(".blk.now",body).forEach(b=>b.classList.remove("now"));
   const el=document.createElement("div");el.className="blk now";el.innerHTML=st.html;body.appendChild(el);
   $$(".st",el).forEach((n,k)=>{if(!n.style.getPropertyValue("--i"))n.style.setProperty("--i",k)});
@@ -706,10 +722,11 @@ function reveal(quiet){
   return true;
 }
 function next(){if(!stage)return;clearWaits();stopSpeech();if(!reveal()){if(cur<STOPS.length-1)go(cur+1);else{setPlaying(false)}}}
-function prev(){clearWaits();stopSpeech();if(shown>1){const n=shown-1;const i=cur;go(i,false);setTimeout(()=>{while(shown<n)reveal(true);const last=STOPS[cur].steps[shown-1];const el=body.lastElementChild;el.classList.add("now");body.scrollTo({top:el.offsetTop-12});narrate(last.say,last.discuss)},RM?20:400)}else if(cur>0)go(cur-1,true)}
+function prev(){clearWaits();stopSpeech();if(shown>1){const n=shown-1;const i=cur;go(i,false);setTimeout(()=>{while(shown<n)reveal(true);const last=ST(cur)[shown-1];const el=body.lastElementChild;el.classList.add("now");body.scrollTo({top:el.offsetTop-12});narrate(last.say,last.discuss)},RM?20:400)}else if(cur>0)go(cur-1,true)}
 
 /* narration */
 function narrate(text,discuss){
+  if(mode==="present"){const my=++token;clearInterval(typeIv);$("#foot").classList.remove("talking");prog.style.width="0";presCap();updNotes();if(discuss)startTimer(my);return}
   const my=++token;clearInterval(typeIv);capT.textContent="";live.textContent=text;$("#foot").classList.add("talking");
   let i=0;const cps=48*speed;const t0=performance.now();prog.style.width="0";
   typeIv=setInterval(()=>{i=Math.min(text.length,Math.floor((performance.now()-t0)/1000*cps));capT.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typeIv);if(!voiceOn)$("#foot").classList.remove("talking")}},30);
@@ -724,24 +741,24 @@ function animProg(ms,my){prog.style.transition="none";prog.style.width="0";reque
 let voices=[];function pickVoice(){if(!voices.length)voices=speechSynthesis.getVoices();return voices.find(v=>/en[-_]US/i.test(v.lang)&&/natural|aria|jenny|samantha|google/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang))}
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>voices=speechSynthesis.getVoices();
 function stopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();$("#foot").classList.remove("talking")}
-function clearWaits(){clearTimeout(waitT);clearInterval(timerIv);$("#timer").classList.remove("show")}
+function clearWaits(){clearTimeout(waitT);clearInterval(timerIv);$("#timer").classList.remove("show","done");nw("tm","")}
 
 /* discussion timer */
 function startTimer(my){
   const total=+$("#disc").value;const tm=$("#timer"),ring=$("#ring"),tl=$("#tleft");
   if(!total){if(playing)waitT=setTimeout(()=>{if(my===token&&playing)next()},2500);return}
   let left=total;tm.classList.add("show");const C=94.25;
-  const draw=()=>{tl.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");ring.style.strokeDashoffset=C*(1-left/total)};draw();
+  tm.classList.remove("done");const draw=()=>{tl.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");ring.style.strokeDashoffset=C*(1-left/total);nw("tm",left>0?"💬 Discussion: "+tl.textContent:"💬 Time\u2019s up")};draw();
   clearInterval(timerIv);timerIv=setInterval(()=>{if(my!==token){clearInterval(timerIv);return}left--;draw();if(left===10&&playing){capT.textContent="Ten seconds left. Start wrapping up your discussion."}
-    if(left<=0){clearInterval(timerIv);tm.classList.remove("show");if(playing)next()}},1000);
+    if(left<=0){clearInterval(timerIv);if(playing){tm.classList.remove("show");next()}else{tl.textContent="Time\u2019s up";tm.classList.add("done")}}},1000);
 }
 $("#tskip").addEventListener("click",()=>{clearWaits();next()});
 
 /* controls */
 function setPlaying(p){playing=p;playBtn.textContent=p?"❚❚ Pause":"▶ Play";playBtn.classList.remove("pulse");playBtn.setAttribute("aria-pressed",p);
-  if(p){const s=STOPS[cur];if(!$("#timer").classList.contains("show")){clearWaits();const st=s.steps[shown-1];if(st&&!st.discuss)waitT=setTimeout(()=>{if(playing)next()},900);else if(st&&st.discuss)startTimer(token)}}
+  if(p){const s=STOPS[cur];if(!$("#timer").classList.contains("show")){clearWaits();const st=ST(cur)[shown-1];if(st&&!st.discuss)waitT=setTimeout(()=>{if(playing)next()},900);else if(st&&st.discuss)startTimer(token)}}
   else{clearTimeout(waitT);stopSpeech()}}
-playBtn.addEventListener("click",()=>{if(!playing&&cur===STOPS.length-1&&shown>=STOPS[cur].steps.length){go(0);setTimeout(()=>setPlaying(true),500);return}setPlaying(!playing)});
+playBtn.addEventListener("click",()=>{if(!playing&&cur===STOPS.length-1&&shown>=ST(cur).length){go(0);setTimeout(()=>setPlaying(true),500);return}setPlaying(!playing)});
 $("#next").addEventListener("click",next);$("#prev").addEventListener("click",prev);
 $("#voice").addEventListener("click",()=>{voiceOn=!voiceOn;const b=$("#voice");b.classList.toggle("on",voiceOn);b.setAttribute("aria-pressed",voiceOn);b.textContent=voiceOn?"🔊 Voice on":"🔈 Voice";if(!("speechSynthesis" in window)&&voiceOn){capT.textContent="Voice isn't available in this browser. Captions will keep running."}if(!voiceOn)stopSpeech()});
 $("#speed").addEventListener("change",e=>speed=+e.target.value);
@@ -749,15 +766,35 @@ function fs(){if(!document.fullscreenElement)document.documentElement.requestFul
 $("#fsBtn").addEventListener("click",fs);
 const help=$("#help");$("#helpBtn").addEventListener("click",()=>{help.classList.add("show");$("#helpClose").focus()});$("#helpClose").addEventListener("click",()=>help.classList.remove("show"));help.addEventListener("click",e=>{if(e.target===help)help.classList.remove("show")});
 document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;if(help.classList.contains("show")){if(e.key==="Escape")help.classList.remove("show");return}
-  if(e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}else if(e.key===" "&&!e.target.closest("button,[role=button]")){e.preventDefault();playBtn.click()}
+  if(e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}else if(e.key===" "&&!e.target.closest("button,[role=button]")){e.preventDefault();if(mode==="present")next();else playBtn.click()}
+  else if((e.key==="n"||e.key==="N")&&mode==="present")$("#notesBtn").click()
   else if(e.key==="v"||e.key==="V")$("#voice").click();else if(e.key==="f"||e.key==="F")fs();else if(e.key==="?")$("#helpBtn").click();else if(/^[0-7]$/.test(e.key))go(+e.key)});
 
 /* background particles */
 (function(){const c=$("#bgfx"),x=c.getContext("2d");let W,H,P=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.round(W*H/26000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.25+.05,a:Math.random()*.5+.15}))}rs();addEventListener("resize",rs);if(RM){P.forEach(p=>{x.fillStyle=`rgba(200,215,255,${p.a})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});return}
  (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.x-=p.v;if(p.x<0)p.x=W;x.fillStyle=`rgba(200,215,255,${p.a})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})()})();
 
+/* ================= presenter mode ================= */
+function curStep(){return ST(cur)[shown-1]}
+function upNext(){const sts=ST(cur);if(shown<sts.length)return sts[shown].pres||sts[shown].say;if(cur<STOPS.length-1)return "Next stop: "+STOPS[cur+1].icon+" "+STOPS[cur+1].title;return "End of the lesson."}
+function presCap(){const st=curStep();if(!st)return;const n=ST(cur).length;
+  $(".cap .who").textContent=notesOn?"📝 Your talking points · screen "+shown+" of "+n:"🧑‍🏫 You're presenting · screen "+shown+" of "+n;
+  capT.textContent=notesOn?(st.pres||st.say):(st.discuss?"💬 Activity: give the class time to work and talk. Press → when you're ready to move on.":"Press → (or Space) for the next part.");live.textContent=capT.textContent}
+function setMode(m){mode=m;setPlaying(false);clearWaits();document.body.classList.toggle("present",m==="present");$("#next").textContent=m==="present"?"Next ▶":"▶▶";
+  $$("[data-mode]").forEach(b=>{b.classList.toggle("on",b.dataset.mode===m);b.setAttribute("aria-pressed",b.dataset.mode===m)});
+  if(m==="narrator"){$(".cap .who").textContent="Juno · your conductor";const st=curStep();if(st)narrate(st.say,false)}else{const st=curStep();if(st)narrate(st.say,st.discuss)}}
+$$("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+$$("[data-len]").forEach(b=>b.addEventListener("click",()=>{short=b.dataset.len==="short";$$("[data-len]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});setPlaying(false);go(cur)}));
+$("#notesBtn").addEventListener("click",()=>{notesOn=!notesOn;const b=$("#notesBtn");b.classList.toggle("on",notesOn);b.setAttribute("aria-pressed",notesOn);presCap()});
+function nw(id,html){if(notesWin&&!notesWin.closed){const n=notesWin.document.getElementById(id);if(n)n.innerHTML=html}}
+function updNotes(){if(!notesWin||notesWin.closed)return;const st=curStep(),s=STOPS[cur];if(!st)return;
+  nw("hd",s.icon+" "+esc(s.title)+" <small>· screen "+shown+" of "+ST(cur).length+"</small>");nw("say",esc(st.pres||st.say));nw("act",st.discuss?"💬 This screen is a class activity. The discussion timer is running on the main screen.":"");nw("nx",esc(upNext()))}
+$("#winBtn").addEventListener("click",()=>{notesWin=window.open("","w7speaker","width=560,height=680");if(!notesWin){alert("Your browser blocked the pop-up. Allow pop-ups for this page, or use 📝 Notes instead.");return}
+  notesWin.document.open();notesWin.document.write(`<!DOCTYPE html><html><head><title>Speaker notes · Week 7</title><style>body{font:18px/1.5 system-ui,sans-serif;background:#0b1220;color:#eef2fa;margin:0;padding:1rem 1.2rem}h1{font-size:1.1rem;margin:.2rem 0 .6rem}h1 small{color:#a9b6d3;font-weight:400}.say{font-size:1.35rem;line-height:1.5;background:#16203a;border:1px solid #2a3a63;border-radius:14px;padding:.9rem 1rem}.lab{font:800 .72rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:#a9b6d3;margin:1rem 0 .3rem}#nx{color:#a9b6d3}#act,#tm{color:#f2b134;font-weight:700;margin-top:.5rem}.b{display:flex;gap:.5rem;margin-top:1rem}button{font:800 1rem system-ui;padding:.6rem 1.2rem;border-radius:12px;border:1px solid #2a3a63;background:#16203a;color:#eef2fa;cursor:pointer}button.p{background:#ffd166;color:#0b1220;border-color:#ffd166}</style></head><body><h1 id="hd"></h1><div class="lab">Say something like</div><div class="say" id="say"></div><div id="act"></div><div id="tm"></div><div class="lab">Up next</div><div id="nx"></div><div class="b"><button onclick="opener.prev()">◀ Back</button><button class="p" onclick="opener.next()">Next ▶</button></div><p style="color:#7d8bab;font-size:.85rem">Arrow keys work in this window too. Keep this window on your laptop and the main screen on the projector.</p><script>addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();opener.next()}if(e.key==="ArrowLeft"){e.preventDefault();opener.prev()}})<\/script></body></html>`);notesWin.document.close();updNotes()});
+addEventListener("beforeunload",()=>{if(notesWin&&!notesWin.closed)notesWin.close()});
+
 buildMap();go(0);
-setTimeout(()=>{if(!playing)capT.textContent+="  Press ▶ Play to begin, or ? for help."},9000);
+setTimeout(()=>{if(!playing&&mode==="narrator"&&cur===0&&shown===1)capT.textContent+="  Press ▶ Play to begin, or ? for help."},9000);
 </script>
 </body>
 </html>

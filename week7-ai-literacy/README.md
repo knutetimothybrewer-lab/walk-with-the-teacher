@@ -15,6 +15,14 @@ Then an arrival recap, an exit ticket and a source list.
 
 Open `index.html` in a browser (it works offline from `file://`) and press **Play**. Juno, the conductor, narrates every step with captions, and the screen builds itself. At each activity it pauses for a class discussion timer (1:00 to 5:00, or off, set with the 💬 menu) and then moves on. **🔈 Voice** reads the narration aloud using the browser's built-in speech. Click any station on the route map to jump there. Keys: Space play/pause, ←/→ step, 0–7 jump to a stop, V voice, F full screen, ? help.
 
+## Modes and length
+
+Use the switches at the top right.
+
+- **🎙️ Narrator**: Juno narrates every screen (captions plus optional voice). Press Play and it runs itself, pausing for timed discussions.
+- **🧑‍🏫 I present**: you do the talking. Nothing moves until you press → (or Space, or Next ▶). **📝 Notes** shows your talking points in the bottom bar. **🗔 Speaker window** opens them in a separate window for your laptop (with Back/Next buttons and the discussion timer) while the projector shows the main screen. Discussion timers still run but don't advance the slides.
+- **Full / Short**: Short skips seven supporting screens (38 → 31) and keeps every activity and every stop.
+
 ## Data
 
 Real statistics name their source on screen (Pew Research Center 2025; Gallup and Walton Family Foundation 2025; RAND 2025). Charts marked **simulated** use made-up example data for practice. All the wording lives in the `STOPS` array near the bottom of the script.
