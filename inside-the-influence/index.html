@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inside the Influence: Drugs, the Teen Brain and the Body</title>
+<meta name="description" content="A self-paced health-education module for Grades 9-12 on how drugs affect the brain and body.">
+<style>
+:root{
+  --bg:#F3F6FA; --card:#FFFFFF; --ink:#0E1A2B; --muted:#44516A; --line:#D3DAE5; --soft:#E9EEF5;
+  --pri:#1D4ED8; --pri-d:#1E3A8A; --pri-ink:#FFFFFF; --teal:#0B6E63; --ok:#11703A; --ok-bg:#E3F4EA;
+  --warn:#9A4A00; --warn-bg:#FFF1DE; --danger:#A3191B; --danger-bg:#FDE8E8; --focus:#F59E0B;
+  --hl:#F59E0B; --mod:#1D4ED8; --radius:14px; --shadow:0 2px 10px rgba(14,26,43,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg);
+  display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+.skip-link:focus{top:8px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand-dot{width:14px;height:14px;border-radius:50%;background:var(--mod);transition:background .4s}
+.prog{flex:1;min-width:80px}
+.prog-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);gap:8px}
+.prog-bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:3px}
+.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--teal));transition:width .5s ease}
+.icon-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:14px;font-weight:600;min-height:40px}
+.icon-btn:hover{background:var(--soft)}
+.icon-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#backToResults{display:none;background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+body.from-results #backToResults{display:inline-block}
+
+/* ---------- stage ---------- */
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 14px 28px;scroll-behavior:smooth}
+.screen{max-width:1080px;margin:0 auto;animation:screenIn .35s ease both}
+.screen.back{animation-name:screenInBack}
+@keyframes screenIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes screenInBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mod);margin:0 0 4px}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,38px)} h2{font-size:clamp(22px,3vw,30px)} h3{font-size:19px}
+p{margin:0 0 10px}
+.lead{font-size:19px;color:var(--ink)}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;background:var(--soft);font-size:15px;font-weight:600;border:1px solid var(--line)}
+.badge{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px;color:#fff;background:var(--mod)}
+.btn{border:2px solid var(--pri);background:var(--pri);color:var(--pri-ink);font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--pri-d);border-color:var(--pri-d)}
+.btn.ghost{background:var(--card);color:var(--pri)}
+.btn.ghost:hover{background:#EEF3FF}
+.btn.small{padding:6px 12px;min-height:38px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+details.deeper{margin-top:10px;border-left:4px solid var(--mod);background:var(--soft);border-radius:0 10px 10px 0;padding:6px 12px}
+details.deeper summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.note{font-size:14px;color:var(--muted)}
+.disclaimer{font-size:14px;background:var(--warn-bg);border:1px solid #F3C98B;border-radius:10px;padding:8px 12px;color:#5A2E00}
+
+/* ---------- bottom nav + help ---------- */
+.navbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-top:1px solid var(--line)}
+.navbar .where{flex:1;text-align:center;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.helpbar{background:#0E1A2B;color:#fff;font-size:13.5px;padding:6px 14px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center}
+.helpbar a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.helpbar strong{color:#FFD166}
+
+/* ---------- welcome ---------- */
+.hero{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.bubble:before{content:"";position:absolute;left:-12px;top:30px;border:6px solid transparent;border-right-color:var(--line);border-width:8px 12px 8px 0}
+.form{display:grid;gap:12px;max-width:520px}
+.form label{font-weight:700;display:grid;gap:4px}
+.form input,.form select{border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-height:46px}
+.form input:focus,.form select:focus{border-color:var(--pri)}
+.err{color:var(--danger);font-weight:700;font-size:15px;min-height:1.2em}
+
+/* ---------- explainer (journey / primer) ---------- */
+.explainer{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:14px;align-items:start}
+.explainer.nobody{grid-template-columns:1fr}
+.panel-stack{display:grid;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;position:relative}
+.panel h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.panel svg{display:block;width:100%;height:auto}
+.panel svg[id$="r"]{max-height:200px}
+.panel svg[id$="s"]{max-height:170px}
+.body-wrap > svg{max-height:min(440px,calc(100dvh - 330px));min-height:260px}
+.nobody .panel svg[id$="r"]{max-height:250px}
+.tl-svg{max-height:min(230px,32vh);width:100%}
+.body-wrap{position:relative}
+.cast-badge{position:absolute;right:6px;top:6px;width:78px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:12px;padding:2px}
+.caption{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:18px;min-height:84px}
+.caption .cue-n{font-size:13px;font-weight:800;color:#FFD166;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.caption.flash{animation:capIn .35s ease}
+@keyframes capIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cue-ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.cue-dots{display:flex;gap:6px;margin-left:auto}
+.cue-dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;padding:0;cursor:pointer}
+.cue-dots button[aria-current="step"]{background:var(--ink)}
+.transcript{margin-top:10px}
+.transcript ol{margin:6px 0 0 0;padding-left:22px}
+.transcript li{margin-bottom:6px}
+.replay-hl{animation:replayPulse 1.2s ease 2}
+@keyframes replayPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.55)}}
+
+/* organs (body cutaway) */
+.org{transition:fill .5s,stroke .5s,opacity .5s;stroke:#8795AB;stroke-width:1.5}
+.org.hl{fill:#FFD166 !important;stroke:#B45309;stroke-width:3;animation:orgPulse 1.4s ease-in-out infinite}
+.org.warn{fill:#F8A3A3 !important;stroke:#A3191B;stroke-width:3;animation:orgPulse 1.4s ease-in-out infinite}
+.org.low{fill:#B9D3F6 !important;stroke:#1D4ED8;stroke-width:2.5}
+@keyframes orgPulse{0%,100%{opacity:1}50%{opacity:.62}}
+.org[data-org="blood"].hl,.org[data-org="blood"].warn{fill:none !important;stroke:#E8590C;stroke-width:4;opacity:1}
+.org-label{font-size:11px;font-weight:700;fill:#0E1A2B;opacity:0;transition:opacity .4s;pointer-events:none}
+.org-label.on{opacity:1}
+.route-path{fill:none;stroke:var(--mod);stroke-width:2;stroke-dasharray:4 5;opacity:0;transition:opacity .4s}
+.route-path.on{opacity:.55}
+/* brain regions */
+.reg{transition:fill .5s,stroke .5s;fill:#F3D9E3;stroke:#B98AA0;stroke-width:1.2}
+.reg.hl{fill:#FFD166;stroke:#B45309;stroke-width:2.5;animation:orgPulse 1.4s ease-in-out infinite}
+.reg.low{fill:#9EC2F5;stroke:#1D4ED8;stroke-width:2}
+.reg.mature{fill:#7ED3A6;stroke:#11703A;stroke-width:2}
+.reg.dev{fill:url(#devHatch);stroke:#9A4A00;stroke-width:2;stroke-dasharray:3 2}
+.reg.warn{fill:#F8A3A3;stroke:#A3191B;stroke-width:2.5;animation:orgPulse 1.4s ease-in-out infinite}
+.da-path{fill:none;stroke:#E8590C;stroke-width:4;stroke-linecap:round;stroke-dasharray:6 8;opacity:0;transition:opacity .4s}
+.da-path.on{opacity:1;animation:flow 1s linear infinite}
+.da-path.big{stroke-width:7}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.legend .lg{font-size:13.5px;border-radius:8px;padding:2px 8px;border:1px solid var(--line);background:#fff}
+.lg.hl{background:#FFF3CF;border-color:#B45309}.lg.low{background:#E3EEFE;border-color:#1D4ED8}
+.lg.mature{background:#E3F4EA;border-color:#11703A}.lg.dev{background:#FFF1DE;border-color:#9A4A00}.lg.warn{background:#FDE8E8;border-color:#A3191B}
+/* meters */
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;font-size:14px}
+.meter .mname{font-weight:700}
+.mtrack{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#DCE7F8,#F3F6FA 50%,#FBE2D5);border:1px solid var(--line)}
+.mtrack:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#7A869A}
+.mfill{position:absolute;top:2px;bottom:2px;left:50%;width:0;border-radius:7px;background:var(--mod);transition:left .7s ease,width .7s ease}
+.mval{grid-column:2;font-size:12.5px;color:var(--muted);margin-top:-4px}
+
+/* timeline */
+.tl-phases{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tl-phases button{flex:1;min-width:110px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;font-weight:700;text-align:left}
+.tl-phases button small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.tl-phases button[aria-pressed="true"]{border-color:var(--mod);background:#F1F5FF;box-shadow:inset 0 -4px 0 var(--mod)}
+.tl-cols{display:grid;grid-template-columns:120px repeat(3,1fr);gap:12px;align-items:start}
+.tl-col{background:var(--soft);border-radius:12px;padding:10px;min-height:96px}
+.tl-col h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tl-col.pop{animation:capIn .4s ease}
+#tlCurve{transition:stroke-dashoffset 1.2s ease}
+
+/* effects */
+.fx-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fx-list li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:8px 10px;opacity:0;transform:translateY(8px)}
+.fx-list.go li{animation:fxIn .45s ease forwards}
+@keyframes fxIn{to{opacity:1;transform:none}}
+.fxw{flex:none;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:#5B6B84;margin-top:2px;text-transform:uppercase}
+.fxw.brain{background:#7B3FA0}.fxw.body{background:#0B6E63}.fxw.life{background:#9A4A00}
+.od{border:2px solid var(--danger);background:var(--danger-bg);border-radius:var(--radius);padding:12px 16px;margin-top:14px}
+.od h3{color:var(--danger)}
+.od ul{margin:6px 0;padding-left:22px}
+
+/* legal */
+.law-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.sched{font-weight:800;border:2px solid var(--ink);border-radius:10px;padding:4px 10px}
+.teen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.teen-grid div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:16px}
+.teen-grid strong{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.verified{font-size:13px;color:var(--ok);font-weight:700}
+
+/* scenario */
+.scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;background:linear-gradient(#E8F0FB,#F7F9FC);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-height:200px}
+.actor{text-align:center}
+.actor svg{width:110px;height:auto}
+.actor .nm{font-weight:700;font-size:14px}
+.say{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0;max-width:680px;animation:capIn .35s ease}
+.say b{color:var(--mod)}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choice{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.choice:hover{border-color:var(--pri)}
+.choice[aria-pressed="true"]{border-color:var(--pri);background:#F1F5FF}
+.fb{border-radius:12px;padding:10px 14px;margin-top:10px;animation:capIn .35s ease}
+.fb.good{background:var(--ok-bg);border:2px solid var(--ok)}
+.fb.mixed{background:var(--warn-bg);border:2px solid var(--warn)}
+.fb.risky{background:var(--danger-bg);border:2px solid var(--danger)}
+
+/* myths */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.flip{perspective:900px;border:0;background:none;padding:0;cursor:pointer;min-height:190px;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--line)}
+.face.front{background:#FFF7E6;border-color:#E9B45C}
+.face.back{background:var(--ok-bg);border-color:var(--ok);transform:rotateY(180deg)}
+.face .tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.face .hint{margin-top:auto;font-size:13px;color:var(--muted)}
+
+/* meet */
+.meet{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:start}
+.route-chips{display:flex;flex-wrap:wrap;gap:8px}
+.route-chip{display:flex;align-items:center;gap:6px;border:2px solid var(--mod);border-radius:12px;padding:4px 10px;font-weight:700;background:#fff}
+
+/* quiz */
+.q-card{max-width:820px;margin:0 auto}
+.q-ind{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.q-ind.half{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.q-ind.done{background:var(--soft);color:var(--muted);border-color:var(--line)}
+.q-ind.practice{background:#EDE7FB;color:#4C2A9A;border-color:#4C2A9A}
+.q-review{font-size:13px;font-weight:800;color:#4C2A9A;background:#EDE7FB;border-radius:8px;padding:2px 8px}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);margin-top:1px}
+.opt[aria-checked="true"]{border-color:var(--pri);background:#F1F5FF}
+.opt[aria-checked="true"] .mk{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 4px #fff}
+.opt.tried{opacity:.5;text-decoration:line-through;cursor:not-allowed;background:#F2F2F2}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .mk{background:var(--ok);border-color:var(--ok)}
+.opt.wrongfinal{border-color:var(--danger);background:var(--danger-bg)}
+.feedback{border-radius:12px;padding:12px 14px;margin-top:10px;animation:capIn .35s ease}
+.feedback.hint{background:var(--warn-bg);border:2px solid var(--warn)}
+.feedback.right{background:var(--ok-bg);border:2px solid var(--ok)}
+.feedback.reveal{background:#EEF3FF;border:2px solid var(--pri)}
+.feedback h3{font-size:17px;margin-bottom:4px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:12px 0}
+.tray{display:flex;flex-direction:column;gap:8px;min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px}
+.tray-title{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mchip{border:2px solid var(--mod);background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;cursor:grab;text-align:left;touch-action:none;user-select:none}
+.mchip[aria-pressed="true"]{background:var(--mod);color:#fff}
+.mchip.locked{border-color:var(--ok);background:var(--ok-bg);cursor:default;color:var(--ink)}
+.mchip.dragging{opacity:.4}
+.ghost-chip{position:fixed;pointer-events:none;z-index:100;transform:translate(-50%,-50%) rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:1fr;gap:6px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;min-height:58px}
+.slot .stext{font-weight:600}
+.slot .sfill{min-height:38px;border:2px dashed #B7C2D3;border-radius:8px;display:flex;align-items:center;padding:0 6px;font-size:15px;color:var(--muted)}
+.slot.over,.slot:hover{border-color:var(--pri);background:#F7F9FF}
+.slot.ok{border-color:var(--ok);background:var(--ok-bg)}
+.slot.bad{border-color:var(--danger);background:var(--danger-bg)}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(14,26,43,.55);display:none;align-items:flex-start;justify-content:center;padding:20px 10px;z-index:60;overflow-y:auto}
+.modal.open{display:flex}
+.modal-box{background:var(--bg);border-radius:18px;max-width:1100px;width:100%;padding:16px;position:relative;animation:capIn .3s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+
+/* menu */
+.map-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.map-list button{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.map-list button:disabled{opacity:.5;cursor:not-allowed}
+.map-list .cur{border-color:var(--pri);box-shadow:inset 4px 0 0 var(--pri)}
+
+/* character */
+.char svg{display:block;width:100%;height:auto}
+.char-blink{animation:blink 5s infinite}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+.char-bob{animation:bob 3.2s ease-in-out infinite;transform-origin:60px 190px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.char-wave{animation:wave 1.2s ease-in-out infinite;transform-origin:86px 94px}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+
+.dev-banner{background:#4C2A9A;color:#fff;font-weight:800;text-align:center;padding:4px;font-size:13px}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  body{font-size:17px}
+  .explainer{grid-template-columns:1fr}
+  .grid2,.grid3,.match{grid-template-columns:1fr}
+  .tl-cols{grid-template-columns:1fr}
+  .hero,.meet{grid-template-columns:1fr}
+  .hero .char,.meet .char{max-width:130px;margin:0 auto}
+  .bubble:before{display:none}
+  .brand-t,.hide-sm{display:none}
+  .navbar .where{display:none}
+  .navbar{justify-content:space-between}
+  .body-wrap > svg{max-height:270px;min-height:0}
+}
+@media (max-width:480px){ .helpbar{font-size:12.5px;gap:2px 10px} .topbar{gap:8px;padding:6px 8px} }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+body.reduce *,body.reduce *:before,body.reduce *:after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+body.reduce .flip-in,body.reduce .flip-in{transform:none !important}
+body.reduce .flip[aria-pressed="true"] .face.front{visibility:hidden}
+body.reduce .flip .face.back{transform:none;visibility:hidden}
+body.reduce .flip[aria-pressed="true"] .face.back{visibility:visible}
+@media (prefers-reduced-motion: reduce){
+  .flip-in{transform:none !important}
+  .flip[aria-pressed="true"] .face.front{visibility:hidden}
+  .flip .face.back{transform:none;visibility:hidden}
+  .flip[aria-pressed="true"] .face.back{visibility:visible}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{display:block;height:auto;overflow:visible;background:#fff;font-size:12pt}
+  .topbar,.navbar,.no-print,.modal{display:none !important}
+  main{overflow:visible;padding:0}
+  .screen{animation:none;max-width:none}
+  .card{box-shadow:none;break-inside:avoid}
+  .helpbar{background:#fff;color:#000;border-top:1px solid #000}
+  .helpbar a,.helpbar strong{color:#000}
+}
+</style>
+</head>
+<body>
+<a href="#stage" class="skip-link">Skip to lesson content</a>
+<header class="topbar no-print">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span><span class="brand-t">Inside the Influence</span></div>
+  <div class="prog" aria-label="Progress">
+    <div class="prog-row"><span id="progLabel">0% complete</span><span id="timeLeft">about 35 min left</span></div>
+    <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progLabel"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <button class="icon-btn" id="backToResults" type="button">Back to results</button>
+  <button class="icon-btn" id="motionBtn" type="button" aria-pressed="false" title="Reduce motion">Reduce<span class="hide-sm"> motion</span></button>
+  <button class="icon-btn" id="menuBtn" type="button" aria-haspopup="dialog">Map</button>
+</header>
+<main id="stage" tabindex="-1" aria-live="off"></main>
+<nav class="navbar no-print" aria-label="Lesson navigation">
+  <button class="btn ghost" id="backBtn" type="button" aria-keyshortcuts="ArrowLeft">&#9664; Back</button>
+  <span class="where" id="whereLabel"></span>
+  <button class="btn" id="nextBtn" type="button" aria-keyshortcuts="ArrowRight">Next &#9654;</button>
+</nav>
+<footer class="helpbar" role="contentinfo" aria-label="Get help">
+  <strong>Get help 24/7:</strong>
+  <span>Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline)</span>
+  <span>SAMHSA Helpline <a href="tel:18006624357">1-800-662-4357</a></span>
+  <span>Poison Control <a href="tel:18002221222">1-800-222-1222</a></span>
+  <span>Emergency? Call <a href="tel:911">911</a></span>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="modalTitle" style="margin:0">Replay</h2><button class="btn small ghost" id="modalClose" type="button">Close (Esc)</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================================
+   1. CONFIG: safe to edit
+   ===================================================================================== */
+const CONFIG = {
+  TITLE: 'Inside the Influence',
+  SUBMIT_URL: '',                 // e.g. a Google Apps Script web-app URL. Empty = nothing ever leaves the browser.
+  STORAGE_KEY: 'iti-progress-v1',
+  CODE_SALT: 'ITI-2026',          // mixed into the completion code; change it each school year
+  TIME_BUDGET_MIN: 35,
+  IDLE_CAP_MS: 120000,            // a single gap longer than this is not counted as time on task
+  EST: { welcome:30, primer:40, meet:12, journey:25, timeline:15, effects:20, legal:15, scenario:15, myths:12, question:12, closing:45, references:15, results:60 },
+  LEGAL_VERIFIED: '' // set in stage 3 after web verification
+};
+
+/* =====================================================================================
+   2. CAST for the character rig: safe to edit
+   ===================================================================================== */
+const PEOPLE = {
+  maya:   { name:'Maya',   skin:'#8D5524', hair:'#1B1B1B', style:'curly',    shirt:'#0E9384' },
+  jordan: { name:'Jordan', skin:'#F1C27D', hair:'#6B3E1E', style:'short',    shirt:'#E8590C', glasses:true },
+  sam:    { name:'Sam',    skin:'#C68642', hair:'#5B2C83', style:'hijab',    shirt:'#1E3A8A' },
+  leo:    { name:'Leo',    skin:'#E0AC69', hair:'#2B1B10', style:'buzz',     shirt:'#C92A2A', jersey:'7' },
+  ava:    { name:'Ava',    skin:'#FFDBAC', hair:'#B5481B', style:'ponytail', shirt:'#2F9E44' },
+  dev:    { name:'Dev',    skin:'#A0662F', hair:'#111111', style:'long',     shirt:'#D99A00' },
+  rivera: { name:'Nurse Rivera', skin:'#D9A066', hair:'#3B2A20', style:'bun', shirt:'#3B82C4', scrubs:true }
+};
+
+/* =====================================================================================
+   3. CONTENT: all lesson text, questions, hints, tags and law live here
+   Cue fields: cap (caption), more (optional deeper text), body {organ:state}, brain {region:state},
+   path (dopamine pathway: true | 'big' | false), synapse {mode, nt, drug} | null, meters {hr,br,rt,da: -2..2},
+   face, pose, particles (true/false), view hints. Later cues inherit earlier values unless overridden.
+   Organ ids: brain nose mouth lungs heart liver stomach gut muscle hormones blood
+   Brain ids: pfc nac vta amyg hypo hippo motor cereb stem
+   Synapse modes: normal block reverse agonist gaba antag release fewer
+   ===================================================================================== */
+const CONTENT = {
+  primer: [
+    {
+      id:'reward', title:'Your brain’s reward pathway', kicker:'Primer 1 of 3', cast:'rivera',
+      intro:'Your brain has a built-in “do that again” system. Click through to see how it works, and how drugs take it over.',
+      showBody:false, showMeters:true, meterSet:['da'],
+      cues:[
+        { cap:'Meet the reward pathway. Deep in the midbrain, a cluster of neurons called the VTA (ventral tegmental area) connects to the nucleus accumbens and the prefrontal cortex.',
+          brain:{vta:'hl',nac:'hl',pfc:'hl'}, path:false, synapse:null, meters:{da:0}, face:'happy' },
+        { cap:'When you do something your brain counts as worthwhile, like eating when hungry, laughing with friends or nailing a free throw, VTA neurons release dopamine into the nucleus accumbens.',
+          brain:{vta:'hl',nac:'hl',pfc:null}, path:true, synapse:{mode:'normal',nt:'dopamine'}, meters:{da:1},
+          more:'Dopamine is less a “pleasure chemical” and more a learning signal: it tags an experience as important, so you remember it and want it again.' },
+        { cap:'In the synapse, dopamine crosses a tiny gap, docks on receptors, and is then pumped back by transporters. That recycling keeps the signal short and in proportion.',
+          synapse:{mode:'normal',nt:'dopamine'}, meters:{da:1},
+          more:'A synapse is the junction between two neurons. Transporters (reuptake pumps) clear the chemical messenger so the next signal can be read clearly.' },
+        { cap:'Many drugs cause a bigger, faster dopamine surge than natural rewards, either directly or by switching off the brakes on dopamine cells. The brain learns: “This is extremely important.”',
+          brain:{vta:'hl',nac:'hl',pfc:'hl'}, path:'big', synapse:{mode:'release',nt:'dopamine'}, meters:{da:2}, face:'surprised' },
+        { cap:'That oversized signal is what makes cues (places, people, smells) linked to a drug so powerful later on. The prefrontal cortex is supposed to weigh it against your goals. Next: why that is harder for teens.',
+          brain:{vta:'hl',nac:'hl',pfc:'low'}, path:'big', meters:{da:2}, face:'thinking' }
+      ]
+    },
+    {
+      id:'teenbrain', title:'The teen brain: accelerator before brakes', kicker:'Primer 2 of 3', cast:'rivera',
+      intro:'The brain finishes wiring itself from back to front. Step through the ages to watch it happen.',
+      showBody:false, showMeters:false,
+      cues:[
+        { cap:'Age 12: the back of the brain, which handles movement, vision and basic survival like breathing, is already well developed.',
+          brain:{stem:'mature',cereb:'mature',motor:'mature',hippo:'dev',amyg:'dev',nac:'dev',vta:'dev',hypo:'mature',pfc:'dev'}, path:false, synapse:null, face:'neutral' },
+        { cap:'Age 16: emotion and reward areas (amygdala, nucleus accumbens) are highly active. Rewards and friends’ approval feel especially intense in the teen years.',
+          brain:{hippo:'mature',amyg:'hl',nac:'hl',vta:'hl',pfc:'dev'}, path:true },
+        { cap:'Age 20: the prefrontal cortex, the brain’s planner and brake (impulse control, weighing risks, thinking ahead), is still under construction.',
+          brain:{amyg:'mature',nac:'mature',vta:'mature',pfc:'dev'}, path:false },
+        { cap:'Mid-20s: the prefrontal cortex finishes maturing. Until then, the “accelerator” (reward system) is stronger than the “brakes” (prefrontal control).',
+          brain:{pfc:'mature'}, face:'happy' },
+        { cap:'Why it matters: a still-developing brain is more easily rewired by drugs. People who start using substances in their teens are more likely to develop a substance use disorder than people who start as adults.',
+          brain:{pfc:'warn'}, face:'thinking',
+          more:'During adolescence the brain prunes unused connections and strengthens used ones (“use it or lose it”). Repeated drug exposure during this window can shape which circuits get strengthened.' }
+      ]
+    },
+    {
+      id:'tolerance', title:'Tolerance, dependence and addiction', kicker:'Primer 3 of 3', cast:'rivera',
+      intro:'Three words that get mixed up a lot. Watch what happens at the synapse.',
+      showBody:false, showMeters:true, meterSet:['da'],
+      cues:[
+        { cap:'Tolerance: when a drug repeatedly floods a synapse, the brain protects itself. It removes receptors and makes less of its own chemical. The same amount now has less effect.',
+          brain:{nac:'hl',vta:'hl'}, path:true, synapse:{mode:'fewer',nt:'dopamine'}, meters:{da:-1}, face:'neutral' },
+        { cap:'Dependence: the body has adjusted to the drug being there, so stopping causes withdrawal, which is often the opposite of the drug’s effect (for example, anxious and shaky after a sedative).',
+          brain:{nac:'low',vta:'low',amyg:'hl'}, path:false, synapse:{mode:'fewer',nt:'dopamine'}, meters:{da:-2}, face:'anxious' },
+        { cap:'Addiction (substance use disorder): compulsive use that continues despite harm. The reward, stress and self-control circuits have all changed. It is a medical condition, not a character flaw, and it is treatable.',
+          brain:{pfc:'low',amyg:'hl',nac:'hl'}, path:'big', meters:{da:-1}, face:'sad' },
+        { cap:'Good news: the brain can heal. With time away from the drug and with treatment, receptors and circuits recover. Getting help early makes recovery easier.',
+          brain:{pfc:'mature',amyg:null,nac:'mature',vta:'mature'}, path:true, synapse:{mode:'normal',nt:'dopamine'}, meters:{da:0}, face:'happy',
+          more:'Every module ahead uses this same pattern: which chemical messenger a drug changes, where in the brain, and what that does to thinking, mood and the body.' }
+      ]
+    }
+  ],
+  modules: [],      // stage 3: the 11 substance modules go here, in order
+  closing: [],      // stage 3: refusal skills, helping a friend, naloxone, where to get help
+  refs: []          // stage 3: references
+};
+
+/* Template-preview fixture (only with ?dev=1). It uses caffeine because it is legal and benign,
+   and it exercises every screen type of the module template. It is not part of the student module. */
+const DEV_FIXTURE = {
+  id:'m0', title:'Template preview: Caffeine', short:'Caffeine (preview)', color:'#7C4A1E', cls:'Stimulant', dev:true,
+  street:['coffee','energy drinks','pre-workout'], routes:['swallowed'],
+  meet:{ lead:'Caffeine is the world’s most widely used stimulant. This preview exists only to test the module template.',
+         deeper:'Caffeine is legal and regulated by the FDA as a food ingredient. It is used here only to show every screen type.' },
+  journey:{ route:'swallowed', cast:'jordan', cues:[
+    { cap:'Swallowed: caffeine is absorbed from the stomach and small intestine into the bloodstream.', body:{stomach:'hl',gut:'hl'}, particles:true, meters:{hr:0,br:0,rt:0,da:0}, face:'neutral' },
+    { cap:'Blood carries it through the liver and heart to the brain, where it crosses the blood-brain barrier.', body:{stomach:null,gut:null,liver:'hl',heart:'hl',brain:'hl'}, meters:{hr:1} },
+    { cap:'Mechanism: caffeine blocks adenosine receptors. Adenosine builds up while you are awake and signals “time to rest,” so blocking it makes you feel alert.', synapse:{mode:'antag',nt:'adenosine',drug:'caffeine'}, brain:{pfc:'hl',stem:'hl'}, meters:{rt:-1}, face:'surprised' },
+    { cap:'With adenosine’s brake removed, dopamine and adrenaline signaling rise a little, which can speed the heart and cause jitters.', synapse:{mode:'release',nt:'dopamine'}, path:true, brain:{nac:'hl',vta:'hl'}, meters:{hr:1,da:1}, face:'anxious' }
+  ]},
+  timeline:{ note:'Timing varies by person and product.', phases:[
+    { k:'onset', label:'Onset', when:'within about 15–45 min', think:'More alert', mood:'Upbeat', body:'Heart speeds slightly', face:'happy', level:.55 },
+    { k:'peak', label:'Peak', when:'around 1 hour', think:'Focused, or scattered if too much', mood:'Energized or jittery', body:'Restless, may need the bathroom', face:'surprised', level:1 },
+    { k:'down', label:'Comedown', when:'several hours', think:'Harder to focus', mood:'Tired, irritable', body:'“Crash” as adenosine catches up', face:'sleepy', level:.35 },
+    { k:'after', label:'After', when:'that night', think:'Trouble falling asleep', mood:'Groggy next day', body:'Poor sleep quality', face:'sad', level:.1 }
+  ]},
+  effects:{ short:[{t:'Alertness, faster reaction',where:'brain'},{t:'Faster heart rate, jitters',where:'body'},{t:'Trouble sleeping',where:'brain'}],
+            long:[{t:'Tolerance: needing more for the same alertness',where:'brain'},{t:'Headaches and fatigue when skipping it (withdrawal)',where:'body'},{t:'Disrupted sleep affects grades and mood',where:'life'}],
+            od:{ title:'Too much caffeine: get help', signs:['Racing or irregular heartbeat','Vomiting','Chest pain or fainting'], act:'Call Poison Control (1-800-222-1222) or 911 for chest pain or fainting.' } },
+  legal:{ federal:'Not a controlled substance', schedule:'Not scheduled', de:['Legal at any age in Delaware; no age limit on sale of energy drinks.'],
+          teen:[{k:'School',t:'Some schools limit energy drinks on campus.'},{k:'Sports',t:'Not banned by most school sports rules.'}], verified:'(preview)' },
+  scenario:{ cast:['jordan','sam'], lines:[{who:'jordan',say:'I’ve got a test tomorrow. I’m going to drink three energy drinks and stay up all night.'},{who:'sam',say:'Doesn’t that make you crash?'}],
+    ask:'What would you do?', choices:[
+      {t:'Go to bed and review in the morning.',fb:'Sleep consolidates memory. Your hippocampus replays what you learned while you sleep.',tone:'good'},
+      {t:'Have one drink and study until midnight.',fb:'Better than three, but caffeine late at night still cuts deep sleep.',tone:'mixed'},
+      {t:'Pull the all-nighter.',fb:'Sleep loss lowers recall and reaction time the next day. Caffeine can’t fully fix that.',tone:'risky'} ] },
+  myths:[ {myth:'Caffeine gives you energy.', fact:'It hides tiredness by blocking adenosine receptors. It doesn’t add energy.'},
+          {myth:'Energy drinks are just like coffee.', fact:'Many have added sugar and other stimulants, and serving sizes vary widely.'} ],
+  check:[
+    { id:'m0q1', type:'mc', prompt:'How does caffeine make you feel more awake?',
+      options:[ {t:'It blocks adenosine receptors, removing a “time to rest” signal.', correct:true},
+                {t:'It adds new energy to your muscles.', tag:'energy-myth', hint:'Think about the synapse animation. Was caffeine adding something, or blocking something?'},
+                {t:'It makes your brain release more adenosine.', tag:'agonist-vs-antagonist', hint:'Adenosine is the “slow down” signal. Would more of it make you more awake?'} ],
+      explain:'Caffeine is an adenosine receptor antagonist: it sits in the receptor without activating it.',
+      reveal:'Caffeine is shaped enough like adenosine to fit its receptor, but it doesn’t switch it on. With the “time to rest” messenger blocked, you feel alert until the caffeine is cleared.',
+      replay:{ step:'journey', cue:2 } },
+    { id:'m0q2', type:'match', prompt:'Match each term to what it means.',
+      pairs:[ {l:'Tolerance', r:'Needing more for the same effect'}, {l:'Withdrawal', r:'Headache and fatigue after stopping'}, {l:'Antagonist', r:'Blocks a receptor without activating it'} ],
+      tag:'terms', hint:'Tolerance is about the effect getting smaller; withdrawal is about what happens when the drug is gone.',
+      explain:'Tolerance = smaller effect; withdrawal = rebound when stopping; antagonist = a blocker.',
+      reveal:'Tolerance develops while using (the brain adapts). Withdrawal appears after stopping (the adaptation is now unopposed). An antagonist occupies a receptor without turning it on.',
+      replay:{ step:'primer-tolerance', cue:0 } },
+    { id:'m0q3', type:'mc', review:'primer', prompt:'Mixed review: which brain area is the last to finish maturing?',
+      options:[ {t:'Prefrontal cortex', correct:true}, {t:'Brainstem', tag:'back-to-front', hint:'The brain matures back to front. Which area sits at the very front?'}, {t:'Cerebellum', tag:'back-to-front', hint:'The brain matures back to front. Which area sits at the very front?'} ],
+      explain:'The prefrontal cortex, at the very front, keeps maturing into the mid-20s.',
+      reveal:'Brain development runs back to front. The brainstem and cerebellum mature early; the prefrontal cortex, which handles planning and impulse control, finishes in the mid-20s.',
+      replay:{ step:'primer-teenbrain', cue:3 } }
+  ]
+};
+
+/* =====================================================================================
+   4. COMPONENTS: character, body cutaway, brain, synapse, meters, timeline
+   ===================================================================================== */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const reducedMotion = () => document.body.classList.contains('reduce') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- Character rig ---- */
+const Character = {
+  faces: {
+    neutral:  { eyes:'dot', brows:'flat', mouth:'M52,72 Q60,76 68,72' },
+    happy:    { eyes:'arc', brows:'up', mouth:'M50,70 Q60,82 70,70' },
+    relaxed:  { eyes:'half', brows:'flat', mouth:'M53,72 Q60,77 67,72' },
+    anxious:  { eyes:'dot', brows:'worry', mouth:'M51,75 Q55,71 60,75 Q65,79 69,74' },
+    dizzy:    { eyes:'swirl', brows:'flat', mouth:'M51,74 Q55,70 60,74 Q65,78 69,73' },
+    sleepy:   { eyes:'closed', brows:'flat', mouth:'M57,74 Q60,77 63,74 Q60,71 57,74' },
+    sad:      { eyes:'dot', brows:'worry', mouth:'M52,77 Q60,70 68,77' },
+    surprised:{ eyes:'big', brows:'high', mouth:'M56,74 Q60,68 64,74 Q60,80 56,74' },
+    thinking: { eyes:'dot', brows:'one', mouth:'M54,74 L66,72' },
+    confident:{ eyes:'dot', brows:'flat', mouth:'M51,71 Q60,80 69,71' },
+    sick:     { eyes:'squint', brows:'worry', mouth:'M52,75 Q56,72 60,75 Q64,78 68,75' }
+  },
+  eyes(type){
+    const L=49, R=71, Y=58;
+    switch(type){
+      case 'arc': return `<path d="M${L-4},${Y+1} Q${L},${Y-4} ${L+4},${Y+1} M${R-4},${Y+1} Q${R},${Y-4} ${R+4},${Y+1}" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+      case 'half': return `<path d="M${L-4},${Y} L${L+4},${Y} M${R-4},${Y} L${R+4},${Y}" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round"/><path d="M${L-3},${Y} Q${L},${Y+3} ${L+3},${Y} M${R-3},${Y} Q${R},${Y+3} ${R+3},${Y}" fill="#1B1B1B"/>`;
+      case 'closed': return `<path d="M${L-4},${Y} Q${L},${Y+3} ${L+4},${Y} M${R-4},${Y} Q${R},${Y+3} ${R+4},${Y}" stroke="#1B1B1B" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+      case 'swirl': return `<g stroke="#1B1B1B" stroke-width="1.8" fill="none"><path d="M${L},${Y} m-4,0 a4,4 0 1,0 4,-4 a2.5,2.5 0 1,0 2,3"/><path d="M${R},${Y} m-4,0 a4,4 0 1,0 4,-4 a2.5,2.5 0 1,0 2,3"/></g>`;
+      case 'big': return `<circle cx="${L}" cy="${Y}" r="4.6" fill="#fff" stroke="#1B1B1B" stroke-width="1.6"/><circle cx="${L}" cy="${Y}" r="2.4" fill="#1B1B1B"/><circle cx="${R}" cy="${Y}" r="4.6" fill="#fff" stroke="#1B1B1B" stroke-width="1.6"/><circle cx="${R}" cy="${Y}" r="2.4" fill="#1B1B1B"/>`;
+      case 'squint': return `<path d="M${L-4},${Y-2} L${L+3},${Y} L${L-4},${Y+2} M${R+4},${Y-2} L${R-3},${Y} L${R+4},${Y+2}" stroke="#1B1B1B" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+      default: return `<g class="char-blink" style="transform-origin:60px ${Y}px"><circle cx="${L}" cy="${Y}" r="3.2" fill="#1B1B1B"/><circle cx="${R}" cy="${Y}" r="3.2" fill="#1B1B1B"/></g>`;
+    }
+  },
+  brows(type, color){
+    const s = `stroke="${color}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
+    switch(type){
+      case 'up': return `<path d="M43,49 Q49,45 54,48 M66,48 Q71,45 77,49" ${s}/>`;
+      case 'worry': return `<path d="M43,50 L54,46 M66,46 L77,50" ${s}/>`;
+      case 'high': return `<path d="M43,46 Q49,41 54,45 M66,45 Q71,41 77,46" ${s}/>`;
+      case 'one': return `<path d="M43,50 L54,50 M66,46 Q71,42 77,47" ${s}/>`;
+      default: return `<path d="M43,50 L54,49 M66,49 L77,50" ${s}/>`;
+    }
+  },
+  hair(p, layer){
+    const c = p.hair;
+    const st = p.style;
+    if (layer === 'back'){
+      if (st === 'long') return `<path d="M30,50 Q30,20 60,20 Q90,20 90,50 L94,104 Q60,112 26,104 Z" fill="${c}"/>`;
+      if (st === 'ponytail') return `<ellipse cx="93" cy="62" rx="9" ry="20" fill="${c}" transform="rotate(14 93 62)"/>`;
+      if (st === 'hijab') return `<path d="M24,56 Q24,14 60,14 Q96,14 96,56 L102,104 Q60,116 18,104 Z" fill="${c}"/>`;
+      return '';
+    }
+    switch(st){
+      case 'curly': return `<g fill="${c}"><circle cx="36" cy="42" r="11"/><circle cx="46" cy="29" r="12"/><circle cx="60" cy="25" r="12"/><circle cx="74" cy="29" r="12"/><circle cx="84" cy="42" r="11"/><circle cx="33" cy="55" r="7"/><circle cx="87" cy="55" r="7"/></g>`;
+      case 'short': return `<path d="M31,54 Q30,22 60,21 Q90,22 89,54 Q86,38 74,36 Q60,42 44,36 Q34,40 31,54 Z" fill="${c}"/>`;
+      case 'buzz': return `<path d="M32,50 Q36,24 60,24 Q84,24 88,50 Q80,36 60,35 Q40,36 32,50 Z" fill="${c}"/>`;
+      case 'ponytail': return `<path d="M31,54 Q30,21 60,21 Q90,21 89,54 Q84,34 64,33 Q46,34 31,54 Z" fill="${c}"/>`;
+      case 'long': return `<path d="M31,58 Q30,21 60,21 Q90,21 89,58 Q82,34 60,34 Q38,34 31,58 Z" fill="${c}"/>`;
+      case 'bun': return `<circle cx="60" cy="18" r="10" fill="${c}"/><path d="M31,54 Q30,22 60,22 Q90,22 89,54 Q84,36 60,35 Q36,36 31,54 Z" fill="${c}"/>`;
+      case 'hijab': return `<path d="M27,60 Q27,18 60,18 Q93,18 93,60 Q90,34 60,32 Q30,34 27,60 Z" fill="${c}"/>`;
+      default: return '';
+    }
+  },
+  arms(pose, p){
+    const sh = p.shirt, sk = p.skin;
+    const arm = (d) => `<path d="${d}" stroke="${sh}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const hand = (x,y,r=6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${sk}"/>`;
+    switch(pose){
+      case 'wave': return arm('M36,94 L28,136') + hand(28,140) + `<g class="char-wave">${arm('M84,94 L100,66')}${hand(102,61)}</g>`;
+      case 'think': return arm('M36,94 L28,136') + hand(28,140) + arm('M84,94 L86,116 L70,88') + hand(68,84);
+      case 'shrug': return arm('M36,94 L20,108 L16,92') + hand(16,88) + arm('M84,94 L100,108 L104,92') + hand(104,88);
+      case 'slump': return arm('M36,94 L32,140') + hand(32,144) + arm('M84,94 L88,140') + hand(88,144);
+      case 'stop': return arm('M36,94 L28,136') + hand(28,140) + arm('M84,94 L110,90') + `<rect x="108" y="78" width="11" height="17" rx="5" fill="${sk}"/>`;
+      default: return arm('M36,94 L28,136') + hand(28,140) + arm('M84,94 L92,136') + hand(92,140);
+    }
+  },
+  svg(key, opts={}){
+    const p = PEOPLE[key] || PEOPLE.maya;
+    const f = this.faces[opts.face] || this.faces.neutral;
+    const pose = opts.pose || 'stand';
+    const tilt = pose === 'slump' ? 'rotate(7 60 80)' : '';
+    const label = opts.label || `${p.name}, looking ${opts.face || 'neutral'}`;
+    return `<svg viewBox="0 0 120 200" role="img" aria-label="${esc(label)}">
+      <g class="${opts.still ? '' : 'char-bob'}">
+      <ellipse cx="60" cy="194" rx="36" ry="5" fill="rgba(0,0,0,.12)"/>
+      ${this.hair(p,'back')}
+      <rect x="40" y="138" width="17" height="50" rx="6" fill="#2D3748"/><rect x="63" y="138" width="17" height="50" rx="6" fill="#2D3748"/>
+      <rect x="36" y="184" width="22" height="9" rx="4" fill="#111"/><rect x="62" y="184" width="22" height="9" rx="4" fill="#111"/>
+      <path d="M34,90 Q60,80 86,90 L90,142 L30,142 Z" fill="${p.shirt}"/>
+      ${p.scrubs ? '<path d="M52,86 L60,98 L68,86" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="66" y="106" width="12" height="9" rx="2" fill="none" stroke="#fff" stroke-width="2"/>' : ''}
+      ${p.jersey ? `<text x="60" y="124" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${esc(p.jersey)}</text>` : ''}
+      ${this.arms(pose, p)}
+      <g transform="${tilt}">
+        <rect x="53" y="76" width="14" height="12" fill="${p.skin}"/>
+        <circle cx="60" cy="54" r="28" fill="${p.skin}"/>
+        ${p.style === 'hijab' ? '' : `<circle cx="32" cy="58" r="5" fill="${p.skin}"/><circle cx="88" cy="58" r="5" fill="${p.skin}"/>`}
+        ${this.hair(p,'front')}
+        ${this.brows(f.brows, p.style === 'hijab' ? '#1B1B1B' : p.hair)}
+        ${this.eyes(f.eyes)}
+        ${p.glasses ? '<g fill="none" stroke="#1B1B1B" stroke-width="2"><circle cx="49" cy="58" r="8"/><circle cx="71" cy="58" r="8"/><path d="M57,58 L63,58"/></g>' : ''}
+        ${opts.face === 'happy' || opts.face === 'confident' ? '<circle cx="42" cy="68" r="4" fill="#F28B82" opacity=".45"/><circle cx="78" cy="68" r="4" fill="#F28B82" opacity=".45"/>' : ''}
+        ${opts.face === 'sick' ? '<circle cx="42" cy="68" r="5" fill="#8BC34A" opacity=".35"/><circle cx="78" cy="68" r="5" fill="#8BC34A" opacity=".35"/>' : ''}
+        <path d="${f.mouth}" stroke="#5A1E1E" stroke-width="2.6" fill="${opts.face==='surprised' ? '#5A1E1E' : 'none'}" stroke-linecap="round"/>
+        ${opts.face === 'sleepy' ? '<text x="90" y="30" font-size="14" font-weight="800" fill="#1D4ED8">z</text><text x="98" y="20" font-size="11" font-weight="800" fill="#1D4ED8">z</text>' : ''}
+      </g></g></svg>`;
+  }
+};
+
+/* ---- Body cutaway ---- */
+const ROUTES = {
+  inhaled:  { label:'Inhaled / vaped / smoked', d:'M150,97 L150,150 L127,178 L124,205 L156,214 L153,170 L150,126 L150,60' },
+  swallowed:{ label:'Swallowed', d:'M150,97 L150,175 L176,250 L182,268 L160,300 L132,262 L138,246 L158,216 L150,126 L150,60' },
+  nasal:    { label:'Snorted (nasal tissue)', d:'M150,81 L157,100 L159,150 L160,212 L146,170 L148,126 L150,60' },
+  injected: { label:'Injected (straight into the blood)', d:'M58,258 L74,172 L120,150 L158,214 L146,170 L148,126 L150,60' },
+  oral:     { label:'Held in the mouth (gums/cheek)', d:'M140,97 L143,130 L158,214 L147,170 L148,126 L150,60' },
+  muscle:   { label:'Injected into muscle', d:'M242,262 L224,170 L178,150 L160,214 L150,300 L150,340' }
+};
+const ORGAN_NAMES = { brain:'Brain', nose:'Nasal tissue', mouth:'Mouth', lungs:'Lungs', heart:'Heart', liver:'Liver', stomach:'Stomach', gut:'Intestines', muscle:'Muscles', hormones:'Hormone glands', blood:'Blood vessels' };
+const Body = {
+  svg(id){
+    return `<svg viewBox="0 0 300 520" role="img" aria-labelledby="${id}-t" id="${id}">
+      <title id="${id}-t">Body cutaway showing organs</title>
+      <g fill="#E6ECF4" stroke="#A9B6C8" stroke-width="2">
+        <path d="M80,152 L56,322" stroke="#E6ECF4" stroke-width="30" stroke-linecap="round"/>
+        <path d="M220,152 L244,322" stroke="#E6ECF4" stroke-width="30" stroke-linecap="round"/>
+        <path d="M118,340 L112,500" stroke="#E6ECF4" stroke-width="36" stroke-linecap="round"/>
+        <path d="M182,340 L188,500" stroke="#E6ECF4" stroke-width="36" stroke-linecap="round"/>
+        <path d="M96,134 Q150,122 204,134 L222,160 L214,342 Q150,358 86,342 L78,160 Z"/>
+        <rect x="136" y="108" width="28" height="30" stroke="none"/>
+        <circle cx="150" cy="66" r="50"/>
+      </g>
+      <path class="org" data-org="blood" d="M158,214 L148,126 L150,90 M158,214 L210,160 L240,300 M158,214 L90,160 L60,300 M158,214 L160,340 L120,490 M160,340 L186,490" fill="none" stroke="#E57373" stroke-width="2.5" opacity=".55"/>
+      <ellipse class="org" data-org="brain" cx="150" cy="56" rx="38" ry="28" fill="#F3C1D3"/>
+      <path d="M124,52 Q132,40 142,50 Q150,38 160,50 Q168,40 176,52 M130,66 Q140,58 150,66 Q160,58 170,66" fill="none" stroke="#C98AA4" stroke-width="2"/>
+      <ellipse class="org" data-org="nose" cx="150" cy="82" rx="7" ry="6" fill="#F6D3C2"/>
+      <ellipse class="org" data-org="mouth" cx="150" cy="98" rx="12" ry="5" fill="#E79A9A"/>
+      <path class="org" data-org="hormones" d="M146,72 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M143,124 a7,5 0 1,0 14,0 a7,5 0 1,0 -14,0 M126,286 l6,-8 l6,8 z M162,286 l6,-8 l6,8 z M143,336 a7,6 0 1,0 14,0 a7,6 0 1,0 -14,0" fill="#C7B5F0"/>
+      <path class="org" data-org="lungs" d="M120,152 Q100,160 98,200 Q98,236 122,236 Q140,232 140,200 L140,160 Q132,150 120,152 Z M180,152 Q200,160 202,200 Q202,236 178,236 Q166,234 166,210 L164,160 Q170,150 180,152 Z" fill="#F7B7B7"/>
+      <path class="org" data-org="heart" d="M158,230 C140,216 138,200 150,198 C155,197 158,201 158,204 C158,201 162,197 167,198 C178,200 176,216 158,230 Z" fill="#E35D5D"/>
+      <path class="org" data-org="liver" d="M98,250 Q128,236 160,248 Q152,272 112,278 Q96,272 98,250 Z" fill="#B5654A"/>
+      <path class="org" data-org="stomach" d="M166,244 Q198,236 198,262 Q196,288 168,284 Q182,266 166,244 Z" fill="#F2A65A"/>
+      <path class="org" data-org="gut" d="M120,292 Q150,284 182,292 Q190,312 182,330 Q150,338 118,330 Q110,312 120,292 Z M128,304 Q140,298 150,306 Q160,314 172,306 M128,320 Q140,312 150,320 Q160,326 172,318" fill="#F5C99B"/>
+      <path class="org" data-org="muscle" d="M228,200 Q246,230 240,280 Q232,284 226,276 Q222,236 228,200 Z M72,200 Q54,230 60,280 Q68,284 74,276 Q78,236 72,200 Z M106,370 Q100,410 108,450 L124,450 Q128,410 124,370 Z M194,370 Q200,410 192,450 L176,450 Q172,410 176,370 Z" fill="#E08E8E"/>
+      <g class="labels">
+        <text class="org-label" data-lab="brain" x="196" y="40">Brain</text>
+        <text class="org-label" data-lab="nose" x="166" y="84">Nasal tissue</text>
+        <text class="org-label" data-lab="mouth" x="168" y="102">Mouth</text>
+        <text class="org-label" data-lab="lungs" x="206" y="190">Lungs</text>
+        <text class="org-label" data-lab="heart" x="180" y="226">Heart</text>
+        <text class="org-label" data-lab="liver" x="50" y="262">Liver</text>
+        <text class="org-label" data-lab="stomach" x="204" y="262">Stomach</text>
+        <text class="org-label" data-lab="gut" x="196" y="320">Intestines</text>
+        <text class="org-label" data-lab="muscle" x="232" y="196">Muscle</text>
+        <text class="org-label" data-lab="hormones" x="164" y="132">Hormone glands</text>
+        <text class="org-label" data-lab="blood" x="36" y="150">Blood</text>
+      </g>
+      <path class="route-path" id="${id}-route" d=""/>
+      <g class="particles" id="${id}-parts"></g>
+    </svg>`;
+  },
+  apply(root, organs){
+    $$('.org', root).forEach(el => {
+      const k = el.getAttribute('data-org'); const st = organs[k];
+      el.classList.remove('hl','warn','low'); if (st) el.classList.add(st);
+    });
+    $$('.org-label', root).forEach(el => el.classList.toggle('on', !!organs[el.getAttribute('data-lab')]));
+  },
+  /* particles travel along the route path with requestAnimationFrame */
+  particles(root, id, routeKey, on, color){
+    const path = $('#'+id+'-route', root), g = $('#'+id+'-parts', root);
+    if (!path || !g) return () => {};
+    g.innerHTML = '';
+    if (!routeKey || !ROUTES[routeKey]){ path.classList.remove('on'); return () => {}; }
+    path.setAttribute('d', ROUTES[routeKey].d);
+    path.classList.toggle('on', !!on);
+    if (!on) return () => {};
+    const N = 14, len = path.getTotalLength();
+    const dots = [];
+    for (let i=0;i<N;i++){
+      const c = document.createElementNS(SVGNS,'circle');
+      c.setAttribute('r', i%3===0 ? 4.5 : 3.2); c.setAttribute('fill', color); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','1');
+      g.appendChild(c); dots.push({ el:c, off:i/N, sp:0.9 + (i%4)*0.08 });
+    }
+    const place = (t) => dots.forEach(d => {
+      const u = ((t*d.sp*0.12) + d.off) % 1; const pt = path.getPointAtLength(u*len);
+      d.el.setAttribute('cx', pt.x.toFixed(1)); d.el.setAttribute('cy', pt.y.toFixed(1));
+      d.el.setAttribute('opacity', u > .93 ? ((1-u)/.07).toFixed(2) : 1);
+    });
+    if (reducedMotion()){ place(0); return () => {}; }
+    let raf, t0 = performance.now(), alive = true;
+    const loop = (now) => { if (!alive) return; place((now - t0)/1000); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }
+};
+
+/* ---- Brain side view ---- */
+const REGIONS = {
+  pfc:   { n:'Prefrontal cortex', d:'planning, impulse control, weighing risks' },
+  nac:   { n:'Nucleus accumbens', d:'reward and motivation hub' },
+  vta:   { n:'VTA', d:'dopamine-making neurons' },
+  amyg:  { n:'Amygdala', d:'fear, stress and emotion' },
+  hypo:  { n:'Hypothalamus', d:'body temperature, hunger, hormones' },
+  hippo: { n:'Hippocampus', d:'forming new memories' },
+  motor: { n:'Motor cortex', d:'planning movement' },
+  cereb: { n:'Cerebellum', d:'balance and coordination' },
+  stem:  { n:'Brainstem', d:'breathing, heart rate, alertness' }
+};
+const STATE_WORD = { hl:'active', low:'turned down', mature:'mature', dev:'still developing', warn:'at risk' };
+const Brain = {
+  svg(id){
+    return `<svg viewBox="0 0 260 186" role="img" aria-labelledby="${id}-t" id="${id}">
+      <title id="${id}-t">Side view of the brain with labeled regions</title>
+      <defs><pattern id="devHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFE8C7"/><line x1="0" y1="0" x2="0" y2="6" stroke="#E9A54A" stroke-width="2"/></pattern></defs>
+      <path d="M28,100 C20,52 70,16 136,15 C202,14 246,50 242,98 C240,118 224,128 202,126 C186,124 172,120 152,122 L122,124 C82,128 34,132 28,100 Z" fill="#F7E3EB" stroke="#B98AA0" stroke-width="2"/>
+      <path d="M70,40 Q84,56 78,74 M118,24 Q112,46 124,60 M168,26 Q160,48 176,64 M208,44 Q196,62 212,82 M60,96 Q86,90 104,100" fill="none" stroke="#D8B4C4" stroke-width="2"/>
+      <ellipse class="reg" data-reg="motor" cx="132" cy="30" rx="28" ry="10"/>
+      <ellipse class="reg" data-reg="pfc" cx="56" cy="80" rx="24" ry="28"/>
+      <ellipse class="reg" data-reg="hippo" cx="174" cy="110" rx="16" ry="6"/>
+      <ellipse class="reg" data-reg="nac" cx="98" cy="104" rx="10" ry="8"/>
+      <ellipse class="reg" data-reg="amyg" cx="116" cy="117" rx="8" ry="6"/>
+      <ellipse class="reg" data-reg="hypo" cx="134" cy="114" rx="7" ry="5"/>
+      <ellipse class="reg" data-reg="cereb" cx="200" cy="142" rx="30" ry="18"/>
+      <path class="reg" data-reg="stem" d="M142,122 L162,122 L160,180 L146,180 Z"/>
+      <ellipse class="reg" data-reg="vta" cx="152" cy="128" rx="8" ry="6"/>
+      <path class="da-path" id="${id}-da" d="M152,128 Q128,124 98,104 Q76,92 56,80"/>
+      <g font-size="10" font-weight="700" fill="#44516A" aria-hidden="true">
+        <text x="30" y="40">front</text><text x="214" y="34">back</text>
+      </g>
+    </svg>`;
+  },
+  apply(root, id, regions, path){
+    $$('.reg', root).forEach(el => {
+      const k = el.getAttribute('data-reg'); const st = regions[k];
+      el.classList.remove('hl','low','mature','dev','warn'); if (st) el.classList.add(st);
+    });
+    const p = $('#'+id+'-da', root);
+    if (p){ p.classList.toggle('on', !!path); p.classList.toggle('big', path === 'big'); }
+  },
+  legend(regions){
+    return Object.keys(REGIONS).filter(k => regions[k]).map(k =>
+      `<span class="lg ${regions[k]}"><strong>${REGIONS[k].n}</strong>: ${REGIONS[k].d} (${STATE_WORD[regions[k]]})</span>`).join('');
+  }
+};
+
+/* ---- Synapse mechanism animation ---- */
+const SYN_MODES = {
+  normal:  'Normal signaling: messenger released, received, then recycled.',
+  block:   'Reuptake blocked: the recycling pumps are jammed, so the messenger piles up in the gap.',
+  reverse: 'Transporters reversed: the pumps run backward and push messenger out.',
+  agonist: 'Look-alike: the drug activates the receptor itself.',
+  gaba:    'Brake boosted: the drug makes the calming GABA receptor work harder.',
+  antag:   'Receptor blocked: the drug sits in the receptor without switching it on.',
+  release: 'Extra release: much more messenger floods the gap than normal.',
+  fewer:   'Tolerance: the receiving neuron has removed receptors.'
+};
+const Synapse = {
+  svg(id){
+    return `<svg viewBox="0 0 260 170" role="img" aria-labelledby="${id}-t" id="${id}">
+      <title id="${id}-t">Close-up of a synapse</title>
+      <path d="M20,0 L240,0 L240,34 Q130,84 20,34 Z" fill="#DCE9FB" stroke="#5B7BB5" stroke-width="2"/>
+      <g fill="#fff" stroke="#5B7BB5" stroke-width="1.5"><circle cx="90" cy="22" r="10"/><circle cx="130" cy="14" r="10"/><circle cx="170" cy="22" r="10"/></g>
+      <g id="${id}-tr" fill="#8BA9DB" stroke="#2F4F8A" stroke-width="1.5"><rect x="50" y="34" width="14" height="16" rx="4" transform="rotate(-25 57 42)"/><rect x="196" y="34" width="14" height="16" rx="4" transform="rotate(25 203 42)"/></g>
+      <path d="M14,170 L14,120 Q130,98 246,120 L246,170 Z" fill="#FBE7D6" stroke="#B5793F" stroke-width="2"/>
+      <g id="${id}-rc"></g>
+      <g id="${id}-dots"></g>
+      <text x="28" y="14" font-size="10" font-weight="700" fill="#2F4F8A">sending neuron</text>
+      <text x="22" y="162" font-size="10" font-weight="700" fill="#7A4A1F">receiving neuron</text>
+      <text id="${id}-nt" x="240" y="162" text-anchor="end" font-size="11" font-weight="800" fill="#1D4ED8"></text>
+    </svg>`;
+  },
+  run(root, id, cfg, color){
+    const rc = $('#'+id+'-rc', root), dg = $('#'+id+'-dots', root), lab = $('#'+id+'-nt', root);
+    if (!rc) return () => {};
+    rc.innerHTML = ''; dg.innerHTML = '';
+    if (!cfg) return () => {};
+    const mode = cfg.mode || 'normal';
+    lab.textContent = (cfg.nt ? '● ' + cfg.nt : '') + (cfg.drug ? '   ◆ ' + cfg.drug : '');
+    const RX = mode === 'fewer' ? [90,170] : [70,110,150,190];
+    const glow = (mode === 'agonist' || mode === 'gaba' || mode === 'release' || mode === 'block' || mode === 'reverse');
+    RX.forEach((x) => {
+      rc.insertAdjacentHTML('beforeend', `<path d="M${x-10},${116 - (x-130)*(x-130)/3600*4} l0,-10 l6,0 l0,6 l8,0 l0,-6 l6,0 l0,10 z" fill="${glow ? '#FFD166' : '#F2A65A'}" stroke="${glow ? '#B45309' : '#9A5B1F'}" stroke-width="1.5"/>`);
+      if (mode === 'gaba') rc.insertAdjacentHTML('beforeend', `<text x="${x}" y="134" font-size="9" text-anchor="middle" font-weight="800" fill="#1D4ED8">Cl⁻ in</text>`);
+    });
+    if (mode === 'fewer') [110,150].forEach(x => rc.insertAdjacentHTML('beforeend', `<path d="M${x-10},113 l0,-8 l20,0 l0,8" fill="none" stroke="#B5793F" stroke-dasharray="2 3"/>`));
+    const recY = x => 104 - (x-130)*(x-130)/3600*4;
+    const mk = (shape, fill) => { const e = document.createElementNS(SVGNS, shape === 'd' ? 'path' : 'circle');
+      if (shape === 'd'){ e.setAttribute('d','M0,-5 L5,0 L0,5 L-5,0 Z'); } else e.setAttribute('r','3.6');
+      e.setAttribute('fill', fill); e.setAttribute('stroke','#fff'); e.setAttribute('stroke-width','1'); dg.appendChild(e); return e; };
+    const nt = '#1D4ED8', dc = color || '#C92A2A';
+    const lerp = (a,b,t) => a + (b-a)*t;
+    const walk = (pts, u) => { const n = pts.length-1, f = Math.min(n-0.0001, u*n), i = Math.floor(f), t = f - i;
+      return [lerp(pts[i][0],pts[i+1][0],t), lerp(pts[i][1],pts[i+1][1],t)]; };
+    const actors = [];
+    const ntCount = mode === 'release' || mode === 'block' || mode === 'reverse' ? 16 : (mode === 'agonist' || mode === 'antag' || mode === 'gaba' ? 5 : 9);
+    for (let i=0;i<ntCount;i++){
+      const ves = [[90,22],[130,14],[170,22]][i%3]; const rx = RX[i % RX.length]; const tr = i%2 ? [57,44] : [203,44];
+      let pts;
+      if (mode === 'block') pts = [ves, [lerp(70,190,(i*37%100)/100), 70 + (i*13%24)], [lerp(60,200,((i*53)%100)/100), 64 + (i*7%30)], [rx, recY(rx)-4], [lerp(70,190,((i*71)%100)/100), 80]];
+      else if (mode === 'reverse') pts = [[tr[0] + (i%2?6:-6), 20], tr, [lerp(60,200,(i*41%100)/100), 76], [rx, recY(rx)-4], [lerp(60,200,(i*67%100)/100), 84]];
+      else if (mode === 'antag') pts = [ves, [rx, 78], [rx, recY(rx)-10], [rx + 8, 72], tr];
+      else pts = [ves, [rx, 72], [rx, recY(rx)-4], [lerp(rx, tr[0], .5), 70], tr];
+      actors.push({ el: mk('c', nt), pts, off: i/ntCount, sp: .16 + (i%3)*.02 });
+    }
+    if (mode === 'block') [[57,44],[203,44]].forEach(p => { const e = mk('d', dc); e.setAttribute('transform', `translate(${p[0]},${p[1]}) scale(1.4)`); });
+    if (mode === 'reverse') [[57,44],[203,44]].forEach(p => { const e = mk('d', dc); e.setAttribute('transform', `translate(${p[0]},${p[1]-14}) scale(1.2)`); });
+    if (mode === 'agonist' || mode === 'antag' || mode === 'gaba'){
+      RX.forEach((x,i) => { const e = mk('d', dc);
+        const tx = mode === 'gaba' ? x + 14 : x, ty = recY(x) - 2;
+        actors.push({ el:e, pts:[[ 6 + i*6, 66 + i*5],[tx, 76],[tx, ty],[tx, ty]], off:i*.12, sp:.45, stay:true, drug:true }); });
+    }
+    const place = t => actors.forEach(a => {
+      let u = a.stay ? Math.min(1, t*a.sp*1.4 + 0.05 - a.off*0.2) : ((t*a.sp + a.off) % 1);
+      if (u < 0) u = 0;
+      const [x,y] = walk(a.pts, u);
+      if (a.el.tagName === 'path') a.el.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(1.3)`);
+      else { a.el.setAttribute('cx', x.toFixed(1)); a.el.setAttribute('cy', y.toFixed(1)); }
+    });
+    if (reducedMotion()){ place(6); return () => {}; }
+    let raf, alive = true; const t0 = performance.now();
+    const loop = now => { if (!alive) return; place((now-t0)/1000); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  }
+};
+
+/* ---- Meters (qualitative only: never numbers or potency) ---- */
+const METERS = { hr:{n:'Heart rate'}, br:{n:'Breathing'}, rt:{n:'Reaction time', flip:true}, da:{n:'Dopamine signal'} };
+const LEVEL_WORD = { '-2':'Much lower', '-1':'Lower', '0':'Typical', '1':'Higher', '2':'Much higher' };
+const Meters = {
+  html(set){ return `<div class="meters">${set.map(k => `<div class="meter" data-m="${k}"><span class="mname">${METERS[k].n}</span><div class="mtrack" role="meter" aria-label="${METERS[k].n}" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="0"><div class="mfill"></div></div><span class="mval">Typical</span></div>`).join('')}</div>`; },
+  apply(root, vals){
+    $$('.meter', root).forEach(m => {
+      const k = m.getAttribute('data-m'); const v = Math.max(-2, Math.min(2, vals[k] || 0));
+      const fill = $('.mfill', m), w = Math.abs(v) * 24;
+      fill.style.left = (v < 0 ? 50 - w : 50) + '%'; fill.style.width = w + '%';
+      $('.mtrack', m).setAttribute('aria-valuenow', v);
+      let word = LEVEL_WORD[String(v)];
+      if (k === 'rt') word = v > 0 ? (v > 1 ? 'Much slower' : 'Slower') : v < 0 ? (v < -1 ? 'Much faster' : 'Faster') : 'Typical';
+      $('.mval', m).textContent = word;
+      $('.mtrack', m).setAttribute('aria-valuetext', word);
+    });
+  }
+};
+
+/* =====================================================================================
+   5. ENGINE
+   ===================================================================================== */
+const DEV = /[?&]dev=1/.test(location.search);
+const TEMPLATE = ['meet','journey','timeline','effects','legal','scenario','myths'];
+const TEMPLATE_LABEL = { meet:'Meet the substance', journey:'Body journey', timeline:'Timeline', effects:'Short- and long-term effects', legal:'Legal ramifications (Delaware)', scenario:'What would you do?', myths:'Myth vs. fact' };
+
+function modules(){ return (DEV ? [DEV_FIXTURE] : []).concat(CONTENT.modules); }
+
+function buildSteps(){
+  const s = [];
+  s.push({ id:'welcome', type:'welcome', sec:'Start', label:'Welcome', est:CONFIG.EST.welcome });
+  CONTENT.primer.forEach(p => s.push({ id:'primer-'+p.id, type:'primer', data:p, sec:'Primer', label:p.title, est:CONFIG.EST.primer }));
+  modules().forEach((m, mi) => {
+    TEMPLATE.forEach(t => s.push({ id:`${m.id}-${t}`, type:t, mod:m, sec:m.title, label:TEMPLATE_LABEL[t], est:CONFIG.EST[t] }));
+    m.check.forEach((q, qi) => s.push({ id:`${m.id}-q${qi+1}`, type:'question', mod:m, q, qi, qn:m.check.length, sec:m.title, label:`Check ${qi+1} of ${m.check.length}`, est:CONFIG.EST.question }));
+  });
+  CONTENT.closing.forEach(c => s.push({ id:'close-'+c.id, type:'closing', data:c, sec:'Closing', label:c.title, est:c.est || CONFIG.EST.closing }));
+  if (CONTENT.refs.length) s.push({ id:'references', type:'references', sec:'References', label:'References', est:CONFIG.EST.references });
+  s.push({ id:'results', type:'results', sec:'Results', label:'Your results', est:CONFIG.EST.results });
+  return s;
+}
+let STEPS = buildSteps();
+const stepIndex = id => STEPS.findIndex(s => s.id === id);
+
+/* ---- state + storage ---- */
+function blankState(){ return { v:1, name:'', period:'', started:null, finished:null, idx:0, maxIdx:0, time:{}, q:{}, practice:{}, cue:{}, scen:{}, flips:{}, reduce:false }; }
+/* ?teacher=reset clears this device (shared Chromebooks) */
+if (/[?&]teacher=reset/.test(location.search)){ try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch(e){} history.replaceState(null, '', location.pathname + location.search.replace(/[?&]teacher=reset/, '').replace(/^&/, '?')); }
+let S = load();
+function load(){
+  try { const raw = localStorage.getItem(CONFIG.STORAGE_KEY); if (raw){ const o = JSON.parse(raw); if (o && o.v === 1) return Object.assign(blankState(), o); } } catch(e){}
+  return blankState();
+}
+let saveTimer = null;
+function save(now){
+  clearTimeout(saveTimer);
+  const go = () => { try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(S)); } catch(e){} };
+  if (now) go(); else saveTimer = setTimeout(go, 250);
+}
+function qrec(id, practice){
+  const bag = practice ? S.practice : S.q;
+  if (!bag[id]) bag[id] = { attempts:0, credit:null, result:null, done:false, timeMs:0, tags:[], tried:[], revealed:false };
+  return bag[id];
+}
+
+/* ---- time tracking: only while visible; long gaps capped ---- */
+const clock = { last: performance.now(), stepId: null, qid: null, qPractice: false };
+function tickTime(){
+  const now = performance.now(); let dt = now - clock.last; clock.last = now;
+  if (document.hidden || !clock.stepId) return;
+  if (dt > CONFIG.IDLE_CAP_MS) dt = CONFIG.IDLE_CAP_MS;
+  S.time[clock.stepId] = (S.time[clock.stepId] || 0) + dt;
+  if (clock.qid){ const r = qrec(clock.qid, clock.qPractice); if (!r.done) r.timeMs += dt; }
+}
+setInterval(() => { tickTime(); updateProgress(); save(); }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { tickTime(); save(true); } else clock.last = performance.now(); });
+window.addEventListener('pagehide', () => { tickTime(); save(true); });
+const totalTimeMs = () => Object.values(S.time).reduce((a,b) => a+b, 0);
+const fmtTime = ms => { const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60; return `${m} min ${String(s).padStart(2,'0')} s`; };
+
+/* ---- progress ---- */
+function updateProgress(){
+  const total = STEPS.reduce((a,s) => a + s.est, 0);
+  const done = STEPS.slice(0, S.idx).reduce((a,s) => a + s.est, 0);
+  const pct = Math.round(done / total * 100);
+  const left = Math.max(0, Math.ceil((total - done) / 60));
+  $('#progFill').style.width = pct + '%';
+  $('.prog-bar').setAttribute('aria-valuenow', pct);
+  $('#progLabel').textContent = `${pct}% complete · ${Math.floor(totalTimeMs()/60000)} min spent`;
+  $('#timeLeft').textContent = S.idx >= STEPS.length-1 ? 'Done' : `about ${left} min left`;
+}
+
+/* ---- navigation ---- */
+let cleanup = [];
+function runCleanup(){ cleanup.forEach(f => { try{ f(); }catch(e){} }); cleanup = []; }
+function canLeave(step){
+  if (step.type === 'welcome') return !!S.name;
+  if (step.type === 'question') return !!qrec(step.q.id).done;
+  return true;
+}
+function go(idx, opts={}){
+  idx = Math.max(0, Math.min(STEPS.length-1, idx));
+  if (!opts.force && idx > S.maxIdx + 1) return;
+  tickTime();
+  const dir = idx < S.idx ? 'back' : 'fwd';
+  S.idx = idx; S.maxIdx = Math.max(S.maxIdx, idx);
+  save(true);
+  const step = STEPS[idx];
+  const wanted = '#/' + step.id + (opts.cue != null ? '/' + opts.cue : '');
+  if (location.hash !== wanted) history.replaceState(null, '', wanted);
+  render(step, dir, opts);
+}
+function render(step, dir, opts={}){
+  runCleanup();
+  clock.stepId = step.id; clock.qid = null; clock.last = performance.now();
+  document.documentElement.style.setProperty('--mod', step.mod ? step.mod.color : '#1D4ED8');
+  const stage = $('#stage');
+  stage.innerHTML = `<section class="screen ${dir === 'back' ? 'back' : ''}" aria-labelledby="h-${step.id}"></section>`;
+  const el = stage.firstElementChild;
+  (RENDER[step.type] || RENDER.placeholder)(step, el, opts);
+  stage.scrollTop = 0;
+  $('#whereLabel').textContent = `${step.sec} — ${step.label}`;
+  updateNav(); updateProgress();
+  const h = $('h1,h2', el); if (h && !opts.noFocus){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+function updateNav(){
+  const step = STEPS[S.idx];
+  $('#backBtn').disabled = S.idx === 0;
+  const nb = $('#nextBtn');
+  const last = S.idx === STEPS.length - 1;
+  nb.style.visibility = last ? 'hidden' : 'visible';
+  nb.disabled = !canLeave(step);
+  nb.textContent = step.type === 'question' && !canLeave(step) ? 'Answer to continue' : (STEPS[S.idx+1] && STEPS[S.idx+1].type === 'results' ? 'See my results ▶' : 'Next ▶');
+}
+$('#nextBtn').addEventListener('click', () => { if (canLeave(STEPS[S.idx])) go(S.idx + 1); });
+$('#backBtn').addEventListener('click', () => go(S.idx - 1));
+$('#backToResults').addEventListener('click', () => { document.body.classList.remove('from-results'); go(stepIndex('results'), {force:true}); });
+document.addEventListener('keydown', e => {
+  if ($('#modal').classList.contains('open')){ if (e.key === 'Escape') closeModal(); return; }
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ if (!e.target.closest('.mtrack')) { e.preventDefault(); $('#nextBtn').click(); } }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); if (S.idx > 0) go(S.idx - 1); }
+});
+window.addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#\/([^/]+)(?:\/(\d+))?/); if (!m) return;
+  const i = stepIndex(m[1]); if (i < 0 || i === S.idx) return;
+  if (i <= S.maxIdx) go(i, { cue: m[2] != null ? +m[2] : null });
+});
+
+/* reduce-motion toggle */
+function applyMotion(){ document.body.classList.toggle('reduce', !!S.reduce); $('#motionBtn').setAttribute('aria-pressed', String(!!S.reduce)); }
+$('#motionBtn').addEventListener('click', () => { S.reduce = !S.reduce; save(true); applyMotion(); render(STEPS[S.idx], 'fwd', {noFocus:true}); });
+
+/* ---- modal ---- */
+let modalCleanup = [], modalReturn = null;
+function openModal(title, fill){
+  modalReturn = document.activeElement;
+  $('#modalTitle').textContent = title;
+  const body = $('#modalBody'); body.innerHTML = '';
+  modalCleanup = [];
+  fill(body, modalCleanup);
+  $('#modal').classList.add('open');
+  $('#modalClose').focus();
+}
+function closeModal(){
+  modalCleanup.forEach(f => { try{ f(); }catch(e){} }); modalCleanup = [];
+  $('#modal').classList.remove('open'); $('#modalBody').innerHTML = '';
+  if (modalReturn && modalReturn.focus) modalReturn.focus();
+}
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('#modal').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = $$('button,a[href],input,select,[tabindex]:not([tabindex="-1"])', $('#modal')).filter(x => !x.disabled && x.offsetParent);
+  if (!f.length) return; const first = f[0], last = f[f.length-1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+
+/* replay: open the exact animation cue in a modal without leaving the question */
+function openReplay(mod, replay){
+  if (!replay) return;
+  const sid = replay.step.startsWith('primer-') ? replay.step : `${mod.id}-${replay.step}`;
+  const st = STEPS.find(s => s.id === sid); if (!st) return;
+  openModal('Replay: ' + (st.data ? st.data.title : st.label), (body, cl) => {
+    const sec = document.createElement('div'); body.appendChild(sec);
+    (RENDER[st.type])(st, sec, { cue: replay.cue, embedded:true, cleanupBag: cl, phase: replay.phase });
+  });
+}
+
+/* menu / map */
+$('#menuBtn').addEventListener('click', () => {
+  openModal('Lesson map', body => {
+    const secs = []; STEPS.forEach((s,i) => { const last = secs[secs.length-1]; if (!last || last.sec !== s.sec) secs.push({ sec:s.sec, i, steps:[s] }); else last.steps.push(s); });
+    body.innerHTML = `<p class="muted">Jump to any section you've reached. Questions keep their attempts.</p><ul class="map-list">${secs.map(g => {
+      const qs = g.steps.filter(s => s.type === 'question'); const doneQ = qs.filter(s => qrec(s.q.id).done).length;
+      const cur = g.steps.some(s => STEPS.indexOf(s) === S.idx);
+      return `<li><button type="button" data-i="${g.i}" ${g.i > S.maxIdx ? 'disabled' : ''} class="${cur ? 'cur' : ''}"><span>${esc(g.sec)}</span><span class="muted">${qs.length ? `${doneQ}/${qs.length} checks` : (g.i <= S.maxIdx ? '✓' : '')}</span></button></li>`; }).join('')}</ul>`;
+    $$('button[data-i]', body).forEach(b => b.addEventListener('click', () => { closeModal(); go(+b.dataset.i); }));
+  });
+});
+
+/* =====================================================================================
+   6. SCREEN RENDERERS
+   ===================================================================================== */
+const RENDER = {};
+RENDER.placeholder = (step, el) => { el.innerHTML = `<h2 id="h-${step.id}">${esc(step.label)}</h2><p class="muted">Coming in a later build stage.</p>`; };
+
+/* ---- welcome ---- */
+RENDER.welcome = (step, el) => {
+  const back = !!S.name;
+  el.innerHTML = `
+    <div class="hero">
+      <div class="char">${Character.svg('rivera', { face:'happy', pose:'wave' })}</div>
+      <div>
+        <p class="kicker">Health · Grades 9–12 · about ${CONFIG.TIME_BUDGET_MIN} minutes</p>
+        <h1 id="h-${step.id}">Inside the Influence</h1>
+        <div class="bubble"><p style="margin:0">Hi, I'm <strong>Nurse Rivera</strong>. Over the next ${CONFIG.TIME_BUDGET_MIN} minutes we'll look <em>inside</em> the brain and body to see what drugs actually do, and why. No lectures, just how it works, so you can make your own informed decisions.</p></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h2 style="font-size:21px">${back ? 'Welcome back, ' + esc(S.name) + '!' : 'Before we start'}</h2>
+        <form class="form" id="startForm" novalidate>
+          <label>Your name (first name and last initial is fine)
+            <input id="fName" autocomplete="name" maxlength="40" required value="${esc(S.name)}">
+          </label>
+          <label>Class period
+            <select id="fPeriod" required>
+              <option value="">Choose…</option>
+              ${['1','2','3','4','5','6','7','8','9'].map(p => `<option value="${p}" ${S.period===p?'selected':''}>Period ${p}</option>`).join('')}
+              <option value="Other" ${S.period==='Other'?'selected':''}>Other</option>
+            </select>
+          </label>
+          <div class="err" id="fErr" role="alert"></div>
+          <div class="row">
+            <button class="btn" type="submit">${back ? 'Continue where I left off ▶' : 'Start ▶'}</button>
+            ${back ? '<button class="btn ghost" type="button" id="restart">Start over</button>' : ''}
+          </div>
+        </form>
+        <p class="note" style="margin-top:10px">🔒 Your name and answers are saved <strong>only on this device</strong> so a refresh won't lose your work. Nothing is sent anywhere${CONFIG.SUBMIT_URL ? ' unless you press Submit on the results page' : ''}.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:21px">How this works</h2>
+        <ul style="margin:0;padding-left:20px">
+          <li>Go at your own pace with <strong>Next</strong> and <strong>Back</strong> (or the ← → keys).</li>
+          <li>Animations move only when you click <strong>Next part</strong>. You can skip them anytime.</li>
+          <li>Each topic ends with a short check. You get <strong>two tries</strong>: full credit on the first, half on the second, and a hint in between.</li>
+          <li>The <strong>Get help</strong> numbers at the bottom are there on every screen.</li>
+        </ul>
+      </div>
+    </div>`;
+  $('#startForm', el).addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#fName', el).value.trim(), p = $('#fPeriod', el).value;
+    if (!n){ $('#fErr', el).textContent = 'Please enter your name.'; $('#fName', el).focus(); return; }
+    if (!p){ $('#fErr', el).textContent = 'Please choose your class period.'; $('#fPeriod', el).focus(); return; }
+    S.name = n; S.period = p; if (!S.started) S.started = Date.now(); save(true);
+    go(back ? Math.max(1, S.maxIdx) : 1);
+  });
+  const r = $('#restart', el);
+  if (r) r.addEventListener('click', () => {
+    if (r.dataset.armed){ localStorage.removeItem(CONFIG.STORAGE_KEY); S = blankState(); applyMotion(); go(0, {force:true}); return; }
+    r.dataset.armed = '1'; r.textContent = 'Tap again to erase all progress'; r.classList.add('armed');
+  });
+};
+
+/* ---- the cue-driven explainer (primer + journey) ---- */
+function mergeCues(cues, n){
+  const st = { body:{}, brain:{}, path:false, synapse:null, meters:{hr:0,br:0,rt:0,da:0}, face:'neutral', pose:'stand', particles:false };
+  for (let i=0;i<=n && i<cues.length;i++){
+    const c = cues[i];
+    if (c.body) Object.entries(c.body).forEach(([k,v]) => { if (v == null) delete st.body[k]; else st.body[k] = v; });
+    if (c.brain) Object.entries(c.brain).forEach(([k,v]) => { if (v == null) delete st.brain[k]; else st.brain[k] = v; });
+    ['path','synapse','face','pose','particles'].forEach(k => { if (k in c) st[k] = c[k]; });
+    if (c.meters) Object.assign(st.meters, c.meters);
+  }
+  return st;
+}
+function explainer(el, cfg, opts){
+  /* cfg: {id, cues, route, cast, color, showBody, showMeters, meterSet, cueKey} */
+  const uid = 'x' + Math.random().toString(36).slice(2,7);
+  const showBody = cfg.showBody !== false;
+  const meterSet = cfg.meterSet || ['hr','br','rt','da'];
+  const hasSyn = cfg.cues.some(c => c.synapse);
+  el.insertAdjacentHTML('beforeend', `
+    <div class="caption" aria-live="polite" id="${uid}-cap"></div>
+    <div class="cue-ctrl">
+      <button class="btn small ghost" type="button" data-act="prev">◀ Previous part</button>
+      <button class="btn small" type="button" data-act="next">Next part ▶</button>
+      <button class="btn small ghost" type="button" data-act="skip">Skip animation</button>
+      <div class="cue-dots" role="group" aria-label="Animation parts">${cfg.cues.map((c,i) => `<button type="button" data-i="${i}" aria-label="Part ${i+1}"></button>`).join('')}</div>
+    </div>
+    <div id="${uid}-more"></div>
+    <div class="explainer ${showBody ? '' : 'nobody'}" style="margin-top:12px">
+      ${showBody ? `<div class="panel body-wrap"><h4>Body</h4>${Body.svg(uid+'b')}<div class="cast-badge" aria-hidden="true">${Character.svg(cfg.cast, {face:'neutral', still:true})}</div>
+        ${cfg.route ? `<p class="note" style="margin:4px 0 0">Route: <strong>${esc(ROUTES[cfg.route].label)}</strong></p>` : ''}</div>` : ''}
+      <div class="panel-stack">
+        <div class="${hasSyn || !showBody ? 'grid2' : ''}" style="align-items:start">
+          <div class="panel"><h4>Brain</h4>${Brain.svg(uid+'r')}<div class="legend" id="${uid}-lg"></div></div>
+          <div class="panel-stack">
+            ${hasSyn ? `<div class="panel" id="${uid}-synp"><h4>Synapse close-up</h4>${Synapse.svg(uid+'s')}<p class="note" id="${uid}-synd" style="margin:4px 0 0"></p></div>` : ''}
+            ${cfg.showMeters !== false ? `<div class="panel"><h4>Meters</h4>${Meters.html(meterSet)}</div>` : ''}
+            ${!showBody ? `<div class="char" style="max-width:140px;margin:0 auto" id="${uid}-ch"></div>` : ''}
+          </div>
+        </div>
+        <details class="transcript deeper" id="${uid}-tr"><summary>Read all captions (text version)</summary><ol>${cfg.cues.map(c => `<li>${esc(c.cap)}${c.more ? ` <em>${esc(c.more)}</em>` : ''}</li>`).join('')}</ol></details>
+      </div>
+    </div>`);
+  const bag = opts.cleanupBag || cleanup;
+  let stopParts = () => {}, stopSyn = () => {};
+  bag.push(() => { stopParts(); stopSyn(); });
+  let n = Math.max(0, Math.min(cfg.cues.length-1, opts.cue != null ? opts.cue : (S.cue[cfg.cueKey] || 0)));
+  let lastSyn = '';
+  const show = (i, skip) => {
+    n = i; if (!opts.embedded){ S.cue[cfg.cueKey] = n; save(); }
+    const c = cfg.cues[n], st = mergeCues(cfg.cues, n);
+    const cap = $('#'+uid+'-cap', el);
+    cap.innerHTML = `<span class="cue-n">Part ${n+1} of ${cfg.cues.length}</span>${esc(c.cap)}`;
+    cap.classList.remove('flash'); void cap.offsetWidth; cap.classList.add('flash');
+    $('#'+uid+'-more', el).innerHTML = c.more ? `<details class="deeper"><summary>Go deeper</summary><p style="margin:6px 0 0">${esc(c.more)}</p></details>` : '';
+    if (showBody){
+      const b = $('#'+uid+'b', el); Body.apply(b, st.body);
+      stopParts(); stopParts = Body.particles(b, uid+'b', cfg.route, st.particles, cfg.color);
+      const badge = $('.cast-badge', el); if (badge) badge.innerHTML = Character.svg(cfg.cast, {face:st.face, pose:st.pose, still:true});
+    } else {
+      const ch = $('#'+uid+'-ch', el); if (ch) ch.innerHTML = Character.svg(cfg.cast, {face:st.face, pose:st.pose});
+    }
+    Brain.apply(el, uid+'r', st.brain, st.path);
+    $('#'+uid+'-lg', el).innerHTML = Brain.legend(st.brain);
+    if (hasSyn){
+      const sk = JSON.stringify(st.synapse);
+      $('#'+uid+'-synp', el).style.display = st.synapse ? '' : 'none';
+      if (sk !== lastSyn){ stopSyn(); stopSyn = Synapse.run(el, uid+'s', st.synapse, cfg.color); lastSyn = sk; }
+      $('#'+uid+'-synd', el).textContent = st.synapse ? SYN_MODES[st.synapse.mode] : '';
+    }
+    $$('.meters', el).forEach(m => Meters.apply(m, st.meters));
+    $$('.cue-dots button', el).forEach((b,j) => b.setAttribute('aria-current', j === n ? 'step' : 'false'));
+    $('[data-act=prev]', el).disabled = n === 0;
+    const nx = $('[data-act=next]', el);
+    nx.disabled = n === cfg.cues.length-1;
+    nx.textContent = n === cfg.cues.length-1 ? 'End of animation' : 'Next part ▶';
+    if (skip) $('#'+uid+'-tr', el).open = true;
+  };
+  $('[data-act=prev]', el).addEventListener('click', () => show(Math.max(0, n-1)));
+  $('[data-act=next]', el).addEventListener('click', () => show(Math.min(cfg.cues.length-1, n+1)));
+  $('[data-act=skip]', el).addEventListener('click', () => show(cfg.cues.length-1, true));
+  $$('.cue-dots button', el).forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  show(n);
+  if (opts.cue != null) $('.caption', el).classList.add('replay-hl');
+}
+
+RENDER.primer = (step, el, opts) => {
+  const p = step.data;
+  el.innerHTML = `<p class="kicker">${esc(p.kicker)}</p><h2 id="h-${step.id}">${esc(p.title)}</h2><p class="lead">${esc(p.intro)}</p>`;
+  explainer(el, { cues:p.cues, cast:p.cast, color:'#E8590C', showBody:p.showBody, showMeters:p.showMeters, meterSet:p.meterSet, cueKey:step.id }, opts);
+};
+
+RENDER.journey = (step, el, opts) => {
+  const m = step.mod, j = m.journey;
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · Body journey</p><h2 id="h-${step.id}">Follow ${esc(PEOPLE[j.cast].name)}: where it goes and what it does</h2>
+    <p class="muted" style="margin-bottom:12px">Click <strong>Next part</strong> to move the particles through the body. The synapse close-up shows the mechanism.</p>`;
+  explainer(el, { cues:j.cues, route:j.route, cast:j.cast, color:m.color, cueKey:step.id }, opts);
+};
+
+/* ---- meet the substance ---- */
+const ROUTE_ICON = { inhaled:'🌬️', swallowed:'🥤', nasal:'👃', injected:'🩸', oral:'👄', muscle:'💪' };
+RENDER.meet = (step, el) => {
+  const m = step.mod;
+  el.innerHTML = `
+    <p class="kicker">Module ${modules().indexOf(m) + (DEV ? 0 : 1)} · Meet the substance</p>
+    <div class="meet">
+      <div class="char">${Character.svg(m.journey.cast, { face:'neutral', pose:'wave' })}</div>
+      <div>
+        <h2 id="h-${step.id}">${esc(m.title)}</h2>
+        <div class="row" style="margin-bottom:10px"><span class="badge">${esc(m.cls)}</span></div>
+        <p class="lead">${esc(m.meet.lead)}</p>
+        <h3>Street names and slang</h3>
+        <div class="row" style="margin-bottom:12px">${m.street.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+        <h3>How it's commonly taken</h3>
+        <div class="route-chips">${m.routes.map(r => `<span class="route-chip"><span aria-hidden="true">${ROUTE_ICON[r] || ''}</span>${esc(ROUTES[r].label)}</span>`).join('')}</div>
+        <p class="note" style="margin-top:8px">The route changes how fast and how hard a drug hits: through the lungs or straight into the blood reaches the brain in seconds; swallowed takes longer because it goes through the stomach and liver first.</p>
+        ${m.meet.deeper ? `<details class="deeper"><summary>Go deeper</summary><p style="margin:6px 0 0">${esc(m.meet.deeper)}</p></details>` : ''}
+      </div>
+    </div>`;
+};
+
+/* ---- timeline ---- */
+function curvePath(phases, W, H, pad){
+  const pts = [[pad, H-pad]].concat(phases.map((p,i) => [pad + (i+1) * (W-2*pad) / (phases.length+0.7), H - pad - p.level * (H - 2*pad)]));
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i=1;i<pts.length;i++){ const [x0,y0] = pts[i-1], [x1,y1] = pts[i]; const cx = (x0+x1)/2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+  return { d, pts };
+}
+RENDER.timeline = (step, el, opts) => {
+  const m = step.mod, t = m.timeline, W = 640, H = 200, pad = 28;
+  const { d, pts } = curvePath(t.phases, W, H, pad);
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · Timeline</p><h2 id="h-${step.id}">Onset, peak and comedown</h2>
+    <p class="muted">Click each phase. ${esc(t.note || 'Timing varies a lot by person, amount and route.')}</p>
+    <div class="panel"><svg class="tl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Effect intensity over time for ${esc(m.title)}">
+      <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#7A869A" stroke-width="2"/><line x1="${pad}" y1="${pad-10}" x2="${pad}" y2="${H-pad}" stroke="#7A869A" stroke-width="2"/>
+      <text x="${pad+4}" y="${pad-14}" font-size="12" font-weight="700" fill="#44516A">Effect strength</text><text x="${W-pad}" y="${H-pad-6}" text-anchor="end" font-size="12" font-weight="700" fill="#44516A">Time →</text>
+      <path id="tlCurve" d="${d}" fill="none" stroke="${m.color}" stroke-width="5" stroke-linecap="round"/>
+      ${pts.slice(1).map((p,i) => `<g><line x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="${H-pad}" stroke="#C3CCD9" stroke-dasharray="3 4"/><text x="${p[0]}" y="${H-pad+16}" text-anchor="middle" font-size="12" font-weight="700" fill="#0E1A2B">${esc(t.phases[i].label)}</text></g>`).join('')}
+      <circle id="tlHead" r="10" cx="${pts[0][0]}" cy="${pts[0][1]}" fill="#fff" stroke="${m.color}" stroke-width="4" style="transition:cx .7s ease,cy .7s ease"/>
+    </svg></div>
+    <div class="tl-phases" role="group" aria-label="Phases">${t.phases.map((p,i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(p.label)}<small>${esc(p.when)}</small></button>`).join('')}</div>
+    <div class="tl-cols"><div class="char" id="tlChar"></div>
+      <div class="tl-col" id="tlThink"><h4>Thinking</h4><p></p></div><div class="tl-col" id="tlMood"><h4>Mood</h4><p></p></div><div class="tl-col" id="tlBody"><h4>Body</h4><p></p></div></div>`;
+  const curve = $('#tlCurve', el), L = curve.getTotalLength();
+  if (!reducedMotion()){ curve.style.strokeDasharray = L; curve.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => curve.style.strokeDashoffset = 0)); }
+  const pick = i => {
+    const p = t.phases[i];
+    if (!opts.embedded){ S.cue[step.id] = i; save(); }
+    $$('.tl-phases button', el).forEach((b,j) => b.setAttribute('aria-pressed', String(j === i)));
+    const h = $('#tlHead', el); h.setAttribute('cx', pts[i+1][0]); h.setAttribute('cy', pts[i+1][1]);
+    $('#tlChar', el).innerHTML = Character.svg(m.journey.cast, { face:p.face, pose: p.face === 'sleepy' || p.face === 'sad' ? 'slump' : 'stand' });
+    [['tlThink','think'],['tlMood','mood'],['tlBody','body']].forEach(([id,k]) => { const c = $('#'+id, el); $('p', c).textContent = p[k]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); });
+    $('#srLive').textContent = `${p.label}, ${p.when}. Thinking: ${p.think}. Mood: ${p.mood}. Body: ${p.body}.`;
+  };
+  $$('.tl-phases button', el).forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+  pick(opts.phase != null ? opts.phase : (opts.cue != null ? opts.cue : (S.cue[step.id] || 0)));
+};
+
+/* ---- effects ---- */
+RENDER.effects = (step, el) => {
+  const m = step.mod, e = m.effects;
+  const li = (arr) => arr.map((x,i) => `<li style="animation-delay:${i*0.12}s"><span class="fxw ${x.where}">${esc(x.where)}</span><span>${esc(x.t)}</span></li>`).join('');
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · Effects</p><h2 id="h-${step.id}">Short-term vs. long-term</h2>
+    <div class="grid2">
+      <div class="card"><h3>Short-term (hours)</h3><ul class="fx-list" id="fxS">${li(e.short)}</ul></div>
+      <div class="card"><h3>Long-term (repeated use)</h3><ul class="fx-list" id="fxL">${li(e.long)}</ul>
+        <button class="btn small ghost" type="button" id="fxGo" style="margin-top:10px">Show long-term effects ▶</button></div>
+    </div>
+    ${e.od ? `<div class="od" role="note"><h3>⚠️ ${esc(e.od.title)}</h3><ul>${e.od.signs.map(s => `<li>${esc(s)}</li>`).join('')}</ul><p style="margin:0"><strong>${esc(e.od.act)}</strong></p></div>` : ''}`;
+  requestAnimationFrame(() => $('#fxS', el).classList.add('go'));
+  const reveal = () => { $('#fxL', el).classList.add('go'); const b = $('#fxGo', el); if (b) b.remove(); };
+  $('#fxGo', el).addEventListener('click', () => { reveal(); S.cue[step.id] = 1; save(); $('#fxL', el).setAttribute('tabindex','-1'); $('#fxL', el).focus(); });
+  if (S.cue[step.id] || reducedMotion()) reveal();
+};
+
+/* ---- legal ---- */
+RENDER.legal = (step, el) => {
+  const m = step.mod, g = m.legal;
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · The law</p><h2 id="h-${step.id}">Legal ramifications in Delaware</h2>
+    <div class="card">
+      <div class="law-head"><span class="sched">Federal: ${esc(g.schedule)}</span><span class="muted">${esc(g.federal)}</span></div>
+      <h3>Delaware law</h3><ul style="margin:0 0 6px;padding-left:22px">${g.de.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3 style="margin-top:12px">What it can mean for a teen</h3>
+      <div class="teen-grid">${g.teen.map(x => `<div><strong>${esc(x.k)}</strong>${esc(x.t)}</div>`).join('')}</div>
+      <p class="verified" style="margin-top:12px">✔ Last verified: ${esc(g.verified || CONFIG.LEGAL_VERIFIED)}</p>
+      <p class="disclaimer" style="margin:6px 0 0">General education, not legal advice. Laws change; check current Delaware Code or ask a qualified adult.</p>
+    </div>`;
+};
+
+/* ---- scenario ---- */
+RENDER.scenario = (step, el) => {
+  const m = step.mod, sc = m.scenario;
+  const rec = S.scen[step.id] || (S.scen[step.id] = { line:0, pick:null, seen:[] });
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · Real-world scenario</p><h2 id="h-${step.id}">What would you do?</h2>
+    <div class="scene" id="scene" aria-hidden="true">${sc.cast.map(k => `<div class="actor" data-k="${k}">${Character.svg(k, {face:'neutral'})}<div class="nm">${esc(PEOPLE[k].name)}</div></div>`).join('')}</div>
+    <div id="lines" aria-live="polite"></div>
+    <div class="row" style="margin-top:8px"><button class="btn small" type="button" id="cont">Continue ▶</button></div>
+    <div id="decide"></div>`;
+  const lines = $('#lines', el), dec = $('#decide', el);
+  const setFace = (k, face) => { const a = $(`.actor[data-k="${k}"]`, el); if (a) a.firstElementChild.outerHTML = Character.svg(k, {face, pose: face === 'thinking' ? 'think' : 'stand'}); };
+  const showLine = i => { const l = sc.lines[i]; lines.insertAdjacentHTML('beforeend', `<div class="say"><b>${esc(PEOPLE[l.who].name)}:</b> ${esc(l.say)}</div>`); if (l.face) setFace(l.who, l.face); };
+  const showDecision = () => {
+    $('#cont', el).parentElement.remove();
+    dec.innerHTML = `<h3 style="margin-top:12px">${esc(sc.ask)}</h3><div class="choices" role="group" aria-label="Choices">${sc.choices.map((c,i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="false">${esc(c.t)}</button>`).join('')}</div><div id="fbx" aria-live="polite"></div>`;
+    const pick = i => { rec.pick = i; if (!rec.seen.includes(i)) rec.seen.push(i); save();
+      $$('.choice', dec).forEach((b,j) => b.setAttribute('aria-pressed', String(j === i)));
+      const c = sc.choices[i];
+      $('#fbx', dec).innerHTML = `<div class="fb ${c.tone}"><strong>${c.tone === 'good' ? 'Strong choice.' : c.tone === 'mixed' ? 'Partly works.' : 'Risky.'}</strong> ${esc(c.fb)}</div>${rec.seen.length < sc.choices.length ? '<p class="note">Try the other choices to compare. This part is not scored.</p>' : ''}`;
+      sc.cast.forEach(k => setFace(k, c.tone === 'good' ? 'happy' : c.tone === 'mixed' ? 'thinking' : 'anxious')); };
+    $$('.choice', dec).forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+    if (rec.pick != null) pick(rec.pick);
+  };
+  for (let i=0;i<rec.line;i++) showLine(i);
+  if (rec.line === 0){ showLine(0); rec.line = 1; }
+  if (rec.line >= sc.lines.length) showDecision();
+  else $('#cont', el).addEventListener('click', () => { showLine(rec.line); rec.line++; save(); if (rec.line >= sc.lines.length) showDecision(); });
+};
+
+/* ---- myths ---- */
+RENDER.myths = (step, el) => {
+  const m = step.mod; const f = S.flips[step.id] || (S.flips[step.id] = []);
+  el.innerHTML = `<p class="kicker">${esc(m.title)} · Myth vs. fact</p><h2 id="h-${step.id}">Flip each card</h2>
+    <div class="flips">${m.myths.map((x,i) => `<button type="button" class="flip" data-i="${i}" aria-pressed="${f.includes(i)}" aria-label="Myth: ${esc(x.myth)}. Press to reveal the fact.">
+      <div class="flip-in"><div class="face front"><span class="tag" style="color:#9A4A00">Myth</span><strong style="font-size:19px">“${esc(x.myth)}”</strong><span class="hint">Tap or press Enter to flip</span></div>
+      <div class="face back"><span class="tag" style="color:#11703A">Fact</span><span>${esc(x.fact)}</span></div></div></button>`).join('')}</div>`;
+  $$('.flip', el).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i, on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    if (on && !f.includes(i)) f.push(i); save();
+    $('#srLive').textContent = on ? 'Fact: ' + m.myths[i].fact : 'Myth: ' + m.myths[i].myth;
+  }));
+};
+
+/* =====================================================================================
+   7. QUIZ ENGINE: 2 attempts, 100% / 50% / 0%, hints by misconception tag
+   ===================================================================================== */
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+const creditFor = attempts => attempts === 1 ? 1 : attempts === 2 ? 0.5 : 0;
+
+function mountQuestion(el, step, opts={}){
+  const q = step.q, m = step.mod, practice = !!opts.practice;
+  const rec = qrec(q.id, practice);
+  if (!practice){ clock.qid = q.id; clock.qPractice = false; } else { clock.qid = q.id; clock.qPractice = true; }
+  el.innerHTML = `<div class="q-card card">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <span class="q-ind" id="qInd" aria-live="polite"></span>
+      ${q.review ? `<span class="q-review">Mixed review: ${esc(q.review === 'primer' ? 'Primer' : (modules().find(x => x.id === q.review) || {}).title || '')}</span>` : ''}
+    </div>
+    <h2 id="h-${step.id}" style="font-size:22px">${esc(q.prompt)}</h2>
+    <div id="qBody"></div>
+    <div class="q-actions" id="qAct"></div>
+    <div id="qFb" aria-live="polite"></div></div>`;
+  const ind = $('#qInd', el), body = $('#qBody', el), act = $('#qAct', el), fb = $('#qFb', el);
+  const setInd = () => {
+    ind.className = 'q-ind';
+    if (practice) ind.classList.add('practice');
+    if (rec.done || rec.revealed){ ind.classList.add('done'); ind.textContent = practice ? 'Practice: score not affected' : 'Answered'; return; }
+    const a = rec.attempts + 1;
+    ind.textContent = (practice ? 'PRACTICE · ' : '') + (a === 1 ? 'Attempt 1 of 2: full credit' : 'Attempt 2 of 2: half credit');
+    if (a === 2) ind.classList.add('half');
+  };
+  const replayBtn = (label='↺ Replay that part') => q.replay ? `<button type="button" class="btn small ghost" data-replay>${label}</button>` : '';
+  const wireReplay = () => $$('[data-replay]', el).forEach(b => b.addEventListener('click', () => openReplay(m, q.replay)));
+  const finish = () => { tickTime(); rec.done = true; save(true); setInd(); if (opts.onDone) opts.onDone(); updateNav(); };
+
+  const correctFeedback = () => {
+    fb.innerHTML = `<div class="feedback right"><h3>✔ Correct${rec.attempts === 2 ? ' on the second try' : ''}!</h3><p style="margin:0">${esc(q.explain)}</p></div>`;
+  };
+  const revealFeedback = () => {
+    fb.innerHTML = `<div class="feedback reveal"><h3>Here's the answer, and why</h3><p>${esc(q.reveal)}</p>
+      <div class="row">${replayBtn('↺ Replay the animation')}${rec.done ? '' : '<button type="button" class="btn small" id="gotIt">Got it</button>'}</div></div>`;
+    wireReplay();
+    const g = $('#gotIt', fb); if (g){ g.addEventListener('click', () => { finish(); g.remove(); }); g.focus(); }
+  };
+  const hintFeedback = (tag) => {
+    const hint = q.type === 'mc' ? (q.options.find(o => o.tag === tag) || {}).hint : q.hint;
+    fb.innerHTML = `<div class="feedback hint"><h3>Not quite. Here's a hint</h3><p>${esc(hint || 'Look back at the mechanism in the animation.')}</p><div class="row">${replayBtn()}</div></div>`;
+    wireReplay();
+  };
+  const record = (ok, tag, chosen) => {
+    rec.attempts++;
+    if (chosen != null) rec.tried.push(chosen);
+    if (!ok && tag) rec.tags.push(tag);
+    if (ok){ rec.credit = creditFor(rec.attempts); rec.result = rec.attempts === 1 ? 'first' : 'second'; }
+    else if (rec.attempts >= 2){ rec.credit = 0; rec.result = 'missed'; rec.revealed = true; }
+    save(true);
+  };
+
+  /* ---- multiple choice ---- */
+  if (q.type === 'mc'){
+    let sel = null;
+    const draw = () => {
+      const finalState = rec.done || rec.revealed;
+      const order = finalState ? q.options.map((o,i) => i) : shuffle(q.options.map((o,i) => i));
+      body.innerHTML = `<div class="opts" role="radiogroup" aria-label="Answer choices">${order.map(i => {
+        const o = q.options[i]; const tried = rec.tried.includes(i);
+        let cls = 'opt'; if (tried && !(finalState && o.correct)) cls += finalState && rec.result === 'missed' ? ' wrongfinal' : ' tried';
+        if (finalState && o.correct) cls += ' right';
+        return `<button type="button" class="${cls}" role="radio" aria-checked="false" data-i="${i}" ${tried || finalState ? 'disabled' : ''} ${tried ? 'aria-label="' + esc(o.t) + ' (already tried)"' : ''}><span class="mk" aria-hidden="true"></span><span>${esc(o.t)}</span></button>`; }).join('')}</div>`;
+      act.innerHTML = finalState ? '' : `<button type="button" class="btn" id="qCheck" disabled>Check answer</button>`;
+      $$('.opt:not(:disabled)', body).forEach(b => b.addEventListener('click', () => {
+        sel = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-checked', String(x === b))); $('#qCheck', el).disabled = false; }));
+      const radios = $$('.opt:not(:disabled)', body);
+      radios.forEach((b,k) => b.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); e.stopPropagation(); radios[(k + (e.key === 'ArrowDown' ? 1 : radios.length-1)) % radios.length].focus(); } }));
+      const c = $('#qCheck', el);
+      if (c) c.addEventListener('click', () => {
+        if (sel == null) return;
+        const o = q.options[sel];
+        record(!!o.correct, o.tag, sel);
+        if (o.correct){ draw(); correctFeedback(); finish(); }
+        else if (rec.attempts < 2){ sel = null; draw(); hintFeedback(o.tag); setInd(); }
+        else { draw(); revealFeedback(); setInd(); }
+      });
+    };
+    draw(); setInd();
+    if (rec.done && rec.result !== 'missed') correctFeedback();
+    else if (rec.revealed) revealFeedback();
+    else if (rec.attempts === 1) hintFeedback(rec.tags[0]);
+  }
+
+  /* ---- drag to match (also click/keyboard: pick a chip, then pick a slot) ---- */
+  if (q.type === 'match'){
+    rec.placed = rec.placed || {};       // left index -> right index, for correct pairs kept between attempts
+    rec.banned = rec.banned || [];       // "l-r" pairings already shown wrong
+    let place = {}, picked = null, lastDrag = { t: 0, l: -1 };
+    const draw = () => {
+      const finalState = rec.done || rec.revealed;
+      if (finalState) { place = {}; q.pairs.forEach((p,i) => place[i] = i); }
+      else { place = Object.assign({}, rec.placed); }
+      const lefts = shuffle(q.pairs.map((p,i) => i)), rights = shuffle(q.pairs.map((p,i) => i));
+      body.innerHTML = `<p class="note">Drag each item onto its match, or click an item and then click a slot. Keyboard: Tab to an item, press Enter, then Tab to a slot and press Enter.</p>
+        <div class="match"><div><div class="tray-title">Items</div><div class="tray" id="tray"></div></div>
+        <div><div class="tray-title">Matches</div><div class="slots">${rights.map(r => `<button type="button" class="slot" data-r="${r}" aria-label="Slot: ${esc(q.pairs[r].r)}"><span class="stext">${esc(q.pairs[r].r)}</span><span class="sfill">Drop here</span></button>`).join('')}</div></div></div>`;
+      const tray = $('#tray', body);
+      const chipHtml = l => `<button type="button" class="mchip ${finalState || (l in rec.placed) ? 'locked' : ''}" data-l="${l}" aria-pressed="false">${esc(q.pairs[l].l)}</button>`;
+      lefts.forEach(l => { if (!(l in place)) tray.insertAdjacentHTML('beforeend', chipHtml(l)); });
+      Object.entries(place).forEach(([l,r]) => { const s = $(`.slot[data-r="${r}"] .sfill`, body); s.innerHTML = chipHtml(+l); if (finalState || (l in rec.placed)) $(`.slot[data-r="${r}"]`, body).classList.add('ok'); });
+      if (!tray.children.length) tray.innerHTML = '<span class="note">All placed.</span>';
+      act.innerHTML = finalState ? '' : `<button type="button" class="btn" id="qCheck" ${Object.keys(place).length === q.pairs.length ? '' : 'disabled'}>Check answer</button>`;
+      if (finalState) return;
+      const drop = (l, r) => {
+        if (rec.banned.includes(`${l}-${r}`)){ $('#srLive').textContent = 'You already tried that pairing. Try a different slot.'; flash(r); return; }
+        if (Object.values(rec.placed).includes(r)) return;
+        Object.keys(place).forEach(k => { if (place[k] === r && !(k in rec.placed)) delete place[k]; });
+        place[l] = r; picked = null; redrawPlacement();
+      };
+      const flash = r => { const s = $(`.slot[data-r="${r}"]`, body); s.classList.add('bad'); setTimeout(() => s.classList.remove('bad'), 700); };
+      const redrawPlacement = () => {
+        $$('.slot', body).forEach(s => { const r = +s.dataset.r; const l = Object.keys(place).find(k => place[k] === r);
+          $('.sfill', s).innerHTML = l != null ? chipHtml(+l) : 'Drop here'; s.setAttribute('aria-label', `Slot: ${q.pairs[r].r}${l != null ? '. Holding: ' + q.pairs[l].l : ''}`); });
+        tray.innerHTML = ''; lefts.forEach(l => { if (!(l in place)) tray.insertAdjacentHTML('beforeend', chipHtml(l)); });
+        if (!tray.children.length) tray.innerHTML = '<span class="note">All placed. Click a placed item to move it.</span>';
+        $('#qCheck', el).disabled = Object.keys(place).length !== q.pairs.length;
+        wireChips();
+      };
+      const wireChips = () => {
+        $$('.mchip:not(.locked)', body).forEach(c => {
+          c.addEventListener('click', e => { e.stopPropagation(); const l = +c.dataset.l; if (lastDrag.l === l && Date.now() - lastDrag.t < 350) return;
+            if (picked === l){ picked = null; c.setAttribute('aria-pressed','false'); return; }
+            picked = l; $$('.mchip', body).forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+            $('#srLive').textContent = `Picked ${q.pairs[l].l}. Now choose a slot.`; });
+          c.addEventListener('pointerdown', e => startDrag(e, c));
+        });
+      };
+      $$('.slot', body).forEach(s => s.addEventListener('click', () => { if (picked != null) drop(picked, +s.dataset.r); }));
+      tray.addEventListener('click', () => { if (picked != null && place[picked] != null && !(picked in rec.placed)){ delete place[picked]; picked = null; redrawPlacement(); } });
+      /* pointer drag with a floating ghost; works for mouse, touch and pen */
+      const startDrag = (e, chip) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const l = +chip.dataset.l; let ghost = null; const sx = e.clientX, sy = e.clientY; let moved = false;
+        const mv = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+          if (!moved){ moved = true; ghost = chip.cloneNode(true); ghost.classList.add('ghost-chip'); document.body.appendChild(ghost); chip.classList.add('dragging'); }
+          ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+          $$('.slot', body).forEach(s => s.classList.remove('over'));
+          const t = document.elementFromPoint(ev.clientX, ev.clientY); const s = t && t.closest('.slot'); if (s) s.classList.add('over');
+        };
+        const up = ev => {
+          window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+          if (!moved) return;
+          ghost && ghost.remove(); chip.classList.remove('dragging'); $$('.slot', body).forEach(s => s.classList.remove('over'));
+          const t = document.elementFromPoint(ev.clientX, ev.clientY); const s = t && t.closest('.slot');
+          lastDrag = { t: Date.now(), l };
+          if (s) drop(l, +s.dataset.r);
+        };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+      };
+      wireChips();
+      $('#qCheck', el).addEventListener('click', () => {
+        const wrong = Object.entries(place).filter(([l,r]) => +l !== r);
+        const ok = wrong.length === 0;
+        rec.lastPlace = place;
+        record(ok, ok ? null : q.tag, null);
+        if (ok){ draw(); correctFeedback(); finish(); return; }
+        if (rec.attempts < 2){
+          Object.entries(place).forEach(([l,r]) => { if (+l === r) rec.placed[l] = r; else rec.banned.push(`${l}-${r}`); });
+          save(true); draw(); hintFeedback(q.tag); setInd();
+          fb.insertAdjacentHTML('afterbegin', `<p class="note" style="margin:6px 0">${Object.keys(rec.placed).length} of ${q.pairs.length} pairs were right and are locked in green. The others went back to the tray.</p>`);
+        } else { draw(); revealFeedback(); setInd(); }
+      });
+    };
+    draw(); setInd();
+    if (rec.done && rec.result !== 'missed') correctFeedback();
+    else if (rec.revealed) revealFeedback();
+    else if (rec.attempts === 1) hintFeedback(q.tag);
+  }
+  return rec;
+}
+RENDER.question = (step, el) => { mountQuestion(el, step, {}); };
+
+/* results: built in stage 4 */
+RENDER.results = (step, el) => {
+  const qs = STEPS.filter(s => s.type === 'question');
+  const earned = qs.reduce((a,s) => a + (qrec(s.q.id).credit || 0), 0);
+  el.innerHTML = `<h2 id="h-${step.id}">Results (engine preview)</h2><p>The full results page is built in stage 4.</p>
+    <p class="card">Credit earned: <strong>${earned}</strong> of <strong>${qs.length}</strong> · Time: ${fmtTime(totalTimeMs())}</p>`;
+};
+
+/* =====================================================================================
+   8. BOOT + test hooks
+   ===================================================================================== */
+window.ITI = { get state(){ return S; }, steps: () => STEPS, go: (id, cue) => go(stepIndex(id), {force:true, cue}), creditFor, CONTENT, CONFIG };
+applyMotion();
+if (DEV) document.body.insertAdjacentHTML('afterbegin', '<div class="dev-banner">TEMPLATE PREVIEW MODE (?dev=1): includes a test module that students never see</div>');
+(function boot(){
+  const m = location.hash.match(/^#\/([^/]+)(?:\/(\d+))?/);
+  let i = S.idx;
+  if (m){ const j = stepIndex(m[1]); if (j >= 0 && j <= S.maxIdx) i = j; }
+  if (!S.name) i = 0;
+  if (i >= STEPS.length) i = 0;
+  go(i, { force:true, cue: m && m[2] != null ? +m[2] : null, noFocus:true });
+})();
+</script>
+</body>
+</html>
