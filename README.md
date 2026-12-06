@@ -2,6 +2,17 @@
 
 Teacher walk through AI literacy (`index.html`).
 
+## Inside the Influence: drugs & the teen brain (`inside-the-influence/`)
+
+An animated, self-paced 35-minute module for grades 9–12 on recreational, street and illegal drugs:
+
+- a primer on the reward pathway, the teen brain, and tolerance, dependence and addiction;
+- 11 substance modules, each with a body, brain and synapse animation, a timeline, effects, Delaware law, a scenario, myth/fact cards and 3 scored checks (100% first try, 50% second);
+- refusal skills, helping a friend, and naloxone and overdose response;
+- a results page with per-substance bars, concepts to review, a practice retake, copy/print and a completion code.
+
+It's one offline `index.html`; nothing leaves the browser. See `inside-the-influence/README.md`.
+
 ## The Future-Ready Line: AI Literacy for Educators, Week 7 (`week7-ai-literacy/`)
 
 A self-running, animated presentation for the Wilmington University AI Literacy for Educators course, Week 7: future trends, organizational readiness, AI literacy initiatives, metacognitive modeling, implementing and monitoring AI tools, and communities of practice. Press Play and it narrates, builds charts and pauses for timed discussions. See `week7-ai-literacy/README.md`.
