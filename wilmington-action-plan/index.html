@@ -1032,7 +1032,7 @@ function drawPoster(cv){
   // call to action block
   var ctaH = 300;
   rule(ctx, M, y, CW, ctaH, T.ctaBg);
-  fitText(('We are asking ' + ph(g.audience||S.power.decider,'decision-maker') + ' to').toUpperCase(), M+48, y+36, CW-96, 48, {max:30,min:18,weight:800,color:T.ctaInk,family:SANS});
+  fitText(ctx, ('We are asking ' + ph(g.audience||S.power.decider,'decision-maker') + ' to').toUpperCase(), M+48, y+36, CW-96, 48, {max:30,min:18,weight:800,color:T.ctaInk,family:SANS});
   fitText(ctx, ph(g.cta,'Your call to action'), M+48, y+96, CW-96, ctaH-130, {max:64,min:28,weight:900,color:T.ctaInk,lh:1.18,family:SERIF});
   y += ctaH + 34;
   // what you can do
