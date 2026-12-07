@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sold: A Public Health Marketing Investigation</title>
+<style>
+:root{--ink:#17202a;--mut:#5d6b78;--bg:#f3f1ec;--card:#fff;--line:#d9d5cc;--acc:#b8431f;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;color:#c9d1d9}
+main{max-width:820px;margin:0 auto;padding:18px}
+#bar{display:flex;gap:4px;margin-bottom:14px}
+#bar span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+#bar span.done{background:var(--ok)}
+#bar span.now{background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+h2{margin:0 0 6px}
+h3{margin:22px 0 4px;font-size:1.05rem}
+.hint{color:var(--mut);font-size:.92rem;margin:2px 0 6px}
+label{display:block;font-weight:600;margin-top:16px}
+input[type=text],input[type=url],select,textarea{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+.count{font-size:.8rem;color:var(--mut);text-align:right}
+.count.ok{color:var(--ok)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.case{border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.case.sel{border-color:var(--acc);background:#fdf1ec}
+.case b{display:block}
+.src{background:#f7f5f0;border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px}
+.src a{display:block;margin:4px 0}
+button.nav{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 20px;cursor:pointer;background:var(--acc);color:#fff}
+button.sec{background:#e6e2d9;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+#msg{color:var(--acc);font-weight:600;margin-top:12px;white-space:pre-line}
+img.prev{max-width:100%;max-height:300px;display:block;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+#report h3{border-bottom:2px solid var(--ink);padding-bottom:3px}
+#report .q{font-weight:600;margin:10px 0 0}
+#report .a{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.log{font-size:.85rem;color:var(--mut);border-top:1px dashed var(--line);margin-top:24px;padding-top:10px}
+@media print{
+ body{background:#fff}
+ header,#bar,.row,#msg,.noprint{display:none!important}
+ main{max-width:none;padding:0}
+ .card{border:0;padding:0}
+ img.prev{max-height:360px;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sold: A Public Health Marketing Investigation</h1>
+  <p>Unit 3, Day 4. Find out how marketing has shaped what people eat, drink and use.</p>
+</header>
+<main>
+  <div id="bar"></div>
+  <div class="card" id="view"></div>
+  <div id="msg" role="alert"></div>
+  <div class="row">
+    <button class="nav sec" id="back">Back</button>
+    <button class="nav sec" id="reset">Start over</button>
+    <button class="nav" id="next">Next</button>
+  </div>
+</main>
+
+<script>
+"use strict";
+const KEY="sold-investigation-v2";
+
+const CASES={
+ alcohol:{name:"Case A: Alcohol commercials",blurb:"How is drinking shown in ads, and who ends up seeing them?",
+  q:"How have alcohol ads portrayed drinking, and how well have the industry's own rules kept those ads away from young people?",
+  links:[["CDC: Youth exposure to alcohol advertising on TV","https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6244a3.htm"],
+         ["Johns Hopkins: Alcohol ads reaching young people","https://publichealth.jhu.edu/2013/jernigan-alcohol-ad-reach"],
+         ["National Academies: Alcohol in the media","https://www.ncbi.nlm.nih.gov/books/NBK37586/"]]},
+ nicotine:{name:"Case B: Vapes and nicotine pouches",blurb:"Podcasts, influencers and social media.",
+  q:"How are vapes and nicotine pouches advertised on podcasts and social media, and how does that compare with old cigarette ads?",
+  links:[["Stanford Medicine: Five things to know about nicotine pouches","https://med.stanford.edu/news/insights/2026/06/nicotine-pouches-addiction-tobacco-industry-latest-ploy.html"],
+         ["Study summary: Podcast advertising by pouch brands","https://ifp.nyu.edu/2026/journal-article-abstracts/tc-2026-060327v1/"],
+         ["Stanford tobacco ad archive (old and new ads)","https://tobacco.stanford.edu"]]},
+ food:{name:"Case C: Big Tobacco and ultra-processed food",blurb:"Why did cigarette companies own famous food brands?",
+  q:"What happened when tobacco companies bought major food companies, and what does the evidence show about the foods and the marketing?",
+  links:[["UC San Francisco: Big Tobacco and ultra-processed foods","https://www.ucsf.edu/news/2026/06/432011/how-big-tobacco-helped-shape-design-ultra-processed-foods"],
+         ["University of Kansas: Study of tobacco-owned food brands","https://news.ku.edu/news/article/2023/09/08/study-shows-food-tobacco-owned-brands-more-hyperpalatable-competitors-food"],
+         ["NPR (via OPB): Ultra-processed foods and tobacco","https://www.opb.org/article/2026/06/09/big-tobacco-helped-shape-ultra-processed-foods/"]]},
+ sugar:{name:"Case D: Sugar and heart disease",blurb:"Who paid for the science?",
+  q:"How did the sugar industry try to shape what people believed about sugar and heart disease?",
+  links:[["UC San Francisco: The sugar papers","https://www.ucsf.edu/news/2016/09/404081/sugar-papers-reveal-industry-role-shifting-national-heart-disease-focus"],
+         ["NPR: Sugar industry paid scientists","https://www.npr.org/sections/thetwo-way/2016/09/13/493739074/50-years-ago-sugar-industry-quietly-paid-scientists-to-point-blame-at-fat"],
+         ["PBS: Sugar industry and Harvard research","https://www.pbs.org/newshour/health/sugar-industry-artificially-sweetened-harvard-research"]]},
+ cereal:{name:"Case E: Cereal and fast food ads for kids",blurb:"Mascots, toys and cartoons.",
+  q:"How have food companies marketed to children, and what effect does it have on what families buy and eat?",
+  links:[["NPR: Kid-targeted cereal ads and sales","https://www.npr.org/sections/shots-health-news/2025/02/04/nx-s1-5285413/cereal-sugar-kids-advertising-health"],
+         ["FTC: Food marketing to youth","https://www.ftc.gov/news-events/news/press-releases/2012/12/ftc-releases-follow-study-detailing-promotional-activities-expenditures-nutritional-profiles-food"],
+         ["UConn Rudd Center: Marketing reports","https://uconnruddcenter.org/research/food-marketing/facts/"]]},
+ energy:{name:"Case F: Energy drinks",blurb:"Extreme sports, gaming and wellness vibes.",
+  q:"How are energy drinks marketed to teens, and what are the health concerns?",
+  links:[["CDC: The buzz on energy drinks","https://www.cdc.gov/school-nutrition/energy-drinks/"],
+         ["Harvard: Energy drinks","https://nutritionsource.hsph.harvard.edu/food-features/energy-drinks/"],
+         ["UConn Rudd Center: Energy drink policy brief","https://uconnruddcenter.media.uconn.edu/wp-content/uploads/sites/2909/2025/10/322401-Energy-Drinks-Policy-Brief-ACCESSIBLE.pdf"]]},
+ betting:{name:"Case G: Sports betting ads",blurb:"Celebrities, bonus offers and game broadcasts.",
+  q:"How is sports betting advertised, and what is it doing to young people?",
+  links:[["ABC News: Youth gambling","https://abc7.com/post/public-health-crisis-experts-weigh-stakes-youth-gambling-america/18791490/"],
+         ["Study: Young people and betting ads","https://pmc.ncbi.nlm.nih.gov/articles/PMC11390824/"],
+         ["Toronto Metropolitan University: Betting ads and young men","https://www.torontomu.ca/media/releases/2026/04/new-research-on-sports-betting-advertising-linked-to-negative-impacts-on-young-men/"]]},
+ opioid:{name:"Case H: OxyContin and the opioid crisis",blurb:"Marketing a painkiller to doctors.",
+  q:"How was OxyContin marketed, and what happened to public health as a result?",
+  links:[["NPR: The 2007 guilty plea","https://www.npr.org/2007/05/10/10118248/oxycontin-addiction-case-yields-millions-in-fines"],
+         ["U.S. Attorney news release, 2007","https://media.defense.gov/2007/May/10/2001711223/-1/-1/1/purdue_frederick_1.pdf"],
+         ["Journal article: Marketing of OxyContin","https://doi.org/10.20529%2FIJME.2019.043"]]},
+ formula:{name:"Case I: Baby formula marketing",blurb:"A worldwide boycott. Why?",
+  q:"How was infant formula marketed around the world, and why did it lead to a boycott and an international code?",
+  links:[["JSTOR Daily: The baby formula controversy","https://daily.jstor.org/the-continuing-controversy-over-baby-formula"],
+         ["BMJ journal: The marketing code","https://adc.bmj.com/content/97/6/529.full"],
+         ["EBSCO: WHO adopts the code","https://www.ebsco.com/research-starters/health-and-medicine/world-health-organization-adopts-code-breast-milk-substitutes"]]},
+ cannabis:{name:"Case J: Cannabis in Delaware",blurb:"Legal for adults 21+. What are businesses allowed to advertise?",
+  q:"How is cannabis marketed, what do Delaware's rules allow, and what does research say about teens who see the ads?",
+  links:[["Delaware's marijuana rules (scroll to section 10, Advertising)","https://regulations.delaware.gov/api/AdminCode/title4/5000/a478709c-714e-4aa9-867a-02ba17daeb65"],
+         ["CDC journal: Ads and teen marijuana use","https://www.cdc.gov/pcd/issues/2017/17_0253.htm"],
+         ["CDC journal: Teens seeing ads in Oregon","https://www.cdc.gov/pcd/issues/2020/19_0206.htm"]]}
+};
+
+const T=(id,label,min,hint)=>({id,label,type:"area",min,hint});
+const S=(id,label,hint)=>({id,label,type:"text",min:1,hint});
+const U=(id,label,hint)=>({id,label,type:"url",hint});
+const I=(id,label,hint)=>({id,label,type:"image",hint});
+const H=(text)=>({type:"head",text});
+
+const STEPS=[
+ {title:"Pick your case",time:"3 min",intro:"Type in your own words. Pasting is turned off in answer boxes (links are fine). No AI tools or AI search summaries. I will ask you about your report face to face.",
+  fields:[S("name","First and last name"),{id:"block",label:"Block",type:"select",options:["1/2","3/4","5/6","8/9"]},{id:"case",label:"Choose one case",type:"case"},
+          T("predict","Before you search: what trick do you think they used, and on whom?",12)]},
+ {title:"Dig up the facts",time:"8 min",sources:true,intro:"Find two important facts. Use two different websites.",
+  fields:[1,2].flatMap(n=>[H("Fact "+n),T("f"+n,"What happened or what was found? Include a year or a number.",15),U("u"+n,"Link where you found it")])},
+ {title:"Catch the technique",time:"7 min",sources:true,intro:"Find an ad or a description of the marketing in an article or archive. Do not go to stores or sites that sell the product.",
+  fields:[I("adimg","Screenshot of the ad, or of the part of the article describing it","Chromebook: press Ctrl + Shift + Show windows, drag a box, then choose the file from Downloads."),U("adurl","Link"),
+          T("tech","Name the persuasive technique and point to the details that show it",25),
+          T("aud","Who was the target, and how can you tell?",12),
+          T("hide","What did people NOT get told?",12)]},
+ {title:"So what?",time:"6 min",intro:"Last step.",
+  fields:[T("resp","How did anyone push back (law, lawsuit, rule or campaign)? If nobody has, what should happen?",20),
+          T("now","How does this affect people today, here in Wilmington or at our school? Don't use names.",25),
+          T("changed","Was your prediction right? What surprised you?",15),
+          I("label","Hand-write a warning label for this marketing on paper, add your initials, and photograph it","Take the picture with the Chromebook Camera app, then choose it here.")]}
+];
+
+const REPORT=STEPS.length;
+let st={step:0,max:0,a:{},pastes:0,secs:{},started:new Date().toLocaleString()};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)st=s;}catch(e){}
+
+const $=id=>document.getElementById(id);
+const el=(tag,props,...kids)=>{const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n;};
+const words=v=>(v||"").trim().split(/\s+/).filter(Boolean).length;
+let tick=Date.now();
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(st));}
+ catch(e){$("msg").textContent="Your browser could not save. Keep this tab open until you print your report.";}
+}
+function addTime(){
+ const now=Date.now();
+ const d=Math.min((now-tick)/1000,600);
+ st.secs[st.step]=(st.secs[st.step]||0)+d;tick=now;
+}
+
+function field(f){
+ if(f.type==="head")return el("h3",{textContent:f.text});
+ const wrap=el("div");
+ wrap.append(el("label",{textContent:f.label,htmlFor:f.id}));
+ if(f.hint)wrap.append(el("div",{className:"hint",textContent:f.hint}));
+ if(f.type==="case"){
+  const box=el("div",{className:"cases"});
+  Object.entries(CASES).forEach(([k,c])=>{
+   const b=el("button",{type:"button",className:"case"+(st.a.case===k?" sel":"")},el("b",{textContent:c.name}),c.blurb);
+   b.onclick=()=>{
+    if(st.max>0&&st.a.case!==k){$("msg").textContent="You already started this case. Use Start over to switch.";return;}
+    st.a.case=k;save();[...box.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+   };
+   box.append(b);
+  });
+  wrap.append(box);return wrap;
+ }
+ if(f.type==="select"){
+  const s=el("select",{id:f.id},el("option",{value:"",textContent:"Choose..."}),...f.options.map(o=>el("option",{value:o,textContent:o})));
+  s.value=st.a[f.id]||"";s.onchange=()=>{st.a[f.id]=s.value;save();};
+  wrap.append(s);return wrap;
+ }
+ if(f.type==="image"){
+  const inp=el("input",{type:"file",accept:"image/*",id:f.id});
+  const img=el("img",{className:"prev",alt:f.label});
+  if(st.a[f.id])img.src=st.a[f.id];else img.hidden=true;
+  inp.onchange=()=>shrink(inp.files[0],url=>{st.a[f.id]=url;img.src=url;img.hidden=false;save();});
+  wrap.append(inp,img);return wrap;
+ }
+ const area=f.type==="area";
+ const c=el(area?"textarea":"input",{id:f.id,value:st.a[f.id]||""});
+ if(!area)c.type=f.type;
+ if(f.type==="url")c.placeholder="https://";
+ const count=el("div",{className:"count"});
+ const upd=()=>{if(area){const w=words(c.value);count.textContent=w+" / "+f.min+" words";count.className="count"+(w>=f.min?" ok":"");}};
+ c.oninput=()=>{st.a[f.id]=c.value;upd();save();};
+ if(f.type!=="url"){
+  const block=e=>{e.preventDefault();st.pastes++;save();$("msg").textContent="Pasting is turned off. Put it in your own words and type it.";};
+  c.addEventListener("paste",block);c.addEventListener("drop",block);
+ }
+ upd();wrap.append(c);if(area)wrap.append(count);
+ return wrap;
+}
+
+function shrink(file,done){
+ if(!file)return;
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{
+  const k=Math.min(1,900/Math.max(img.width,img.height));
+  const cv=el("canvas",{width:Math.round(img.width*k),height:Math.round(img.height*k)});
+  const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);done(cv.toDataURL("image/jpeg",0.65));
+ };
+ img.onerror=()=>{$("msg").textContent="That file could not be read as a picture. Try a JPG or PNG.";};
+ img.src=url;
+}
+
+const host=u=>{try{const x=new URL(u.trim());return /^https?:$/.test(x.protocol)&&x.hostname.includes(".")?x.hostname.replace(/^www\./,""):null;}catch(e){return null;}};
+
+function problems(i){
+ const out=[],a=st.a;
+ STEPS[i].fields.forEach(f=>{
+  if(f.type==="head")return;
+  const v=a[f.id];
+  if(f.type==="area"){if(words(v)<f.min)out.push(f.label+" (at least "+f.min+" words)");}
+  else if(f.type==="url"){if(!v||!host(v))out.push(f.label+" (needs a full web address)");}
+  else if(!v||!String(v).trim())out.push(f.label);
+ });
+ if(!out.length&&i===1&&host(a.u1)===host(a.u2))out.push("Use two different websites.");
+ return out;
+}
+
+function render(){
+ $("msg").textContent="";
+ const v=$("view");v.textContent="";
+ $("bar").textContent="";
+ STEPS.forEach((_,i)=>$("bar").append(el("span",{className:i===st.step?"now":i<st.max?"done":""})));
+ $("back").style.visibility=st.step?"visible":"hidden";
+ if(st.step===REPORT){report(v);$("next").textContent="Save as PDF";return;}
+ $("next").textContent=st.step===REPORT-1?"Build my report":"Next";
+ const s=STEPS[st.step];
+ v.append(el("h2",{textContent:"Step "+(st.step+1)+" of "+STEPS.length+": "+s.title+" ("+s.time+")"}),el("p",{className:"hint",textContent:s.intro}));
+ if(s.sources){
+  const c=CASES[st.a.case];
+  const box=el("div",{className:"src"},el("b",{textContent:"Your question: "+c.q}),el("div",{className:"hint",textContent:"Starter sources. You can also search for your own."}));
+  c.links.forEach(([t,u])=>box.append(el("a",{href:u,target:"_blank",rel:"noopener",textContent:t})));
+  v.append(box);
+ }
+ s.fields.forEach(f=>v.append(field(f)));
+}
+
+function reportItems(){
+ const items=[];
+ $("report").querySelectorAll("h2,h3,p,img,.log div").forEach(n=>{
+  if(n.classList.contains("noprint"))return;
+  items.push(n);
+ });
+ return items;
+}
+
+function downloadPicture(){
+ const W=1000,M=50,inner=W-M*2,items=reportItems();
+ const paint=(g,draw)=>{
+  let y=M;
+  items.forEach(n=>{
+   if(n.tagName==="IMG"){
+    if(!n.naturalWidth)return;
+    const k=Math.min(1,inner/n.naturalWidth,500/n.naturalHeight),h=n.naturalHeight*k;
+    if(draw)g.drawImage(n,M,y+6,n.naturalWidth*k,h);
+    y+=h+18;return;
+   }
+   const head=n.tagName==="H2"||n.tagName==="H3",bold=head||n.className==="q";
+   const size=n.tagName==="H2"?32:n.tagName==="H3"?25:n.parentNode.className==="log"?15:19;
+   g.font=(bold?"bold ":"")+size+"px Arial, sans-serif";g.fillStyle="#17202a";
+   if(head||n.className==="q")y+=head?18:8;
+   n.textContent.split("\n").forEach(par=>{
+    let line="";
+    const put=()=>{if(draw)g.fillText(line,M,y+size);y+=size*1.4;line="";};
+    par.split(" ").forEach(word=>{
+     const test=line?line+" "+word:word;
+     if(g.measureText(test).width<=inner){line=test;return;}
+     if(line)put();
+     for(const ch of word){if(g.measureText(line+ch).width>inner)put();line+=ch;}
+    });
+    put();
+   });
+   if(n.tagName==="H3"){if(draw)g.fillRect(M,y,inner,2);y+=8;}
+  });
+  return y+M;
+ };
+ const cv=el("canvas",{width:W,height:10});
+ const height=Math.ceil(paint(cv.getContext("2d"),false));
+ cv.height=height;
+ const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,height);
+ paint(g,true);
+ const file=(st.a.name+" Block "+st.a.block+" Marketing Report").replace(/[^\p{L}\p{N} _-]+/gu,"-")+".png";
+ cv.toBlob(blob=>{
+  if(!blob){$("msg").textContent="The picture could not be made. Use Save as PDF instead.";return;}
+  const a=el("a",{href:URL.createObjectURL(blob),download:file});
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $("msg").textContent="Downloaded "+file+". Check your Downloads folder, then upload it to Schoology.";
+ },"image/png");
+}
+
+function report(v){
+ const box=el("div",{id:"report"}),a=st.a,c=CASES[a.case];
+ box.append(el("h2",{textContent:"Marketing Investigation Report"}),
+  el("p",{textContent:a.name+"  |  Block "+a.block+"  |  "+new Date().toLocaleDateString()}),
+  el("p",{className:"a",textContent:c.name+". "+c.q}),
+  el("p",{className:"hint noprint",textContent:"Turn in your report on Schoology. Click Download as picture (easiest), or click Save as PDF and set Destination to Save as PDF. To fix something, click Back."}),
+  el("button",{type:"button",className:"nav noprint",textContent:"Download as picture",onclick:downloadPicture}));
+ box.append(el("p",{className:"q",textContent:"Prediction before searching"}),el("p",{className:"a",textContent:a.predict}));
+ STEPS.slice(1).forEach(s=>{
+  box.append(el("h3",{textContent:s.title}));
+  s.fields.forEach(f=>{
+   if(f.type==="head"){box.append(el("p",{className:"q",textContent:f.text.toUpperCase()}));return;}
+   box.append(el("p",{className:"q",textContent:f.label}));
+   box.append(f.type==="image"?el("img",{className:"prev",src:a[f.id],alt:f.label}):el("p",{className:"a",textContent:a[f.id]}));
+  });
+ });
+ const mins=STEPS.map((_,i)=>(i+1)+": "+Math.round((st.secs[i]||0)/60*10)/10).join(",  ");
+ box.append(el("div",{className:"log"},
+  el("div",{textContent:"Work log. Started "+st.started+". Blocked paste attempts: "+st.pastes+"."}),
+  el("div",{textContent:"Minutes per step: "+mins})));
+ v.append(box);
+}
+
+$("next").onclick=()=>{
+ addTime();
+ if(st.step===REPORT){save();window.print();return;}
+ const p=problems(st.step);
+ if(st.step===0&&!st.a.case&&!p.includes("Choose one case"))p.push("Choose one case");
+ if(p.length){$("msg").textContent="Finish these first:\n• "+p.join("\n• ");save();return;}
+ if(st.step===REPORT-1){
+  for(let i=0;i<REPORT;i++)if(problems(i).length){st.step=i;save();render();$("msg").textContent="Something in this step is incomplete.";return;}
+ }
+ st.step++;st.max=Math.max(st.max,st.step);save();render();window.scrollTo(0,0);
+};
+$("back").onclick=()=>{addTime();st.step--;save();render();window.scrollTo(0,0);};
+let armed=0;
+$("reset").onclick=()=>{
+ if(Date.now()-armed>4000){armed=Date.now();$("msg").textContent="Click Start over again to erase all your answers.";return;}
+ try{localStorage.removeItem(KEY);}catch(e){}
+ st={step:0,max:0,a:{},pastes:0,secs:{},started:new Date().toLocaleString()};armed=0;tick=Date.now();render();
+};
+render();
+</script>
+</body>
+</html>
