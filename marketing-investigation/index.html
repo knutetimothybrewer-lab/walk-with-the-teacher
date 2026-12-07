@@ -52,7 +52,7 @@ img.prev{max-width:100%;max-height:300px;display:block;margin-top:8px;border:1px
 <body>
 <header>
   <h1>Sold: A Public Health Marketing Investigation</h1>
-  <p>Unit 3, Day 4. Find out how marketing has shaped what people eat, drink and use.</p>
+  <p>Unit 3, Day 4. You get to choose. Who is working on that choice?</p>
 </header>
 <main>
   <div id="bar"></div>
@@ -67,7 +67,7 @@ img.prev{max-width:100%;max-height:300px;display:block;margin-top:8px;border:1px
 
 <script>
 "use strict";
-const KEY="sold-investigation-v2";
+const KEY="sold-investigation-v3";
 
 const CASES={
  alcohol:{name:"Case A: Alcohol commercials",blurb:"How is drinking shown in ads, and who ends up seeing them?",
@@ -128,22 +128,27 @@ const U=(id,label,hint)=>({id,label,type:"url",hint});
 const I=(id,label,hint)=>({id,label,type:"image",hint});
 const H=(text)=>({type:"head",text});
 
+const TACTICS=["Emotional appeal","Social proof (everyone does it)","Celebrity or influencer","Identity (who you could be)","Health halo (sounds healthy)","Fear or urgency","Hidden or missing information","Aimed at young people","Makes it seem normal","Paid-for or one-sided science"];
+const R=(id,label)=>({id,label,type:"range"});
+
 const STEPS=[
- {title:"Pick your case",time:"3 min",intro:"Type in your own words. Pasting is turned off in answer boxes (links are fine). No AI tools or AI search summaries. I will ask you about your report face to face.",
+ {title:"Pick your case",time:"3 min",intro:"Adults get to make their own choices. Companies also work hard to shape those choices. Your job is to figure out how. Type in your own words: pasting is turned off in answer boxes (links are fine). No AI tools or AI search summaries. I will ask you about your report face to face.",
   fields:[S("name","First and last name"),{id:"block",label:"Block",type:"select",options:["1/2","3/4","5/6","8/9"]},{id:"case",label:"Choose one case",type:"case"},
-          T("predict","Before you search: what trick do you think they used, and on whom?",12)]},
- {title:"Dig up the facts",time:"8 min",sources:true,intro:"Find two important facts. Use two different websites.",
-  fields:[1,2].flatMap(n=>[H("Fact "+n),T("f"+n,"What happened or what was found? Include a year or a number.",15),U("u"+n,"Link where you found it")])},
- {title:"Catch the technique",time:"7 min",sources:true,intro:"Find an ad or a description of the marketing in an article or archive. Do not go to stores or sites that sell the product.",
-  fields:[I("adimg","Screenshot of the ad, or of the part of the article describing it","Chromebook: press Ctrl + Shift + Show windows, drag a box, then choose the file from Downloads."),U("adurl","Link"),
-          T("tech","Name the persuasive technique and point to the details that show it",25),
+          R("own1","Gut check: when an adult buys or uses this, how much of that decision is really their own?"),
+          T("predict","Before you search: how do you think these companies try to steer people?",12)]},
+ {title:"Dig up the facts",time:"7 min",sources:true,intro:"Find two facts about what the companies did or what happened to people. Use two different websites.",
+  fields:[1,2].flatMap(n=>[H("Fact "+n),T("f"+n,"What did they do, or what was found? Include a year or a number.",15),U("u"+n,"Link where you found it")])},
+ {title:"Expose the tactic",time:"8 min",sources:true,intro:"Find an ad, or an article that describes the marketing. Do not go to stores or sites that sell the product.",
+  fields:[{id:"adimg",label:"Upload a screenshot, then click two spots on it that are working on the audience",type:"pins",
+           hint:"Chromebook: press Ctrl + Shift + Show windows, drag a box, then choose the file from Downloads. For an article, click the sentences that show the tactic."},
+          U("adurl","Link"),
           T("aud","Who was the target, and how can you tell?",12),
-          T("hide","What did people NOT get told?",12)]},
- {title:"So what?",time:"6 min",intro:"Last step.",
-  fields:[T("resp","How did anyone push back (law, lawsuit, rule or campaign)? If nobody has, what should happen?",20),
-          T("now","How does this affect people today, here in Wilmington or at our school? Don't use names.",25),
-          T("changed","Was your prediction right? What surprised you?",15),
-          I("label","Hand-write a warning label for this marketing on paper, add your initials, and photograph it","Take the picture with the Chromebook Camera app, then choose it here.")]}
+          T("hide","What did the company leave out that would help someone choose?",12)]},
+ {title:"Your choice?",time:"6 min",intro:"Use what you found.",
+  fields:[R("own2","Now that you've investigated: how much of an adult's decision is really their own?"),
+          T("choice","Adults can choose for themselves. In your case, did marketing inform that choice or manipulate it? Use one fact or tactic as proof.",35),
+          T("resp","What has anyone done to push back? If nothing, what should happen?",15),
+          T("now","Where could this work on you or people in Wilmington? Don't use names.",20)]}
 ];
 
 const REPORT=STEPS.length;
@@ -194,6 +199,15 @@ function field(f){
   inp.onchange=()=>shrink(inp.files[0],url=>{st.a[f.id]=url;img.src=url;img.hidden=false;save();});
   wrap.append(inp,img);return wrap;
  }
+ if(f.type==="range"){
+  const out=el("div",{className:"hint"});
+  const r=el("input",{type:"range",id:f.id,min:0,max:100,step:5,value:st.a[f.id]??50});
+  r.style.width="100%";
+  const show=()=>{out.textContent=st.a[f.id]===undefined?"Move the slider to answer. Left = all marketing, right = all their own.":st.a[f.id]+"% their own choice, "+(100-st.a[f.id])+"% shaped by marketing";};
+  r.oninput=r.onchange=r.onclick=()=>{st.a[f.id]=Number(r.value);show();save();};
+  show();wrap.append(r,out);return wrap;
+ }
+ if(f.type==="pins"){pinField(f,wrap);return wrap;}
  const area=f.type==="area";
  const c=el(area?"textarea":"input",{id:f.id,value:st.a[f.id]||""});
  if(!area)c.type=f.type;
@@ -201,12 +215,68 @@ function field(f){
  const count=el("div",{className:"count"});
  const upd=()=>{if(area){const w=words(c.value);count.textContent=w+" / "+f.min+" words";count.className="count"+(w>=f.min?" ok":"");}};
  c.oninput=()=>{st.a[f.id]=c.value;upd();save();};
- if(f.type!=="url"){
-  const block=e=>{e.preventDefault();st.pastes++;save();$("msg").textContent="Pasting is turned off. Put it in your own words and type it.";};
-  c.addEventListener("paste",block);c.addEventListener("drop",block);
- }
+ if(f.type!=="url")blockPaste(c);
  upd();wrap.append(c);if(area)wrap.append(count);
  return wrap;
+}
+
+function blockPaste(c){
+ const block=e=>{e.preventDefault();st.pastes++;save();$("msg").textContent="Pasting is turned off. Put it in your own words and type it.";};
+ c.addEventListener("paste",block);c.addEventListener("drop",block);
+}
+
+function pinField(f,wrap){
+ const inp=el("input",{type:"file",accept:"image/*",id:f.id});
+ const holder=el("div"),list=el("div");
+ holder.style.cssText="position:relative;display:inline-block;max-width:100%;margin-top:8px;cursor:crosshair";
+ const img=el("img",{alt:"Your screenshot"});
+ img.style.cssText="display:block;max-width:100%;border:1px solid #d9d5cc";
+ const draw=()=>{
+  const pins=st.a.pins||[];
+  holder.textContent="";list.textContent="";holder.hidden=!st.a[f.id];
+  if(!st.a[f.id])return;
+  img.src=st.a[f.id];holder.append(img);
+  pins.forEach((p,i)=>{
+   const dot=el("span",{textContent:i+1});
+   dot.style.cssText="position:absolute;width:28px;height:28px;line-height:24px;text-align:center;border-radius:50%;background:#b8431f;color:#fff;font-weight:700;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;left:"+p.x*100+"%;top:"+p.y*100+"%";
+   holder.append(dot);
+   const sel=el("select",{},el("option",{value:"",textContent:"Which tactic is at spot "+(i+1)+"?"}),...TACTICS.map(t=>el("option",{value:t,textContent:t})));
+   sel.value=p.t||"";sel.onchange=()=>{p.t=sel.value;save();};
+   const why=el("textarea",{value:p.why||"",placeholder:"What is this spot trying to make someone think or feel?"});
+   const count=el("div",{className:"count"});
+   const upd=()=>{const w=words(why.value);count.textContent=w+" / 10 words";count.className="count"+(w>=10?" ok":"");};
+   why.oninput=()=>{p.why=why.value;upd();save();};
+   blockPaste(why);upd();
+   list.append(el("h3",{textContent:"Spot "+(i+1)}),sel,why,count);
+  });
+  if(pins.length<2)list.append(el("div",{className:"hint",textContent:"Click the picture to mark spot "+(pins.length+1)+"."}));
+  if(pins.length)list.append(el("button",{type:"button",className:"nav sec",textContent:"Move my spots",onclick:()=>{st.a.pins=[];save();draw();}}));
+ };
+ img.onclick=e=>{
+  const pins=st.a.pins||(st.a.pins=[]);
+  if(pins.length>=2)return;
+  const b=img.getBoundingClientRect();
+  pins.push({x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height});save();draw();
+ };
+ inp.onchange=()=>shrink(inp.files[0],url=>{st.a[f.id]=url;st.a.pins=[];save();draw();});
+ wrap.append(inp,holder,list);draw();
+}
+
+function pinnedImage(src,pins){
+ const out=el("img",{className:"prev",alt:"Screenshot with marked spots"}),base=new Image();
+ base.onload=()=>{
+  const cv=el("canvas",{width:base.width,height:base.height}),g=cv.getContext("2d");
+  g.drawImage(base,0,0);
+  const r=Math.max(14,Math.max(base.width,base.height)/40);
+  pins.forEach((p,i)=>{
+   const x=p.x*base.width,y=p.y*base.height;
+   g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle="#b8431f";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke();
+   g.fillStyle="#fff";g.font="bold "+r+"px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(i+1,x,y);
+  });
+  out.src=cv.toDataURL("image/jpeg",0.8);
+ };
+ base.src=src;
+ return out;
 }
 
 function shrink(file,done){
@@ -229,6 +299,14 @@ function problems(i){
  STEPS[i].fields.forEach(f=>{
   if(f.type==="head")return;
   const v=a[f.id];
+  if(f.type==="range"){if(v===undefined)out.push(f.label+" (move the slider)");return;}
+  if(f.type==="pins"){
+   const pins=a.pins||[];
+   if(!v)out.push("Upload your screenshot");
+   else if(pins.length<2)out.push("Click two spots on your screenshot");
+   else pins.forEach((p,i)=>{if(!p.t||words(p.why)<10)out.push("Spot "+(i+1)+": choose a tactic and write at least 10 words");});
+   return;
+  }
   if(f.type==="area"){if(words(v)<f.min)out.push(f.label+" (at least "+f.min+" words)");}
   else if(f.type==="url"){if(!v||!host(v))out.push(f.label+" (needs a full web address)");}
   else if(!v||!String(v).trim())out.push(f.label);
@@ -317,13 +395,20 @@ function report(v){
   el("p",{className:"a",textContent:c.name+". "+c.q}),
   el("p",{className:"hint noprint",textContent:"Turn in your report on Schoology. Click Download as picture (easiest), or click Save as PDF and set Destination to Save as PDF. To fix something, click Back."}),
   el("button",{type:"button",className:"nav noprint",textContent:"Download as picture",onclick:downloadPicture}));
- box.append(el("p",{className:"q",textContent:"Prediction before searching"}),el("p",{className:"a",textContent:a.predict}));
+ box.append(el("p",{className:"q",textContent:"How much is the adult's own choice?"}),
+  el("p",{className:"a",textContent:"Before research: "+a.own1+"%.  After research: "+a.own2+"%."}),
+  el("p",{className:"q",textContent:"Prediction before searching"}),el("p",{className:"a",textContent:a.predict}));
  STEPS.slice(1).forEach(s=>{
   box.append(el("h3",{textContent:s.title}));
   s.fields.forEach(f=>{
    if(f.type==="head"){box.append(el("p",{className:"q",textContent:f.text.toUpperCase()}));return;}
-   box.append(el("p",{className:"q",textContent:f.label}));
-   box.append(f.type==="image"?el("img",{className:"prev",src:a[f.id],alt:f.label}):el("p",{className:"a",textContent:a[f.id]}));
+   if(f.type==="range")return;
+   if(f.type==="pins"){
+    box.append(el("p",{className:"q",textContent:"Tactics marked on the screenshot"}),pinnedImage(a[f.id],a.pins));
+    a.pins.forEach((p,i)=>box.append(el("p",{className:"a",textContent:(i+1)+". "+p.t+": "+p.why})));
+    return;
+   }
+   box.append(el("p",{className:"q",textContent:f.label}),el("p",{className:"a",textContent:a[f.id]}));
   });
  });
  const mins=STEPS.map((_,i)=>(i+1)+": "+Math.round((st.secs[i]||0)/60*10)/10).join(",  ");
