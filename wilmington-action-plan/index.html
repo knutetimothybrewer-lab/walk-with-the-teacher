@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilmington Community Health Action Plan</title>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#fff; --ink:#18212d; --muted:#556274; --line:#d8dfe9;
+  --brand:#14507a; --brand2:#0f7a6c; --soft:#e8f1f8; --ok:#17794a; --okbg:#e6f5ec;
+  --warn:#8a5a00; --warnbg:#fff5dd; --bad:#b3261e; --badbg:#fdeceb; --look:#f3effd; --lookline:#c9bdf2; --lookink:#47308f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+
+/* layout */
+header.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header.top h1{font-size:1.05rem;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 12px;font-size:.9rem}
+header.top .saved{font-size:.82rem;opacity:.9;white-space:nowrap}
+.bar{height:6px;background:rgba(255,255,255,.25);position:absolute;left:0;right:0;bottom:0}
+.bar i{display:block;height:100%;background:#7ee0c9;width:0;transition:width .3s}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+nav.steps{position:sticky;top:70px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-height:calc(100vh - 90px);overflow:auto}
+nav.steps button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:8px 10px;color:var(--ink)}
+nav.steps button:hover{background:var(--soft)}
+nav.steps button.on{background:var(--soft);font-weight:700}
+nav.steps .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--muted);background:#fff}
+nav.steps button.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+nav.steps button.on .dot{border-color:var(--brand);color:var(--brand)}
+nav.steps .lbl small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+select.stepjump{display:none;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+main{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:1.45rem}
+.card h3{margin:20px 0 6px;font-size:1.1rem}
+.kicker{color:var(--brand2);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.lead{color:var(--muted);margin:6px 0 0}
+.why{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;padding-top:12px}
+  nav.steps{display:none}
+  select.stepjump{display:block}
+  .card{padding:16px}
+}
+
+/* fields */
+.field{margin:16px 0}
+.field label.q{display:block;font-weight:650;margin-bottom:4px}
+.field .help{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+textarea,input[type=text],input[type=url],input[type=number],input[type=date],select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(20,80,122,.15)}
+.count{font-size:.8rem;color:var(--muted);text-align:right;margin-top:3px}
+.count.ok{color:var(--ok)} .count.over{color:var(--bad)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:620px){.row,.row3{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;cursor:pointer;font-size:.95rem}
+.checks label:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.checks.col{flex-direction:column}
+.checks.col label{align-items:flex-start}
+
+/* look-it-up */
+.look{background:var(--look);border:1.5px solid var(--lookline);border-radius:12px;padding:14px 16px;margin:16px 0}
+.look h4{margin:0 0 6px;color:var(--lookink);font-size:1rem;display:flex;gap:8px;align-items:center}
+.look ol,.look ul{margin:6px 0;padding-left:22px}
+.look li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--lookline);border-radius:999px;padding:5px 11px;font-size:.88rem;color:var(--lookink);text-decoration:none}
+.chip:hover{background:#ebe4ff}
+.srch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.srch a{font-size:.88rem;background:#fff;border:1px dashed var(--lookline);border-radius:8px;padding:5px 10px;color:var(--ink);text-decoration:none}
+.srch a::before{content:"🔍 "}
+
+/* topic cards */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.topic{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink)}
+.topic .em{font-size:1.5rem}
+.topic b{display:block;margin:4px 0 2px}
+.topic span{font-size:.86rem;color:var(--muted)}
+.topic.on{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 2px var(--brand) inset}
+
+/* repeaters */
+.rep{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fbfcfe}
+.rep .rephead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rep .rephead b{font-size:1rem}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:650}
+.btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{padding:6px 11px;font-size:.88rem}
+.btn.ghost{background:none;color:var(--bad);border:1px solid var(--line)}
+.btn.green{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:default}
+.stop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:620px){.stop{grid-template-columns:1fr 1fr}}
+.stop label{font-size:.85rem;font-weight:650}
+.stop small{display:block;font-weight:400;color:var(--muted)}
+
+/* sort activity */
+.sort{display:grid;gap:8px;margin-top:8px}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.sortrow .opts{display:flex;gap:6px}
+.sortrow .opts label{border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.sortrow .opts label:has(input:checked){border-color:var(--brand);background:var(--soft);font-weight:650}
+.sortrow .opts input{position:absolute;opacity:0;width:1px;height:1px}
+.sortrow.right{border-color:var(--ok);background:var(--okbg)}
+.sortrow.wrong{border-color:var(--bad);background:var(--badbg)}
+.sortrow .fb{grid-column:1/-1;font-size:.88rem}
+@media (max-width:620px){.sortrow{grid-template-columns:1fr}}
+
+/* data table */
+table.dt{width:100%;border-collapse:collapse;margin-top:8px}
+table.dt th,table.dt td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+table.dt th{background:var(--soft);font-size:.88rem}
+table.dt input,table.dt select{padding:7px 8px;font-size:.92rem}
+@media (max-width:620px){table.dt thead{display:none} table.dt tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:6px} table.dt td{display:block;border:0;padding:4px} table.dt td::before{content:attr(data-h);display:block;font-size:.78rem;color:var(--muted);font-weight:650}}
+
+/* readiness */
+.ready{border-radius:12px;padding:12px 16px;margin-top:18px;background:#f7f9fc;border:1px solid var(--line)}
+.ready h4{margin:0 0 6px;font-size:.95rem}
+.ready ul{list-style:none;margin:0;padding:0}
+.ready li{padding:3px 0 3px 26px;position:relative;font-size:.93rem}
+.ready li::before{content:"○";position:absolute;left:4px;color:var(--muted);font-weight:700}
+.ready li.ok{color:var(--ok)} .ready li.ok::before{content:"✓";color:var(--ok)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.note{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:.93rem}
+.note.care{border-color:#7a4fbf;background:#f3edfb}
+.okmsg{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 14px;border-radius:8px;margin:12px 0}
+
+/* modal */
+dialog{border:0;border-radius:14px;padding:0;max-width:860px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+dialog .db{padding:14px 18px;max-height:70vh;overflow:auto}
+table.rub{width:100%;border-collapse:collapse;font-size:.88rem}
+table.rub th,table.rub td{border:1px solid var(--line);padding:7px;vertical-align:top}
+table.rub th{background:var(--soft)}
+
+/* output */
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:650}
+.tabs button.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.exportbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 32px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.postwrap{text-align:center}
+.postwrap canvas{width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.missing{border:1.5px solid var(--bad);background:var(--badbg);border-radius:10px;padding:10px 14px;margin:10px 0}
+.missing ul{margin:4px 0;padding-left:20px}
+
+/* report styles (also used when exported) */
+.rpt{font-family:Georgia,"Times New Roman",serif;color:#111;line-height:1.5}
+.rpt h1{font-family:system-ui,sans-serif;font-size:1.6rem;margin:0 0 4px;color:#14507a}
+.rpt h2{font-family:system-ui,sans-serif;font-size:1.12rem;margin:22px 0 6px;color:#14507a;border-bottom:2px solid #d8dfe9;padding-bottom:3px}
+.rpt h3{font-family:system-ui,sans-serif;font-size:.98rem;margin:12px 0 4px}
+.rpt .meta{font-family:system-ui,sans-serif;color:#444;font-size:.92rem}
+.rpt table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0;font-family:system-ui,sans-serif}
+.rpt th,.rpt td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
+.rpt th{background:#eef3f8}
+.rpt .lbl{font-family:system-ui,sans-serif;font-weight:700;font-size:.85rem;color:#333;text-transform:uppercase;letter-spacing:.03em;margin-top:10px}
+.rpt p{margin:4px 0 8px}
+.rpt .empty{color:#b3261e;font-style:italic}
+.rpt ol.cites li{margin-bottom:5px;word-break:break-word}
+.rpt .pitch{border-left:4px solid #0f7a6c;padding:6px 12px;background:#f1f8f6;font-size:1.05rem}
+
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  header.top,.wrap,dialog{display:none !important}
+  #printArea{display:block}
+  #printArea .rpt{font-size:11.5pt}
+  #printArea img{width:100%;height:auto;display:block}
+  @page{margin:0.6in}
+  .rpt h2{break-after:avoid}
+  .rpt table,.rpt .pitch{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="topTitle">Wilmington Community Health Action Plan</h1>
+  <span class="saved" id="savedMsg" aria-live="polite"></span>
+  <button class="pill" type="button" id="rubricBtn">Rubric</button>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" id="stepNav" aria-label="Steps"></nav>
+  <main>
+    <select class="stepjump" id="stepJump" aria-label="Jump to a step"></select>
+    <div id="stepHost"></div>
+  </main>
+</div>
+
+<dialog id="rubricDlg" aria-labelledby="rubTitle">
+  <div class="dh"><b id="rubTitle">How your action plan is scored</b><button class="btn small alt" type="button" data-close>Close</button></div>
+  <div class="db" id="rubricBody"></div>
+</dialog>
+
+<div id="printArea"></div>
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+
+<script>
+/* =====================================================================
+   TEACHER SETTINGS: change these, commit, and the page updates.
+   ===================================================================== */
+var CONFIG = {
+  courseName: 'Health · Unit 3: Community and Environmental Health',
+  teacherName: 'Mr. Brewer',
+  submitWhere: 'Schoology',          // where students turn in the PDF report + PNG poster
+  minSources: 2,                      // minimum credible sources
+  flagPastes: true,                   // report lists fields where large blocks of text were pasted
+  blocks: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9', 'Other'],
+  storageKey: 'wilmActionPlan.v1'
+};
+
+/* Rubric: 10 criteria x 4 points = 40. Edit freely. */
+var RUBRIC = [
+  { c: 'Problem & population', d: 'A specific Wilmington health problem, a specific place or group affected, and why it matters here.' },
+  { c: 'Public health lens', d: 'Explains why this is a population-level (public health) problem, not only a treatment (healthcare) problem; names a disparity without claiming its cause.' },
+  { c: 'Credible evidence', d: 'At least ' + CONFIG.minSources + ' credible sources, including one local source and one data or agency source, each checked with STOP.' },
+  { c: 'Local data', d: 'A real Wilmington or New Castle County number compared with Delaware or the US, with what it shows and what it cannot prove.' },
+  { c: 'Influences & root cause', d: 'Individual, social, environmental, media and policy influences backed by evidence; one root cause chosen to target.' },
+  { c: 'Who has power', d: 'Names what already exists locally and a real decision-maker who has the power to make the change.' },
+  { c: 'Action plan', d: 'Specific, realistic, evidence-informed: what, who, where, when, resources, a barrier and how to handle it.' },
+  { c: 'Measuring success', d: 'An outcome measure with a baseline, target and date, plus a way to show the plan happened.' },
+  { c: 'Advocacy message & poster', d: 'Accurate, persuasive but not exaggerated, a clear call to action for the decision-maker, numbers match sources.' },
+  { c: 'Reflection', d: 'Thoughtful, individual answers that show how your thinking about community health changed.' }
+];
+var LEVELS = [
+  ['4 Advanced', 'Complete, specific, accurate and well supported with evidence; goes beyond the minimum.'],
+  ['3 Proficient', 'Complete and accurate with some evidence; meets every requirement.'],
+  ['2 Developing', 'Partly complete, vague in places, or evidence is thin or not clearly connected.'],
+  ['1 Beginning', 'Missing, copied, inaccurate, or not connected to Wilmington.']
+];
+
+/* =====================================================================
+   PLACES TO LOOK (home pages only; students find the specifics)
+   ===================================================================== */
+var LINKS = {
+  chr:   ['County Health Rankings (New Castle County)', 'https://www.countyhealthrankings.org/health-data/delaware'],
+  places:['CDC PLACES (city and neighborhood estimates)', 'https://www.cdc.gov/places/'],
+  chd:   ['City Health Dashboard: Wilmington', 'https://www.cityhealthdashboard.com/DE/Wilmington/city-highlights'],
+  census:['Census QuickFacts: Wilmington', 'https://www.census.gov/quickfacts/wilmingtoncitydelaware'],
+  dph:   ['Delaware Division of Public Health', 'https://dhss.delaware.gov/dph/'],
+  ship:  ['Delaware State Health Improvement Plan 2025–2028 (PDF)', 'https://dhss.delaware.gov/wp-content/uploads/sites/10/2025/09/Final-State-Health-Improvement-Plan_09032025.pdf'],
+  opendata:['Delaware Open Data Portal', 'https://data.delaware.gov/'],
+  airnow:['AirNow (air quality by ZIP code)', 'https://www.airnow.gov/'],
+  dnrec: ['DNREC (Delaware environment agency)', 'https://dnrec.delaware.gov/'],
+  heat:  ['DNREC: Extreme heat', 'https://dnrec.delaware.gov/climate-plan/protecting-communities/extreme-heat'],
+  water: ['Wilmington Lead Reduction Program', 'https://wilmingtondewater.gov/204/Lead-Reduction-Program'],
+  city:  ['City of Wilmington', 'https://www.wilmingtonde.gov/'],
+  council:['Wilmington City Council', 'https://www.wilmingtoncitycouncil.com/'],
+  county:['New Castle County government', 'https://www.newcastlede.gov/'],
+  legis: ['Delaware General Assembly (bills and your legislators)', 'https://legis.delaware.gov/'],
+  whyy:  ['WHYY News (Delaware)', 'https://whyy.org/'],
+  spotlight:['Spotlight Delaware', 'https://spotlightdelaware.org/'],
+  dpm:   ['Delaware Public Media', 'https://www.delawarepublic.org/'],
+  wwfh:  ['What Works for Health (which solutions have evidence)', 'https://www.countyhealthrankings.org/strategies-and-solutions/what-works-for-health'],
+  guide: ['The Community Guide (CDC-backed solutions)', 'https://www.thecommunityguide.org/'],
+  cdc:   ['CDC', 'https://www.cdc.gov/']
+};
+
+/* =====================================================================
+   WILMINGTON ISSUES. Questions and search leads only. No answers.
+   ===================================================================== */
+var TOPICS = [
+  { id:'violence', em:'🕊️', name:'Gun & community violence', q:'How does violence affect the health of people who are never shot?',
+    s:['Wilmington Delaware shootings this year','Wilmington Office of Community Safety','Delaware Group Violence Intervention program','hospital-based violence intervention Delaware'],
+    l:['whyy','city','council','dph','wwfh'], care:true },
+  { id:'overdose', em:'💊', name:'Overdoses & fentanyl', q:'Why do overdose deaths in Delaware stay so far above the national rate?',
+    s:['Delaware drug overdose deaths annual report','New Castle County overdose deaths','where to get free naloxone Delaware','Delaware Division of Forensic Science annual report'],
+    l:['dph','ship','opendata','whyy','wwfh'], care:true },
+  { id:'lead', em:'🚰', name:'Lead in old homes & water pipes', q:'Why are kids in older Wilmington homes more exposed to lead?',
+    s:['Wilmington lead service line inventory','Wilmington lead pipes University of Delaware','Delaware childhood lead poisoning annual report','lead paint homes Wilmington children'],
+    l:['water','dph','whyy','city','guide'] },
+  { id:'air', em:'🚛', name:'Truck traffic, dust & air quality', q:'What do trucks heading to the Port and industry mean for the people who live along their routes?',
+    s:['Route 9 corridor truck traffic health','Southbridge Wilmington truck traffic dust','DNREC air monitoring Wilmington','AirNow Wilmington Delaware AQI'],
+    l:['airnow','dnrec','spotlight','dpm','county','places'] },
+  { id:'asthma', em:'🫁', name:'Asthma', q:'Why might asthma be more common in some Wilmington neighborhoods than others?',
+    s:['asthma rate Wilmington Delaware CDC PLACES','childhood asthma Delaware data','asthma emergency visits Delaware','Delaware asthma control program'],
+    l:['places','chd','dph','airnow'] },
+  { id:'food', em:'🥬', name:'Food access & food deserts', q:'What does it take to buy fresh food in your neighborhood without a car?',
+    s:['Wilmington Delaware food desert','Delaware Grocery Initiative grants','Riverside Wilmington grocery store','SNAP at farmers markets Wilmington'],
+    l:['whyy','chr','chd','legis','wwfh'] },
+  { id:'heat', em:'🌡️', name:'Extreme heat & heat islands', q:'Why can one Wilmington block be much hotter than another on the same day?',
+    s:['Wilmington urban heat island mapping','DNREC extreme heat Delaware','Wilmington cooling centers','tree canopy Wilmington Delaware'],
+    l:['heat','dnrec','city','places'] },
+  { id:'vaping', em:'💨', name:'Teen vaping & nicotine', q:'How do vapes get to teens when the legal age is 21?',
+    s:['Delaware youth vaping survey high school','Delaware tobacco 21 vape law','Delaware Quitline teens vaping','vape shops near schools Delaware'],
+    l:['dph','cdc','legis','guide'] },
+  { id:'mental', em:'🧠', name:'Teen mental health & access to care', q:'What gets in the way of a Wilmington teen getting mental health support?',
+    s:['Delaware youth mental health data','school-based health centers Delaware','teen mental health services Wilmington','Delaware State Health Improvement Plan mental health'],
+    l:['ship','dph','chr','wwfh'], care:true },
+  { id:'traffic', em:'🚸', name:'Pedestrian & traffic safety', q:'Why are some Wilmington streets dangerous to walk across?',
+    s:['Wilmington Delaware pedestrian deaths','Delaware Office of Highway Safety crash data','Wilmington traffic calming','Delaware teen distracted driving'],
+    l:['city','council','whyy','guide','legis'] },
+  { id:'maternal', em:'👶', name:'Infant & maternal health', q:'Why do Black infants in Delaware die before their first birthday at a much higher rate?',
+    s:['Delaware infant mortality by race','Delaware Healthy Mother and Infant Consortium','Wilmington prenatal care access','doula coverage Medicaid Delaware'],
+    l:['ship','dph','chr','whyy'] },
+  { id:'active', em:'🏀', name:'Safe places to play & be active', q:'Where can a Wilmington teen safely be active after school, and who can get there?',
+    s:['Wilmington parks and recreation','Wilmington community centers youth programs','Delaware youth physical activity data','Wilmington park safety improvements'],
+    l:['city','chd','places','wwfh'] },
+  { id:'flood', em:'🌧️', name:'Flooding & stormwater', q:'What happens to health when streets and basements flood?',
+    s:['Southbridge Wilmington flooding','South Wilmington wetlands park','Wilmington stormwater flooding','flooding mold health'],
+    l:['city','dnrec','spotlight','dpm'] },
+  { id:'other', em:'✏️', name:'Another Wilmington issue', q:'Must be approved by your teacher first.', s:[], l:['chr','places','chd','dph','whyy'] }
+];
+
+var HOODS = ['Whole city','Southbridge','East Side','Riverside','Northeast','Eastlake','Hilltop','West Center City','Downtown / Center City','Browntown','Hedgeville','Little Italy','Trolley Square','Quaker Hill','Brandywine Village','Union Park Gardens','Canby Park','Wilmington Riverfront','Route 9 corridor (just outside city limits)'];
+
+var SORT_ITEMS = [
+  ['s1','A doctor prescribes an inhaler for one child with asthma.','hc','Treats one patient. That is healthcare.'],
+  ['s2','The state measures air quality near the Port and posts alerts when it is unhealthy.','ph','Monitoring and warning a whole population is public health surveillance.'],
+  ['s3','County Council bans heavy trucks from residential streets.','ph','A rule that changes conditions for everyone who lives there is a public health policy.'],
+  ['s4','An emergency room treats a gunshot wound.','hc','Treating one injured person is healthcare.'],
+  ['s5','Outreach workers connect young people at high risk of violence with jobs and support.','ph','Preventing violence across a group before it happens is public health prevention.'],
+  ['s6','The city replaces lead water pipes block by block.','ph','Removing a hazard for every household is environmental public health.'],
+  ['s7','A pediatrician tests one toddler’s blood for lead at a checkup.','hc','A test for one patient is clinical care, even though the data later helps public health.'],
+  ['s8','The county health department runs free vaccine clinics in neighborhoods.','ph','Clinics offered to a whole community to prevent disease spread are public health, even though nurses give the shots.'],
+  ['s9','A pharmacist fills one person’s prescription.','hc','Serving one patient is healthcare.'],
+  ['s10','A school district puts naloxone (Narcan) in every building.','ph','Preparing a whole school population for an emergency is public health.']
+];
+
+var INFL = [
+  ['individual','Individual','Knowledge, habits, choices, biology of the people affected'],
+  ['social','Social','Family, friends, peers, culture, social norms'],
+  ['environmental','Physical environment','Housing, streets, air, water, stores, parks, transportation'],
+  ['media','Media & marketing','Ads, social media, news, what feels “normal” online'],
+  ['policy','Policy & systems','Laws, rules, money, budgets, who gets services']
+];
+
+var TECHNIQUES = ['Emotional appeal','Social proof (“everyone’s doing it”)','Fear','Personal story','Strong statistic','Local pride / identity','Call to action'];
+
+var THEMES = {
+  river:   { name:'Christina River', bg:'#0f2a43', ink:'#ffffff', soft:'#cfe3f5', a1:'#2fb3a1', a2:'#ffd166', card:'#173a5c' },
+  sunrise: { name:'Sunrise',         bg:'#fff7ed', ink:'#2a1a0e', soft:'#6b4a32', a1:'#e4572e', a2:'#f3a712', card:'#ffffff' },
+  park:    { name:'Brandywine Park', bg:'#f2f8ef', ink:'#13281b', soft:'#3e5a46', a1:'#2d7a3e', a2:'#9bc53d', card:'#ffffff' },
+  bold:    { name:'Bold',            bg:'#111111', ink:'#ffffff', soft:'#dddddd', a1:'#ffcc00', a2:'#ff5c5c', card:'#222222' },
+  clean:   { name:'Clean',           bg:'#ffffff', ink:'#111827', soft:'#4b5563', a1:'#14507a', a2:'#0f7a6c', card:'#eef3f8' }
+};
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+function blank() {
+  return {
+    v: 1,
+    ui: { step: 0, out: 'report' },
+    student: { name:'', block:'', group:'', date:'' },
+    issue: { topic:'', custom:'', approved:false, hood:'', where:'', problem:'', whyLocal:'', question:'' },
+    lens: { sort:{}, checked:false, firstScore:null, why:'', population:'', disparity:'', cantTell:'' },
+    sources: [srcBlank(), srcBlank()],
+    data: { measure:'', rows:[rowBlank('Wilmington or New Castle County'), rowBlank('Delaware'), rowBlank('United States')], shows:'', cantProve:'' },
+    infl: { individual:{t:'',src:''}, social:{t:'',src:''}, environmental:{t:'',src:''}, media:{t:'',src:''}, policy:{t:'',src:''}, root:'', rootWhy:'' },
+    power: { efforts:[effBlank()], decider:'', deciderRole:'', level:'', powerHow:'', foundAt:'', canAct:'', allies:'' },
+    plan: { name:'', types:[], prevention:'', what:'', who:'', where:'', reach:'', m1:'', m1w:'', m2:'', m2w:'', m3:'', m3w:'', resources:'', barrier:'', overcome:'', evTitle:'', evUrl:'', evSays:'', feas:'', feasWhy:'' },
+    measure: { outcome:'', baseline:'', baseYear:'', baseSrc:'', target:'', byWhen:'', track:'', process:'', sideEffect:'' },
+    msg: { audience:'', want:'', because:'', headline:'', statBig:'', statLabel:'', statSrc:'', problemShort:'', planShort:'', f1:'', f1s:'', f2:'', f2s:'', f3:'', f3s:'', cta:'', youCan:'', tech:[], accurate:false, noExag:false, fearWhy:'' },
+    reflect: { q1:'', q2:'', q3:'' },
+    poster: { theme:'river', layout:'classic' },
+    meta: { started: new Date().toISOString(), updated:'', pastes:{} }
+  };
+}
+function srcBlank(){ return { title:'', org:'', url:'', date:'', type:'', local:'', fact:'', S:'', T:'', O:'', P:'', verdict:'' }; }
+function rowBlank(place){ return { place:place, value:'', year:'', src:'' }; }
+function effBlank(){ return { name:'', runBy:'', does:'', gap:'' }; }
+
+var S;
+function load() {
+  try { var raw = localStorage.getItem(CONFIG.storageKey); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) return merge(blank(), o); } } catch (e) {}
+  return blank();
+}
+function merge(base, o) {
+  for (var k in o) {
+    if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) base[k] = merge(base[k], o[k]);
+    else base[k] = o[k];
+  }
+  return base;
+}
+var saveT = null;
+function save(quiet) {
+  S.meta.updated = new Date().toISOString();
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); if (!quiet) flashSaved('Saved on this Chromebook'); }
+  catch (e) { flashSaved('Could not save. Download a backup!'); }
+}
+function flashSaved(t){ var m = $('#savedMsg'); m.textContent = '✓ ' + t; clearTimeout(flashSaved.t); flashSaved.t = setTimeout(function(){ m.textContent = ''; }, 2200); }
+function getP(path) { return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, S); }
+function setP(path, v) {
+  var ks = path.split('.'), o = S;
+  for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null) o[ks[i]] = {}; o = o[ks[i]]; }
+  o[ks[ks.length-1]] = v;
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function wc(s){ s = String(s||'').trim(); return s ? s.split(/\s+/).length : 0; }
+function has(s, n){ return wc(s) >= (n||1); }
+function isUrl(s){ return /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(String(s||'').trim()); }
+function topic(){ for (var i=0;i<TOPICS.length;i++) if (TOPICS[i].id === S.issue.topic) return TOPICS[i]; return null; }
+function topicName(){ var t = topic(); if (!t) return ''; return t.id === 'other' ? (S.issue.custom || 'Another issue') : t.name; }
+function place(){ var h = S.issue.hood; if (!h || h === 'Whole city') return 'Wilmington, Delaware'; return h + ', Wilmington, Delaware'; }
+function srcOpts(path, label, help){
+  var opts = [['','Choose one of your sources']];
+  S.sources.forEach(function(s,i){ opts.push([String(i), (i+1) + '. ' + (s.title || s.org || 'Source ' + (i+1))]); });
+  opts.push(['none','My own reasoning (no source)']);
+  return F.select(path, label, opts, { help: help });
+}
+function srcLabel(v){ if (v === '' || v == null) return ''; if (v === 'none') return 'own reasoning'; var s = S.sources[+v]; return s ? ('Source ' + (+v+1) + (s.org ? ', ' + s.org : '')) : ''; }
+
+var F = {
+  text: function(path, label, o){ o=o||{};
+    var v = getP(path)||'';
+    return '<div class="field"><label class="q" for="f_'+path+'">'+label+'</label>'+(o.help?'<p class="help">'+o.help+'</p>':'')+
+      '<textarea id="f_'+path+'" data-path="'+path+'" rows="'+(o.rows||3)+'" placeholder="'+esc(o.ph||'')+'"'+(o.max?' maxlength="'+o.max+'"':'')+'>'+esc(v)+'</textarea>'+
+      '<div class="count" data-count="'+path+'" data-min="'+(o.min||0)+'" data-maxc="'+(o.max||0)+'"></div></div>';
+  },
+  line: function(path, label, o){ o=o||{};
+    var v = getP(path)||'';
+    return '<div class="field"><label class="q" for="f_'+path+'">'+label+'</label>'+(o.help?'<p class="help">'+o.help+'</p>':'')+
+      '<input id="f_'+path+'" type="'+(o.type||'text')+'" data-path="'+path+'" value="'+esc(v)+'" placeholder="'+esc(o.ph||'')+'"'+(o.max?' maxlength="'+o.max+'"':'')+(o.list?' list="'+o.list+'"':'')+'>'+
+      (o.max?'<div class="count" data-count="'+path+'" data-maxc="'+o.max+'" data-min="0"></div>':'')+'</div>';
+  },
+  select: function(path, label, opts, o){ o=o||{};
+    var v = getP(path); v = v == null ? '' : String(v);
+    return '<div class="field"><label class="q" for="f_'+path+'">'+label+'</label>'+(o.help?'<p class="help">'+o.help+'</p>':'')+
+      '<select id="f_'+path+'" data-path="'+path+'">'+opts.map(function(p){ return '<option value="'+esc(p[0])+'"'+(String(p[0])===v?' selected':'')+'>'+esc(p[1])+'</option>'; }).join('')+'</select></div>';
+  },
+  checks: function(path, label, opts, o){ o=o||{};
+    var v = getP(path)||[];
+    return '<div class="field"><span class="q" style="display:block;font-weight:650;margin-bottom:4px">'+label+'</span>'+(o.help?'<p class="help">'+o.help+'</p>':'')+
+      '<div class="checks'+(o.col?' col':'')+'">'+opts.map(function(p){ var val = Array.isArray(p)?p[0]:p, lab = Array.isArray(p)?p[1]:p;
+        return '<label><input type="checkbox" data-path="'+path+'" data-multi value="'+esc(val)+'"'+(v.indexOf(val)>-1?' checked':'')+'> '+esc(lab)+'</label>'; }).join('')+'</div></div>';
+  },
+  box: function(path, label){ return '<div class="checks col" style="margin:8px 0"><label><input type="checkbox" data-path="'+path+'"'+(getP(path)?' checked':'')+'> '+label+'</label></div>'; },
+  radio: function(path, label, opts, o){ o=o||{};
+    var v = getP(path)||'';
+    return '<div class="field"><span class="q" style="display:block;font-weight:650;margin-bottom:4px">'+label+'</span>'+(o.help?'<p class="help">'+o.help+'</p>':'')+
+      '<div class="checks'+(o.col?' col':'')+'">'+opts.map(function(p){ return '<label><input type="radio" name="r_'+path+'" data-path="'+path+'" value="'+esc(p[0])+'"'+(v===p[0]?' checked':'')+'> '+esc(p[1])+'</label>'; }).join('')+'</div></div>';
+  }
+};
+function look(title, inner){ return '<div class="look"><h4>🔎 '+title+'</h4>'+inner+'</div>'; }
+function linkChips(keys){ return '<div class="chips">'+keys.map(function(k){ var L = LINKS[k]; return L ? '<a class="chip" href="'+L[1]+'" target="_blank" rel="noopener">'+esc(L[0])+' ↗</a>' : ''; }).join('')+'</div>'; }
+function searches(list){ if (!list || !list.length) return ''; return '<div class="srch">'+list.map(function(q){ return '<a href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">'+esc(q)+'</a>'; }).join('')+'</div>'; }
+
+/* =====================================================================
+   STEPS
+   ===================================================================== */
+var STEPS = [
+ { id:'start', t:'Start here', s:'Your name and how this works',
+   render: function(){
+     return '<div class="card"><div class="kicker">'+esc(CONFIG.courseName)+'</div><h2>Community Health Action Plan: Wilmington</h2>'+
+     '<p class="lead">You are going to pick a real health problem in Wilmington, research it, find out who has the power to fix it, and write a plan that could actually work. At the end this page builds a <b>report</b> and a <b>poster</b> from your work. You turn in both.</p>'+
+     '<div class="why"><b>This page is a guide, not an answer key.</b> It tells you what to look up and where to start. You do the research, the thinking and the writing. Anything you leave blank shows up as blank on your report.</div>'+
+     '<h3>The advocacy sequence you will follow</h3><p>Problem → Evidence → Influences → Who has power → Solution → How you will measure it → Message → Action.</p>'+
+     '<div class="row">'+F.line('student.name','Your first and last name',{ph:'First Last'})+
+     F.select('student.block','Your block',[['','Choose']].concat(CONFIG.blocks.map(function(b){return [b,b];})))+'</div>'+
+     F.line('student.group','Group members (if you are working in a group)',{help:'Everyone in the group submits their own report and poster. Your reflection must be your own.',ph:'Names, separated by commas'})+
+     '<div class="note"><b>Your work saves automatically on this Chromebook</b> as you type. If you switch devices or clear your browser, it is gone. Use <b>Download backup</b> at the end of each class to be safe.</div>'+
+     '<div class="exportbar"><button class="btn alt small" type="button" data-act="backup">Download backup</button><button class="btn alt small" type="button" data-act="loadbackup">Load a backup</button><button class="btn ghost small" type="button" data-act="reset">Start over</button></div></div>';
+   },
+   checks: function(){ return [[has(S.student.name,2),'Write your first and last name'],[!!S.student.block,'Choose your block']]; }
+ },
+ { id:'issue', t:'1. Pick a Wilmington problem', s:'Problem and place',
+   render: function(){
+     var t = topic();
+     var html = '<div class="card"><div class="kicker">Step 1 · Problem</div><h2>Pick a real problem in Wilmington</h2>'+
+       '<p class="lead">Choose one issue. Pick something you have seen, heard about, or care about. You will spend the whole project on it.</p><div class="topics">'+
+       TOPICS.map(function(x){ return '<button type="button" class="topic'+(S.issue.topic===x.id?' on':'')+'" data-topic="'+x.id+'"><span class="em">'+x.em+'</span><b>'+esc(x.name)+'</b><span>'+esc(x.q)+'</span></button>'; }).join('')+'</div></div>';
+     if (!t) return html;
+     html += '<div class="card">';
+     if (t.id === 'other') html += F.line('issue.custom','Name your issue',{ph:'Short name'}) + F.box('issue.approved','My teacher approved this issue.');
+     if (t.care) html += '<div class="note care">This topic may be close to home for some people. Write about conditions and systems, not about people you know. If it brings anything up for you, talk with your teacher or counselor. You can switch topics.</div>';
+     html += look('Look it up: get the lay of the land (10 minutes)',
+        '<ol><li>Open two or three of these searches or sites and skim. <b>Do not copy anything yet.</b></li><li>Find out what is happening <b>in Wilmington</b> right now, not just in the US.</li><li>Notice which neighborhoods or groups come up most.</li></ol>'+
+        searches(t.s)+linkChips(t.l));
+     html += '<datalist id="hoods">'+HOODS.map(function(h){return '<option value="'+esc(h)+'">';}).join('')+'</datalist>'+
+       F.line('issue.hood','Which part of Wilmington will you focus on?',{list:'hoods',help:'Pick a neighborhood or type one in. "Whole city" is fine if your issue is citywide.',ph:'Start typing a neighborhood'})+
+       F.text('issue.problem','In your own words, what is the problem?',{help:'Be specific: what is happening, to whom, and where. Write 2 to 4 sentences.',min:30,ph:'What is happening? Who is it happening to? Where?'})+
+       F.text('issue.whyLocal','Why does this matter in Wilmington specifically?',{help:'What did you find in your first look that makes this a Wilmington problem and not just a general one?',min:25})+
+       F.line('issue.question','Your research question',{help:'Turn your problem into one question you will try to answer. Example form: "Why does ___ happen more in ___, and what could ___ do about it?"',ph:'Why does … ?'})+'</div>';
+     return html;
+   },
+   checks: function(){ var t = topic(); return [
+     [!!t,'Pick an issue'], [!t || t.id!=='other' || (has(S.issue.custom) && S.issue.approved),'Name your issue and get teacher approval'],
+     [has(S.issue.hood),'Choose a part of Wilmington'], [has(S.issue.problem,30),'Describe the problem (30+ words)'],
+     [has(S.issue.whyLocal,25),'Explain why it matters in Wilmington (25+ words)'], [has(S.issue.question,6),'Write your research question']]; }
+ },
+ { id:'lens', t:'2. Public health lens', s:'Population, not one patient',
+   render: function(){
+     var rows = SORT_ITEMS.map(function(it){
+       var v = S.lens.sort[it[0]]||'', cls = '', fb = '';
+       if (S.lens.checked && v) { cls = v===it[2]?' right':' wrong'; fb = '<div class="fb">'+(v===it[2]?'✓ ':'✗ ')+esc(it[3])+'</div>'; }
+       return '<div class="sortrow'+cls+'"><div>'+esc(it[1])+'</div><div class="opts">'+
+         '<label><input type="radio" name="sort_'+it[0]+'" data-sort="'+it[0]+'" value="hc"'+(v==='hc'?' checked':'')+'>Healthcare</label>'+
+         '<label><input type="radio" name="sort_'+it[0]+'" data-sort="'+it[0]+'" value="ph"'+(v==='ph'?' checked':'')+'>Public health</label></div>'+fb+'</div>';
+     }).join('');
+     return '<div class="card"><div class="kicker">Step 2 · Public health lens</div><h2>Think like a health department, not a doctor</h2>'+
+       '<p class="lead"><b>Healthcare</b> treats one person who is already sick or hurt. <b>Public health</b> protects a whole population by changing conditions, rules and services before people get sick. Your plan has to be a public health plan.</p>'+
+       '<h3>Quick check: healthcare or public health?</h3><p class="help">Sort each one, then press Check. This is practice. Read the feedback on any you miss.</p>'+
+       '<div class="sort">'+rows+'</div><div class="exportbar"><button class="btn small" type="button" data-act="checksort">Check my sort</button>'+
+       (S.lens.checked?'<span style="align-self:center">You got <b>'+sortScore()+' of '+SORT_ITEMS.length+'</b>.'+(S.lens.firstScore!=null?' (First try: '+S.lens.firstScore+')':'')+'</span>':'')+'</div></div>'+
+       '<div class="card">'+
+       F.text('lens.population','Who is the population affected by your issue?',{help:'Be specific: an age group, a neighborhood, a type of household or job, and roughly how many people if you can find it.',min:15})+
+       F.text('lens.why','Why is your issue a public health problem and not only a healthcare problem?',{help:'Use the words population, prevention and conditions. What would a doctor do for one person, and what would public health do for everyone?',min:35})+
+       look('Look it up: is there a disparity?','<p>A <b>health disparity</b> is a measurable difference between groups (by neighborhood, income, race, age). Search your issue with words like <i>by race</i>, <i>by ZIP code</i>, <i>by neighborhood</i> or <i>low-income</i>.</p>'+linkChips(['places','chd','chr','census']))+
+       F.text('lens.disparity','What disparity did you find? Which group is affected more, and by how much?',{help:'Include the number and where you found it. If you could not find one, say what you searched.',min:20})+
+       F.text('lens.cantTell','What can that difference NOT tell you by itself?',{help:'Remember: a difference in the data does not prove its cause. What else would you need to know before explaining why?',min:15})+'</div>';
+   },
+   checks: function(){ return [
+     [S.lens.checked && Object.keys(S.lens.sort).length===SORT_ITEMS.length,'Sort all 10 and press Check'],
+     [has(S.lens.population,15),'Describe the population affected'], [has(S.lens.why,35),'Explain the public health lens (35+ words)'],
+     [has(S.lens.disparity,20),'Describe a disparity'], [has(S.lens.cantTell,15),'Explain what the data cannot prove']]; }
+ },
+ { id:'evidence', t:'3. Evidence hunt', s:'Credible sources + STOP',
+   render: function(){
+     var t = topic()||{s:[],l:[]};
+     var cards = S.sources.map(function(s,i){
+       var p = 'sources.'+i+'.';
+       return '<div class="rep"><div class="rephead"><b>Source '+(i+1)+'</b>'+(S.sources.length>CONFIG.minSources?'<button class="btn ghost small" type="button" data-act="delsrc" data-i="'+i+'">Remove</button>':'')+'</div>'+
+         '<div class="row">'+F.line(p+'title','Title of the page or article')+F.line(p+'org','Who published it?',{ph:'Agency, university, news outlet, organization'})+'</div>'+
+         '<div class="row">'+F.line(p+'url','Link (URL)',{type:'url',ph:'https://'})+F.line(p+'date','Date published or updated',{ph:'Month Year, or "no date"'})+'</div>'+
+         '<div class="row">'+F.select(p+'type','Type of source',[['','Choose'],['gov','Government or health agency'],['edu','University or research'],['news','News'],['nonprofit','Nonprofit or advocacy group'],['other','Other']])+
+         F.select(p+'local','Is it about Wilmington or Delaware?',[['','Choose'],['wilm','Yes, Wilmington or New Castle County'],['de','Yes, Delaware'],['us','No, national'],])+'</div>'+
+         F.text(p+'fact','The most useful fact you got from it, in your own words',{help:'Include a number if there is one. Do not copy and paste.',min:15,rows:2})+
+         '<p class="help" style="margin-top:12px"><b>STOP check</b> (Source, Timeliness, Objective, Proof)</p><div class="stop">'+
+         stopSel(p+'S','Source','Is the publisher an expert on this?')+stopSel(p+'T','Timeliness','Is it recent (about 5 years)?')+
+         stopSel(p+'O','Objective','Is it informing, not selling?')+stopSel(p+'P','Proof','Does it show data or cite sources?')+'</div>'+
+         F.line(p+'verdict','Your verdict: how much should you trust this source, and why?',{ph:'One sentence'})+'</div>';
+     }).join('');
+     return '<div class="card"><div class="kicker">Step 3 · Evidence</div><h2>Find credible evidence</h2>'+
+       '<p class="lead">You need at least <b>'+CONFIG.minSources+' credible sources</b>. At least one should be about <b>Wilmington or Delaware</b>, and at least one should be a <b>government, health agency or university</b> source. Strong projects use 3 or 4.</p>'+
+       look('Look it up: where to dig','<ol><li><b>Data</b> (numbers): county and city health data sites.</li><li><b>Local news</b> (what is happening and who is involved): Delaware outlets.</li><li><b>Agencies</b> (what the government already does): city, county and state.</li></ol>'+
+         '<p><b>Searches for your issue:</b></p>'+searches(t.s)+'<p><b>Sites:</b></p>'+linkChips(['chr','places','chd','dph','opendata','whyy','spotlight','dpm'].concat(t.l||[]).filter(function(v,i,a){return a.indexOf(v)===i;}))+
+         '<p class="help">Tip: add <i>"Wilmington Delaware"</i> or <i>"New Castle County"</i> in quotes to any search. Skip AI summaries, ads and sites selling something.</p>')+
+       cards+(S.sources.length<6?'<button class="btn alt" type="button" data-act="addsrc">+ Add another source</button>':'')+'</div>';
+   },
+   checks: function(){
+     var full = S.sources.filter(srcDone);
+     return [[full.length>=CONFIG.minSources,'Complete at least '+CONFIG.minSources+' sources (title, publisher, link, fact, all four STOP answers, verdict)'],
+       [full.some(function(s){return s.local==='wilm'||s.local==='de';}),'At least one source is about Wilmington or Delaware'],
+       [full.some(function(s){return s.type==='gov'||s.type==='edu';}),'At least one government, health agency or university source']];
+   }
+ },
+ { id:'data', t:'4. Local numbers', s:'Compare Wilmington',
+   render: function(){
+     var so = [['','Which source?']].concat(S.sources.map(function(s,i){return [String(i),(i+1)+'. '+(s.org||s.title||'Source '+(i+1))];}));
+     var rows = S.data.rows.map(function(r,i){ var p='data.rows.'+i+'.';
+       return '<tr><td data-h="Place"><input type="text" data-path="'+p+'place" value="'+esc(r.place)+'"></td>'+
+         '<td data-h="Number (with units)"><input type="text" data-path="'+p+'value" value="'+esc(r.value)+'" placeholder="e.g. a rate or percent"></td>'+
+         '<td data-h="Year"><input type="text" data-path="'+p+'year" value="'+esc(r.year)+'" placeholder="Year"></td>'+
+         '<td data-h="Source"><select data-path="'+p+'src">'+so.map(function(o){return '<option value="'+o[0]+'"'+(String(r.src)===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></td></tr>';
+     }).join('');
+     return '<div class="card"><div class="kicker">Step 4 · Evidence</div><h2>Put Wilmington’s numbers next to everyone else’s</h2>'+
+       '<p class="lead">Find <b>one measure</b> for your issue (a rate, a percent or a count) for Wilmington or New Castle County, and the same measure for Delaware and/or the US. Same measure, same kind of number, so the comparison is fair.</p>'+
+       look('Look it up: finding comparable numbers','<ol><li>County Health Rankings shows New Castle County next to Delaware and the US for many measures.</li><li>CDC PLACES and City Health Dashboard estimate measures for the <b>city of Wilmington</b> and even neighborhoods (census tracts).</li><li>State reports (like the State Health Improvement Plan) give Delaware vs. US numbers.</li><li>Write the units exactly: <i>per 100,000 people</i>, <i>% of adults</i>, <i>number of deaths</i>.</li></ol>'+linkChips(['chr','places','chd','ship','census','opendata']))+
+       F.line('data.measure','What are you measuring?',{help:'Example form: "___ per 100,000 people" or "% of ___ who ___".',ph:'The measure, with units'})+
+       '<table class="dt"><thead><tr><th>Place</th><th>Number (with units)</th><th>Year</th><th>Source</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+       '<p class="help">Your sources from Step 3 appear in the Source list. Found a number somewhere new? Add it as a source in Step 3 first.</p>'+
+       F.text('data.shows','What does this comparison show?',{help:'Is Wilmington better, worse or about the same? By how much? Do the math (difference, or "about __ times as high").',min:25})+
+       F.text('data.cantProve','What can these numbers NOT prove?',{help:'What would you still need to know to explain WHY the numbers are different?',min:15})+'</div>';
+   },
+   checks: function(){ var r = S.data.rows;
+     var local = r[0] && has(r[0].value) && r[0].src!=='';
+     var comp = r.slice(1).some(function(x){ return has(x.value) && x.src!==''; });
+     return [[has(S.data.measure,2),'Name the measure with units'],[local,'Enter the Wilmington or county number and its source'],[comp,'Enter at least one comparison (Delaware or US) with its source'],
+       [has(S.data.shows,25),'Explain what the comparison shows (25+ words)'],[has(S.data.cantProve,15),'Explain what it cannot prove']]; }
+ },
+ { id:'infl', t:'5. Why it happens here', s:'Influences and root cause',
+   render: function(){
+     var boxes = INFL.map(function(x){
+       return '<div class="rep"><div class="rephead"><b>'+x[1]+' influence</b></div><p class="help">'+x[2]+'</p>'+
+         F.text('infl.'+x[0]+'.t','How does this level push your problem up or down in Wilmington?',{rows:2,min:12})+
+         srcOpts('infl.'+x[0]+'.src','What backs this up?','')+'</div>';
+     }).join('');
+     var rootOpts = [['','Choose']].concat(INFL.map(function(x){return [x[0],x[1]];}));
+     return '<div class="card"><div class="kicker">Step 5 · Influences</div><h2>Why does this happen here?</h2>'+
+       '<p class="lead">Health problems have causes at several levels. A plan that only tells individuals to "make better choices" usually fails, because it ignores the places, rules and pressures around them. Fill in at least <b>four</b> levels.</p>'+
+       look('Look it up: dig for causes','<ul><li>Reread your sources for words like <i>because</i>, <i>due to</i>, <i>linked to</i>, <i>contributes to</i>.</li><li>Search your issue plus <i>causes</i>, <i>risk factors</i> or <i>why</i>.</li><li>Check local news for what residents say. Residents are evidence too.</li></ul>'+searches((topic()||{s:[]}).s.slice(0,2).map(function(q){return q+' causes';})))+
+       boxes+F.select('infl.root','Which ONE influence will your plan target?',rootOpts,{help:'This is your root cause: the level where a change would help the most people.'})+
+       F.text('infl.rootWhy','Why that one?',{min:20})+'</div>';
+   },
+   checks: function(){ var n = INFL.filter(function(x){ return has(S.infl[x[0]].t,12) && S.infl[x[0]].src!==''; }).length;
+     return [[n>=4,'Fill in at least 4 influences (12+ words each) and say what backs each one up ('+n+' of 4)'],[!!S.infl.root,'Choose the influence your plan targets'],[has(S.infl.rootWhy,20),'Explain why (20+ words)']]; }
+ },
+ { id:'power', t:'6. Who has power', s:'What exists + decision-maker',
+   render: function(){
+     var effs = S.power.efforts.map(function(e,i){ var p='power.efforts.'+i+'.';
+       return '<div class="rep"><div class="rephead"><b>Existing effort '+(i+1)+'</b>'+(S.power.efforts.length>1?'<button class="btn ghost small" type="button" data-act="deleff" data-i="'+i+'">Remove</button>':'')+'</div>'+
+         '<div class="row">'+F.line(p+'name','Name of the program, law or group')+F.line(p+'runBy','Who runs it?',{ph:'City, county, state, school, nonprofit, hospital…'})+'</div>'+
+         F.text(p+'does','What does it do?',{rows:2,min:10})+F.text(p+'gap','What is it missing, or who does it not reach?',{rows:2,min:10})+'</div>';
+     }).join('');
+     return '<div class="card"><div class="kicker">Step 6 · Audience</div><h2>Who is already working on this, and who has the power to change it?</h2>'+
+       '<p class="lead">Do not reinvent something that already exists. Find what is being done, find the gap, then find the <b>person or group who can actually make your change happen</b>.</p>'+
+       look('Look it up: existing efforts','<ul><li>Search your issue plus <i>program</i>, <i>initiative</i>, <i>grant</i>, <i>ordinance</i> or <i>bill</i>.</li><li>Check city, county and state sites, and local news.</li></ul>'+linkChips(['city','council','county','dph','legis','whyy','spotlight']))+
+       effs+(S.power.efforts.length<3?'<button class="btn alt" type="button" data-act="addeff">+ Add another existing effort</button>':'')+
+       '<h3>Your decision-maker</h3>'+
+       look('Look it up: who decides?','<table class="dt"><thead><tr><th>Level</th><th>Who can make decisions there</th></tr></thead><tbody>'+
+         '<tr><td data-h="Level">City of Wilmington</td><td data-h="Who">Mayor, your City Council district member, city departments (Public Works, Parks & Rec, Licenses & Inspections)</td></tr>'+
+         '<tr><td data-h="Level">New Castle County</td><td data-h="Who">County Executive, County Council members</td></tr>'+
+         '<tr><td data-h="Level">State of Delaware</td><td data-h="Who">Your state senator and representative, the Governor, agencies (Public Health, DNREC, DelDOT, Education)</td></tr>'+
+         '<tr><td data-h="Level">Schools</td><td data-h="Who">School board, district office, principal</td></tr>'+
+         '<tr><td data-h="Level">Others</td><td data-h="Who">Hospitals, nonprofits, businesses, landlords, the Port</td></tr></tbody></table>'+
+         '<p>Find the <b>actual name</b> of the person or group. Use the city council or General Assembly site to find who represents the neighborhood you chose.</p>'+linkChips(['council','legis','city','county']))+
+       '<div class="row">'+F.line('power.decider','Name of the person or group',{ph:'A real name or body'})+F.line('power.deciderRole','Their title or role')+'</div>'+
+       F.select('power.level','Level',[['','Choose'],['city','City'],['county','County'],['state','State'],['school','School or district'],['other','Hospital, nonprofit, business or other']])+
+       F.text('power.powerHow','What power do they have over your issue?',{help:'Can they pass a rule, spend money, run a program, enforce a law? Be specific.',min:20})+
+       F.line('power.foundAt','Where did you confirm who they are? (link)',{type:'url',ph:'https://'})+
+       F.radio('power.canAct','Can this person or group actually make the change you are going to ask for?',[['yes','Yes'],['part','Partly, they would need others'],['no','No, I need a different decision-maker']])+
+       F.text('power.allies','Who could be your allies?',{help:'Groups or people who already care about this and could support your plan.',rows:2,min:8})+'</div>';
+   },
+   checks: function(){ var e = S.power.efforts.filter(function(x){return has(x.name)&&has(x.does,10)&&has(x.gap,10);});
+     return [[e.length>=1,'Describe at least one existing effort and its gap'],[has(S.power.decider)&&has(S.power.deciderRole),'Name a real decision-maker and their role'],
+       [has(S.power.powerHow,20),'Explain their power (20+ words)'],[isUrl(S.power.foundAt),'Link where you confirmed who they are'],
+       [S.power.canAct==='yes'||S.power.canAct==='part','Choose a decision-maker who can act (if you picked "No", find a different one)']]; }
+ },
+ { id:'plan', t:'7. Your action plan', s:'The solution',
+   render: function(){
+     var t = '<div class="card"><div class="kicker">Step 7 · Solution</div><h2>Design your action plan</h2>'+
+       '<p class="lead">Strong plans are <b>specific</b> (anyone could tell what happens), <b>realistic</b> (it could happen in Wilmington in a year or two), <b>evidence-informed</b> (something like it has worked) and <b>measurable</b>. Target the root cause you picked: <b>'+esc(rootName()||'(choose one in Step 5)')+'</b>.</p>'+
+       F.line('plan.name','Give your plan a short name',{ph:'A name people would remember',max:60})+
+       F.checks('plan.types','What kind of action is it? (choose all that fit)',[['education','Education or awareness'],['policy','New rule, policy or law'],['environment','Change to a place (streets, housing, parks, stores)'],['service','New or expanded service or program'],['enforcement','Better enforcement of an existing rule']],{help:'Awareness alone is rarely enough. The strongest plans change a condition, a rule or a service.'})+
+       F.select('plan.prevention','Level of prevention',[['','Choose'],['primary','Primary: stop the problem before it starts'],['secondary','Secondary: catch it early'],['tertiary','Tertiary: reduce harm for people already affected']])+
+       F.text('plan.what','What exactly will happen?',{min:40,rows:4,help:'Describe the action step by step, as if explaining it to the decision-maker.'})+
+       '<div class="row">'+F.text('plan.who','Who carries it out?',{rows:2,min:6})+F.text('plan.where','Where in Wilmington?',{rows:2,min:3})+'</div>'+
+       F.text('plan.reach','Who will it reach, and about how many people?',{rows:2,min:8})+
+       '<h3>Timeline: three milestones</h3><div class="row3">'+
+       [1,2,3].map(function(n){ return '<div>'+F.line('plan.m'+n,'Milestone '+n,{ph:'What gets done'})+F.line('plan.m'+n+'w','When',{ph:'e.g. Spring 2027'})+'</div>'; }).join('')+'</div>'+
+       F.text('plan.resources','What resources does it need?',{help:'People, money, space, partners, materials. A rough cost estimate makes it more realistic. Look up a real price if you can.',min:15})+
+       '<div class="row">'+F.text('plan.barrier','Biggest barrier',{rows:2,min:6})+F.text('plan.overcome','How would you handle it?',{rows:2,min:8})+'</div>'+
+       look('Look it up: has something like this worked?','<p>Search for your kind of solution on these sites. Look for a rating like <i>scientifically supported</i> or <i>recommended</i>, or a city that tried it and measured the results.</p>'+linkChips(['wwfh','guide','cdc'])+
+         '<p class="help">Try searches like: <i>[your solution] evaluation results</i> or <i>[your solution] reduced [your problem] city</i>.</p>')+
+       '<div class="row">'+F.line('plan.evTitle','Name of the evidence (page or study)')+F.line('plan.evUrl','Link',{type:'url',ph:'https://'})+'</div>'+
+       F.text('plan.evSays','What does that evidence say worked, and how is your plan similar?',{min:25})+
+       F.radio('plan.feas','How realistic is your plan? Be honest.',[['5','5 Very'],['4','4'],['3','3'],['2','2'],['1','1 Not very']])+
+       F.text('plan.feasWhy','Why that rating?',{rows:2,min:12})+'</div>';
+     return t;
+   },
+   checks: function(){ var p = S.plan; return [
+     [has(p.name),'Name your plan'],[p.types.length>0&&!!p.prevention,'Choose the type of action and prevention level'],[has(p.what,40),'Describe what will happen (40+ words)'],
+     [has(p.who)&&has(p.where)&&has(p.reach,8),'Say who, where and who it reaches'],[has(p.m1)&&has(p.m2)&&has(p.m3)&&has(p.m1w)&&has(p.m2w)&&has(p.m3w),'Fill in three milestones with dates'],
+     [has(p.resources,15),'List resources'],[has(p.barrier)&&has(p.overcome,8),'Name a barrier and how to handle it'],
+     [has(p.evTitle)&&isUrl(p.evUrl)&&has(p.evSays,25),'Find evidence a similar solution has worked'],[!!p.feas&&has(p.feasWhy,12),'Rate and explain how realistic it is']]; }
+ },
+ { id:'measure', t:'8. Measure success', s:'How you’ll know it worked',
+   render: function(){
+     return '<div class="card"><div class="kicker">Step 8 · Evaluation</div><h2>How will anyone know it worked?</h2>'+
+       '<p class="lead">Decision-makers fund plans that can show results. Pick a number that should change if your plan works.</p>'+
+       '<div class="why"><b>Outcome measure</b>: the health result you want to change (fewer ER visits for asthma, lower blood lead levels). <b>Process measure</b>: proof the plan happened (number of pipes replaced, number of students reached).</div>'+
+       F.line('measure.outcome','Outcome measure',{ph:'What number should change?'})+
+       '<div class="row3">'+F.line('measure.baseline','Baseline (where it is now)',{ph:'Number with units'})+F.line('measure.baseYear','Year of the baseline')+srcOpts('measure.baseSrc','Source of the baseline')+'</div>'+
+       '<div class="row">'+F.line('measure.target','Target',{ph:'Where you want it to be'})+F.line('measure.byWhen','By when?')+'</div>'+
+       F.text('measure.track','Who would collect this number, and how?',{help:'Which agency already tracks it, or how would new data be collected?',rows:2,min:12})+
+       F.text('measure.process','Process measure: what would prove the plan actually happened?',{rows:2,min:10})+
+       F.text('measure.sideEffect','What could go wrong or have an unintended effect, and how would you watch for it?',{rows:2,min:10})+'</div>';
+   },
+   checks: function(){ var m = S.measure; return [[has(m.outcome,2),'Name an outcome measure'],[has(m.baseline)&&has(m.baseYear)&&m.baseSrc!=='','Give the baseline, its year and its source'],
+     [has(m.target)&&has(m.byWhen),'Set a target and a date'],[has(m.track,12),'Explain how it would be tracked'],[has(m.process,10),'Add a process measure'],[has(m.sideEffect,10),'Name a possible unintended effect']]; }
+ },
+ { id:'msg', t:'9. Message & poster', s:'Call to action',
+   render: function(){
+     if (!S.msg.audience && S.power.decider) S.msg.audience = S.power.decider;
+     return '<div class="card"><div class="kicker">Step 9 · Message & action</div><h2>Write your advocacy message</h2>'+
+       '<p class="lead"><b>Awareness</b> tells people a problem exists. <b>Advocacy</b> asks a specific audience to take a specific action. Your poster has to do the second one, without exaggerating.</p>'+
+       '<h3>Your one-sentence pitch</h3><div class="row3">'+F.line('msg.audience','We want…',{ph:'decision-maker'})+F.line('msg.want','to…',{ph:'specific action'})+F.line('msg.because','because…',{ph:'your strongest evidence'})+'</div>'+
+       '<h3>Poster text</h3><p class="help">Short is powerful. The poster only fits what you write here, so every word counts.</p>'+
+       F.line('msg.headline','Headline',{max:70,ph:'Grab attention in a few words'})+
+       '<div class="row">'+F.line('msg.statBig','Your key number',{max:16,ph:'Just the number'})+F.line('msg.statLabel','What the number means',{max:90,ph:'Short label for the number'})+'</div>'+
+       srcOpts('msg.statSrc','Source for that number','The number must match your source exactly.')+
+       F.text('msg.problemShort','The problem (for the poster)',{max:230,rows:2})+
+       F.text('msg.planShort','Our plan (for the poster)',{max:230,rows:2})+
+       '<div class="row">'+F.line('msg.f1','Supporting fact 1',{max:110})+srcOpts('msg.f1s','Source')+'</div>'+
+       '<div class="row">'+F.line('msg.f2','Supporting fact 2',{max:110})+srcOpts('msg.f2s','Source')+'</div>'+
+       '<div class="row">'+F.line('msg.f3','Supporting fact 3 (optional)',{max:110})+srcOpts('msg.f3s','Source')+'</div>'+
+       F.text('msg.cta','Call to action: exactly what you are asking the decision-maker to do',{max:180,rows:2})+
+       F.text('msg.youCan','What neighbors or teens can do right now',{max:150,rows:2})+
+       '<h3>Persuasive and responsible</h3>'+
+       F.checks('msg.tech','Which persuasion techniques does your message use?',TECHNIQUES)+
+       (S.msg.tech.indexOf('Fear')>-1?F.text('msg.fearWhy','You used fear. How did you keep it accurate and not exaggerated?',{rows:2,min:10}):'')+
+       F.box('msg.accurate','I checked every number on my poster against my sources, and they match.')+
+       F.box('msg.noExag','My message does not exaggerate, blame people who live there, or make claims my evidence does not support.')+
+       '<div class="exportbar"><button class="btn alt" type="button" data-go="out">Preview my poster</button></div></div>';
+   },
+   checks: function(){ var m = S.msg; return [[has(m.audience)&&has(m.want,3)&&has(m.because,3),'Complete your pitch sentence'],[has(m.headline,2),'Write a headline'],
+     [has(m.statBig)&&has(m.statLabel,2)&&m.statSrc!==''&&m.statSrc!=='none','Key number, its meaning and its source'],[has(m.problemShort,10)&&has(m.planShort,10),'Poster problem and plan text'],
+     [has(m.f1,3)&&m.f1s!==''&&has(m.f2,3)&&m.f2s!=='','Two supporting facts with sources'],[has(m.cta,6),'Write a specific call to action'],[has(m.youCan,6),'Say what neighbors or teens can do'],
+     [m.tech.length>0,'Name the techniques you used'],[m.tech.indexOf('Fear')<0||has(m.fearWhy,10),'Explain how your use of fear stays accurate'],[m.accurate&&m.noExag,'Check both accuracy boxes']]; }
+ },
+ { id:'reflect', t:'10. Reflect', s:'Your own thinking',
+   render: function(){
+     return '<div class="card"><div class="kicker">Step 10 · Reflection</div><h2>Reflect on your own</h2>'+
+       '<p class="lead">This part is yours alone, even if you worked in a group. Write in full sentences.</p>'+
+       F.text('reflect.q1','How has your understanding of community health in Wilmington changed?',{min:40,rows:4})+
+       F.text('reflect.q2','Which influence (individual, social, environmental, media, policy) do you see differently now, and why?',{min:40,rows:4})+
+       F.text('reflect.q3','What is one realistic thing a teen could do this year to improve community health in Wilmington?',{min:30,rows:3})+'</div>';
+   },
+   checks: function(){ var r = S.reflect; return [[has(r.q1,40),'Question 1 (40+ words)'],[has(r.q2,40),'Question 2 (40+ words)'],[has(r.q3,30),'Question 3 (30+ words)']]; }
+ },
+ { id:'out', t:'11. Report & poster', s:'Download and submit',
+   render: function(){
+     var miss = allMissing();
+     var themeOpts = Object.keys(THEMES).map(function(k){return [k,THEMES[k].name];});
+     var h = '<div class="card"><div class="kicker">Finish</div><h2>Your report and poster</h2>'+
+       '<p class="lead">Turn in <b>both</b> on '+esc(CONFIG.submitWhere)+': the report as a PDF and the poster as a PNG image (or PDF).</p>'+
+       (miss.length?'<div class="missing"><b>Not finished yet ('+miss.length+'):</b> these will show as missing on your report.<ul>'+miss.slice(0,12).map(function(m){return '<li><a href="#" data-go="'+m[0]+'">'+esc(m[1])+'</a>: '+esc(m[2])+'</li>';}).join('')+(miss.length>12?'<li>…and '+(miss.length-12)+' more</li>':'')+'</ul></div>':'<div class="okmsg"><b>Everything is filled in.</b> Read your report once more before you submit.</div>')+
+       '<div class="tabs" role="tablist"><button type="button" class="'+(S.ui.out==='report'?'on':'')+'" data-out="report">Report</button><button type="button" class="'+(S.ui.out==='poster'?'on':'')+'" data-out="poster">Poster</button></div>';
+     if (S.ui.out === 'poster') {
+       h += '<div class="row">'+F.select('poster.theme','Colors',themeOpts)+F.select('poster.layout','Layout',[['classic','Headline on top'],['stat','Big number on top']])+'</div>'+
+         '<div class="exportbar"><button class="btn green" type="button" data-act="png">Download poster (PNG)</button><button class="btn alt" type="button" data-act="printposter">Print / Save poster as PDF</button></div>'+
+         '<p class="help">Want to change the words? Go back to <a href="#" data-go="msg">Step 9</a>.</p><div class="postwrap"><canvas id="poster" width="1800" height="2400" aria-label="Poster preview"></canvas></div>';
+     } else {
+       h += '<div class="exportbar"><button class="btn green" type="button" data-act="printreport">Print / Save report as PDF</button><button class="btn alt" type="button" data-act="copyreport">Copy report (paste into Google Docs)</button><button class="btn alt" type="button" data-act="dlreport">Download report (.html)</button></div>'+
+         '<p class="help">To save a PDF: press <b>Print / Save report as PDF</b>, then set Destination to <b>Save as PDF</b>.</p>'+
+         '<div class="paper"><div class="rpt">'+reportHTML()+'</div></div>';
+     }
+     h += '<div class="exportbar" style="margin-top:16px"><button class="btn alt small" type="button" data-act="backup">Download backup</button><button class="btn alt small" type="button" data-act="loadbackup">Load a backup</button></div></div>';
+     return h;
+   },
+   checks: function(){ return []; }
+ }
+];
+
+function stopSel(path, name, q){
+  var v = getP(path)||'';
+  return '<div><label for="f_'+path+'">'+name+'<small>'+q+'</small></label><select id="f_'+path+'" data-path="'+path+'">'+
+    [['','—'],['yes','Yes'],['partly','Partly'],['no','No']].map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>';
+}
+function srcDone(s){ return has(s.title) && has(s.org) && isUrl(s.url) && has(s.fact,15) && s.S && s.T && s.O && s.P && has(s.verdict,4) && s.type && s.local; }
+function sortScore(){ var n=0; SORT_ITEMS.forEach(function(it){ if (S.lens.sort[it[0]]===it[2]) n++; }); return n; }
+function rootName(){ for (var i=0;i<INFL.length;i++) if (INFL[i][0]===S.infl.root) return INFL[i][1]; return ''; }
+function stepDone(i){ var c = STEPS[i].checks(); return c.length>0 && c.every(function(x){return x[0];}); }
+function allMissing(){ var out=[]; STEPS.forEach(function(st,i){ st.checks().forEach(function(c){ if(!c[0]) out.push([st.id, st.t, c[1]]); }); }); return out; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function renderNav(){
+  $('#stepNav').innerHTML = STEPS.map(function(st,i){
+    var done = i < STEPS.length-1 && stepDone(i);
+    return '<button type="button" class="'+(i===S.ui.step?'on ':'')+(done?'done':'')+'" data-step="'+i+'"><span class="dot">'+(done?'✓':i)+'</span><span class="lbl">'+esc(st.t)+'<small>'+esc(st.s)+'</small></span></button>';
+  }).join('');
+  $('#stepJump').innerHTML = STEPS.map(function(st,i){ return '<option value="'+i+'"'+(i===S.ui.step?' selected':'')+'>'+(i<STEPS.length-1&&stepDone(i)?'✓ ':'')+st.t+'</option>'; }).join('');
+  var n=0; for (var i=0;i<STEPS.length-1;i++) if (stepDone(i)) n++;
+  $('#barFill').style.width = Math.round(100*n/(STEPS.length-1))+'%';
+  $('#topTitle').textContent = topicName() ? 'Action Plan: ' + topicName() : 'Wilmington Community Health Action Plan';
+}
+function readyHTML(){
+  var st = STEPS[S.ui.step], c = st.checks();
+  if (!c.length) return '';
+  return '<h4>Before you move on</h4><ul>'+c.map(function(x){ return '<li class="'+(x[0]?'ok':'')+'">'+esc(x[1])+'</li>'; }).join('')+'</ul>';
+}
+function render(){
+  var st = STEPS[S.ui.step];
+  var html = st.render();
+  var r = readyHTML();
+  html += (r?'<div class="ready" id="ready">'+r+'</div>':'')+
+    '<div class="navbtns">'+(S.ui.step>0?'<button class="btn alt" type="button" data-nav="-1">← Back</button>':'<span></span>')+
+    (S.ui.step<STEPS.length-1?'<button class="btn" type="button" data-nav="1">Next →</button>':'')+'</div>';
+  $('#stepHost').innerHTML = html;
+  $$('.count').forEach(updCount);
+  renderNav();
+  if (st.id === 'out' && S.ui.out === 'poster') drawPoster($('#poster'));
+}
+function go(i){ S.ui.step = Math.max(0, Math.min(STEPS.length-1, i)); save(true); render(); window.scrollTo({top:0,behavior:'smooth'}); var h = $('#stepHost h2'); if (h) { h.tabIndex=-1; h.focus({preventScroll:true}); } }
+function updCount(el){
+  var path = el.getAttribute('data-count'), v = getP(path)||'', min = +el.getAttribute('data-min'), maxc = +el.getAttribute('data-maxc');
+  if (maxc) { el.textContent = v.length + ' / ' + maxc + ' characters'; el.className = 'count' + (v.length>maxc?' over':''); return; }
+  if (min) { var w = wc(v); el.textContent = w + ' words' + (w<min?' (aim for '+min+'+)':''); el.className = 'count'+(w>=min?' ok':''); }
+}
+var liveT=null;
+function liveRefresh(){ clearTimeout(liveT); liveT = setTimeout(function(){ var r = $('#ready'); if (r) r.innerHTML = readyHTML(); renderNav(); }, 250); }
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener('input', onField);
+document.addEventListener('change', onField);
+function onField(e){
+  var el = e.target;
+  if (el.hasAttribute && el.hasAttribute('data-sort')) {
+    S.lens.sort[el.getAttribute('data-sort')] = el.value;
+    if (S.lens.checked) { S.lens.checked = false; }
+    save(); liveRefresh(); return;
+  }
+  if (!el.getAttribute || !el.getAttribute('data-path')) return;
+  var path = el.getAttribute('data-path');
+  if (el.type === 'checkbox' && el.hasAttribute('data-multi')) {
+    var arr = (getP(path)||[]).slice(), i = arr.indexOf(el.value);
+    if (el.checked && i<0) arr.push(el.value); if (!el.checked && i>-1) arr.splice(i,1);
+    setP(path, arr);
+    if (path === 'msg.tech' && e.type === 'change') { save(); render(); return; }
+  } else if (el.type === 'checkbox') { setP(path, el.checked); }
+  else if (el.type === 'radio') { if (el.checked) setP(path, el.value); }
+  else setP(path, el.value);
+  var c = $('.count[data-count="'+path+'"]'); if (c) updCount(c);
+  save(); liveRefresh();
+  if (e.type === 'change' && (path.indexOf('poster.')===0)) render();
+  if (e.type === 'change' && /^sources\.\d+\.(title|org)$/.test(path)) renderNav();
+}
+document.addEventListener('paste', function(e){
+  var el = e.target; if (!CONFIG.flagPastes || !el.getAttribute || !el.getAttribute('data-path') || el.type === 'url') return;
+  var txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
+  if (txt.length >= 80 && !/^https?:\/\/\S+$/.test(txt.trim())) { var p = el.getAttribute('data-path'); S.meta.pastes[p] = (S.meta.pastes[p]||0) + 1; save(true); }
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-step],[data-nav],[data-topic],[data-act],[data-go],[data-out],[data-close]');
+  if (!b) return;
+  if (b.hasAttribute('data-go')) { e.preventDefault(); var id = b.getAttribute('data-go'); for (var i=0;i<STEPS.length;i++) if (STEPS[i].id===id) go(i); return; }
+  if (b.hasAttribute('data-step')) return go(+b.getAttribute('data-step'));
+  if (b.hasAttribute('data-nav')) return go(S.ui.step + (+b.getAttribute('data-nav')));
+  if (b.hasAttribute('data-close')) return $('#rubricDlg').close();
+  if (b.hasAttribute('data-out')) { S.ui.out = b.getAttribute('data-out'); save(true); return render(); }
+  if (b.hasAttribute('data-topic')) { S.issue.topic = b.getAttribute('data-topic'); save(); render(); var c = $('#stepHost .card:nth-child(2)'); if (c) c.scrollIntoView({behavior:'smooth'}); return; }
+  var a = b.getAttribute('data-act');
+  if (a === 'checksort') {
+    if (Object.keys(S.lens.sort).length < SORT_ITEMS.length) { alert('Sort all ' + SORT_ITEMS.length + ' first.'); return; }
+    S.lens.checked = true; if (S.lens.firstScore == null) S.lens.firstScore = sortScore(); save(); render();
+  }
+  if (a === 'addsrc') { S.sources.push(srcBlank()); save(); render(); }
+  if (a === 'delsrc') { if (confirm('Remove source ' + (+b.getAttribute('data-i')+1) + '? Anything linked to it will need a new source.')) { removeSource(+b.getAttribute('data-i')); save(); render(); } }
+  if (a === 'addeff') { S.power.efforts.push(effBlank()); save(); render(); }
+  if (a === 'deleff') { S.power.efforts.splice(+b.getAttribute('data-i'),1); save(); render(); }
+  if (a === 'backup') downloadBackup();
+  if (a === 'loadbackup') $('#loadFile').click();
+  if (a === 'reset') { if (confirm('Erase everything on this page and start over? Download a backup first if you might want it.')) { S = blank(); save(); render(); } }
+  if (a === 'printreport') printReport();
+  if (a === 'copyreport') copyReport();
+  if (a === 'dlreport') downloadReport();
+  if (a === 'png') downloadPNG();
+  if (a === 'printposter') printPoster();
+});
+$('#stepJump').addEventListener('change', function(e){ go(+e.target.value); });
+$('#rubricBtn').addEventListener('click', function(){ $('#rubricBody').innerHTML = rubricHTML(true); $('#rubricDlg').showModal(); });
+$('#loadFile').addEventListener('change', function(e){
+  var f = e.target.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){ try { var o = JSON.parse(rd.result); if (!o || o.v !== 1) throw 0; if (!confirm('Replace what is on this page with the backup from ' + ((o.student&&o.student.name)||'this file') + '?')) return; S = merge(blank(), o); save(); render(); flashSaved('Backup loaded'); } catch (x) { alert('That file is not a backup from this page.'); } };
+  rd.readAsText(f); e.target.value = '';
+});
+
+function removeSource(i){
+  S.sources.splice(i,1);
+  function fix(path){ var v = getP(path); if (v===''||v==null||v==='none') return; v=+v; if (v===i) setP(path,''); else if (v>i) setP(path,String(v-1)); }
+  S.data.rows.forEach(function(r,k){ fix('data.rows.'+k+'.src'); });
+  INFL.forEach(function(x){ fix('infl.'+x[0]+'.src'); });
+  ['measure.baseSrc','msg.statSrc','msg.f1s','msg.f2s','msg.f3s'].forEach(fix);
+}
+
+/* =====================================================================
+   REPORT
+   ===================================================================== */
+function P(s){ s = String(s||'').trim(); if (!s) return '<p class="empty">[missing]</p>'; return s.split(/\n\s*\n/).map(function(x){ return '<p>'+esc(x).replace(/\n/g,'<br>')+'</p>'; }).join(''); }
+function I(s){ s = String(s||'').trim(); return s ? esc(s) : '<span class="empty">[missing]</span>'; }
+function L(t){ return '<div class="lbl">'+t+'</div>'; }
+var TYPE = { gov:'Government / health agency', edu:'University / research', news:'News', nonprofit:'Nonprofit / advocacy', other:'Other' };
+var LOCAL = { wilm:'Wilmington / New Castle Co.', de:'Delaware', us:'National' };
+function cite(s){ return esc(s.org||'[publisher]')+'. ('+esc(s.date||'n.d.')+'). <i>'+esc(s.title||'[title]')+'</i>. '+esc(s.url||'[link]'); }
+function reportHTML(){
+  var t = topic(), st = S.student, d = new Date();
+  var names = { education:'Education/awareness', policy:'Policy/rule', environment:'Change to a place', service:'Service/program', enforcement:'Enforcement' };
+  var prevent = { primary:'Primary prevention', secondary:'Secondary prevention', tertiary:'Tertiary prevention' };
+  var h = '<h1>Community Health Action Plan: '+I(S.plan.name||topicName())+'</h1>'+
+    '<div class="meta"><b>'+I(st.name)+'</b> · '+I(st.block)+(st.group?' · Group: '+esc(st.group):'')+'<br>'+esc(CONFIG.courseName)+' · '+esc(CONFIG.teacherName)+' · '+d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'<br>'+
+    'Issue: <b>'+I(topicName())+'</b> · Focus: <b>'+I(place())+'</b></div>';
+  if (S.msg.audience && S.msg.want) h += '<h2>Our pitch</h2><p class="pitch">We want <b>'+esc(S.msg.audience)+'</b> to <b>'+esc(S.msg.want)+'</b> because '+I(S.msg.because)+'.</p>';
+  h += '<h2>1. The problem</h2>'+L('Research question')+'<p>'+I(S.issue.question)+'</p>'+L('What is happening')+P(S.issue.problem)+L('Why it matters in Wilmington')+P(S.issue.whyLocal);
+  h += '<h2>2. Public health lens</h2>'+L('Population affected')+P(S.lens.population)+L('Why this is a public health problem')+P(S.lens.why)+L('Disparity')+P(S.lens.disparity)+L('What the difference cannot tell us')+P(S.lens.cantTell)+
+    '<p class="meta">Healthcare vs. public health sort: '+(S.lens.firstScore!=null?S.lens.firstScore+'/'+SORT_ITEMS.length+' on first check':'not checked')+'.</p>';
+  h += '<h2>3. Evidence</h2><table><thead><tr><th>#</th><th>Source</th><th>Type</th><th>Scope</th><th>S</th><th>T</th><th>O</th><th>P</th><th>Key fact (student’s words)</th></tr></thead><tbody>'+
+    S.sources.map(function(s,i){ return '<tr><td>'+(i+1)+'</td><td>'+I(s.title)+'<br><small>'+I(s.org)+'</small></td><td>'+esc(TYPE[s.type]||'')+'</td><td>'+esc(LOCAL[s.local]||'')+'</td><td>'+esc(s.S)+'</td><td>'+esc(s.T)+'</td><td>'+esc(s.O)+'</td><td>'+esc(s.P)+'</td><td>'+I(s.fact)+(s.verdict?'<br><small><b>Verdict:</b> '+esc(s.verdict)+'</small>':'')+'</td></tr>'; }).join('')+'</tbody></table>';
+  h += '<h2>4. Local data</h2>'+L('Measure')+'<p>'+I(S.data.measure)+'</p><table><thead><tr><th>Place</th><th>Value</th><th>Year</th><th>Source</th></tr></thead><tbody>'+
+    S.data.rows.map(function(r){ return '<tr><td>'+esc(r.place)+'</td><td>'+(r.value?esc(r.value):'')+'</td><td>'+esc(r.year)+'</td><td>'+esc(srcLabel(r.src))+'</td></tr>'; }).join('')+'</tbody></table>'+
+    L('What the comparison shows')+P(S.data.shows)+L('What the numbers cannot prove')+P(S.data.cantProve);
+  h += '<h2>5. Influences and root cause</h2><table><thead><tr><th>Level</th><th>Influence in Wilmington</th><th>Backed by</th></tr></thead><tbody>'+
+    INFL.map(function(x){ var v = S.infl[x[0]]; return '<tr><td>'+x[1]+'</td><td>'+(has(v.t)?esc(v.t):'')+'</td><td>'+esc(srcLabel(v.src))+'</td></tr>'; }).join('')+'</tbody></table>'+
+    L('Root cause targeted')+'<p><b>'+I(rootName())+'</b></p>'+P(S.infl.rootWhy);
+  h += '<h2>6. Who has power</h2>'+L('What already exists')+'<table><thead><tr><th>Effort</th><th>Run by</th><th>What it does</th><th>Gap</th></tr></thead><tbody>'+
+    S.power.efforts.map(function(e){ return '<tr><td>'+I(e.name)+'</td><td>'+esc(e.runBy)+'</td><td>'+esc(e.does)+'</td><td>'+esc(e.gap)+'</td></tr>'; }).join('')+'</tbody></table>'+
+    L('Decision-maker')+'<p><b>'+I(S.power.decider)+'</b>, '+I(S.power.deciderRole)+(S.power.level?' ('+esc(S.power.level)+' level)':'')+'</p>'+P(S.power.powerHow)+
+    '<p class="meta">Confirmed at: '+I(S.power.foundAt)+' · Can act: '+esc({yes:'Yes',part:'Partly, with others',no:'No'}[S.power.canAct]||'—')+'</p>'+L('Allies')+P(S.power.allies);
+  var p = S.plan;
+  h += '<h2>7. Action plan: '+I(p.name)+'</h2><p class="meta">'+(p.types.map(function(x){return names[x];}).join(' · ')||'<span class="empty">[type missing]</span>')+(p.prevention?' · '+prevent[p.prevention]:'')+'</p>'+
+    L('What will happen')+P(p.what)+'<table><tbody><tr><th>Who carries it out</th><td>'+I(p.who)+'</td></tr><tr><th>Where</th><td>'+I(p.where)+'</td></tr><tr><th>Who it reaches</th><td>'+I(p.reach)+'</td></tr></tbody></table>'+
+    L('Timeline')+'<table><thead><tr><th>Milestone</th><th>When</th></tr></thead><tbody>'+[1,2,3].map(function(n){return '<tr><td>'+I(p['m'+n])+'</td><td>'+I(p['m'+n+'w'])+'</td></tr>';}).join('')+'</tbody></table>'+
+    L('Resources')+P(p.resources)+L('Barrier and response')+'<p><b>Barrier:</b> '+I(p.barrier)+'</p><p><b>Response:</b> '+I(p.overcome)+'</p>'+
+    L('Evidence that a similar solution works')+'<p>'+I(p.evTitle)+(p.evUrl?' ('+esc(p.evUrl)+')':'')+'</p>'+P(p.evSays)+
+    L('Feasibility')+'<p>'+(p.feas?esc(p.feas)+' / 5. ':'')+I(p.feasWhy)+'</p>';
+  var m = S.measure;
+  h += '<h2>8. Measuring success</h2><table><tbody><tr><th>Outcome measure</th><td>'+I(m.outcome)+'</td></tr><tr><th>Baseline</th><td>'+I(m.baseline)+' ('+I(m.baseYear)+', '+esc(srcLabel(m.baseSrc))+')</td></tr><tr><th>Target</th><td>'+I(m.target)+' by '+I(m.byWhen)+'</td></tr></tbody></table>'+
+    L('How it would be tracked')+P(m.track)+L('Process measure')+P(m.process)+L('Possible unintended effects')+P(m.sideEffect);
+  var g = S.msg;
+  h += '<h2>9. Advocacy message</h2><table><tbody><tr><th>Headline</th><td>'+I(g.headline)+'</td></tr><tr><th>Key number</th><td>'+I(g.statBig)+' '+esc(g.statLabel)+' <small>('+esc(srcLabel(g.statSrc))+')</small></td></tr>'+
+    [1,2,3].map(function(n){ return g['f'+n]?'<tr><th>Fact '+n+'</th><td>'+esc(g['f'+n])+' <small>('+esc(srcLabel(g['f'+n+'s']))+')</small></td></tr>':''; }).join('')+
+    '<tr><th>Call to action</th><td>'+I(g.cta)+'</td></tr><tr><th>What neighbors or teens can do</th><td>'+I(g.youCan)+'</td></tr><tr><th>Techniques used</th><td>'+(g.tech.length?esc(g.tech.join(', ')):'<span class="empty">[missing]</span>')+'</td></tr></tbody></table>'+
+    (g.fearWhy?L('Responsible use of fear')+P(g.fearWhy):'')+'<p class="meta">Numbers checked against sources: '+(g.accurate?'yes':'no')+' · No exaggeration or blame: '+(g.noExag?'yes':'no')+'</p>';
+  h += '<h2>10. Reflection</h2>'+L('How my understanding changed')+P(S.reflect.q1)+L('An influence I see differently')+P(S.reflect.q2)+L('One realistic thing a teen could do')+P(S.reflect.q3);
+  h += '<h2>Sources</h2><ol class="cites">'+S.sources.map(function(s){return '<li>'+cite(s)+'</li>';}).join('')+(p.evUrl?'<li>'+esc(p.evTitle||'[title]')+'. '+esc(p.evUrl)+'</li>':'')+(isUrl(S.power.foundAt)?'<li>Decision-maker confirmed at: '+esc(S.power.foundAt)+'</li>':'')+'</ol>';
+  var miss = allMissing();
+  h += '<h2>Completion check</h2>'+(miss.length?'<p>'+miss.length+' item(s) not finished:</p><ul>'+miss.map(function(x){return '<li>'+esc(x[1])+': '+esc(x[2])+'</li>';}).join('')+'</ul>':'<p>All required parts are filled in.</p>');
+  var pk = Object.keys(S.meta.pastes||{});
+  if (CONFIG.flagPastes && pk.length) h += '<p class="meta"><b>Note for teacher:</b> large blocks of text were pasted into '+pk.length+' field(s): '+esc(pk.map(function(k){return k+' ('+S.meta.pastes[k]+')';}).join(', '))+'.</p>';
+  h += '<h2>Teacher scoring</h2>'+rubricHTML(false);
+  return h;
+}
+function rubricHTML(forStudent){
+  var total = RUBRIC.length*4;
+  if (forStudent) return '<p>Each part is scored 1 to 4. Total: <b>'+total+' points</b>. The checklist at the bottom of each step shows what has to be there; the rubric shows what makes it strong.</p>'+
+    '<table class="rub"><thead><tr><th>Part</th><th>What a 4 looks like</th></tr></thead><tbody>'+RUBRIC.map(function(r){return '<tr><td><b>'+esc(r.c)+'</b></td><td>'+esc(r.d)+'</td></tr>';}).join('')+'</tbody></table>'+
+    '<h4 style="margin:14px 0 6px">Score levels</h4><table class="rub"><tbody>'+LEVELS.map(function(l){return '<tr><td><b>'+esc(l[0])+'</b></td><td>'+esc(l[1])+'</td></tr>';}).join('')+'</tbody></table>';
+  return '<table><thead><tr><th>Criterion</th><th>Score (1–4)</th><th>Comment</th></tr></thead><tbody>'+RUBRIC.map(function(r){return '<tr><td>'+esc(r.c)+'</td><td style="width:90px"></td><td></td></tr>';}).join('')+
+    '<tr><th>Total</th><th>/ '+total+'</th><td></td></tr></tbody></table>';
+}
+function reportCSS(){ var css = ''; for (var i=0;i<document.styleSheets.length;i++){ try { var rs = document.styleSheets[i].cssRules; for (var j=0;j<rs.length;j++){ if (rs[j].selectorText && rs[j].selectorText.indexOf('.rpt')>-1) css += rs[j].cssText+'\n'; } } catch(e){} } return css; }
+function fileBase(){ return ((S.student.name||'student').trim().replace(/[^a-z0-9]+/gi,'-')+'-action-plan').toLowerCase(); }
+function printReport(){ $('#printArea').innerHTML = '<div class="rpt">'+reportHTML()+'</div>'; setTimeout(function(){ window.print(); }, 50); }
+function downloadReport(){
+  var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Action Plan: '+esc(S.student.name)+'</title><style>body{max-width:820px;margin:30px auto;padding:0 20px}'+reportCSS()+'</style></head><body><div class="rpt">'+reportHTML()+'</div></body></html>';
+  dl(new Blob([html],{type:'text/html'}), fileBase()+'.html');
+}
+function copyReport(){
+  var html = '<div class="rpt">'+reportHTML()+'</div>';
+  var tmp = document.createElement('div'); tmp.innerHTML = html; var plain = tmp.innerText;
+  if (navigator.clipboard && window.ClipboardItem) {
+    navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}), 'text/plain': new Blob([plain],{type:'text/plain'})})])
+      .then(function(){ flashSaved('Report copied. Paste into a Google Doc.'); }, fallback);
+  } else fallback();
+  function fallback(){ tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); var r = document.createRange(); r.selectNodeContents(tmp); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); flashSaved('Report copied'); } catch(e){ alert('Copy did not work. Use Download report instead.'); } sel.removeAllRanges(); tmp.remove(); }
+}
+function dl(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function downloadBackup(){ dl(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}), fileBase()+'-backup.json'); flashSaved('Backup downloaded'); }
+
+/* =====================================================================
+   POSTER (drawn on a canvas so it exports as an image)
+   ===================================================================== */
+function wrapLines(ctx, text, w){
+  var words = String(text||'').split(/\s+/).filter(Boolean), lines = [], cur = '';
+  words.forEach(function(wd){ var t = cur ? cur+' '+wd : wd; if (ctx.measureText(t).width > w && cur) { lines.push(cur); cur = wd; } else cur = t; });
+  if (cur) lines.push(cur); return lines;
+}
+function fitText(ctx, text, x, y, w, h, o){
+  o = o||{}; var size = o.max||80, min = o.min||22, lh = o.lh||1.18, weight = o.weight||400, lines;
+  for (;;) { ctx.font = weight+' '+size+'px '+(o.family||'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'); lines = wrapLines(ctx, text, w);
+    if (lines.length*size*lh <= h || size <= min) break; size -= 2; }
+  ctx.fillStyle = o.color||'#000'; ctx.textBaseline = 'top'; ctx.textAlign = o.align||'left';
+  var totalH = lines.length*size*lh, yy = o.vcenter ? y + (h-totalH)/2 : y;
+  lines.forEach(function(ln,i){ if (yy + i*size*lh + size > y + h + size*0.3) return; ctx.fillText(ln, o.align==='center' ? x+w/2 : x, yy + i*size*lh); });
+  return totalH;
+}
+function rr(ctx,x,y,w,h,r,fill){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+function ph(v, label){ v = String(v||'').trim(); return v || '['+label+']'; }
+function drawPoster(cv){
+  if (!cv) return;
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, T = THEMES[S.poster.theme]||THEMES.river, g = S.msg, M = 110, CW = W-2*M;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle = T.bg; ctx.fillRect(0,0,W,H);
+  // top band
+  ctx.fillStyle = T.a1; ctx.fillRect(0,0,W,130);
+  fitText(ctx, ('Wilmington, DE · ' + (S.issue.hood && S.issue.hood!=='Whole city' ? S.issue.hood+' · ' : '') + 'Community Health Action').toUpperCase(), M, 38, CW, 60, {max:44,min:24,weight:800,color:T.bg==='#ffffff'||T.bg==='#fff7ed'||T.bg==='#f2f8ef'?'#ffffff':T.bg});
+  var y = 190;
+  function headline(h){ fitText(ctx, ph(g.headline,'Your headline'), M, y, CW, h, {max:150,min:60,weight:900,color:T.ink,lh:1.05}); y += h + 30; }
+  function stat(h){
+    rr(ctx, M, y, CW, h, 36, T.card);
+    ctx.fillStyle = T.a2; ctx.fillRect(M, y+30, 16, h-60);
+    var big = fitText(ctx, ph(g.statBig,'Number'), M+60, y+30, CW*0.42, h-60, {max:230,min:80,weight:900,color:T.a1==='#ffcc00'?T.a1:T.a2==='#ffd166'?T.a2:T.a1,vcenter:true,lh:1});
+    fitText(ctx, ph(g.statLabel,'What the number means'), M+60+CW*0.44, y+40, CW*0.5, h-80, {max:62,min:30,weight:700,color:T.ink,vcenter:true});
+    y += h + 40;
+  }
+  if (S.poster.layout === 'stat') { stat(430); headline(300); } else { headline(380); stat(400); }
+  // problem / plan columns
+  var colW = (CW-40)/2, colH = 430;
+  [['THE PROBLEM', g.problemShort, 'Problem'],['OUR PLAN' + (S.plan.name ? ': ' + S.plan.name.toUpperCase() : ''), g.planShort, 'Plan']].forEach(function(c,i){
+    var x = M + i*(colW+40);
+    rr(ctx, x, y, colW, colH, 28, T.card);
+    fitText(ctx, c[0], x+36, y+30, colW-72, 90, {max:40,min:24,weight:900,color:T.a1==='#ffcc00'||T.bg==='#0f2a43'?T.a2:T.a1});
+    fitText(ctx, ph(c[1],c[2]), x+36, y+115, colW-72, colH-145, {max:46,min:24,color:T.ink,lh:1.28});
+  });
+  y += colH + 36;
+  // facts
+  var facts = [g.f1,g.f2,g.f3].filter(function(f){return String(f||'').trim();});
+  if (!facts.length) facts = ['[Supporting fact]'];
+  var fh = 300;
+  ctx.font = '400 40px system-ui';
+  var each = fh / facts.length;
+  facts.forEach(function(f,i){
+    var fy = y + i*each;
+    ctx.fillStyle = T.a2; ctx.beginPath(); ctx.arc(M+20, fy+28, 14, 0, Math.PI*2); ctx.fill();
+    fitText(ctx, f, M+60, fy+4, CW-60, each-14, {max:44,min:24,color:T.ink,lh:1.22});
+  });
+  y += fh + 20;
+  // CTA
+  var ctaH = 330;
+  rr(ctx, M, y, CW, ctaH, 36, T.a1);
+  var ctaInk = (T.a1==='#ffcc00') ? '#111111' : '#ffffff';
+  fitText(ctx, 'WE ARE ASKING ' + ph(g.audience||S.power.decider,'decision-maker').toUpperCase() + ' TO:', M+50, y+34, CW-100, 80, {max:42,min:24,weight:900,color:ctaInk});
+  fitText(ctx, ph(g.cta,'Your call to action'), M+50, y+118, CW-100, ctaH-150, {max:64,min:30,weight:800,color:ctaInk,lh:1.15});
+  y += ctaH + 30;
+  // you can
+  var ycH = H - y - 230;
+  if (ycH > 80) {
+    fitText(ctx, 'WHAT YOU CAN DO', M, y, CW, 50, {max:38,min:24,weight:900,color:T.bg==='#0f2a43'||T.bg==='#111111'?T.a2:T.a1});
+    fitText(ctx, ph(g.youCan,'What neighbors or teens can do'), M, y+58, CW, ycH-58, {max:44,min:24,color:T.ink,lh:1.22});
+  }
+  // footer
+  ctx.fillStyle = T.soft; ctx.globalAlpha = .35; ctx.fillRect(M, H-210, CW, 3); ctx.globalAlpha = 1;
+  var orgs = S.sources.map(function(s){return (s.org||'').trim();}).filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i;});
+  fitText(ctx, 'Sources: ' + (orgs.length?orgs.join(' · '):'[your sources]'), M, H-185, CW, 90, {max:30,min:18,color:T.soft,lh:1.25});
+  fitText(ctx, 'Created by ' + ph(S.student.name,'your name') + (S.student.group ? ' with ' + S.student.group : '') + ' · ' + (S.student.block||'') + ' · ' + CONFIG.courseName, M, H-88, CW, 60, {max:26,min:16,weight:600,color:T.soft});
+}
+function posterURL(){ var cv = document.createElement('canvas'); cv.width = 1800; cv.height = 2400; drawPoster(cv); return cv.toDataURL('image/png'); }
+function downloadPNG(){ var a = document.createElement('a'); a.href = posterURL(); a.download = fileBase().replace('action-plan','poster')+'.png'; document.body.appendChild(a); a.click(); a.remove(); flashSaved('Poster downloaded'); }
+function printPoster(){ $('#printArea').innerHTML = '<img alt="Poster" src="'+posterURL()+'">'; setTimeout(function(){ window.print(); }, 150); }
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+S = load();
+if (S.ui.step >= STEPS.length) S.ui.step = 0;
+render();
+window.addEventListener('beforeprint', function(){ if (!$('#printArea').innerHTML) $('#printArea').innerHTML = '<div class="rpt">'+reportHTML()+'</div>'; });
+window.addEventListener('afterprint', function(){ $('#printArea').innerHTML = ''; });
+</script>
+</body>
+</html>

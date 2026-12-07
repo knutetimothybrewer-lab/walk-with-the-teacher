@@ -2,6 +2,12 @@
 
 Teacher walk through AI literacy (`index.html`).
 
+## Wilmington Community Health Action Plan: Unit 3 project (`wilmington-action-plan/`)
+
+A guided walk-through where students pick a real Wilmington health problem, research it (STOP-checked sources, local vs. state and national data, influences, who has power), design a public health action plan with a way to measure it, and write an advocacy message. The page tells students what to look up and where to start but never supplies answers; it checks each step and then builds a printable report (PDF or Google Doc) and a downloadable poster (PNG) from their own words. Work saves in the browser with a downloadable backup. One self-contained `index.html`. See `wilmington-action-plan/README.md` for the rubric, settings and a teacher-only reference on current Wilmington issues.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
+
 ## Inside the Influence: drugs & the teen brain (`inside-the-influence/`)
 
 An animated, self-paced 35-minute module for grades 9–12 on recreational, street and illegal drugs:
