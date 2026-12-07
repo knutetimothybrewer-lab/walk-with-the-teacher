@@ -19,7 +19,7 @@ Student link (GitHub Pages): `https://knutetimothybrewer-lab.github.io/walk-with
 | 8. Measure success | Outcome measure with baseline/target/date, how it would be tracked, a process measure, unintended effects | Day 5: evaluation |
 | 9. Message & poster | Pitch ("We want ___ to ___ because ___"), headline, key number, 2–3 facts with sources, call to action, techniques used, accuracy checks | Day 4–5: persuasive but accurate; awareness vs advocacy |
 | 10. Reflect | The three Day 6 reflection questions, individually | Day 6 |
-| 11. Report & poster | Preview, then Print/Save as PDF, copy into Google Docs, or download; poster as PNG or PDF in 5 color themes and 2 layouts | Submit on Schoology |
+| 11. Report & poster | Preview, then Print/Save as PDF, copy into Google Docs, or download; poster as PNG or PDF in 5 print-style color themes (cream and brick, health department green, navy and gold, newsprint, brick red) and 2 layouts | Submit on Schoology |
 
 Each step ends with a **Before you move on** checklist (word minimums, required links, sources). Anything left blank shows up as **[missing]** on the report, and the report ends with a completion check and a blank scoring table for you.
 
