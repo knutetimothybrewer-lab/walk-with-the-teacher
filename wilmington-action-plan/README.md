@@ -21,6 +21,8 @@ Student link (GitHub Pages): `https://knutetimothybrewer-lab.github.io/walk-with
 | 10. Reflect | The three Day 6 reflection questions, individually | Day 6 |
 | 11. Report & poster | Preview, then Print/Save as PDF, copy into Google Docs, or download; poster as PNG or PDF in 5 print-style color themes (cream and brick, health department green, navy and gold, newsprint, brick red) and 2 layouts | Submit on Schoology |
 
+Each step opens with a short animated drawing of what the step is about (the city skyline, a neighborhood map, one patient vs. a whole population, documents being STOP-stamped, comparison bars, rings of influence, a civic building, a milestone timeline, a line falling to a target, a megaphone and poster, a notebook, and the report printing). Picking an issue in Step 1 adds a small scene for that issue (a truck kicking up dust, a lead service line, a heat-island street, and so on). Animations play once when a step opens, keep a few gentle loops, use only CSS and inline SVG, and switch off for anyone whose device is set to reduce motion. They don't print.
+
 Each step ends with a **Before you move on** checklist (word minimums, required links, sources). Anything left blank shows up as **[missing]** on the report, and the report ends with a completion check and a blank scoring table for you.
 
 ## What students turn in
