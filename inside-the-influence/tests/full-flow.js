@@ -71,7 +71,14 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
   // verify panel
   const v = await ctx.newPage(); await v.goto(URL + '?verify=1'); await v.waitForTimeout(200);
   await v.fill('#vIn', copy); await v.click('#vGo'); console.log('verify:', (await v.textContent('#vOut')).trim());
-  await v.fill('#vIn', copy.replace(/Score: [\d.]+%/, 'Score: 99%')); await v.click('#vGo'); console.log('tampered:', (await v.textContent('#vOut')).trim().slice(0, 30));
+  // typed in by hand from the screenshot
+  const shot = await p.evaluate(() => ({ id: document.querySelector('.shot-id').innerText, code: document.querySelector('#code').textContent }));
+  console.log('screenshot box:', shot.id.replace(/\s+/g, ' '));
+  const v2 = await ctx.newPage(); await v2.goto(URL + '?verify=1'); await v2.waitForTimeout(200);
+  const ts = shot.id.match(/Finished (\S+ \S+)/)[1];
+  for (const [k, val] of Object.entries({ name: 'full flow', period: '4', score: String(expScore), first: String(first), second: String(second), missed: String(missed), ts, code: shot.code.toLowerCase() })) await v2.fill('#v-' + k, val);
+  await v2.click('#vGo'); console.log('typed verify:', (await v2.textContent('#vOut')).trim().slice(0, 16)); await v2.close();
+  await v.fill('#vIn', ''); await v.fill('#v-score', '99'); await v.click('#vGo'); console.log('tampered:', (await v.textContent('#vOut')).trim().slice(0, 30));
   await v.close();
   // print
   await p.emulateMedia({ media: 'print' }); await p.screenshot({ path: SH + 'f-print.png', fullPage: true });

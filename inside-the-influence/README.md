@@ -45,9 +45,11 @@ The results page shows:
 
 ## Collecting results
 
-Students click **Copy results** and paste the text into Google Classroom, a form or an email. The text includes the name, period, score, the first-try, second-try and missed counts, time, finish time and a completion code.
+**Screenshot (default):** the results page shows a blue-bordered box and the keyboard shortcut for taking a screenshot on each device. The box holds the student's name, period, finish time, score, first-try, second-try and needs-review counts, time spent and a completion code. Students screenshot the box and submit the image. It fits on one screen on Chromebooks and phones.
 
-**Checking a code:** open `index.html?verify=1`, paste the student's copied text and click Check. The code is a hash of the name, period, score, counts and finish time. If any of these was edited, the code won't match. It deters casual editing, but it isn't secure: anyone who reads the page source can make a matching code. To make codes unique to your class, change `CODE_SALT` in `CONFIG` near the top of the script.
+**Checking a screenshot:** open `index.html?verify=1` and type in what you see: name, period, score, the three counts, the finish time and the code. Then click Check. The name isn't case-sensitive. If any of these values was edited, the code won't match. This deters casual editing, but it isn't secure: anyone who reads the page source can make a matching code. To make codes unique to your class, change `CODE_SALT` in `CONFIG` near the top of the script.
+
+**Copy results (optional):** students can also click **Copy results** and paste the text instead. Pasting that text into the `?verify=1` box fills in the fields for you.
 
 **Optional auto-submit:** set `SUBMIT_URL` in `CONFIG` (for example, a Google Apps Script web app URL). A "Submit to teacher" button then POSTs the results as JSON. It is empty by default, so nothing leaves the browser.
 

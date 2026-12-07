@@ -384,7 +384,16 @@ body.reduce .sparks{display:none}
 .hl-num{font-size:20px;font-weight:900;color:var(--pri)}
 .refs{padding-left:20px}.refs li{margin:4px 0;font-size:16px}.refs a{word-break:break-all}
 /* ---------- results ---------- */
-.res-top{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:10px}
+.shot-tip{background:#EEF3FF;border:2px dashed var(--pri);border-radius:12px;padding:8px 12px;margin:8px 0 10px;font-size:16px}
+.shot-tip .keys{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+kbd{border:1px solid #9AA7B6;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff;font:inherit;font-size:13px;font-weight:700}
+.shot{border:3px solid var(--pri);border-radius:16px;padding:10px;background:#F7F9FD}
+.shot-id{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:16px;padding:0 4px 6px}
+.shot-id span:last-child{color:var(--muted);font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.vgrid label{display:flex;flex-direction:column;font-size:14px;font-weight:700}
+.vgrid input{font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px}
+.res-top{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
 .score-card{display:flex;gap:16px;align-items:center}
 .score-card .ring{animation:none;--p:0;width:120px;height:120px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--soft) 0)}
 .score-card .ring span{width:90px;height:90px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;font-weight:900}
@@ -410,7 +419,14 @@ body.reduce .sparks{display:none}
 @media (max-width:820px){
   .tipgrid,.steps,.helpgrid,.od-wrap,.res-top,.pair{grid-template-columns:1fr}
   .per-row{grid-template-columns:110px 1fr}
-  .score-card{flex-direction:column;text-align:center}
+  .score-card{gap:10px;padding:10px}
+  .score-card .ring{width:84px;height:84px}.score-card .ring span{width:64px;height:64px;font-size:19px}
+  .formula{font-size:13px}
+  .res-top{gap:8px}.res-top .card{padding:10px}
+  .cnt{padding:4px}.cnt b{font-size:24px}.cnt span{font-size:14px;line-height:1.2;display:block}
+  .shot{padding:8px}.shot-id{font-size:15px;padding-bottom:4px}
+  .shot-tip{font-size:15px;padding:6px 10px}.shot-tip .keys{font-size:13px}
+  .code{font-size:18px}
 }
 @media print{
   .sbar .seg{width:var(--w) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2661,6 +2677,7 @@ RENDER.references = (step, el) => {
    RESULTS: score, per-module bars, concepts to review, practice, copy, print, code
    ===================================================================================== */
 function fnv1a(str){ let h = 0x811c9dc5; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function fmtFinished(iso){ if (!iso) return 'not finished'; const d = new Date(iso), z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
 function completionCode(o){
   const base = [CONFIG.CODE_SALT, (o.name||'').trim().toLowerCase(), o.period, o.score, o.first, o.second, o.missed, o.ts].join('|');
   const a = fnv1a(base).toString(36).toUpperCase().padStart(7,'0'), b = fnv1a(base + '#2').toString(36).toUpperCase().padStart(7,'0');
@@ -2682,7 +2699,7 @@ function summaryText(sm, code){
     `Score: ${sm.score}% (${sm.earned} of ${sm.qs.length} points)`,
     `First try: ${sm.tally.first} | Second try: ${sm.tally.second} | Missed: ${sm.tally.missed}${sm.tally.open ? ' | Unanswered: ' + sm.tally.open : ''}`,
     `Time spent: ${fmtTime(totalTimeMs())}`,
-    `Finished: ${S.finished}`,
+    `Finished: ${fmtFinished(S.finished)}`,
     `Completion code: ${code}`,
     ...sm.per.map(p => `  ${p.m.short}: ${p.first} first, ${p.second} second, ${p.missed} missed`) ].join('\n');
 }
@@ -2690,7 +2707,7 @@ RENDER.results = (step, el) => {
   document.body.classList.remove('from-results');
   const sm = summarize();
   if (!S.finished && !sm.tally.open){ S.finished = new Date().toISOString(); save(true); }
-  const ts = S.finished || 'not finished';
+  const ts = fmtFinished(S.finished);
   const code = completionCode({ name:S.name, period:S.period, score:sm.score, first:sm.tally.first, second:sm.tally.second, missed:sm.tally.missed, ts });
   /* concepts to review: misconception tags from questions not answered on the first try */
   const byTag = {};
@@ -2702,6 +2719,10 @@ RENDER.results = (step, el) => {
       ${['first','second','missed','open'].map(k => p[k] ? `<span class="seg ${k}" style="--w:${p[k]/n*100}%" title="${k}: ${p[k]}">${p[k]}</span>` : '').join('')}</div>`;
   el.innerHTML = `<p class="kicker">Results</p><h2 id="h-${step.id}">Nice work, ${esc(S.name)}!</h2>
     ${sm.tally.open ? `<div class="fb mixed">You still have ${sm.tally.open} unanswered check${sm.tally.open > 1 ? 's' : ''}. Use the Map to finish them.</div>` : ''}
+    <div class="no-print shot-tip"><strong>📸 To turn this in:</strong> take a screenshot of the box below and submit it.
+      <span class="keys">Chromebook: <kbd>Ctrl</kbd> + <kbd>Show windows</kbd> · Windows: <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> · Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd> · Phone/iPad: side button + volume up</span></div>
+    <div class="shot" id="shotArea">
+    <div class="shot-id"><span><strong>${esc(S.name)}</strong> · Period ${esc(S.period)}</span><span>${S.finished ? 'Finished ' + esc(fmtFinished(S.finished)) : 'Not finished'}</span><span>Inside the Influence</span></div>
     <div class="res-top">
       <div class="card score-card"><div class="ring" style="--p:${sm.score}"><span>${sm.score}%</span></div>
         <p class="formula">Score = (first-try × 1 + second-try × 0.5) ÷ ${sm.qs.length} checks<br>= (${sm.tally.first} + ${sm.tally.second} × 0.5) ÷ ${sm.qs.length} = <strong>${sm.score}%</strong></p></div>
@@ -2711,8 +2732,8 @@ RENDER.results = (step, el) => {
         <div class="cnt missed"><b>${sm.tally.missed}</b><span>Needs review</span></div></div>
         <p style="margin:10px 0 0">Time spent: <strong>${fmtTime(totalTimeMs())}</strong></p>
         <p style="margin:4px 0 0">Completion code: <strong class="code" id="code">${esc(code)}</strong></p>
-        <p class="note" style="margin:4px 0 0">Period ${esc(S.period)} · ${S.finished ? 'Finished ' + esc(new Date(S.finished).toLocaleString()) : 'Not finished'}</p></div>
-    </div>
+</div>
+    </div></div>
     <div class="row no-print" style="margin:12px 0">
       <button type="button" class="btn" id="copyBtn">Copy results</button>
       <button type="button" class="btn ghost" id="printBtn">Print / save as PDF</button>
@@ -2771,15 +2792,21 @@ function runPractice(list){
 /* teacher check: ?verify opens a panel; paste a copied summary to check its code */
 function verifyPanel(){
   openModal('Teacher: check a completion code', body => {
-    body.innerHTML = `<p class="muted">Paste a student’s copied results. This checks that the code matches the name, period, score, counts and finish time. Nothing is sent anywhere.</p>
-      <textarea id="vIn" rows="9" style="width:100%;font:inherit;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--line)"></textarea>
+    const F = [['name','Name'],['period','Period'],['score','Score %'],['first','First try'],['second','Second try'],['missed','Needs review'],['ts','Finished (YYYY-MM-DD HH:MM)'],['code','Completion code']];
+    body.innerHTML = `<p class="muted">Type what you see in the student’s screenshot, or paste their copied results to fill the boxes. Nothing is sent anywhere.</p>
+      <textarea id="vIn" rows="3" placeholder="Optional: paste copied results here" style="width:100%;font:inherit;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--line)"></textarea>
+      <div class="vgrid">${F.map(([k,l]) => `<label>${l}<input id="v-${k}" autocomplete="off"></label>`).join('')}</div>
       <div class="row" style="margin-top:8px"><button type="button" class="btn" id="vGo">Check</button></div><div id="vOut" aria-live="polite"></div>`;
-    $('#vGo', body).addEventListener('click', () => {
+    const v = k => $('#v-' + k, body).value.trim();
+    $('#vIn', body).addEventListener('input', () => {
       const t = $('#vIn', body).value, g = re => { const m = t.match(re); return m ? m[1].trim() : ''; };
-      const o = { name:g(/Name:\s*(.*)/), period:g(/Class period:\s*(.*)/), score:g(/Score:\s*([\d.]+)%/), first:g(/First try:\s*(\d+)/), second:g(/Second try:\s*(\d+)/), missed:g(/Missed:\s*(\d+)/), ts:g(/Finished:\s*(.*)/) };
-      const code = g(/Completion code:\s*(\S+)/);
-      const ok = code && completionCode({ ...o, score:+o.score, first:+o.first, second:+o.second, missed:+o.missed }) === code;
-      $('#vOut', body).innerHTML = `<div class="feedback ${ok ? 'right' : 'reveal'}"><h3>${ok ? '✔ Code matches' : '✘ Code does not match'}</h3><p style="margin:0">${esc(o.name)} · period ${esc(o.period)} · ${esc(o.score)}% · ${esc(o.first)}/${esc(o.second)}/${esc(o.missed)}</p></div>`;
+      const o = { name:g(/Name:\s*(.*)/), period:g(/Class period:\s*(.*)/), score:g(/Score:\s*([\d.]+)%/), first:g(/First try:\s*(\d+)/), second:g(/Second try:\s*(\d+)/), missed:g(/Missed:\s*(\d+)/), ts:g(/Finished:\s*(.*)/), code:g(/Completion code:\s*(\S+)/) };
+      Object.entries(o).forEach(([k,val]) => { if (val) $('#v-' + k, body).value = val; });
+    });
+    $('#vGo', body).addEventListener('click', () => {
+      const code = v('code').toUpperCase().replace(/\s/g,'');
+      const ok = code && completionCode({ name:v('name'), period:v('period'), score:+v('score').replace('%',''), first:+v('first'), second:+v('second'), missed:+v('missed'), ts:v('ts') }) === code;
+      $('#vOut', body).innerHTML = `<div class="feedback ${ok ? 'right' : 'reveal'}"><h3>${ok ? '✔ Code matches' : '✘ Code does not match'}</h3><p style="margin:0">${ok ? 'The screenshot’s name, period, score, counts and finish time are consistent.' : 'Check for typos (the name is not case-sensitive). If everything is typed exactly and it still fails, the results may have been edited.'}</p></div>`;
     });
   });
 }
