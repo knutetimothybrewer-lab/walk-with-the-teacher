@@ -17,7 +17,7 @@
     });
     function update() { btn.disabled = !(confirm && (all || preview)); }
     btn = h('button.btn.primary', { type: 'button', disabled: true, onclick: function () { submitFinal(btn, err); } }, preview ? 'Submit (preview: simulated)' : 'Submit final answers');
-    var box = h('label.chk', h('input', { type: 'checkbox', onchange: function (e) { confirm = e.target.checked; update(); } }), ' I am ready to submit. I understand my answers will be locked and sent to my teacher\'s gradebook.');
+    var box = h('label.chk', h('input', { type: 'checkbox', onchange: function (e) { confirm = e.target.checked; update(); } }), ' I am ready to submit. I understand my answers will be locked' + (CHM.config.transport === 'static' ? '. Then I will take a screenshot of my results to turn in.' : ' and sent to my teacher\'s gradebook.'));
     var view = h('div.review', h('h1', 'Final review'), h('p', all ? 'Every question is finished. Check the list, then submit.' : 'Some questions are not finished. Finish each question (or use its three attempts) before submitting.'),
       h('p.small', 'Completed means finished (correct, or all three attempts used). Correct is shown separately. Explanations appear after you submit' + (CHM.session.cls && CHM.session.cls.revealMode === 'onLock' ? ' and when each question locks.' : '.')), rows,
       h('div.card.submitbox', box, err, h('div.row', btn, h('button.btn.ghost', { type: 'button', onclick: function () { CHM.go('map'); } }, 'Back to map'))));
@@ -43,7 +43,8 @@
   CHM.renderResults = function () {
     var f = CHM.state.final || CHM.final; if (!f) return CHM.go('review');
     var r = f.results, preview = !!f.preview;
-    var gb = f.gradebook, gbChip = gb === 'recorded' ? chip('ok', '✓ Results recorded in teacher gradebook') : gb === 'simulated' ? chip('warn', 'Simulated only: nothing was delivered') : chip('warn', '⚠ Gradebook delivery pending');
+    var STATIC = CHM.config.transport === 'static';
+    var gb = f.gradebook, gbChip = STATIC ? chip('warn', '\uD83D\uDCF8 Take a screenshot of this section and turn it in') : gb === 'recorded' ? chip('ok', '✓ Results recorded in teacher gradebook') : gb === 'simulated' ? chip('warn', 'Simulated only: nothing was delivered') : chip('warn', '⚠ Gradebook delivery pending');
     var retry = (gb === 'pending') ? h('button.btn.sm', { type: 'button', onclick: function (e) { e.target.disabled = true; CHM.api('retryGradebook', {}, { retries: 3 }).then(function (res) { if (res.ok) { CHM.state.final = res.final; CHM.final = res.final; } CHM.go('results'); }, function () { e.target.disabled = false; }); } }, 'Retry delivery to gradebook') : null;
     var head = h('section.res-head',
       preview ? h('div.previewlabel', 'Teacher Preview — No Student Grade Recorded') : null,
@@ -51,8 +52,9 @@
       h('div.scorebox', h('div.big', r.pctDisplay + '%'), h('div', h('strong', CHM.pts(r.earned) + ' of ' + r.possible + ' points'), h('div.small', 'Earned grade = points earned ÷ total points × 100')),
         h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.correct), ' answered correctly'), h('span', h('strong', r.firstTryCorrect), ' correct on the first attempt'), h('span', h('strong', r.attempts), ' attempts submitted in all'))),
       f.timedOut ? h('p.fbox.warn', { role: 'status' }, h('strong', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unfinished counts as 0.') : null,
-      h('div.statusrow', chip('ok', '✓ Progress saved'), chip('ok', '✓ Finalized on server · ' + stamp(f.finalizedAt)), gbChip, retry),
-      h('p.small', 'Receipt ID: ', h('strong.mono', f.receiptId), ' · Server time: ' + stamp(f.finalizedAt) + ' · Time from start: about ' + Math.round(f.elapsedMinutes) + ' min (guide only)'),
+      h('div.statusrow', chip('ok', STATIC ? '✓ Progress saved on this device' : '✓ Progress saved'), chip('ok', (STATIC ? '✓ Finalized · ' : '✓ Finalized on server · ') + stamp(f.finalizedAt)), gbChip, retry),
+      STATIC ? h('p.fbox.ok.noprint', { role: 'note' }, h('strong', 'Turn this in: '), 'take a screenshot that shows your name, your score and the Receipt ID below, then submit the screenshot. Your teacher does not receive anything automatically.') : null,
+      h('p.small', 'Receipt ID: ', h('strong.mono', f.receiptId), ' · ' + (STATIC ? 'Time' : 'Server time') + ': ' + stamp(f.finalizedAt) + ' · Time from start: about ' + Math.round(f.elapsedMinutes) + ' min (guide only)'),
       h('div.row.noprint', h('button.btn', { type: 'button', onclick: function () { window.print(); } }, '🖨 Print receipt'), h('button.btn', { type: 'button', onclick: function () { CHM.download('receipt-' + f.receiptId + '.txt', receiptText(f)); } }, '⬇ Download receipt')));
     var mods = h('section.card', h('h2', 'Scores by location'), h('div.mbars', r.modules.map(function (m) {
       return h('div.mb', h('div.mbl', h('strong', m.id + '. ' + m.title), h('span', CHM.pts(m.earned) + ' / ' + m.possible + ' pts (' + (Math.round(m.pct * 10) / 10) + '%) · ' + m.completed + '/' + m.units + ' completed · ' + m.correct + ' correct')), h('div.mbt', { role: 'img', 'aria-label': Math.round(m.pct) + ' percent' }, h('div.mbf', { style: { width: m.pct + '%', background: CHM.content.modules[m.id - 1].colors.a } })));
@@ -84,7 +86,7 @@
     var r = f.results, L = [];
     if (f.preview) L.push('*** TEACHER PREVIEW — NO STUDENT GRADE RECORDED ***');
     L.push('Community Health Mission: receipt', 'Student: ' + f.student.name, 'Roster ID: ' + f.student.rosterId, 'Class: ' + f.student.classCode + (f.student.section ? ' / ' + f.student.section : ''), 'Receipt ID: ' + f.receiptId,
-      'Finalized on server: ' + f.finalizedAt, 'Gradebook status: ' + ({ recorded: 'recorded in teacher gradebook', pending: 'delivery pending', simulated: 'simulated (preview)' })[f.gradebook],
+      'Finalized: ' + f.finalizedAt, CHM.config.transport === 'static' ? 'Turn in a screenshot of the results page.' : 'Gradebook status: ' + ({ recorded: 'recorded in teacher gradebook', pending: 'delivery pending', simulated: 'simulated (preview)' })[f.gradebook],
       'Assessment version: ' + f.version, '', 'Grade: ' + r.pctDisplay + '% (' + r.earned + ' of ' + r.possible + ' points)', 'Completed: ' + r.completed + ' of ' + r.units + ' · Correct: ' + r.correct + ' · First-attempt correct: ' + r.firstTryCorrect, '');
     r.modules.forEach(function (m) { L.push(m.id + '. ' + m.title + ': ' + CHM.pts(m.earned) + '/' + m.possible); });
     return L.join('\r\n');

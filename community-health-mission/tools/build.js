@@ -1,5 +1,6 @@
 'use strict';
-// Builds: dist/web (portable frontend, talks to /api), dist/demo (in-browser demo), dist/apps-script (Code.gs + Index.html + appsscript.json)
+// Builds: dist/web (portable frontend, talks to /api), dist/demo (in-browser demo), dist/apps-script (Code.gs + Index.html + appsscript.json),
+// dist/static (GitHub Pages: real content, grading in the browser, answer key encrypted with the class code; students screenshot their results)
 const fs = require('fs');
 const path = require('path');
 const split = require('./split');
@@ -16,12 +17,12 @@ const memory = read('server/stores/memory.js');
 const sha = read('server/sha256.js');
 const tpl = read('web/index.template.html');
 
-function page(config, pub, extra) {
+function page(config, pub, extra, pre) {
   return tpl.replace('/*CSS*/', () => css).replace('/*CONFIG*/', () => jsonSafe(config)).replace('/*CONTENT*/', () => jsonSafe(pub))
-    .replace('/*EXTRA*/', () => extra || '').replace('/*JS*/', () => FRONT.replace(/<\/script/gi, '<\\/script') + '\nCHM.boot();');
+    .replace('/*EXTRA*/', () => extra || '').replace('/*JS*/', () => FRONT.replace(/<\/script/gi, '<\\/script') + '\n' + (pre || '') + 'CHM.boot();');
 }
 
-function main() {
+async function main() {
   if (split.HAVE_SRC) {     // refresh the committed public bundle and the private key file from the private sources (always the FULL content)
     const full = split.load({ full: true });
     write('content/generated/public.json', JSON.stringify(full.pub, null, 1)); write('private/keys.json', JSON.stringify(full.priv));
@@ -57,6 +58,23 @@ function main() {
   let demo = fs.readFileSync(path.join(ROOT, 'dist/demo/index.html'), 'utf8');
   demo = demo.replace('<script>\nwindow.CHM', '<script>\nwindow.CHM');
   fs.writeFileSync(path.join(ROOT, 'dist/demo/index.html'), demo.replace('CHM.boot();', 'CHM.demoHandle = window.CHM_DEMO_HANDLE;\nCHM.boot();'));
-  console.log('built: dist/web, dist/demo, dist/apps-script (Code.gs ' + (code ? Math.round(code.length / 1024) + ' KB' : 'skipped') + ')');
+  // 4) Static (GitHub Pages). The questions are public; the answer key is sealed with each class code from content/src/static.js.
+  let staticMsg = 'dist/static skipped (no private/keys.json)';
+  const conf0 = priv ? require('../content/src/static') : null;
+  if (priv && !conf0.classCodes.length) staticMsg = 'dist/static skipped (no class code: see content/src/static.js)';
+  else if (priv) {
+    const conf = conf0, gate = require('../server/static-gate'), gateSrc = read('server/static-gate.js');
+    const blobs = []; for (const code of conf.classCodes) blobs.push(await gate.seal(priv, code));
+    const S = { blobs, name: conf.className, section: conf.section, version: pub.version };
+    const wire = ['<script>', grading, sha, core, memory, gateSrc, 'var CHM_STATIC = ' + jsonSafe(S) + ';', `(function(){
+var S=CHM_STATIC,env={sha256:CHM_sha256,randomId:function(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return "abcdefghijklmnopqrstuvwxyz0123456789"[b%36]}).join("")}};
+var ls;try{ls=window.localStorage;ls.getItem("chm.t")}catch(e){var m={};ls={getItem:function(k){return m[k]==null?null:m[k]},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}
+var store=new CHM_MemoryStore({teacher:null}),per=CHM_gate.persistence(store,ls,"chm.static.store."+S.version);per.load();
+window.CHM_STATIC_HANDLE=CHM_gate.createGate({blobs:S.blobs,ls:ls,afterRun:per.save,makeEngine:function(priv,code){store.saveClass({code:code,name:S.name,section:S.section,version:S.version,status:"open",opensAt:"",closesAt:"",requireRoster:false,revealMode:"final",pacingFactor:1});return CHM_core.createEngine({pub:CHM_CONTENT,priv:priv,store:store,env:env})}}).handle;
+})();`, '</script>'].join('\n');
+    write('dist/static/index.html', page({ transport: 'static', blocks: conf.blocks }, pub, wire, 'CHM.staticHandle = window.CHM_STATIC_HANDLE;\n'));
+    staticMsg = 'dist/static (' + Math.round(read('dist/static/index.html').length / 1024) + ' KB, ' + blobs.length + ' class code(s))';
+  }
+  console.log('built: ' + staticMsg + ' | dist/web, dist/demo, dist/apps-script (Code.gs ' + (code ? Math.round(code.length / 1024) + ' KB' : 'skipped') + ')');
 }
-main();
+main().catch(e => { console.error(e); process.exit(1); });
