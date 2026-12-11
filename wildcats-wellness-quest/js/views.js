@@ -75,27 +75,45 @@
     return d;
   };
 
+  /* ---------- static mode: class code from the link (#CODE) and a hashed check (no server) ---------- */
+  Views.codeFromLink = function () {
+    try { var hsh = decodeURIComponent(String(root.location.hash || '').replace(/^#/, '')).trim(); return /^[A-Za-z0-9-]{4,40}$/.test(hsh) ? hsh.toUpperCase() : ''; } catch (e) { return ''; }
+  };
+  Views.validStaticCode = function (v) {
+    var hashes = W.CONFIG.classCodeHashes || []; v = String(v || '').trim().toUpperCase(); if (!v) return false;
+    var hx = U.sha256hex('wwq-v1|code|' + v); return hashes.some(function (x) { return U.constEq(String(x).toLowerCase(), hx); });
+  };
+
   /* ---------- 0.1 setup ---------- */
   Views.setup = function (m, stage, env) {
     var st = env.state, C = W.CONFIG, started = st.progress.started, ro = env.readOnly;
     var alias = h('input.txt#alias', { type: 'text', maxlength: '60', autocomplete: 'off', 'data-fk': 'alias', value: st.student.alias, disabled: ro || null, 'aria-describedby': 'alias-help', oninput: function (e) { st.student.alias = e.target.value.slice(0, 60); env.save(); env.refresh(); } });
     var BLOCKS = C.blocks || ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'];
-    var period = h('select.txt#period', { 'data-fk': 'period', disabled: ro || null, onchange: function (e) { st.student.period = e.target.value.slice(0, 20); env.save(); } }, h('option', { value: '' }, 'Choose your block\u2026'), BLOCKS.map(function (b) { return h('option', { value: b, selected: st.student.period === b ? true : null }, b); }));
-    var useCode = W.Sync.enabled(), codeMsg = h('p.hint-line#code-msg', { role: 'status' }, 'Your teacher will give you the class code.');
+    var period = h('select.txt#period', { 'data-fk': 'period', disabled: ro || null, onchange: function (e) { st.student.period = e.target.value.slice(0, 20); env.save(); if (env.refreshStart) env.refreshStart(); } }, h('option', { value: '' }, 'Choose your block\u2026'), BLOCKS.map(function (b) { return h('option', { value: b, selected: st.student.period === b ? true : null }, b); }));
+    var isStatic = !!C.staticMode && !W.Sync.enabled();
+    if (isStatic && !started && !ro) { var linkCode = Views.codeFromLink(); if (linkCode && !st.student.code) st.student.code = linkCode; }
+    var useCode = W.Sync.enabled() || isStatic, codeMsg = h('p.hint-line#code-msg', { role: 'status' }, 'Your teacher will give you the class code.');
     var code = h('input.txt#classcode', { type: 'text', maxlength: '40', autocomplete: 'off', autocapitalize: 'characters', 'data-fk': 'code', value: st.student.code || '', disabled: ro || started || null, 'aria-describedby': 'code-msg', oninput: function (e) { st.student.code = e.target.value.slice(0, 40); env.save(); env.refresh(); } });
     /* Teacher code typed in the Class code box opens teacher mode (no alias needed). Checked without counting toward the reset cooldown. */
     var isTeacherCode = function (v) { var t = C.teacher; v = String(v || '').trim(); if (v.length < 6 || started || !St.passcodeConfigured()) return false; return [v, v.toUpperCase()].some(function (x) { return U.constEq(U.deriveVerifier(x, t.salt, t.iterations), t.verifier); }); };
     var maybeTeacher = function () { return !started && (st.student.code || '').trim().length >= 6; };
     var aliasShort = function () { return C.requireIdentifier && st.student.alias.trim().length < 2; };
     var needsCode = function () { return useCode && !started && (st.student.code || '').trim().length < 2; };
+    var needsBlock = function () { return isStatic && !started && !st.student.period; };
     var avs = h('div.avatars', { role: 'radiogroup', 'aria-label': 'Choose your avatar' });
     W.AVATARS.forEach(function (a) { avs.appendChild(h('label.opt', h('input', { type: 'radio', name: 'avatar', value: a.id, checked: st.student.avatar === a.id, disabled: ro || null, 'data-fk': 'av-' + a.id, onchange: function () { st.student.avatar = a.id; env.save(); env.rerender(); } }), h('span.mark', A.iconEl('check')), U.svg(A.avatar(a)), h('span.small', { style: { fontWeight: '700' } }, a.name))); });
     var begin = function () { st.student.alias = st.student.alias.trim(); st.student.code = (st.student.code || '').trim(); st.progress.started = true; if (!st.timing.startedAt) st.timing.startedAt = U.nowISO(); if (!st.timing.beganAt) st.timing.beganAt = U.nowISO(); env.save(true); W.App.go({ m: 0, s: '0.2' }); };
-    var startBtn = UI.btn(started ? 'Continue to How it works' : 'Start my quest', { cls: 'primary big pulse', id: 'btn-start', icon: 'right', disabled: (aliasShort() || needsCode()) && !maybeTeacher(),
+    var startBtn = UI.btn(started ? 'Continue to How it works' : 'Start my quest', { cls: 'primary big pulse', id: 'btn-start', icon: 'right', disabled: (aliasShort() || needsCode() || needsBlock()) && !maybeTeacher(),
       onclick: function () {
         if (maybeTeacher() && isTeacherCode(st.student.code)) { st.student.code = ''; if (W.Sync.enabled() && W.TeacherView) W.TeacherView.open({ onPreview: W.Teacher.enter }); else W.Teacher.enter(); return; }
-        if (aliasShort()) { codeMsg.textContent = 'Enter your alias or ID first.'; UI.announce(codeMsg.textContent); return; }
+        if (aliasShort()) { codeMsg.textContent = isStatic ? 'Enter your first and last name first.' : 'Enter your alias or ID first.'; UI.announce(codeMsg.textContent); return; }
+        if (needsBlock() && !started) { codeMsg.textContent = 'Choose your block first.'; UI.announce(codeMsg.textContent); try { period.focus(); } catch (e) { /* ignore */ } return; }
         if (!useCode || started) { begin(); return; }
+        if (isStatic) {
+          if (Views.validStaticCode(st.student.code)) { begin(); return; }
+          codeHolder.hidden = false; codeMsg.textContent = 'That class code was not recognized. Check it with your teacher.'; UI.announce(codeMsg.textContent);
+          try { code.focus(); } catch (e) { /* ignore */ } return;
+        }
         st.student.alias = st.student.alias.trim(); st.student.code = st.student.code.trim(); startBtn.disabled = true; codeMsg.textContent = 'Checking your class code\u2026';
         W.Sync.checkCode(st.student).then(function (r) {
           if (r.ok) { begin(); return; }
@@ -103,13 +121,17 @@
           try { code.focus(); } catch (e) { /* ignore */ }
         });
       } });
-    env.refreshStart = function () { startBtn.disabled = (aliasShort() || needsCode()) && !maybeTeacher(); };
+    env.refreshStart = function () { startBtn.disabled = (aliasShort() || needsCode() || needsBlock()) && !maybeTeacher(); };
     var left = h('div.stack', h('div.display', 'Wildcats Wellness Quest', h('br'), h('span', { style: { color: 'var(--brand)' } }, 'Small Choices, Whole Health')),
       h('p.lead', 'Walk the Wildcat High campus with Pounce and Jordan, a fictional classmate. Investigate situations, play a simulation, and show what you understand about wellness.'),
       h('div.callout.info', A.iconEl('clock'), h('div', h('b', 'Designed for about ' + C.timeGuidance.rangeMinutes[0] + '\u2013' + C.timeGuidance.rangeMinutes[1] + ' minutes. '), 'You have a ' + (C.timeLimitMinutes > 0 ? C.timeLimitMinutes + '-minute limit, counted from when you press Start; a countdown shows at the top and your work is submitted automatically at zero. ' : 'No timer. ') + 'No speed points. Progress saves as you go.')));
-    var form = h('div.card.stack', h('div', h('label.field', { 'for': 'alias' }, C.identifierLabel), alias, h('p.hint-line#alias-help', 'Use the alias or ID your teacher gave you. This is typed text, not a verified identity. Do not enter private health information.')),
-      h('div', h('label.field', { 'for': 'period' }, 'Class period (optional)'), period),
-      useCode ? h('div', h('label.field', { 'for': 'classcode' }, 'Class code'), code, codeMsg) : null,
+    var codeHolder = useCode ? h('div#code-holder', h('label.field', { 'for': 'classcode' }, 'Class code'), code, codeMsg) : null;
+    /* A link that ends in #CODE fills the code in, so the box is hidden (it comes back if the code is wrong). The message line stays visible. */
+    if (codeHolder && isStatic && !started && Views.codeFromLink() && Views.validStaticCode(st.student.code)) codeHolder.hidden = true;
+    var form = h('div.card.stack', h('div', h('label.field', { 'for': 'alias' }, C.identifierLabel), alias, h('p.hint-line#alias-help', isStatic ? 'Type your real first and last name so your teacher can match your screenshot. Do not enter private health information.' : 'Use the alias or ID your teacher gave you. This is typed text, not a verified identity. Do not enter private health information.')),
+      h('div', h('label.field', { 'for': 'period' }, isStatic ? 'Your block' : 'Class period (optional)'), period),
+      codeHolder,
+      isStatic && !started ? h('p.hint-line#static-note', 'Nothing is sent anywhere. When you finish, your results page shows your name and score. Take a screenshot of it and turn that in the way your teacher tells you.') : null,
       h('div', h('b', 'Choose your avatar'), avs), startBtn);
     var page = h('div', h('div.hero', left, ro ? h('div.card', h('p', 'Your assessment is submitted. Your alias and avatar cannot be changed.'), U.svg(A.avatar(A.avatarById(st.student.avatar)))) : form));
     if (!St.passcodeConfigured()) page.appendChild(h('div.callout.warn', { style: { marginTop: '16px' } }, A.iconEl('key'), h('div', h('b', 'Teacher setup not finished. '), 'No reset passcode is configured, so this copy is in preview mode. See README, “Teacher setup,” before using it for a class. Students can ignore this message.')));

@@ -45,7 +45,11 @@ function welcome(app, existing) {
     form.append(
       h('div', { class: 'grid2' }, field('f-first', 'First name', first, 'Just your first name.'), field('f-last', 'Last name (or initial)', last, 'An initial is fine.')),
       h('div', { class: 'grid2' }, field('f-period', 'Class period', period), field('f-code', 'Class code', code, 'Your teacher gave you this.')),
+      isStatic(cfg) ? h('p', { class: 'small', id: 'static-note' }, 'Nothing is sent anywhere. When you finish, the last screen shows your name and score. Take a screenshot of it and turn that in the way your teacher tells you.') : null,
       err, submit);
+    /* A link that ends in #CODE fills in the class code and hides that box (it comes back if the code is wrong). */
+    const linkCode = isStatic(cfg) ? codeFromLink() : '';
+    if (linkCode) { code.value = linkCode; code.closest('.field').hidden = true; }
   }
 
   const levels = cfg.attemptCredit.map((c, i) => `try ${i + 1}: ${Math.round(c * 100)}%`).join(' · ');
@@ -57,7 +61,7 @@ function welcome(app, existing) {
     form,
     h('details', { class: 'how' }, h('summary', {}, 'How scoring works'),
       h('ul', {},
-        h('li', {}, `You get ${cfg.maxAttempts} tries on every question. Credit goes down a little with each try (${levels}).`),
+        h('li', {}, `You get ${cfg.maxAttempts} tries on every question. Credit goes down with each try (${levels}).`),
         h('li', {}, 'After a wrong try you get a hint, not the answer. After the last try we show you the answer and why.'),
         h('li', {}, 'For sorting and matching, cards you get right stay put so you only fix what is wrong.'),
         h('li', {}, 'Your progress saves automatically. If the page refreshes, you pick up where you left off.'),
@@ -87,6 +91,7 @@ function welcome(app, existing) {
     try { r = await app.start(student); } catch (ex) { r = { ok: false, reason: 'error', detail: String((ex && ex.message) || ex).slice(0, 120) }; }
     if (!r.ok) {
       submit.disabled = false; submit.textContent = 'Start the trail';
+      code.closest('.field').hidden = false;
       const msg = r.reason === 'duplicate' ? 'A final score for this name and period is already on record. If you need a retake, ask your teacher to reset it.'
         : r.reason === 'network' ? "We couldn't reach the server to check your code. Check your Wi-Fi and try again, or ask your teacher."
           : r.reason === 'error' ? 'Something went wrong starting the trail. Try again, or ask your teacher.'
@@ -96,6 +101,10 @@ function welcome(app, existing) {
     }
     app.render();
   });
+}
+const isStatic = (cfg) => !!cfg.staticMode && !(cfg.backend && cfg.backend.url);
+function codeFromLink() {
+  try { const v = decodeURIComponent(String(location.hash || '').replace(/^#/, '')).trim(); return /^[A-Za-z0-9-]{4,20}$/.test(v) ? v.toUpperCase() : ''; } catch { return ''; }
 }
 function showErr(el, msg) { el.textContent = msg; el.hidden = false; announce(msg); }
 
@@ -188,7 +197,16 @@ function final(app) {
   const sync = h('p', { id: 'syncStatus', class: 'sync', role: 'status' });
   const resend = h('button', { type: 'button', class: 'btn-quiet', id: 'btn-resend', hidden: true }, 'Try sending again');
 
+  const when = new Date(s.endedAt || Date.now());
+  const shot = isStatic(cfg) ? [
+    h('div', { class: 'shot-banner', role: 'status' }, h('strong', {}, 'Take a screenshot of this box now. '), 'Turn it in the way your teacher tells you. Nothing is sent automatically.'),
+    h('div', { class: 'shot-card', id: 'shot-card' },
+      h('div', { class: 'shot-name' }, `${s.student.first} ${s.student.last}`),
+      h('div', { class: 'shot-meta' }, `Unit 2 · ${cfg.appTitle} · ${/^\d+$/.test(s.student.period) ? 'Period ' + s.student.period : s.student.period} · ${isNaN(when) ? '' : when.toLocaleString()}`),
+      h('div', { class: 'shot-score' }, h('span', { class: 'shot-pct' }, `${r.percent}%`), h('span', { class: 'shot-pts' }, `${fmtPts(r.earned)} / ${fmtPts(r.possible)} points`)),
+      s.teacher ? h('div', { class: 'shot-meta' }, 'Teacher preview, not a student record') : null)] : [];
   const node = h('section', { class: 'card final' },
+    ...shot,
     h('p', { class: 'eyebrow' }, `${s.student.first} ${s.student.last} · Period ${s.student.period}`),
     s.timedOut ? h('p', { class: 'calm', role: 'status' }, 'Time limit reached. Your answers so far were submitted automatically; anything left unanswered counts as 0.') : null,
     h('h1', { id: 'finalH' }, 'Your final score: ', pct, '%'),
@@ -248,6 +266,10 @@ function updateSync(app, r) {
   if (s.teacher) {
     el.className = 'sync warn';
     el.textContent = 'Teacher mode: nothing was recorded or sent.';
+    if (resend) resend.hidden = true;
+  } else if (r.noBackend && isStatic(app.cfg)) {
+    el.className = 'sync warn';
+    el.textContent = 'Take a screenshot of the box with your name and score at the top, and turn it in the way your teacher told you. (Results are saved on this device.)';
     if (resend) resend.hidden = true;
   } else if (r.noBackend) {
     el.className = 'sync warn';

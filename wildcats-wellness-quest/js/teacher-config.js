@@ -18,8 +18,13 @@ WWQ.applyConfig({
   // motion: 'auto',                       // 'auto' | 'on' | 'off'
   // letterGrades: { enabled: true },      // uses the bands in config.js; edit bands here if you like
   // identifierLabel: 'Student alias or teacher-approved ID',
-  // Results go to the teacher's Google Sheet (docs/TEACHER_SETUP.md, section 8). Remove this line to turn it off.
-  backend: { url: 'https://script.google.com/macros/s/AKfycbxghgAsmhwO5H8kAB9BH5yQnzVtTt330Y9Hr0RZrcLGUHzRB4JFAd2X6a16ZUJJIK1K/exec' },
+  // Static mode: no Apps Script and no Sheet. Students type the class code you give them (or open a link ending in #CODE),
+  // the quest grades in the browser, and the results page shows their name, block, date and score for a screenshot.
+  // Only a SHA-256 hash of the code is stored here: sha256('wwq-v1|code|' + CODE). Make a new one with tools/make-class-code.js.
+  // The old Google Sheet backend (turned off): backend: { url: 'https://script.google.com/macros/s/AKfycbxghgAsmhwO5H8kAB9BH5yQnzVtTt330Y9Hr0RZrcLGUHzRB4JFAd2X6a16ZUJJIK1K/exec' },
+  staticMode: true,
+  classCodeHashes: ['152e15ab95d2fea56a31b5b8c09af734f01dbac06da48e4693ba6b0eceec6637'],
+  identifierLabel: 'Your first and last name',
 
   // Teacher reset passcode (salted, iterated SHA-256 verifier; the passcode itself is not stored here):
   teacher: { configured: true, salt: 'c6b312096c7de60ddf23e94804e3e944', iterations: 30000, verifier: 'c946ad45af22bde2850297a1acc02442f3c61da6d1cf28a1a869c04496bae525', freeTries: 3, cooldownSeconds: 30 }

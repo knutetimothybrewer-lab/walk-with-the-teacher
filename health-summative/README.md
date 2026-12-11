@@ -56,9 +56,15 @@ apps-script/Code.gs   the Google Sheet backend
 tests/  tools/        automated tests; generators for TIMING.md and CONTENT-MAP.md
 ```
 
+## Static mode: class code + screenshot (how it runs now)
+
+`config.js` sets `staticMode: true` and `backend.url: ''` (the old Web app URL is kept in a comment there). Students type their name, period and the **class code** you give them (or open a link that ends in `#CODE`, which fills the code in and hides that box). The trail grades in the browser and sends nothing. The final screen shows a box with their name, period, date and score; they take a **screenshot** and turn it in.
+
+Only a SHA-256 hash of the code is stored (`classCodeHashes`). To change it, run `node tools/class-code.js "NEW-CODE"` and paste the printed hash. The real code is kept out of this repository (`private/` is git-ignored) and in the teacher's Drive. Sections 6–7 below describe the optional Google Sheet backend, which is now off.
+
 ## 4. Change the basics (`config.js`)
 
-* **Class codes:** `classCodes: ['TRAIL1', 'TRAIL2', …]`. Not case-sensitive. **Change them from the defaults** (the defaults are visible in this repository).
+* **Class codes:** stored as hashes in `classCodeHashes` (see “Static mode” above). Not case-sensitive. The plain `classCodes` list is left empty because anyone can read it in the page source.
 * **Names:** `appTitle`, `schoolName`, `mascot`, `unitName`, `teacherName`.
 * **Credit by attempt:** `attemptCredit: [1.0, 0.5]` and `maxAttempts: 2` (right on try 1 = 100%, right on try 2 = 50%). To go back to three tries use `[1.0, 0.9, 0.75]` and `maxAttempts: 3`.
 * **Points:** `pointsBySubparts`; **remove questions:** `disabledItems: ['s5-04']`.

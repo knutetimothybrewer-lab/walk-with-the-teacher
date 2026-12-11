@@ -17,11 +17,16 @@ export default {
   teacherName: 'your teacher',        // shown in "show your teacher" messages
 
   /* ---- Class codes ---------------------------------------------------------
-     One code per class or period. Codes are NOT case-sensitive.
-     NOTE: a code in this file is a classroom gate, not real security (a student
-     who opens the page source can read it). For real validation, turn on
-     `backend` below and keep the codes in your Google Sheet instead (README §7). */
-  classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4'],
+     STATIC MODE (no Apps Script, no Sheet): students type the class code you
+     give them, or open a link that ends in #CODE. The trail grades in the
+     browser and the final screen shows their name, period, date and score for
+     a screenshot. Only a SHA-256 hash of each code is kept here:
+       sha256('wwt-class:' + CODE)   ->   node tools/class-code.js "NEW-CODE"
+     Codes are NOT case-sensitive. `classCodes` (plain text) still works but
+     anyone can read it in the page source, so it is left empty. */
+  staticMode: true,
+  classCodeHashes: ['dc0d75bf17b474ead677db9a81b8ffb0df6797578b55b55373b6489958e0c210'],
+  classCodes: [],
   periods: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'],
 
   /* ---- Teacher mode ---------------------------------------------------------
@@ -37,8 +42,8 @@ export default {
      attemptCredit[0] = share of the points earned if right on attempt 1, etc.
      A question not solved after the last attempt earns 0 (the answer and
      explanation are then shown). */
-  maxAttempts: 3,
-  attemptCredit: [1.0, 0.9, 0.75],
+  maxAttempts: 2,
+  attemptCredit: [1.0, 0.5],      // right on try 1 = 100%, right on try 2 = 50%. (It was [1.0, 0.9, 0.75] with 3 tries.)
 
   /* Points per item. Most items are worth 1. Items with several parts
      (sorting 6 cards, ordering steps...) are worth more so they count for more.
@@ -51,7 +56,9 @@ export default {
      Leave '' to run in "local only" mode: students still get a score and a
      completion code, but nothing is sent to a Sheet. */
   backend: {
-    url: 'https://script.google.com/macros/s/AKfycbzMoyRYWK0-u7Kmw33YInX8QhqlwVnhfLzNmasA0sqYpajViNWCesjg0bgKFVDDd03XSw/exec',
+    /* Turned off for static mode. The old Web app URL was:
+       https://script.google.com/macros/s/AKfycbzMoyRYWK0-u7Kmw33YInX8QhqlwVnhfLzNmasA0sqYpajViNWCesjg0bgKFVDDd03XSw/exec */
+    url: '',
     /* true  = the SERVER checks the class code (recommended once a backend is set);
        false = only the list above is checked. */
     serverValidatesCode: true,
@@ -93,7 +100,14 @@ export default {
   /* ---- Remove questions without touching the content files ------------------
      List item ids (shown in CONTENT-MAP.md and TIMING.md) that should be left
      out for everyone, e.g. after your pilot: disabledItems: ['s5-04', 's9-08'] */
-  disabledItems: [],
+  disabledItems: [
+    // SHORT FORM (about 47 min instead of about 60). Delete a line to put those questions back, then run `npm run timing -- --write`.
+    // 1) The unscored practice checkpoints ('more practice' repeats; worth 0 points, so no grade changes).
+    's1-k1', 's1-k2', 's2-k1', 's2-k2', 's3-k1', 's3-k2', 's4-k1', 's4-k2', 's5-k1', 's5-k2',
+    's6-k1', 's6-k2', 's7-k1', 's8-k1', 's8-k2', 's9-k1', 's9-k2',
+    // 2) The five least essential scored questions (each topic is assessed elsewhere; see the end of TIMING.md).
+    's2-05', 's7-06', 's9-08', 's4-07', 's6-08'
+  ],
 
   /* ---- Time limit ------------------------------------------------------------
      Hard limit in minutes, counted from the moment the student starts (the clock

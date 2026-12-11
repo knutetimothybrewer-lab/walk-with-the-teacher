@@ -17,11 +17,16 @@ export default {
   teacherName: 'your teacher',        // shown in "show your teacher" messages
 
   /* ---- Class codes ---------------------------------------------------------
-     One code per class or period. Codes are NOT case-sensitive.
-     NOTE: a code in this file is a classroom gate, not real security (a student
-     who opens the page source can read it). For real validation, turn on
-     `backend` below and keep the codes in your Google Sheet instead (README §7). */
-  classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4'],
+     STATIC MODE (no Apps Script, no Sheet): students type the class code you
+     give them, or open a link that ends in #CODE. The trail grades in the
+     browser and the final screen shows their name, period, date and score for
+     a screenshot. Only a SHA-256 hash of each code is kept here:
+       sha256('wwt-class:' + CODE)   ->   node tools/class-code.js "NEW-CODE"
+     Codes are NOT case-sensitive. `classCodes` (plain text) still works but
+     anyone can read it in the page source, so it is left empty. */
+  staticMode: true,
+  classCodeHashes: ['dc0d75bf17b474ead677db9a81b8ffb0df6797578b55b55373b6489958e0c210'],
+  classCodes: [],
   periods: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'],
 
   /* ---- Teacher mode ---------------------------------------------------------
@@ -51,7 +56,9 @@ export default {
      Leave '' to run in "local only" mode: students still get a score and a
      completion code, but nothing is sent to a Sheet. */
   backend: {
-    url: 'https://script.google.com/macros/s/AKfycbzMoyRYWK0-u7Kmw33YInX8QhqlwVnhfLzNmasA0sqYpajViNWCesjg0bgKFVDDd03XSw/exec',
+    /* Turned off for static mode. The old Web app URL was:
+       https://script.google.com/macros/s/AKfycbzMoyRYWK0-u7Kmw33YInX8QhqlwVnhfLzNmasA0sqYpajViNWCesjg0bgKFVDDd03XSw/exec */
+    url: '',
     /* true  = the SERVER checks the class code (recommended once a backend is set);
        false = only the list above is checked. */
     serverValidatesCode: true,
