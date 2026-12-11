@@ -15,19 +15,18 @@ const ok = n => console.log('  ✓ ' + n);
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   const page = await (await browser.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  const join = async (code, roster, name) => {
-    await page.fill('input[name=code]', code); await page.fill('input[name=roster]', roster); await page.fill('input[name=name]', name);
-    await page.selectOption('select[name=period]', conf.blocks[2]); await page.click('button[type=submit]');
-  };
 
-  await page.goto(FILE); await page.waitForSelector('input[name=code]');
-  const opts = await page.$$eval('select[name=period] option', o => o.map(x => x.value).filter(Boolean)); assert.deepEqual(opts, conf.blocks); ok('class block list comes from the static config');
+  await page.goto(FILE + '#' + conf.classCodes[0]); await page.waitForSelector('input[name=name]');
+  assert(!(await page.$('input[name=code]')) && !(await page.$('input[name=roster]')) && !(await page.$('select[name=period]'))); ok('link with the code in it asks for the name only');
   const html = await page.content();
   const leaks = []; (function walk(o) { if (typeof o === 'string') { if (o.length > 30 && html.includes(o)) leaks.push(o.slice(0, 50)); } else if (o && typeof o === 'object') Object.values(o).forEach(walk); })(priv);
   assert.deepEqual(leaks, []); assert(!/simplanKeys/.test(html)); conf.classCodes.forEach(c => assert(!html.toUpperCase().includes(c.toUpperCase()), 'class code must not appear in the page')); ok('page source holds none of the answer key text');
 
-  await join('WRONG-CODE', 'stu1', 'Wrong Code'); await page.waitForSelector('p.error:has-text("class code was not found")'); ok('wrong class code is refused and nothing unlocks');
-  await page.fill('input[name=code]', ''); await join(conf.classCodes[0].toLowerCase(), 'stu1', 'Test Student');   // lower-case works too
+  const w = await (await browser.newContext()).newPage(); await w.goto(FILE + '#WRONG-CODE'); await w.fill('input[name=name]', 'Wrong Code'); await w.click('button[type=submit]');
+  await w.waitForSelector('p.error:has-text("class code was not found")'); ok('wrong code in the link is refused and nothing unlocks');
+  const t = await (await browser.newContext()).newPage(); await t.goto(FILE); await t.fill('input[name=code]', conf.classCodes[0].toLowerCase()); await t.fill('input[name=name]', 'Typed Code'); await t.click('button[type=submit]');
+  await t.waitForSelector('.tut'); ok('without a code in the link the code box appears and works (any case)');
+  await page.fill('input[name=name]', 'Test Student'); await page.click('button[type=submit]');
   await page.waitForSelector('.tut'); await page.click('text=Begin the mission'); await page.waitForSelector('.county'); ok('right code (any case) starts the mission');
 
   const answer = async (u, kind) => fillUnit(page, u, kind === 'wrong' ? G.makeWrong(pub, u, priv.units[u.id]) : G.makeCorrect(pub, u, priv.units[u.id]), pub);
@@ -45,11 +44,11 @@ const ok = n => console.log('  ✓ ' + n);
   assert.equal(n, pub.modules.reduce((a, m) => a + m.units.length, 0)); ok(n + ' units answered through the UI');
   await page.click('text=Final review and submit'); assert(await page.isDisabled('text=Submit final answers')); await page.check('.submitbox input[type=checkbox]'); await page.click('text=Submit final answers'); await page.waitForSelector('.res-head');
   const head = await page.textContent('.res-head');
-  assert(/Test Student/.test(head) && /Roster ID stu1/.test(head) && /Receipt ID/.test(head) && /Block 5\/6/.test(head), head); assert(/99\.\d%|100\.0%/.test(head), head);
+  assert(/Test Student/.test(head) && !/Roster ID/.test(head) && /Receipt ID/.test(head), head); assert(/99\.\d%|100\.0%/.test(head), head);
   assert(/Turn this in/.test(head) && !/gradebook/i.test(head) && !/on server/i.test(head), head); ok('results page shows name, score, receipt and the screenshot instruction; no gradebook/server claims');
   const rid = await page.textContent('.res-head .mono'); await page.reload(); await page.waitForSelector('.res-head'); assert.equal(await page.textContent('.res-head .mono'), rid); ok('refreshing after submit returns the same receipt');
   await page.waitForSelector('.rvd'); assert((await page.$$('.rvd')).length === n); ok('explanations unlock after submit');
-  const tp = await (await browser.newContext()).newPage(); await tp.goto(FILE); await tp.fill('input[name=code]', 'WALK-TEACHER'); await tp.fill('input[name=roster]', 'x'); await tp.fill('input[name=name]', 'x'); await tp.click('button[type=submit]');
+  const tp = await (await browser.newContext()).newPage(); await tp.goto(FILE); await tp.fill('input[name=code]', 'WALK-TEACHER'); await tp.fill('input[name=name]', 'x'); await tp.click('button[type=submit]');
   await tp.waitForSelector('input[type=password]'); await tp.fill('input[type=password]', 'demo-teacher'); await tp.click('button[type=submit]'); await tp.waitForSelector('.error, p.error, [role=alert]:not(:empty)'); assert(!(await tp.$('.tm-tab'))); ok('teacher panel cannot be opened on the static page');
   assert.deepEqual(errs.filter(e => !/Failed to load resource/.test(e)), []); await browser.close(); console.log('static: ok');
 })().catch(e => { console.error('STATIC E2E FAIL', e); process.exit(1); });

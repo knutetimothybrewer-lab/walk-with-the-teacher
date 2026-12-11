@@ -48,7 +48,7 @@
     var retry = (gb === 'pending') ? h('button.btn.sm', { type: 'button', onclick: function (e) { e.target.disabled = true; CHM.api('retryGradebook', {}, { retries: 3 }).then(function (res) { if (res.ok) { CHM.state.final = res.final; CHM.final = res.final; } CHM.go('results'); }, function () { e.target.disabled = false; }); } }, 'Retry delivery to gradebook') : null;
     var head = h('section.res-head',
       preview ? h('div.previewlabel', 'Teacher Preview — No Student Grade Recorded') : null,
-      h('h1', 'Mission report'), h('p', f.student.name + ' · Roster ID ' + f.student.rosterId + (f.student.period ? ' · Period ' + f.student.period : '') + (f.student.section ? ' · ' + f.student.section : '')),
+      h('h1', 'Mission report'), h('p', f.student.name + (STATIC ? '' : ' · Roster ID ' + f.student.rosterId) + (f.student.period ? ' · Period ' + f.student.period : '') + (f.student.section ? ' · ' + f.student.section : '')),
       h('div.scorebox', h('div.big', r.pctDisplay + '%'), h('div', h('strong', CHM.pts(r.earned) + ' of ' + r.possible + ' points'), h('div.small', 'Earned grade = points earned ÷ total points × 100')),
         h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.correct), ' answered correctly'), h('span', h('strong', r.firstTryCorrect), ' correct on the first attempt'), h('span', h('strong', r.attempts), ' attempts submitted in all'))),
       f.timedOut ? h('p.fbox.warn', { role: 'status' }, h('strong', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unfinished counts as 0.') : null,

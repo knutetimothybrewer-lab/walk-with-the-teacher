@@ -60,12 +60,18 @@
   function renderLogin(msg) {
     var f = { classCode: '', rosterId: '', name: '', period: '', studentToken: '' }, err = h('p.error', { role: 'alert' }, msg || '');
     var tokenRow = h('label.fl', 'Access token (only if your teacher gave you one)', h('input', { name: 'tok', autocomplete: 'off', oninput: function (e) { f.studentToken = e.target.value; } }));
+    // GitHub Pages build: name only. The class code rides in the link (#CODE) so students type nothing but their name.
+    var STATIC = CHM.config.transport === 'static', hashCode = '';
+    if (STATIC) { try { hashCode = decodeURIComponent(String(location.hash || '').replace(/^#/, '')).trim(); } catch (e) { hashCode = ''; } f.classCode = hashCode; }
+    function slug(n) { var x = String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24).replace(/-+$/, ''); return x.length < 2 ? (x + 'xx').slice(0, 2) : x; }
     var go = h('button.btn.primary', { type: 'submit' }, 'Start the mission');
     var form = h('form.card.loginform', { onsubmit: function (e) {
       e.preventDefault(); err.textContent = '';
       // Teacher code in the Class code box: open Teacher Mode. The code only reveals the passcode screen; the SERVER checks the passcode.
       if (String(f.classCode).trim().toUpperCase() === 'WALK-TEACHER') { CHM.go('teacher'); return; }
-      if (!String(f.rosterId).trim() || !String(f.name).trim()) { err.textContent = 'Enter your roster ID and display name.'; return; }
+      if (STATIC) f.rosterId = slug(f.name);
+      if (STATIC && !String(f.name).trim()) { err.textContent = 'Enter your name.'; return; }
+      if (!STATIC && (!String(f.rosterId).trim() || !String(f.name).trim())) { err.textContent = 'Enter your roster ID and display name.'; return; }
       go.disabled = true;
       CHM.transport.call('join', f, { retries: 3 }).then(function (r) {
         go.disabled = false;
@@ -73,12 +79,12 @@
         CHM.afterJoin(r);
       }, function () { go.disabled = false; err.textContent = 'We could not reach the server. Check your connection and try again.'; });
     } },
-      h('h2', 'Join your class'),
-      h('label.fl', 'Class code', h('input', { name: 'code', required: true, autocomplete: 'off', autocapitalize: 'characters', oninput: function (e) { f.classCode = e.target.value; } })),
-      h('label.fl', 'Roster ID (from your teacher)', h('input', { name: 'roster', autocomplete: 'off', oninput: function (e) { f.rosterId = e.target.value; } })),
-      h('label.fl', 'Display name', h('input', { name: 'name', autocomplete: 'off', oninput: function (e) { f.name = e.target.value; } })),
-      h('label.fl', 'Class block', h('select', { name: 'period', onchange: function (e) { f.period = e.target.value; } }, [''].concat(CHM.config.blocks || ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9']).map(function (b) { return h('option', { value: b }, b || 'Choose your block\u2026'); }))), tokenRow, err, go,
-      h('p.small', 'Privacy: use only the roster ID and name your teacher asked for. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.'));
+      h('h2', STATIC ? 'Enter your name' : 'Join your class'),
+      STATIC && hashCode ? null : h('label.fl', 'Class code', h('input', { name: 'code', required: true, autocomplete: 'off', autocapitalize: 'characters', oninput: function (e) { f.classCode = e.target.value; } })),
+      STATIC ? null : h('label.fl', 'Roster ID (from your teacher)', h('input', { name: 'roster', autocomplete: 'off', oninput: function (e) { f.rosterId = e.target.value; } })),
+      h('label.fl', STATIC ? 'First and last name' : 'Display name', h('input', { name: 'name', autocomplete: 'off', oninput: function (e) { f.name = e.target.value; } })),
+      STATIC ? null : h('label.fl', 'Class block', h('select', { name: 'period', onchange: function (e) { f.period = e.target.value; } }, [''].concat(CHM.config.blocks || ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9']).map(function (b) { return h('option', { value: b }, b || 'Choose your block\u2026'); }))), STATIC ? null : tokenRow, err, go,
+      h('p.small', STATIC ? 'Privacy: type your name so your teacher can match your screenshot. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.' : 'Privacy: use only the roster ID and name your teacher asked for. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.'));
     var intro = h('section.hero', h('div.hero-art', CHM.guideSvg(84)), h('h1', 'Community Health Mission'),
       h('p.lead', 'Join the youth advisory team. Investigate a fictional county, make evidence-based decisions, and present a plan to the community.'),
       h('ul.facts', h('li', 'You have 90 minutes from the moment you start. A countdown shows at the top, and your answers are submitted automatically when it reaches zero.'), h('li', 'Every graded question gives you 3 submitted attempts.'), h('li', 'Exploring is free; only pressing Submit uses an attempt.')),
