@@ -10,7 +10,7 @@ Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wi
 
 ## Should alcohol be banned? Unit 4, Day 3 (`unit4-alcohol-prohibition/`)
 
-A self-paced read-through (about 40 to 50 minutes) on the history of alcohol, how often it is linked to crime and deaths, and what happened when America banned it from 1920 to 1933. Students answer four checkpoints, fact-check the claim "alcohol is involved in just about every crime," sort eight pieces of Prohibition evidence, and then take and defend a position. The last section is a results card (name, COMPLETE stamp, scores, completion code) students screenshot and submit, plus a button that copies their answers. See `unit4-alcohol-prohibition/README.md`.
+A self-paced read-through (about 30 minutes) on the history of alcohol, how often it is linked to crime and deaths, and what happened when America banned it from 1920 to 1933. Students answer three checkpoint questions, fact-check the claim "alcohol is involved in just about every crime," sort six pieces of Prohibition evidence, and then take and defend a position. The last section is a results card (name, COMPLETE stamp, scores, completion code) students screenshot and submit, plus a button that copies their answers. See `unit4-alcohol-prohibition/README.md`.
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-alcohol-prohibition/`
 
