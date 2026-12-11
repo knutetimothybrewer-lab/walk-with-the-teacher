@@ -5,7 +5,8 @@ import { ServerClock } from './timer.js';
 import { sleep, uid } from './util.js';
 
 const cfg = window.W8_CONFIG || {};
-export const isDemo = !cfg.API_URL;
+export const isStatic = !!cfg.STATIC;
+export const isDemo = !isStatic && !cfg.API_URL;
 export const clock = new ServerClock();
 let transport = null;
 let saveState = 'saved';
@@ -14,7 +15,8 @@ export function onSaveState(fn) { saveListeners.add(fn); fn(saveState, {}); retu
 function setSave(s, info) { saveState = s; saveListeners.forEach((f) => f(s, info || {})); }
 
 export async function init() {
-  if (isDemo) { const m = await import('./mock-api.js'); transport = await m.create(); }
+  if (isStatic) { const m = await import('./static-api.js'); transport = await m.create(); }
+  else if (isDemo) { const m = await import('./mock-api.js'); transport = await m.create(); }
   else transport = httpTransport;
 }
 
