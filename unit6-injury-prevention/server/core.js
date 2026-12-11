@@ -243,6 +243,33 @@ var W6Core = (function () {
     return false;
   }
 
+  /**
+   * Per-part marks for a wrong attempt, so a student can see which parts were right and fix only the rest. Never used for
+   * credit: an item is credited only when every part is right. single/numeric/slider have one part and get no marks;
+   * multi marks only the options the student picked; assign marks each card or box; order marks each position.
+   */
+  function gradeParts(item, resp) {
+    var key = item.key || {}, out = null, i;
+    switch (item.type) {
+      case 'multi': {
+        var ks = setOf(key.correct || []); out = { picks: {} };
+        (resp.choices || []).forEach(function (c) { out.picks[c] = !!ks[c]; });
+        return out;
+      }
+      case 'assign': {
+        var m = key.map || {}; out = { map: {} };
+        Object.keys(m).forEach(function (k) { out.map[k] = !!resp.map && resp.map[k] === m[k]; });
+        return out;
+      }
+      case 'order': {
+        var o = key.order || []; out = { pos: [] };
+        for (i = 0; i < o.length; i++) out.pos.push(resp.order[i] === o[i]);
+        return out;
+      }
+    }
+    return null;
+  }
+
   /* ---------------------------------------------------------------------------------------- scoring */
   function computeResult(session, bank) {
     var pts = 0, possible = 0, answered = 0, byCh = {}, chOrder = [];
@@ -296,6 +323,7 @@ var W6Core = (function () {
       if (!done && v.a > 0) v.hints = (bi.hints || []).slice(0, Math.min(v.a, 2));
       if (done) { v.hints = (bi.hints || []).slice(0, Math.min(v.a - (v.ok ? 1 : 0), 2)); v.ex = bi.explanation || ''; }
       if (st.fb) v.fb = st.fb;
+      if (!done && st.pk) { v.pk = st.pk; v.lr = st.lr; }   // marks from the last wrong attempt, and the answer they belong to
       return v;
     }
     function sessionView(s, cfg) {
@@ -506,6 +534,8 @@ var W6Core = (function () {
         var res = { itemId: id, correct: correct, attempt: st.a, serverNow: t, deadline: s.deadline };
         var optFb = bi.feedback && bi.type === 'single' && bi.feedback[req.response.choice];
         st.fb = optFb || '';
+        var pk = correct ? null : gradeParts(bi, req.response);
+        if (pk && !st.l && st.a < MAX_ATTEMPTS) { st.pk = pk; st.lr = clone(req.response); res.parts = pk; } else { delete st.pk; delete st.lr; }
         if (correct) {
           st.ok = 1; st.c = CREDIT[st.a - 1];
           res.attemptsRemaining = 0; res.locked = false; res.creditEarned = st.c;
@@ -938,7 +968,7 @@ var W6Core = (function () {
   return {
     VERSION: VERSION, BLOCKS: BLOCKS, CREDIT: CREDIT, MAX_ATTEMPTS: MAX_ATTEMPTS, STATUS: STATUS, SUBMISSION: SUBMISSION,
     createServer: createServer, sha256Hex: sha256Hex, hashPassword: hashPassword, canon: canon, randomCode: randomCode,
-    validateResponse: validateResponse, gradeResponse: gradeResponse, computeResult: computeResult, ApiError: ApiError,
+    validateResponse: validateResponse, gradeResponse: gradeResponse, gradeParts: gradeParts, computeResult: computeResult, ApiError: ApiError,
     normName: normName, normCode: normCode, normId: normId, round2: round2
   };
 })();

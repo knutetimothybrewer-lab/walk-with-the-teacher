@@ -83,3 +83,12 @@ body[data-ch="5"] .dcard { background: #fff; }
 .teacher-key { margin-top: 1rem; border: 2px dashed var(--accent2); border-radius: var(--radius); padding: .7rem .9rem; background: var(--panel); font-size: .92rem; } .teacher-key h4 { margin: 0 0 .3rem; color: var(--accent2); }
 /* narrow screens: long data labels wrap instead of pushing the page wider */
 .b-note { flex-wrap: wrap; } .b-note > div { flex: 1 1 15rem; min-width: 0; } .b-note .chip { max-width: 100%; }
+
+/* marks from the last wrong attempt: which parts were right */
+.mk-badge { display: inline-block; margin-left: .45rem; padding: .05rem .55rem; border-radius: 999px; border: 2px solid; font-size: .8rem; font-weight: 800; white-space: nowrap; vertical-align: middle; }
+.mk-badge.ok { color: var(--good); border-color: var(--good); background: var(--good-bg); }
+.mk-badge.bad { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+.mk-ok:not(legend) { box-shadow: inset 4px 0 0 var(--good); }
+.mk-bad:not(legend) { box-shadow: inset 4px 0 0 var(--bad); }
+.maprow .mk-badge, .numf .mk-badge { justify-self: start; width: max-content; margin-left: 0; }
+.maprow.mk-ok, .maprow.mk-bad, .numf.mk-ok, .numf.mk-bad { padding-left: .6rem; }

@@ -73,6 +73,14 @@ try {
     const w = wrongAns(); ok('first question is wrong-answerable in the test', w != null, q.type);
     await setAnswer(p, q, w); await check(p, q);
     ok('wrong answer 1: hint shown, no answer or explanation revealed', (await item.locator('.hintbox').count()) === 1 && (await item.locator('.why').count()) === 0 && (await item.innerText()).includes('2 attempts remaining') && (await item.innerText()).includes('85%'));
+    if (['sort', 'match', 'slots'].includes(q.type)) {
+      const nParts = Object.keys(q.ans).length, marks = async () => [await item.locator('.mk-badge.ok').count(), await item.locator('.mk-badge.bad').count()];
+      let [mOk, mBad] = await marks();
+      ok('part marks: the one wrong part is crossed and every other part is checked', mBad === 1 && mOk === nParts - 1, mOk + '/' + mBad + ' of ' + nParts);
+      ok('part marks: the feedback counts the parts that are right', (await item.innerText()).includes((nParts - 1) + ' of ' + nParts + ' parts right'));
+      await p.reload(); await p.waitForSelector('article.item[data-qid="' + id + '"] .mk-badge');
+      [mOk, mBad] = await marks(); ok('part marks survive a refresh', mBad === 1 && mOk === nParts - 1, mOk + '/' + mBad);
+    } else ok('first question has parts to mark (sort, match or slots)', false, q.type);
     await p.reload(); await p.waitForSelector('article.item[data-qid="' + id + '"]');
     ok('refresh does not restore attempts (1 attempt still used)', (await state(p)).answers[id].attempts.length === 1 && (await p.locator(`article.item[data-qid="${id}"] .pip.used`).count()) === 1);
     await setAnswer(p, q, wrongFor(q, 2)); await check(p, q);

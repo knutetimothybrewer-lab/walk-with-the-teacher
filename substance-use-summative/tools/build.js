@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canon, answerHash } from '../js/canon.js';
+import { partHashes } from '../js/partmarks.js';
 import { obf } from '../js/obf.js';
 import { passingPaths } from '../js/chatmodel.js';
 import { sha256 } from '../js/sha256.js';
@@ -135,7 +136,7 @@ const PUBLIC_Q = ['id', 'domain', 'topic', 'type', 'lvl', 'pts', 'sec', 'prompt'
 function pubQ(q) {
   const o = {};
   for (const k of PUBLIC_Q) if (q[k] !== undefined) o[k] = q[k];
-  if (!strip) { o.h = hashesFor(q); o.x = obf(q.explain, SALT + q.id); }
+  if (!strip) { o.h = hashesFor(q); o.x = obf(q.explain, SALT + q.id); const ph = partHashes(SALT, q); if (ph) o.ph = ph; }
   return o;
 }
 function pubStage(s) {

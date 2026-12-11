@@ -580,3 +580,19 @@ test('answers cannot be sent for another student’s session, for a locked chapt
   assert.equal({}.admin, undefined, 'Object.prototype was not polluted');
   assert.equal(t.store.getSession(b.sid).items['c1-mc'], undefined, 'the other student’s record is untouched');
 });
+
+test('a wrong attempt marks each piece: picked options, number fields, sorted rows and step positions (feedback only)', () => {
+  const t = setup(bank);
+  const st = begun(t, { studentId: 'MK1000', firstName: 'Mk' });
+  let r = submit(t, st, 'c1-multi', { parts: { a: { c: ['2', '4'] } } });
+  assert.deepEqual(r.detail[0].m, { picks: { 2: true, 4: false } });
+  const s1 = t.call('state', { sessionId: st.sid, token: st.token }).state.items['c1-multi'];
+  assert.deepEqual(s1.detail[0].m, { picks: { 2: true, 4: false } }, 'marks come back after a refresh');
+  assert.deepEqual(s1.last, { parts: { a: { c: ['2', '4'] } } }, 'with the answer they belong to');
+  const it = G.instantiate(t.engine.index.items['c3-order'], t.store.getSession(st.sid));
+  assert.deepEqual(G.gradeItem(it, { parts: { a: { o: ['s1', 's3', 's2', 's4'] } } }).detail[0].m, { p: [true, false, false, true] });
+  const mp = G.instantiate(t.engine.index.items['c3-map'], t.store.getSession(st.sid));
+  assert.deepEqual(G.gradeItem(mp, { parts: { a: { m: { r1: 'x', r2: 'z', r3: 'y' } } } }).detail[0].m, { r: { r1: true, r2: false, r3: false } });
+  r = submit(t, st, 'c1-multi', correct(t, st, 'c1-multi'));
+  assert.equal(r.correct, true); assert.equal(t.call('state', { sessionId: st.sid, token: st.token }).state.items['c1-multi'].detail, undefined, 'no marks once correct');
+});

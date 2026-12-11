@@ -182,6 +182,26 @@ async function main() {
     await context.close();
   });
 
+  await scenario('part marks: after a wrong attempt the answer stays in place with a check or cross on every part, also after a refresh', async () => {
+    const { context, page } = await newPage(); await L.open(page, demo); await L.beginAssessment(page); await L.startChapter(page);
+    await L.goToUnit(page, 'Sort the animals');
+    await ans(page, 'D1-02', false);
+    const nCards = pubDemo['D1-02'].assign.cards.length;
+    const counts = async () => ({ ok: await page.locator('#item-D1-02 .mk-badge.ok').count(), bad: await page.locator('#item-D1-02 .mk-badge.bad').count() });
+    let c = await counts();
+    assert.equal(c.bad, 1, 'the one wrong card is marked'); assert.equal(c.ok, nCards - 1, 'every other card is marked right');
+    assert.match(await L.feedback(page, 'D1-02'), new RegExp((nCards - 1) + ' of ' + nCards + ' parts right'));
+    assert.equal(await page.locator('#item-D1-02 .actions .btn').isDisabled(), true, 'the same answer cannot be checked twice');
+    await page.reload(); await page.waitForSelector('#item-D1-02 .mk-badge');
+    c = await counts(); assert.equal(c.bad, 1, 'marks survive a refresh'); assert.equal(c.ok, nCards - 1);
+    assert.equal(await page.locator('#item-D1-02 .tray .cardchip').count(), 0, 'cards stay sorted after a refresh');
+    await ans(page, 'D1-02', true);
+    assert.equal(await page.locator('#item-D1-02 .mk-badge').count(), 0, 'no marks once correct');
+    await L.goToUnit(page, 'Put the steps in order'); await ans(page, 'D1-03', false);
+    assert.ok(await page.locator('#item-D1-03 .order-row .mk-badge').count() === pubDemo['D1-03'].steps.length, 'every step gets a mark');
+    await context.close();
+  });
+
   await scenario('stage gating: the next scene opens only when the earlier one is correct or locked; evidence must be read first', async () => {
     const { context, page } = await newPage(); await L.open(page, demo); await L.beginAssessment(page); await L.startChapter(page);
     await L.goToUnit(page, 'A short story');

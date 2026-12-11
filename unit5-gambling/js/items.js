@@ -35,6 +35,7 @@ function multiWidget(part) {
   return {
     el, kind: 'multi',
     get: () => { const c = inputs.filter((i) => i.checked).map((i) => i.value); return c.length >= min && c.length <= max ? { c } : null; },
+    pieces: (m) => (m && m.picks ? inputs.filter((i) => i.checked && m.picks[i.value] != null).map((i) => [i.closest('label'), m.picks[i.value], m.picks[i.value] ? 'Right pick' : 'Not one of them']) : []),
     set: (r) => { if (r && r.c) inputs.forEach((i) => { i.checked = r.c.includes(i.value); }); },
     disable: (b) => inputs.forEach((i) => { i.disabled = b; }),
     onChange: (cb) => inputs.forEach((i) => i.addEventListener('change', cb))
@@ -68,6 +69,10 @@ function numberWidget(part) {
       return { v };
     },
     set: (r) => { if (r && r.v) for (const f of part.fields) { const x = inputs[f.id], val = r.v[f.id]; if (val == null) continue; if (x.ratio) { x.a.value = val.a; x.b.value = val.b; } else x.inp.value = val; } },
+    pieces: (m, last) => (m && m.f && last && last.v ? part.fields.filter((f) => {
+      const x = inputs[f.id], lv = last.v[f.id]; if (m.f[f.id] == null || lv == null) return false;
+      return x.ratio ? x.a.value.trim() === lv.a && x.b.value.trim() === lv.b : x.inp.value.trim() === lv;
+    }).map((f) => [(inputs[f.id].ratio ? inputs[f.id].a : inputs[f.id].inp).closest('.numf'), m.f[f.id]]) : []),
     disable: (b) => all().forEach((i) => { i.disabled = b; }),
     onChange: (cb) => all().forEach((i) => i.addEventListener('input', cb))
   };
@@ -85,6 +90,7 @@ function mapSelectWidget(part) {
     el, kind: 'map',
     get: () => { const m = {}; for (const r of part.rows) { if (!sels[r.id].value) return null; m[r.id] = sels[r.id].value; } return { m }; },
     set: (r) => { if (r && r.m) for (const k of Object.keys(r.m)) if (sels[k]) sels[k].value = r.m[k]; },
+    pieces: (m, last) => (m && m.r && last && last.m ? part.rows.filter((r) => m.r[r.id] != null && sels[r.id].value && sels[r.id].value === last.m[r.id]).map((r) => [sels[r.id].closest('.maprow'), m.r[r.id]]) : []),
     disable: (b) => Object.values(sels).forEach((s) => { s.disabled = b; }),
     onChange: (cb) => Object.values(sels).forEach((s) => s.addEventListener('change', cb))
   };
@@ -148,6 +154,7 @@ function mapDragWidget(part) {
     el, kind: 'map',
     get: () => (part.rows.every((r) => place[r.id]) ? { m: Object.assign({}, place) } : null),
     set: (r) => { if (r && r.m) { Object.assign(place, r.m); render(); } },
+    pieces: (m, last) => (m && m.r && last && last.m ? part.rows.filter((r) => m.r[r.id] != null && place[r.id] && place[r.id] === last.m[r.id]).map((r) => [cards[r.id], m.r[r.id]]) : []),
     disable: (b) => { el.classList.toggle('locked', b); Object.values(sels).forEach((s) => { s.disabled = b; }); },
     onChange: (cb) => listeners.push(cb)
   };
@@ -194,6 +201,7 @@ function orderWidget(part) {
     el, kind: 'order',
     get: () => ({ o: order.slice() }),
     set: (r) => { if (r && r.o) { order = r.o.slice(); render(); } },
+    pieces: (m, last) => (m && m.p && last && last.o ? order.map((id, i) => (m.p[i] != null && last.o[i] === id ? [ol.children[i], m.p[i], m.p[i] ? 'Right spot' : 'Wrong spot'] : null)).filter(Boolean) : []),
     disable: (b) => { locked = b; render(); },
     onChange: (cb) => listeners.push(cb)
   };
@@ -241,10 +249,28 @@ export function renderItem(root, item, hooks) {
     if (r.st !== 'open') { btn.hidden = true; attemptLine.hidden = true; widgets.forEach((x) => x.w.disable(true)); return; }
     btn.hidden = false; attemptLine.hidden = false;
     const n = r.n + 1;
-    attemptLine.textContent = `Attempt ${n} of ${MAXA} · worth up to ${fmt(r.next.maxCredit, 2)} of ${item.pts} points`;
-    btn.disabled = !complete();
+    const same = !!(r.last && r.last.parts) && complete() && JSON.stringify(responseObj()) === JSON.stringify(r.last);
+    attemptLine.textContent = `Attempt ${n} of ${MAXA} · worth up to ${fmt(r.next.maxCredit, 2)} of ${item.pts} points` + (same ? ' · change a part marked \u2717 to check again' : '');
+    btn.disabled = !complete() || same;
   }
-  widgets.forEach((x) => x.w.onChange(() => { pending.rid = null; refresh(); }));
+  // Marks from the last wrong attempt: a check or cross on every piece the student has not changed since then.
+  function paintMarks() {
+    right.querySelectorAll('.mk-badge').forEach((b) => b.remove());
+    right.querySelectorAll('.mk-ok, .mk-bad').forEach((e) => e.classList.remove('mk-ok', 'mk-bad'));
+    const r = rec();
+    if (!r || r.st !== 'open' || !r.detail || !r.last || !r.last.parts) return;
+    widgets.forEach((x) => {
+      const d = r.detail.find((z) => z.id === x.part.id), last = r.last.parts[x.part.id];
+      if (!d || !last) return;
+      const put = (el, ok, text) => { if (!el) return; el.classList.add(ok ? 'mk-ok' : 'mk-bad'); el.append(h('span', { class: 'mk-badge ' + (ok ? 'ok' : 'bad') }, (ok ? '\u2713 ' : '\u2717 ') + (text || (ok ? 'Right' : 'Try again')))); };
+      (x.w.pieces ? x.w.pieces(d.m, last) : []).forEach(([el, ok, text]) => put(el, ok, text));
+      if (JSON.stringify(x.w.get()) === JSON.stringify(last)) {
+        const leg = x.w.el.querySelector('legend'), many = d.total > 1 || (d.m && d.m.picks);
+        if (leg) put(leg, d.ok, d.ok ? (many ? 'All right' : 'Right') : (many ? 'Some need another look' : 'Not yet'));
+      }
+    });
+  }
+  widgets.forEach((x) => x.w.onChange(() => { pending.rid = null; refresh(); paintMarks(); }));
 
   function showFeedback(kind, lines, extraNode) {
     clear(feedback);
@@ -259,12 +285,19 @@ export function renderItem(root, item, hooks) {
     else if (r.hint || r.detail) showFeedback('warn', hintLines(r));
     else clear(feedback);
     refresh();
+    paintMarks();
   }
   function hintLines(r) {
     const lines = [];
     if (r.detail && r.detail.length > 1 || (r.detail && r.detail[0] && r.detail[0].total > 1)) {
-      const got = r.detail.reduce((a, d) => a + d.got, 0), tot = r.detail.reduce((a, d) => a + d.total, 0);
-      lines.push(`Partly right: about ${Math.round(got)} of ${tot} parts are correct. Try again.`);
+      // count the pieces the marks show: each choice part, number field, sorted card and step, and each option picked
+      let got = 0, tot = 0, missing = false;
+      r.detail.forEach((d) => {
+        const m = d.m, v = !m ? [d.ok] : m.picks ? Object.values(m.picks) : m.f ? Object.values(m.f) : m.r ? Object.values(m.r) : m.p || [d.ok];
+        v.forEach((ok) => { tot++; if (ok) got++; });
+        if (m && m.picks && !d.ok && v.every(Boolean)) missing = true;
+      });
+      lines.push(`Not quite: you have ${got} of ${tot} parts right. \u2713 marks what is right and \u2717 marks what needs another look. Your answers are still in place, so change only the \u2717 parts.` + (missing ? ' A "select" part also still needs another right answer added.' : ''));
     } else lines.push('Not quite. Try again.');
     if (r.hint) lines.push('\u{1F4A1} Hint: ' + r.hint);
     return lines;

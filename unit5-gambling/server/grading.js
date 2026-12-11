@@ -128,39 +128,43 @@
   }
 
   // ---------------------------------------------------------------------------------------- grading
+  // m = per-piece marks (multi: each picked option; number: each field; map: each row; order: each position). Feedback only.
   function gradePart(p, r) {
-    var got = 0, total = 1, f = 0;
+    var got = 0, total = 1, f = 0, m = null;
     if (p.type === 'choice') {
       var keys = Array.isArray(p.key) ? p.key : [p.key];
       f = keys.indexOf(r.c) >= 0 ? 1 : 0; got = f;
     } else if (p.type === 'multi') {
       var tp = 0, fp = 0, keyset = {};
       p.key.forEach(function (k) { keyset[k] = 1; });
-      r.c.forEach(function (c) { if (keyset[c]) tp++; else fp++; });
+      m = { picks: {} };
+      r.c.forEach(function (c) { if (keyset[c]) tp++; else fp++; m.picks[c] = !!keyset[c]; });
       total = p.key.length; got = Math.max(0, tp - fp);
       f = total ? got / total : 0;
       if (fp === 0 && tp === total) f = 1;
     } else if (p.type === 'number') {
-      total = p.fields.length;
+      total = p.fields.length; m = { f: {} };
       p.fields.forEach(function (fl) {
         var t = r.v[fl.id], ok;
         if (fl.kind === 'ratio') ok = U5.ratioOk(fl, t.a, t.b); else ok = U5.fieldOk(fl, t);
         if (ok) got++;
+        m.f[fl.id] = !!ok;
       });
       f = got / total;
     } else if (p.type === 'map') {
-      total = p.rows.length;
+      total = p.rows.length; m = { r: {} };
       p.rows.forEach(function (row) {
-        var k = p.key[row.id];
-        if (Array.isArray(k) ? k.indexOf(r.m[row.id]) >= 0 : r.m[row.id] === k) got++;
+        var k = p.key[row.id], ok = Array.isArray(k) ? k.indexOf(r.m[row.id]) >= 0 : r.m[row.id] === k;
+        if (ok) got++;
+        m.r[row.id] = ok;
       });
       f = got / total;
     } else if (p.type === 'order') {
-      total = p.key.length;
-      p.key.forEach(function (id, i) { if (r.o[i] === id) got++; });
+      total = p.key.length; m = { p: [] };
+      p.key.forEach(function (id, i) { if (r.o[i] === id) got++; m.p.push(r.o[i] === id); });
       f = got / total;
     }
-    return { f: f, got: got, total: total };
+    return { f: f, got: got, total: total, m: m };
   }
   function gradeItem(item, resp) {
     var sumW = 0, sum = 0, detail = [], allOk = true;
@@ -168,7 +172,9 @@
       var w = p.w != null ? p.w : 1, g = gradePart(p, resp.parts[p.id]);
       sumW += w; sum += w * g.f;
       if (g.f < 0.999999) allOk = false;
-      detail.push({ id: p.id, got: Math.round(g.got * 100) / 100, total: g.total, ok: g.f >= 0.999999 });
+      var d = { id: p.id, got: Math.round(g.got * 100) / 100, total: g.total, ok: g.f >= 0.999999 };
+      if (g.m) d.m = g.m;
+      detail.push(d);
     });
     return { f: sumW ? sum / sumW : 0, ok: allOk, detail: detail };
   }
