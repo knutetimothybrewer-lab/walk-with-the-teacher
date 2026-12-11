@@ -326,6 +326,7 @@ details.deeper summary{cursor:pointer;font-weight:700;color:var(--ink)}
   .navbar{justify-content:space-between}
   .body-wrap > svg{max-height:270px;min-height:0}
 }
+@media (max-width:480px){ .shot-id span:last-child{display:none} .done-badge small{font-size:13px} .db-name{font-size:20px} .shot-tip .keys{font-size:12px} .res-top .card p{margin-top:4px !important} }
 @media (max-width:480px){ .helpbar{font-size:12.5px;gap:2px 10px} .topbar{gap:8px;padding:6px 8px} }
 
 /* ---------- reduced motion ---------- */
@@ -388,6 +389,16 @@ body.reduce .sparks{display:none}
 .shot-tip .keys{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 kbd{border:1px solid #9AA7B6;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff;font:inherit;font-size:13px;font-weight:700}
 .shot{border:3px solid var(--pri);border-radius:16px;padding:10px;background:#F7F9FD}
+.done-badge{display:flex;align-items:center;gap:12px;border-radius:12px;padding:8px 14px;margin-bottom:8px;color:#fff}
+.is-done .done-badge{background:linear-gradient(135deg,#15803D,#0F5F2E)}
+.not-done .done-badge{background:linear-gradient(135deg,#B45309,#8A3B00)}
+.shot.not-done{border-color:var(--warn)}
+.db-mark{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}
+.is-done .db-mark{color:#15803D}.not-done .db-mark{color:#B45309}
+.done-badge b{display:block;font-size:22px;letter-spacing:.06em;line-height:1.1}
+.done-badge small{font-size:14px;opacity:.95}
+.db-name{margin-left:auto;font-size:26px;font-weight:900;text-align:right;word-break:break-word}
+@media print{.done-badge,.shot{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .shot-id{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:16px;padding:0 4px 6px}
 .shot-id span:last-child{color:var(--muted);font-weight:700}
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
@@ -425,6 +436,8 @@ kbd{border:1px solid #9AA7B6;border-bottom-width:2px;border-radius:5px;padding:0
   .res-top{gap:8px}.res-top .card{padding:10px}
   .cnt{padding:4px}.cnt b{font-size:24px}.cnt span{font-size:14px;line-height:1.2;display:block}
   .shot{padding:8px}.shot-id{font-size:15px;padding-bottom:4px}
+  .done-badge{flex-wrap:wrap;gap:6px 10px;padding:8px 10px}.db-mark{width:32px;height:32px;font-size:19px}.done-badge b{font-size:19px}
+  .db-name{margin-left:0;width:100%;text-align:left;font-size:22px}
   .shot-tip{font-size:15px;padding:6px 10px}.shot-tip .keys{font-size:13px}
   .code{font-size:18px}
 }
@@ -2695,18 +2708,20 @@ function summarize(){
 }
 function summaryText(sm, code){
   return [ `${CONFIG.TITLE}: results`,
+    `Status: ${!sm.tally.open && S.finished ? 'COMPLETE (all ' + sm.qs.length + ' checks finished)' : 'NOT COMPLETE (' + sm.tally.open + ' checks unanswered)'}`,
     `Name: ${S.name}`, `Class period: ${S.period}`,
     `Score: ${sm.score}% (${sm.earned} of ${sm.qs.length} points)`,
     `First try: ${sm.tally.first} | Second try: ${sm.tally.second} | Missed: ${sm.tally.missed}${sm.tally.open ? ' | Unanswered: ' + sm.tally.open : ''}`,
     `Time spent: ${fmtTime(totalTimeMs())}`,
     `Finished: ${fmtFinished(S.finished)}`,
-    `Completion code: ${code}`,
+    `Completion code: ${!sm.tally.open && S.finished ? code : 'none until complete'}`,
     ...sm.per.map(p => `  ${p.m.short}: ${p.first} first, ${p.second} second, ${p.missed} missed`) ].join('\n');
 }
 RENDER.results = (step, el) => {
   document.body.classList.remove('from-results');
   const sm = summarize();
   if (!S.finished && !sm.tally.open){ S.finished = new Date().toISOString(); save(true); }
+  const done = !sm.tally.open && !!S.finished;
   const ts = fmtFinished(S.finished);
   const code = completionCode({ name:S.name, period:S.period, score:sm.score, first:sm.tally.first, second:sm.tally.second, missed:sm.tally.missed, ts });
   /* concepts to review: misconception tags from questions not answered on the first try */
@@ -2717,12 +2732,16 @@ RENDER.results = (step, el) => {
   const tagName = t => (CONTENT.tags && CONTENT.tags[t]) || t.replace(/-/g,' ');
   const bar = (p, n) => `<div class="sbar" role="img" aria-label="${p.first} first try, ${p.second} second try, ${p.missed} missed${p.open ? ', ' + p.open + ' unanswered' : ''}">
       ${['first','second','missed','open'].map(k => p[k] ? `<span class="seg ${k}" style="--w:${p[k]/n*100}%" title="${k}: ${p[k]}">${p[k]}</span>` : '').join('')}</div>`;
-  el.innerHTML = `<p class="kicker">Results</p><h2 id="h-${step.id}">Nice work, ${esc(S.name)}!</h2>
+  el.innerHTML = `<p class="kicker">Results</p><h2 id="h-${step.id}">${done ? 'Nice work' : 'Almost there'}, ${esc(S.name)}!</h2>
     ${sm.tally.open ? `<div class="fb mixed">You still have ${sm.tally.open} unanswered check${sm.tally.open > 1 ? 's' : ''}. Use the Map to finish them.</div>` : ''}
     <div class="no-print shot-tip"><strong>📸 To turn this in:</strong> take a screenshot of the box below and submit it.
       <span class="keys">Chromebook: <kbd>Ctrl</kbd> + <kbd>Show windows</kbd> · Windows: <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> · Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd> · Phone/iPad: side button + volume up</span></div>
-    <div class="shot" id="shotArea">
-    <div class="shot-id"><span><strong>${esc(S.name)}</strong> · Period ${esc(S.period)}</span><span>${S.finished ? 'Finished ' + esc(fmtFinished(S.finished)) : 'Not finished'}</span><span>Inside the Influence</span></div>
+    <div class="shot ${done ? 'is-done' : 'not-done'}" id="shotArea">
+    <div class="done-badge" id="doneBadge">${done
+      ? `<span class="db-mark" aria-hidden="true">✔</span><span><b>COMPLETE</b><small>All ${sm.qs.length} checks finished</small></span>`
+      : `<span class="db-mark" aria-hidden="true">!</span><span><b>NOT COMPLETE</b><small>${sm.tally.open} of ${sm.qs.length} checks still unanswered</small></span>`}
+      <span class="db-name" id="shotName">${esc(S.name)}</span></div>
+    <div class="shot-id"><span>Period ${esc(S.period)}</span><span>${done ? 'Finished ' + esc(fmtFinished(S.finished)) : 'Not finished'}</span><span>Inside the Influence</span></div>
     <div class="res-top">
       <div class="card score-card"><div class="ring" style="--p:${sm.score}"><span>${sm.score}%</span></div>
         <p class="formula">Score = (first-try × 1 + second-try × 0.5) ÷ ${sm.qs.length} checks<br>= (${sm.tally.first} + ${sm.tally.second} × 0.5) ÷ ${sm.qs.length} = <strong>${sm.score}%</strong></p></div>
@@ -2731,7 +2750,7 @@ RENDER.results = (step, el) => {
         <div class="cnt second"><b>${sm.tally.second}</b><span>Second try</span></div>
         <div class="cnt missed"><b>${sm.tally.missed}</b><span>Needs review</span></div></div>
         <p style="margin:10px 0 0">Time spent: <strong>${fmtTime(totalTimeMs())}</strong></p>
-        <p style="margin:4px 0 0">Completion code: <strong class="code" id="code">${esc(code)}</strong></p>
+        <p style="margin:4px 0 0">Completion code: ${done ? `<strong class="code" id="code">${esc(code)}</strong>` : '<strong id="code">none yet (finish all checks)</strong>'}</p>
 </div>
     </div></div>
     <div class="row no-print" style="margin:12px 0">
