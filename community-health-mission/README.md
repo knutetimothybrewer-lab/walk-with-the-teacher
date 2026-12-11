@@ -15,6 +15,7 @@ An animated, self-grading digital assessment. Students join a youth advisory tea
 | `dist/apps-script/Code.gs` | **Server code including the answer key** | **NO. Private. Not in git.** |
 | `dist/demo/index.html` | Demo build with 2 sample questions, no backend, no credentials | Yes (demo only) |
 | `dist/web/index.html` | Same frontend for a self-hosted server (`npm start`) | Yes (no answers) |
+| `dist/static/index.html` | GitHub Pages version for blocked Chromebooks: grading in the browser, answer key encrypted with the class code, students screenshot results (see `docs/STATIC_HOSTING.md`) | Yes (key is sealed; the class code lives only in `private/`) |
 | `private/` | Answer key, rubrics, editable authoring files with keys | **NO. Never commit or publish.** |
 | `content/`, `server/`, `web/`, `tools/`, `tests/` | Source code and tests | Yes |
 | `docs/` | Alignment, blueprint, sources, content notes, security, preview, pacing, QA | Yes |
