@@ -25,7 +25,7 @@ async function newPage(opts = {}) {
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); }); page.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   page.reqs = []; page.on('request', (r) => page.reqs.push(r.url()));
   // the shipped config points at the real Sheet, so tests always override it: the local mock when backend:true, otherwise no backend at all
-  await page.route('**/js/config.js', async (route) => { const r = await route.fetch(); let t = await r.text(); t = t.replace(/backendUrl: '[^']*'/, `backendUrl: '${opts.backend ? `http://localhost:${BPORT}/exec` : ''}'`); if (opts.server) t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); await route.fulfill({ response: r, body: t }); });
+  await page.route('**/js/config.js', async (route) => { const r = await route.fetch(); let t = await r.text(); t = t.replace(/classCodeHashes: \[/, "classCodeHashes: ['5c7eb43650e19d66deec8f68e621c8d5b54acdd0231d48a860d2c08e4df066ef', "); /* test code UNIT7 */ t = t.replace(/backendUrl: '[^']*'/, `backendUrl: '${opts.backend ? `http://localhost:${BPORT}/exec` : ''}'`); if (opts.server) t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); await route.fulfill({ response: r, body: t }); });
   return page;
 }
 async function signIn(page, first = 'Test', last = 'Student', block = 'Block 3/4', code = 'unit7') {
@@ -90,6 +90,26 @@ try {
     ok('locked question cannot be changed', (await p.locator(`article.item[data-qid="${id}"] button.btn.primary`).count()) === 0 || (await p.locator(`article.item[data-qid="${id}"] button.btn.primary`).isHidden()));
     ok('HUD shows progress but never a grade', (await p.locator('#hud').innerText()).includes('% done') && !/score|grade|points earned/i.test(await p.locator('#hud').innerText()));
     ok('no console errors during attempts', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
+
+  // ---- 2b. static mode (no Apps Script): code typed or built into the link, results card with name and score for a screenshot
+  { const privCodes = path.join(root, 'private', 'static-codes.json');
+    const CODE = fs.existsSync(privCodes) ? JSON.parse(fs.readFileSync(privCodes, 'utf8')).codes[0] : 'UNIT7';
+    const p = await newPage();
+    await p.goto(BASE + '/index.html'); await p.waitForSelector('#f-code');
+    ok('static: the plain link shows the class-code box', await p.locator('#f-code').isVisible());
+    await p.fill('#f-first', 'Grace'); await p.fill('#f-last', 'Hopper'); await p.selectOption('#f-block', 'Block 3/4'); await p.fill('#f-code', 'WRONG-00000'); await p.click('button[type=submit]'); await p.waitForTimeout(300);
+    ok('static: a wrong class code is refused', (await p.locator('#e-msg').innerText()).includes('not valid'));
+    await p.goto(BASE + '/index.html#' + CODE); await p.reload(); await p.waitForSelector('#f-first');
+    ok('static: a link with the code built in hides the box', !(await p.locator('#f-code').isVisible()) && (await p.locator('#f-code').inputValue()) === CODE);
+    await p.fill('#f-first', 'Grace'); await p.fill('#f-last', 'Hopper'); await p.selectOption('#f-block', 'Block 3/4'); await p.click('button[type=submit]');
+    await startMission1(p); const r = await play(p, {}); ok('static: every question graded in the browser', r.bad.length === 0, JSON.stringify(r.bad));
+    await p.click('#final-btn'); await p.click('#confirm-submit'); await p.waitForSelector('.shot-card'); await p.waitForTimeout(1700);
+    const card = await p.locator('.shot-card').innerText();
+    ok('static: results card shows name, block and score', /Grace Hopper/.test(card) && /Block 3\/4/.test(card) && /100%/.test(card), card);
+    ok('static: screenshot banner shown', /screenshot/i.test(await p.locator('.shot-banner').innerText()));
+    ok('static: nothing is sent to a server', !p.reqs.some((u) => /\/exec|script\.google/.test(u)));
+    await p.reload(); ok('static: the card is still there after a refresh', (await p.locator('.shot-card').count()) === 1);
+    ok('no console errors in static mode', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
 
   // ---- 3. full run with the real backend: 100% first-try, final submission, lock, reset
   { const p = await newPage({ backend: true }); await signIn(p, 'Maya', 'Okafor', 'Block 6/7', 'UNIT7'); await startMission1(p);

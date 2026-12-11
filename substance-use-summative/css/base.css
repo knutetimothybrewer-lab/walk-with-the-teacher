@@ -178,3 +178,13 @@ table.data th { color: var(--ink-dim); font-weight: 700; }
 .tm-done { background: var(--good); } .tm-work { background: var(--accent); opacity: .65; }
 .tm-count { color: var(--ink-dim); font-size: .9rem; white-space: nowrap; }
 @media (max-width: 700px) { .tm-block { grid-template-columns: 1fr; } .tm-updated { margin-left: 0; } }
+
+/* Static mode results: a banner and a card sized for one screenshot (name, block, date, score) */
+.shot-banner { border-color: var(--warn); margin-bottom: 1rem; }
+.shot-card { border: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1.2rem; text-align: center; background: var(--panel-solid); }
+.shot-name { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.shot-meta { color: var(--ink-dim); margin-top: 4px; }
+.shot-score { font-size: 2.6rem; font-weight: 800; margin-top: .4rem; }
+.shot-score span { font-size: 1.1rem; font-weight: 600; color: var(--ink-dim); }
+.static-note { margin: .2rem 0 .6rem; }
+@media print { .shot-banner { display: none; } }

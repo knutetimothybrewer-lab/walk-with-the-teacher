@@ -54,7 +54,7 @@ function teacherResetBlock(d) {
     const st = session && session.state, stu = st && st.student;
     if (stu && !PREVIEW && hasBackend()) { try { await send('reset_student', { resetCode: code, first: stu.first, last: stu.last, block: stu.block, assessmentId: CONFIG.assessmentId }); } catch (_) { /* best effort */ } }
     clearTimeout(submitTimer); clearInterval(clockIv); session = null; /* so pagehide cannot re-save it */
-    if (stu) { for (const c of CONFIG.classCodes) store.clearLock(...studentKey({ ...stu, code: c.toUpperCase() })); store.clearLock(...studentKey(stu)); }
+    if (stu) store.clearLock(...studentKey(stu));
     store.clearSession();
     location.reload();
   };
@@ -145,7 +145,7 @@ async function grade(q, resp, n) {
 
 // ---------------------------------------------------------------------------------- entry
 const normName = (s) => s.trim().replace(/\s+/g, ' ');
-const studentKey = (st) => [`${st.first} ${st.last}|${st.block}`, st.code];
+const studentKey = (st) => [`${st.first} ${st.last}|${st.block}`, '']; // one class code per assessment, so the lock is per student
 function screenEntry(message, kind = 'err') {
   $top.hidden = true; $hud.hidden = true; document.body.classList.remove('in-test'); clearInterval(clockIv);
   setBackground('entry');
@@ -153,6 +153,10 @@ function screenEntry(message, kind = 'err') {
   const last = h('input.input#f-last', { type: 'text', autocomplete: 'off', required: true, maxlength: 40, 'aria-describedby': 'e-msg' });
   const block = h('select.input#f-block', { required: true }, h('option', { value: '' }, 'Choose a block…'), CONFIG.blocks.map((b) => h('option', { value: b }, b)));
   const code = h('input.input#f-code', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', required: true, maxlength: 30, 'aria-describedby': 'e-msg' });
+  // A link with the code built in (.../#CODE) fills it in and hides the box; otherwise the student types the code.
+  const linkCode = codeFromLink();
+  if (linkCode) code.value = linkCode;
+  const codeField = h('div.field', { hidden: !!linkCode }, h('label', { for: 'f-code' }, 'Class code'), code);
   const msg = h('div.err#e-msg', { role: 'alert' }, message || '');
   if (kind === 'ok') msg.style.color = 'var(--good)';
   const btn = h('button.btn.primary', { type: 'submit' }, 'Begin', icon('arrow', 20));
@@ -161,7 +165,8 @@ function screenEntry(message, kind = 'err') {
     h('div.seal-note', h('span', { 'aria-hidden': 'true' }, '🔒'), 'Secure assessment portal'),
     h('h2#f-h', 'Sign in to begin'),
     h('div.grid2', h('div.field', h('label', { for: 'f-first' }, 'First name'), first), h('div.field', h('label', { for: 'f-last' }, 'Last name'), last)),
-    h('div.grid2', h('div.field', h('label', { for: 'f-block' }, 'Class block'), block), h('div.field', h('label', { for: 'f-code' }, 'Class code'), code)),
+    h('div.grid2', h('div.field', h('label', { for: 'f-block' }, 'Class block'), block), codeField),
+    isStatic() ? h('p.small.muted.static-note', 'At the end you will see a results card with your name and score. Take a screenshot of it and turn it in to your teacher.') : '',
     msg, h('div.row', btn, h('span.small.muted', 'About 45 minutes. Your progress saves automatically if the page refreshes.')));
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -186,7 +191,7 @@ function screenEntry(message, kind = 'err') {
     btn.disabled = true; msg.textContent = 'Checking…';
     try {
       const r = await beginSession({ first: f, last: l, block: bl, code: cd });
-      if (r !== true) { msg.textContent = r; if (/code/i.test(r)) { fails++; if (fails >= 5) { lockUntil = Date.now() + 15000; fails = 0; } } btn.disabled = false; }
+      if (r !== true) { msg.textContent = r; if (/code/i.test(r)) { codeField.hidden = false; fails++; if (fails >= 5) { lockUntil = Date.now() + 15000; fails = 0; } } btn.disabled = false; }
     } catch (err) { msg.textContent = 'Something went wrong: ' + (err && err.message || err); btn.disabled = false; }
   };
   const teacherBtn = h('button', { type: 'button', onclick: teacherReset }, 'Teacher reset'), srcBtn = h('button', { type: 'button', onclick: openSources }, 'Sources / Learn More');
@@ -211,7 +216,7 @@ function teacherReset() {
       if (hashOf('reset', pass.value) !== CONFIG.resetCodeHash) { out.textContent = 'That reset code is not correct.'; return; }
       const st = { first: normName(f.value), last: normName(l.value), block: b.value };
       if (!st.first || !st.last) { out.textContent = 'Enter the student\'s first and last name.'; return; }
-      for (const code of CONFIG.classCodes) store.clearLock(...studentKey({ ...st, code: code.toUpperCase() }));
+      store.clearLock(...studentKey(st));
       const cur = store.loadSession(); if (cur && cur.student && cur.student.first === st.first && cur.student.last === st.last) store.clearSession();
       let server = '';
       if (hasBackend()) { const r = await send('reset_student', { resetCode: pass.value, ...st, assessmentId: CONFIG.assessmentId }); server = r && r.ok ? ' The Google Sheet was updated.' : ` (Sheet not updated: ${r && r.error || 'no reply'}.)`; }
@@ -220,7 +225,9 @@ function teacherReset() {
   d.showModal();
 }
 
-const validLocalCode = (c) => CONFIG.classCodes.some((x) => x.trim().toUpperCase() === c.trim().toUpperCase());
+const validLocalCode = (c) => (CONFIG.classCodeHashes || []).includes(hashOf('code', c.trim().toUpperCase()));
+const isStatic = () => !!CONFIG.staticMode || !hasBackend();
+function codeFromLink() { try { return decodeURIComponent(location.hash.slice(1)).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30); } catch (_) { return ''; } }
 async function beginSession({ first, last, block, code }) {
   const st0 = { first, last, block, code: code.trim().toUpperCase() };
   let label = '';
@@ -376,14 +383,14 @@ function screenReview() {
 }
 function confirmSubmit() {
   const d = document.getElementById('dlg');
-  d.replaceChildren(h('h2', 'Final submission'), h('p', 'You are about to submit your Unit 7 assessment. You will not be able to change your answers after submission.'),
+  d.replaceChildren(h('h2', 'Final submission'), h('p', 'You are about to submit your Unit 7 assessment. You will not be able to change your answers after submission.' + (isStatic() ? ' Your score will be shown next. Take a screenshot of it for your teacher.' : '')),
     h('div.dlg-actions', h('button.btn', { type: 'button', onclick: () => d.close() }, 'Not yet'), h('button.btn.primary#confirm-submit', { type: 'button', onclick: () => { d.close(); finalize(); } }, 'Yes, submit')));
   d.showModal();
 }
 async function finalize() {
   const s = session.state;
   if (s.completedAt) return;
-  session.settlePending(); s.completedAt = Date.now(); s.submit = { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) };
+  session.settlePending(); s.completedAt = Date.now(); s.submit = (hasBackend() && !PREVIEW) ? { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) } : { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) };
   session.save(); store.setLock(...studentKey(s.student), { sid: s.sid, t: s.completedAt });
   screenResults(); await trySubmit();
 }

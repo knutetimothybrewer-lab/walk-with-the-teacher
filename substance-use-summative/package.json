@@ -8,7 +8,7 @@
     "build": "node tools/build.js",
     "release": "node tools/release.js",
     "test": "node --test tests/unit.test.js tests/gas.test.js",
-    "test:e2e": "node tests/e2e/behaviors.mjs && node tests/e2e/run.mjs",
+    "test:e2e": "node tests/e2e/behaviors.mjs && node tests/e2e/run.mjs && node tests/e2e/static.mjs",
     "test:backend": "node tests/e2e/backend.mjs",
     "serve": "node tools/serve.js 8080",
     "hash": "node tools/hash.js"

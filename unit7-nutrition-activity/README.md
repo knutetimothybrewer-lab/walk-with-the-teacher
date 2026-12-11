@@ -1,5 +1,8 @@
 # Unit 7: Nutrition & Physical Activity. Digital Summative
 
+> **Static mode (since 2026-12-11).** No Apps Script and no Google Sheet: the page grades in the student's browser and, at the end, shows a results card (name, block, date, score) that the student screenshots and turns in. Students type the class code to begin, or open a link with it built in (`.../#CODE`). The code is stored only as a hash in `js/config.js`; the code itself is in `private/static-codes.json` (git-ignored) and the teacher's Drive. To change it, put the new code's hash in `js/config.js` (see the comment there). To reconnect the Sheet, put the old web app URL back in `backendUrl` (it is in a comment in `js/config.js`). The sections below about the Sheet describe that optional setup.
+
+
 An interactive, self-grading, ~45-minute digital summative for 10th-grade health. Students move through **seven missions** (Fuel Lab, Label Detective, Movement Lab, Marketing Manipulation, Goal Builder, Food System, Health Decision Challenge) with five simulations, a plan builder, clickable labels, maps and graphs, **three attempts per question (100% / 85% / 75% / 0)**, automatic scoring, a **Google Sheets gradebook** that sorts every submission into your four class blocks, and a **Teacher Analytics Dashboard** that tells you what to reteach.
 
 * Static site (HTML, CSS, vanilla JavaScript). No build step is needed to run it, nothing is loaded from the internet, no trackers, nothing for students to install.
@@ -65,7 +68,7 @@ node tools/serve.js 8080          # then open http://localhost:8080/
 # or:  python3 -m http.server 8080
 ```
 
-* Student view: `http://localhost:8080/`  (class code **UNIT7** until you change it)
+* Student view: `http://localhost:8080/`  (use the class code from private/static-codes.json; the automated tests use UNIT7 through a test-only override)
 * Preview Mode: `http://localhost:8080/?preview`  (passcode **WALK-TEACHER** until you change it)
 * Teacher dashboard: `http://localhost:8080/teacher/`  (offline sandbox passcode **WALK-TEACHER** until you change it)
 
@@ -132,7 +135,7 @@ Commit and push the file. That is the only place the URL goes.
 
 ## 8. Set or change class codes
 * **In the Sheet (the real list when connected):** open the **SETTINGS** tab. Each row under **CLASS CODES** is a code; add a row to add a code; set **Active** to `FALSE` to switch one off. Codes are not case sensitive.
-* **In `js/config.js` (fallback when the Sheet cannot be reached, and the only list when no Sheet is connected):** `classCodes: ['UNIT7']`.
+* **In `js/config.js` (fallback when the Sheet cannot be reached, and the only list when no Sheet is connected):** `classCodeHashes: [...]` (one-way hashes; see the comment in js/config.js for how to make one).
 * **Class blocks** (the required dropdown) are `blocks:` in `js/config.js`, initialized to exactly `Block 1/2`, `Block 3/4`, `Block 6/7`, `Block 8/9`. If you rename a block, change it in the **SETTINGS** tab too (the "CLASS BLOCKS" table), then run **Unit 7 Gradebook > Set up / repair gradebook** to create its tab.
 
 Students cannot begin until they choose a block from the dropdown and type a valid code.

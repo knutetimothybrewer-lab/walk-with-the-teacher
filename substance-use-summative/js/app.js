@@ -130,6 +130,8 @@ async function grade(q, resp, n) {
 }
 
 // ---------------------------------------------------------------------------------- entry
+const isStatic = () => !!CONFIG.staticMode || !hasBackend();
+function codeFromLink() { try { return decodeURIComponent(location.hash.slice(1)).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24); } catch (_) { return ''; } }
 function screenEntry(message, kind = 'err') {
   $top.hidden = true; clearInterval(clockIv);
   setBackground('entry');
@@ -139,6 +141,10 @@ function screenEntry(message, kind = 'err') {
   fillPeriods(CONFIG.periods.map((p) => ({ value: p, label: p })));
   if (hasBackend() && CONFIG.backendKind === 'apps-script') send('classes', {}).then((r) => { if (r && r.ok && r.classes && r.classes.length) fillPeriods(r.classes); });
   const code = h('input.input#f-code', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', required: true, placeholder: 'Class code', maxlength: 24, 'aria-describedby': 'e-msg' });
+  // Static mode: the class code comes from the student link (.../#CODE), so the box stays hidden unless the code is wrong.
+  const linkCode = codeFromLink();
+  if (linkCode) code.value = linkCode;
+  const codeField = h('div.field', { hidden: !!linkCode }, h('label', { for: 'f-code' }, 'Class code'), code);
   const msg = h('div.err#e-msg', { role: 'alert' }, message || '');
   if (kind === 'ok') msg.style.color = 'var(--good)';
   const btn = h('button.btn.primary', { type: 'submit' }, 'Begin', icon('arrow', 20));
@@ -146,7 +152,8 @@ function screenEntry(message, kind = 'err') {
   const form = h('form.panel', { novalidate: true, 'aria-labelledby': 'f-h' },
     h('h2#f-h', 'Sign in to begin'),
     h('div.field', h('label', { for: 'f-name' }, 'Student name'), name),
-    h('div.grid2', h('div.field', h('label', { for: 'f-period' }, 'Class / period'), period), h('div.field', h('label', { for: 'f-code' }, 'Class code'), code)),
+    h('div.grid2', h('div.field', h('label', { for: 'f-period' }, 'Class / period'), period), codeField),
+    isStatic() ? h('p.small.muted.static-note', 'At the end you will see a results card with your name and score. Take a screenshot of it and turn it in to your teacher.') : '',
     msg, h('div.row', btn, h('span.small.muted', 'This takes about 45 minutes. Your progress is saved if the page refreshes.')));
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -168,7 +175,7 @@ function screenEntry(message, kind = 'err') {
     btn.disabled = true; msg.textContent = 'Checking…';
     try {
       const r = await beginSession({ name: nm, period: pd, code: cd });
-      if (r !== true) { msg.textContent = r; if (/code/i.test(r)) { fails++; if (fails >= 5) { lockUntil = Date.now() + 15000; fails = 0; } } btn.disabled = false; }
+      if (r !== true) { msg.textContent = r; if (/code/i.test(r)) { codeField.hidden = false; fails++; if (fails >= 5) { lockUntil = Date.now() + 15000; fails = 0; } } btn.disabled = false; }
     } catch (err) { msg.textContent = 'Something went wrong: ' + (err && err.message || err); btn.disabled = false; }
   };
   const screen = h('section.screen', h('div.hero',
@@ -325,14 +332,14 @@ function screenReview() {
 }
 function confirmSubmit() {
   const d = document.getElementById('dlg');
-  d.replaceChildren(h('h2', 'Submit final answers?'), h('p', 'This cannot be undone. Your answers will be sent to your teacher and the assessment will be locked.'),
+  d.replaceChildren(h('h2', 'Submit final answers?'), h('p', isStatic() ? 'This cannot be undone. The assessment will be locked and your score will be shown. Take a screenshot of it for your teacher.' : 'This cannot be undone. Your answers will be sent to your teacher and the assessment will be locked.'),
     h('div.dlg-actions', h('button.btn', { type: 'button', onclick: () => d.close() }, 'Not yet'), h('button.btn.primary', { type: 'button', onclick: () => { d.close(); finalize(); } }, 'Yes, submit')));
   d.showModal();
 }
 async function finalize() {
   const s = session.state;
   if (s.completedAt) return;
-  session.settlePending(); s.completedAt = Date.now(); s.submit = { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) };
+  session.settlePending(); s.completedAt = Date.now(); s.submit = hasBackend() ? { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) } : { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) };
   session.save(); store.setLock(s.student.name, s.student.code, { sid: s.sid, t: s.completedAt });
   screenResults(); await trySubmit();
 }
