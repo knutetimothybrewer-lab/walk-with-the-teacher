@@ -9,8 +9,13 @@ export const CONFIG = {
   schoolName: '',
   teacherName: '',
 
-  // --- Results backend (Google Apps Script web app URL ending in /exec). Leave '' to run without one.
-  backendUrl: 'https://script.google.com/macros/s/AKfycbxZNAfsYSW0ie_Z4TWPgpyKLIIh6AxG2QLh8Zn1K6kdvPJ8ihQugEjBmLI0OGkwZlrFyQ/exec',
+  // --- STATIC MODE (since 2026-12-11): no Apps Script. The page grades in the browser (gradingMode 'local'), and at the end
+  //     the student takes a screenshot of the results card (name, block, date, score) and submits it.
+  //     The class code is built into the student link (.../substance-use-summative/#CODE), so students type only their name.
+  //     To reconnect the Google Sheet later, put the old web app URL back here:
+  //     https://script.google.com/macros/s/AKfycbxZNAfsYSW0ie_Z4TWPgpyKLIIh6AxG2QLh8Zn1K6kdvPJ8ihQugEjBmLI0OGkwZlrFyQ/exec
+  backendUrl: '',
+  staticMode: true,
   backendKind: 'apps-script',        // 'apps-script' (full features) or 'webhook' (submit-only; e.g. Power Automate)
   allowOfflineStart: true,           // if the server cannot be reached, still allow a valid local code to begin
   gradingMode: 'local',              // 'local' (hashed keys in the page) or 'server' (build with --strip; needs backend)
@@ -18,11 +23,9 @@ export const CONFIG = {
   // --- Class codes. Generate hashes with:  node tools/hash.js HEALTH2 HEALTH3   (or in Preview Mode > Tools)
   //     When a backend is connected, the Config sheet is the real list and this list is only a fallback.
   codeSalt: 'sig-code-v1',
+  //     The class code itself is kept privately (private/static-codes.json, git-ignored, and the teacher's Drive), never here.
   classCodeHashes: [
-    // example codes HEALTH2, HEALTH3, HEALTH5  (CHANGE THESE before using with students)
-    '5ef5174539b91e30fb3e23a2fcc227ffa239b0d0c3a2aea314d5fb0462384fad', // HEALTH2
-    '43ddd671e13a50f788aad8d8a6df49fb1c5e4759017bd71b620c972338008991', // HEALTH3
-    '401b5ab193a135a4e3dae6b4ebdaa60373704e0317db732e8f63962c1b8fe59c'  // HEALTH5
+    'd9075eacd7713c14178a424ed5fffa1c25e0e947dcb62417f6f10f262f77d6b7' // the static-mode class code (one for all blocks)
   ],
   demoCodeHash: '549ef479d872d0413f906e6f61e58dbc4179c91795c81c0b98a1ac5125636eda',         // DEMO2026: results are marked DEMO and never mixed with real data
 
