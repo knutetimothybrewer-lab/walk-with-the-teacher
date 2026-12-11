@@ -350,6 +350,7 @@ var W8Core = (function () {
     function completionView(s, cfg) {
       var r = s.result || computeResult(s, store.getBank());
       var out = { submissionType: s.submissionType, submittedAt: s.submittedAt, showScore: cfg.showScore, answered: r.answered, total: r.total };
+      out.student = { firstName: s.firstName, lastName: s.lastName, block: s.block };
       if (cfg.showScore) { out.points = r.points; out.possible = r.possible; out.percent = r.percent; out.chapters = r.chapters; }
       return out;
     }
