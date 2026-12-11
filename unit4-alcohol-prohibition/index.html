@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should alcohol be banned?</title>
+<meta name="claude:search" content="An interactive read-through packet for high school health students. It covers the history of alcohol from ancient fermented drinks to American Prohibition, shows how often alcohol is linked to crime and deaths, and ends with a decision the student defends in writing. Students answer checkpoint questions, sort evidence, and copy their answers out. Looks like a clean printed-report style with amber and navy accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy ink on cool grey paper, amber for alcohol, red for harm, teal for health. One column read-through, sticky progress bar. */
+:root{
+  --bg:#f3f5f7;--surface:#ffffff;--ink:#15202b;--muted:#51606e;--line:#d6dde4;
+  --amber:#a85f00;--amber-soft:#fbeed7;--red:#a8322a;--red-soft:#fbe6e3;--teal:#17695f;--teal-soft:#dff2ee;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161c;--surface:#18212a;--ink:#e8edf2;--muted:#9aa7b4;--line:#2c3844;
+  --amber:#f0a63a;--amber-soft:#33260f;--red:#f09087;--red-soft:#3a1c19;--teal:#5fcfc0;--teal-soft:#102f2b;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#10161c;--surface:#18212a;--ink:#e8edf2;--muted:#9aa7b4;--line:#2c3844;
+  --amber:#f0a63a;--amber-soft:#33260f;--red:#f09087;--red-soft:#3a1c19;--teal:#5fcfc0;--teal-soft:#102f2b;color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+a{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+.bar nav a:hover{border-color:var(--amber);color:var(--amber)}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{width:120px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--amber);transition:width .3s}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.hero{padding:44px 0 28px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.hero h1{font-family:var(--font-display);font-size:clamp(34px,7vw,56px);font-weight:400;margin:10px 0 14px}
+.hero p{max-width:60ch;color:var(--muted);font-size:19px;margin:0 0 18px}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.name label{font-weight:700}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input[type=text]:focus,textarea:focus{border-color:var(--amber)}
+.name input{max-width:320px}
+textarea{min-height:96px;resize:vertical}
+.how{background:var(--amber-soft);border-left:5px solid var(--amber);border-radius:8px;padding:14px 18px;margin-top:20px;font-size:16px}
+.how b{display:block;margin-bottom:2px}
+</style>
+<header class="bar"><div class="bar-in">
+  <nav aria-label="Parts"><a href="#p1">1 History</a><a href="#p2">2 Crime</a><a href="#p3">3 Prohibition</a><a href="#p4">4 Decide</a></nav>
+  <div class="prog" aria-live="polite"><span id="ptext">0 of 0 steps</span><div class="track" role="progressbar" aria-label="Progress"><div class="fill" id="pfill"></div></div></div>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div class="eyebrow">Health class read-through</div>
+  <h1>Should alcohol be banned?</h1>
+  <p>Alcohol is legal, common, and linked to a huge amount of harm. America banned it once. Read the history, look at the evidence on crime, then decide if a ban makes sense today.</p>
+  <div class="name"><label for="studentName">Your name</label><input type="text" id="studentName" data-save placeholder="First and last name" autocomplete="off"></div>
+  <div class="how"><b>How this works</b>Read each part in order. Answer the checkpoint questions as you go. Your progress bar fills as you finish steps. At the end, you will copy your answers to turn in.</div>
+</section>
+</div>
+
+<style>
+.part{padding:34px 0 10px;border-top:2px solid var(--ink)}
+.part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.part-num{font-family:var(--font-display);font-size:44px;line-height:1;color:var(--amber)}
+.part h2{font-size:clamp(24px,4.5vw,32px)}
+.lede{color:var(--muted);margin:6px 0 22px;max-width:62ch}
+.tl{list-style:none;margin:0;padding:0 0 0 4px;border-left:3px solid var(--line)}
+.tl li{position:relative;margin:0 0 14px 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tl li::before{content:"";position:absolute;left:-33px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--amber);border:3px solid var(--bg)}
+.tl .yr{font-family:var(--font-display);font-size:20px;color:var(--amber)}
+.tl h3{font-size:18px;margin:2px 0 4px}
+.tl p{margin:0;font-size:16px}
+.tl .era{list-style:none;margin:22px 0 10px 22px;padding:0;background:none;border:0}
+.tl .era::before{display:none}
+.era span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tl li.dry::before{background:var(--teal)}
+.tl li.dry .yr{color:var(--teal)}
+.chk{background:var(--surface);border:1.5px solid var(--ink);border-radius:12px;padding:18px 18px 8px;margin:26px 0}
+.chk-title{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.mc{margin:0 0 18px}
+.mc .q{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--amber)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.why{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.prompt{margin:0 0 18px}
+.prompt label{display:block;font-weight:600;margin-bottom:6px}
+</style>
+<div class="wrap">
+<section class="part" id="p1">
+  <div class="part-head"><span class="part-num">1</span><h2>People have been drinking for 9,000 years</h2></div>
+  <p class="lede">Alcohol is older than writing, money, and cities. Read down the timeline, then answer the checkpoint.</p>
+  <ol class="tl">
+    <li class="era"><span>Ancient world</span></li>
+    <li><span class="yr">About 11,000 BC</span><h3>Beer-like drinks in Israel</h3><p>Researchers found residue at a burial site in Raqefet Cave, near present-day Haifa. It is the earliest evidence of man-made alcohol reported so far. The people were hunter-gatherers.</p></li>
+    <li><span class="yr">About 7000 BC</span><h3>A rice, honey and fruit drink in China</h3><p>Chemical tests on pottery jars from the village of Jiahu show a fermented drink made from rice, honey, and hawthorn fruit or grapes. That is roughly 9,000 years ago.</p></li>
+    <li><span class="yr">Ancient Egypt, Greece, Rome</span><h3>Part of daily life and religion</h3><p>Egyptians believed the god Osiris taught them to brew beer. Greeks usually mixed wine with water and had a god of wine, Dionysus. The Romans copied the idea with Bacchus. Wine was a normal drink around the Mediterranean, and beer was a staple food farther north.</p></li>
+    <li><span class="yr">1100s AD</span><h3>Distilled liquor shows up</h3><p>Beer and wine come from fermenting. Hard liquor needs distilling, which concentrates the alcohol. The strongest evidence for distilling drinks begins around the 12th century.</p></li>
+    <li class="era"><span>Early America</span></li>
+    <li><span class="yr">1620</span><h3>Beer on the Mayflower</h3><p>Beer was packed on ships because water could be unsafe. One account says the Pilgrims landed at Plymouth when they did partly because their beer had run out.</p></li>
+    <li><span class="yr">1791 to 1794</span><h3>The Whiskey Rebellion</h3><p>Whiskey was a major part of the early American economy. When the new federal government taxed it, farmers on the frontier fought back, and the government had to show it could enforce its laws.</p></li>
+    <li class="era"><span>The push to ban it</span></li>
+    <li class="dry"><span class="yr">1838 and 1846</span><h3>The first state bans</h3><p>Massachusetts banned selling spirits in small amounts in 1838 and repealed the law two years later. Maine passed the first state prohibition laws in 1846.</p></li>
+    <li class="dry"><span class="yr">1893</span><h3>The Anti-Saloon League</h3><p>Groups like the Woman's Christian Temperance Union saw alcohol as a force that wrecked families. The Anti-Saloon League, founded in 1893, pushed hard for laws against saloons.</p></li>
+    <li class="dry"><span class="yr">1917 to 1919</span><h3>Congress sends the 18th Amendment to the states</h3><p>During World War I, a temporary wartime ban saved grain for food. The 18th Amendment was ratified in January 1919. By then 33 states already had their own bans.</p></li>
+    <li class="dry"><span class="yr">January 1920</span><h3>National Prohibition begins</h3><p>Making, moving, and selling alcohol became illegal across the country. The Volstead Act set the rules for enforcing it.</p></li>
+    <li class="dry"><span class="yr">December 5, 1933</span><h3>The 21st Amendment repeals it</h3><p>It is the only time in American history that one constitutional amendment was passed to cancel another.</p></li>
+  </ol>
+
+  <div class="chk">
+    <div class="chk-title">Checkpoint 1</div>
+    <div class="mc" data-answer="c" data-id="mc1">
+      <p class="q">1. About how long ago was the drink made in Jiahu, China?</p>
+      <div class="opts"><button class="opt" data-k="a">About 900 years ago</button><button class="opt" data-k="b">About 2,000 years ago</button><button class="opt" data-k="c">About 9,000 years ago</button><button class="opt" data-k="d">About 90,000 years ago</button></div>
+      <p class="why" hidden>7000 BC is about 9,000 years before now.</p>
+    </div>
+    <div class="mc" data-answer="b" data-id="mc2">
+      <p class="q">2. In what year did national Prohibition begin?</p>
+      <div class="opts"><button class="opt" data-k="a">1919</button><button class="opt" data-k="b">1920</button><button class="opt" data-k="c">1933</button><button class="opt" data-k="d">1893</button></div>
+      <p class="why" hidden>The amendment was ratified in January 1919 and took effect a year later, in January 1920.</p>
+    </div>
+    <div class="mc" data-answer="d" data-id="mc3">
+      <p class="q">3. What ended Prohibition?</p>
+      <div class="opts"><button class="opt" data-k="a">A Supreme Court ruling</button><button class="opt" data-k="b">The Volstead Act expired</button><button class="opt" data-k="c">A presidential order</button><button class="opt" data-k="d">The 21st Amendment, which repealed the 18th</button></div>
+      <p class="why" hidden>Ratified December 5, 1933. Repealing a constitutional amendment takes another amendment.</p>
+    </div>
+    <div class="prompt">
+      <label for="p1think">Pause and think: People have used alcohol for thousands of years, yet societies keep trying to control it. Why do you think that is?</label>
+      <textarea id="p1think" data-save data-task="Part 1 reflection"></textarea>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 22px}
+.tile{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:10px;padding:14px 16px}
+.tile .big{font-family:var(--font-display);font-size:38px;line-height:1.05;color:var(--red);font-variant-numeric:tabular-nums}
+.tile p{margin:6px 0 0;font-size:15px}
+.tile .src{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.note{background:var(--amber-soft);border-left:5px solid var(--amber);border-radius:8px;padding:14px 18px;margin:0 0 22px;font-size:16px}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;list-style:none;padding:0;margin:0 0 22px}
+.where li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.where b{display:block;color:var(--red);margin-bottom:2px}
+.claim{font-family:var(--font-display);font-size:22px;margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font:inherit;font-weight:600;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.pill:hover:not([disabled]){border-color:var(--amber)}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill[disabled]{cursor:default}
+.reveal{margin:12px 0 4px;font-size:16px}
+.reveal b{color:var(--teal)}
+.log{display:grid;gap:14px}
+.log .item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.log .item h3{font-size:16px;margin-bottom:8px}
+.log label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:8px 0 4px}
+.log textarea{min-height:64px}
+</style>
+<div class="wrap">
+<section class="part" id="p2">
+  <div class="part-head"><span class="part-num">2</span><h2>Alcohol and crime</h2></div>
+  <p class="lede">Alcohol shows up in a very large share of violence, car crashes, and deaths. Here is what the government's own numbers say.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">4 in 10</div><p>violent crimes: the victim said the offender had been drinking.</p><span class="src">Bureau of Justice Statistics, 1998 report (data from 1992 to 1996)</span></div>
+    <div class="tile"><div class="big">3 in 4</div><p>incidents of violence between spouses involved alcohol use by the offender, according to victims.</p><span class="src">Bureau of Justice Statistics, 1998 report</span></div>
+    <div class="tile"><div class="big">30%</div><p>of U.S. traffic deaths in 2024 were in alcohol-impaired-driving crashes. That is 11,904 people, one every 44 minutes.</p><span class="src">NHTSA, 2024 data</span></div>
+    <div class="tile"><div class="big">178,000</div><p>deaths a year from excessive drinking in 2020 and 2021, about 488 a day. About 4,000 each year were under age 21.</p><span class="src">CDC</span></div>
+  </div>
+
+  <ul class="where">
+    <li><b>Drunk driving</b>Driving drunk is a crime by itself. In 1996 police made about 1.47 million DUI arrests, down from a peak of 1.9 million in 1983.</li>
+    <li><b>Assault</b>One NIAAA estimate says about 696,000 college students ages 18 to 24 are assaulted each year by a student who has been drinking.</li>
+    <li><b>Sexual assault</b>A majority of sexual assaults on college campuses involve alcohol or other substances, according to the NIAAA.</li>
+    <li><b>Underage drinking</b>Buying or having alcohol under 21 is illegal in the U.S., so every underage drink is a small offense by itself.</li>
+  </ul>
+
+  <div class="chk">
+    <div class="chk-title">Checkpoint 2: Fact-check a claim</div>
+    <p class="claim">"Alcohol is involved in just about every crime."</p>
+    <div class="row" id="claimRow" role="group" aria-label="Your verdict">
+      <button class="pill" data-v="true">Basically true</button>
+      <button class="pill" data-v="over">Overstated</button>
+      <button class="pill" data-v="false">False</button>
+    </div>
+    <p class="reveal" id="claimOut" hidden></p>
+  </div>
+
+  <div class="note"><b>Involved does not mean caused.</b> When a victim says the offender "had been drinking," that tells you alcohol was there. It does not prove alcohol caused the crime. Researchers who review this evidence say no single study can settle cause, but many studies together point to a real link. Alcohol slows judgment and reaction time, which matters most when someone is driving or angry.</div>
+
+  <div class="chk">
+    <div class="chk-title">Checkpoint 3</div>
+    <div class="mc" data-answer="b" data-id="mc4">
+      <p class="q">A report says 4 in 10 violent crimes involved a drinking offender. What can you correctly say?</p>
+      <div class="opts"><button class="opt" data-k="a">Alcohol caused 4 in 10 violent crimes.</button><button class="opt" data-k="b">Alcohol is linked to a large share of violent crimes, but the numbers alone do not prove it caused them.</button><button class="opt" data-k="c">Alcohol has nothing to do with violent crime.</button><button class="opt" data-k="d">The other 6 in 10 crimes were caused by drugs.</button></div>
+      <p class="why" hidden>Careful claims match the evidence. The data show a strong link, which is different from proving a cause.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 10px;font-size:20px">Your evidence log</h3>
+  <p class="lede" style="margin-top:0">Pick three facts from this part that you might use in your final argument. Put them in your own words.</p>
+  <div class="log">
+    <div class="item"><h3>Fact 1</h3><label for="f1">What it says</label><textarea id="f1" data-save data-task="Evidence log"></textarea><label for="f1s">Where it came from</label><input type="text" id="f1s" data-save></div>
+    <div class="item"><h3>Fact 2</h3><label for="f2">What it says</label><textarea id="f2" data-save></textarea><label for="f2s">Where it came from</label><input type="text" id="f2s" data-save></div>
+    <div class="item"><h3>Fact 3</h3><label for="f3">What it says</label><textarea id="f3" data-save></textarea><label for="f3s">Where it came from</label><input type="text" id="f3s" data-save></div>
+  </div>
+</section>
+</div>
+
+<style>
+.cards{display:grid;gap:12px;margin:0 0 20px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ev p{margin:0 0 4px}
+.ev .src{font-size:13px;color:var(--muted);margin-bottom:10px}
+.ev.worked{border-left:6px solid var(--teal)}
+.ev.back{border-left:6px solid var(--red)}
+.ev.unclear{border-left:6px solid var(--amber)}
+.ev .pill{font-size:14px;padding:6px 12px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px;margin:0 0 20px}
+.tally span{padding:4px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 22px}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.goal h3{font-size:16px;margin-bottom:6px}
+.goal ul{margin:0;padding-left:20px;font-size:16px}
+</style>
+<div class="wrap">
+<section class="part" id="p3">
+  <div class="part-head"><span class="part-num">3</span><h2>America tried banning it</h2></div>
+  <p class="lede">From 1920 to 1933, making, moving, and selling alcohol was illegal in the whole country. Backers expected less crime, fewer broken families, and better health. Here is the record.</p>
+
+  <div class="two">
+    <div class="goal"><h3>What supporters hoped for</h3><ul><li>Less drinking and fewer drunk workers</li><li>Less crime and corruption</li><li>Healthier, safer families</li><li>Lower costs for prisons and poorhouses</li></ul></div>
+    <div class="goal"><h3>What actually followed</h3><ul><li>Bootlegging: illegal making and selling</li><li>Speakeasies: secret illegal bars</li><li>Gangs fighting over the market, such as the 1929 St. Valentine's Day Massacre in Chicago</li><li>Support faded as the Great Depression made legal liquor jobs and taxes attractive</li></ul></div>
+  </div>
+
+  <h3 style="margin:0 0 6px;font-size:20px">Sort the evidence</h3>
+  <p class="lede" style="margin-top:0">Read each piece of evidence and decide where it fits. There are no trick answers. Some of it is a real debate among historians and economists, so check the source when you pick.</p>
+
+  <div class="cards" id="cards">
+    <div class="ev" data-id="e1"><p>Early on, arrests for drunkenness fell and reported alcohol consumption dropped about 30 percent.</p><div class="src">History.com</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e2"><p>Rates of liver cirrhosis, alcoholic psychosis, and infant deaths went down during Prohibition.</p><div class="src">Summary of research, Wikipedia</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e3"><p>Illegal production boomed. Speakeasies spread, and gang violence and organized crime grew.</p><div class="src">History.com</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e4"><p>An economist's analysis says drinking fell at the start, then climbed again, and that the amount bought may have fallen about 20 percent between the early 1910s and the late 1920s.</p><div class="src">Cato Institute policy analysis. Cato argues Prohibition was a failure, so read it with that in mind.</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e5"><p>Beer prices rose more than 700 percent while spirits rose about 270 percent, so people shifted toward hard liquor, and illegal drinks were often more dangerous.</p><div class="src">Cato Institute policy analysis</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e6"><p>A study of early 1900s homicide data found that, after accounting for other factors, both Prohibition and alcohol consumption were linked to higher homicide rates.</p><div class="src">Gary Jensen, Homicide Studies, 2000</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e7"><p>Looking at U.S. history, tougher enforcement of drug and alcohol prohibition was associated with higher homicide rates.</p><div class="src">National Bureau of Economic Research working paper</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+    <div class="ev" data-id="e8"><p>The country did not collect uniform national crime statistics before 1930, so it is hard to measure what Prohibition did to crime nationwide.</p><div class="src">Wikipedia, Prohibition in the United States</div><div class="row"><button class="pill" data-v="worked">It worked</button><button class="pill" data-v="back">It backfired</button><button class="pill" data-v="unclear">Unclear</button></div></div>
+  </div>
+  <div class="tally" aria-live="polite"><span id="tw">It worked: 0</span><span id="tb">It backfired: 0</span><span id="tu">Unclear: 0</span></div>
+
+  <div class="chk">
+    <div class="chk-title">Checkpoint 4</div>
+    <div class="prompt"><label for="p3a">Name one thing Prohibition appears to have done well.</label><textarea id="p3a" data-save data-task="Prohibition good"></textarea></div>
+    <div class="prompt"><label for="p3b">Name one problem it made worse or created.</label><textarea id="p3b" data-save data-task="Prohibition bad"></textarea></div>
+    <div class="prompt"><label for="p3c">Today alcohol causes far more deaths than it did in 1920, yet it is legal. Why might a ban still be a bad idea, or a good one? Use evidence from this packet.</label><textarea id="p3c" data-save data-task="Prohibition today"></textarea></div>
+  </div>
+</section>
+</div>
+
+<style>
+.choice{display:grid;gap:8px;margin:0 0 20px}
+.choice label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-weight:500}
+.choice input{margin-top:5px;accent-color:var(--amber)}
+.choice label:has(input:checked){border-color:var(--amber);background:var(--amber-soft)}
+.btn{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+.btn:hover{background:var(--amber);color:#fff}
+.out{margin-top:16px}
+.out textarea{min-height:200px;font-size:14px}
+.status{font-size:14px;color:var(--muted);margin:8px 0 0}
+.src-list{columns:2 300px;font-size:14px;color:var(--muted);padding-left:18px}
+.src-list li{margin-bottom:6px;break-inside:avoid}
+footer{padding:30px 0 60px}
+</style>
+<div class="wrap">
+<section class="part" id="p4">
+  <div class="part-head"><span class="part-num">4</span><h2>Your decision</h2></div>
+  <p class="lede">You have the history, the crime and death numbers, and the record of the one time America banned alcohol. Now take a position and defend it.</p>
+
+  <fieldset style="border:0;padding:0;margin:0">
+    <legend style="font-weight:700;margin-bottom:10px">What should the U.S. do about alcohol?</legend>
+    <div class="choice" id="policy">
+      <label><input type="radio" name="policy" value="Keep alcohol legal with the current laws"> Keep alcohol legal with the current laws</label>
+      <label><input type="radio" name="policy" value="Keep it legal but make the rules stricter (for example higher taxes, tougher drunk driving penalties, limits on sales)"> Keep it legal but make the rules stricter, such as higher taxes, tougher drunk driving penalties, or limits on sales</label>
+      <label><input type="radio" name="policy" value="Ban alcohol nationwide, like Prohibition"> Ban alcohol nationwide, like Prohibition</label>
+      <label><input type="radio" name="policy" value="Something else"> Something else (explain below)</label>
+    </div>
+  </fieldset>
+
+  <div class="prompt"><label for="pos">My position in one or two sentences</label><textarea id="pos" data-save data-task="Position"></textarea></div>
+  <div class="prompt"><label for="ev1">Evidence 1: a fact from this packet that supports me, and where it came from</label><textarea id="ev1" data-save data-task="Evidence 1"></textarea></div>
+  <div class="prompt"><label for="ev2">Evidence 2: a second fact that supports me, and where it came from</label><textarea id="ev2" data-save data-task="Evidence 2"></textarea></div>
+  <div class="prompt"><label for="cnt">The strongest argument against my position</label><textarea id="cnt" data-save data-task="Counterargument"></textarea></div>
+  <div class="prompt"><label for="rep">My reply to that argument</label><textarea id="rep" data-save data-task="Reply"></textarea></div>
+
+  <button class="btn" id="copyBtn" type="button">Copy my answers</button>
+  <p class="status" id="copyStatus" aria-live="polite">This collects everything you wrote into one block of text you can paste into Google Classroom, a doc, or an email.</p>
+  <div class="out" id="out" hidden><label for="outText" style="font-weight:600;display:block;margin-bottom:6px">Select all of this text and copy it (Ctrl+A, then Ctrl+C)</label><textarea id="outText" readonly></textarea></div>
+</section>
+
+<footer>
+  <h3 style="font-size:18px;margin-bottom:8px">Sources</h3>
+  <ol class="src-list">
+    <li><a href="https://www.penn.museum/research/project.php?pid=12">Penn Museum, earliest alcoholic beverage at Jiahu</a></li>
+    <li><a href="https://www.history.com/news/alcohol-earliest-evidence">History.com, when humans started drinking alcohol</a></li>
+    <li><a href="https://www.scientificamerican.com/article/the-conflicted-history-of-alcohol-in-western-civilization/">Scientific American, the conflicted history of alcohol</a></li>
+    <li><a href="https://www.encyclopedia.com/education/applied-and-social-sciences-magazines/alcohol-history-drinking">Encyclopedia.com, alcohol: history of drinking</a></li>
+    <li><a href="https://core.ac.uk/download/236071249.pdf">Bellino, Whiskey in Early America</a></li>
+    <li><a href="https://www.history.com/articles/prohibition">History.com, Prohibition</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Prohibition_in_the_United_States">Wikipedia, Prohibition in the United States</a></li>
+    <li><a href="https://bjs.ojp.gov/press-release/alcohol-and-crime">Bureau of Justice Statistics, Alcohol and Crime (1998)</a></li>
+    <li><a href="https://rosap.ntl.bts.gov/view/dot/91903/dot_91903_DS1.pdf">NHTSA, Alcohol-Impaired Driving, 2024 data</a></li>
+    <li><a href="https://www.cdc.gov/alcohol/features/excessive-alcohol-deaths.html">CDC, deaths from excessive alcohol use</a></li>
+    <li><a href="https://collegedrinkingprevention.gov/parents-students/parents/college-drinking-facts-parents">NIAAA, college drinking facts</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2784921">Review of alcohol and sexual assault research (PMC)</a></li>
+    <li><a href="https://www.ojp.gov/ncjrs/virtual-library/abstracts/prohibition-alcohol-and-murder-untangling-countervailing-mechanisms">Jensen, Prohibition, Alcohol, and Murder</a></li>
+    <li><a href="https://www.nber.org/papers/w6950">NBER, Violence and the U.S. prohibition of drugs and alcohol</a></li>
+    <li><a href="https://www.cato.org/policy-analysis/alcohol-prohibition-was-failure">Cato Institute, Alcohol Prohibition Was a Failure</a></li>
+  </ol>
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY="alcpacket-";
+  function save(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}}
+
+  // saved text fields
+  document.querySelectorAll("[data-save]").forEach(function(el){
+    var v=load(el.id); if(v!==null) el.value=v;
+    el.addEventListener("input",function(){save(el.id,el.value);update();});
+  });
+
+  // multiple choice
+  var mcState={};
+  document.querySelectorAll(".mc").forEach(function(mc){
+    var id=mc.dataset.id, ans=mc.dataset.answer;
+    function lock(pick){
+      mcState[id]=pick;
+      mc.querySelectorAll(".opt").forEach(function(b){
+        b.disabled=true;
+        if(b.dataset.k===ans) b.classList.add("right");
+        else if(b.dataset.k===pick) b.classList.add("wrong");
+      });
+      mc.querySelector(".why").hidden=false;
+    }
+    var prev=load(id); if(prev) lock(prev);
+    mc.querySelectorAll(".opt").forEach(function(b){
+      b.addEventListener("click",function(){ if(mcState[id])return; save(id,b.dataset.k); lock(b.dataset.k); update(); });
+    });
+  });
+
+  // claim check
+  var claimTexts={
+    true:"Not quite. Alcohol is linked to a big share of crime, but not nearly all of it.",
+    over:"Correct. This is the best answer.",
+    false:"Not quite. Alcohol is linked to a large share of violent crime and deaths, so the claim has a real basis."
+  };
+  var claimDetail=" Victims say the offender had been drinking in about 4 in 10 violent crimes, and in about 3 in 4 incidents of violence between spouses. Alcohol is also tied to about 30 percent of U.S. traffic deaths. Those are huge shares, but many crimes, such as most theft, fraud, and cybercrime, are not tied to drinking in the same way. A strong claim needs strong proof, so the honest wording is that alcohol is involved in a lot of crime.";
+  var claimRow=document.getElementById("claimRow"), claimOut=document.getElementById("claimOut");
+  function showClaim(v){
+    claimRow.querySelectorAll(".pill").forEach(function(b){b.disabled=true; if(b.dataset.v===v)b.classList.add("on");});
+    claimOut.hidden=false; claimOut.innerHTML="<b>"+claimTexts[v]+"</b>"+claimDetail;
+  }
+  var cv=load("claim"); if(cv) showClaim(cv);
+  claimRow.querySelectorAll(".pill").forEach(function(b){
+    b.addEventListener("click",function(){ if(load("claim"))return; save("claim",b.dataset.v); showClaim(b.dataset.v); update(); });
+  });
+
+  // evidence sort
+  var evCards=document.querySelectorAll(".ev");
+  function paintCard(card,v){
+    card.classList.remove("worked","back","unclear");
+    if(v) card.classList.add(v);
+    card.querySelectorAll(".pill").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});
+  }
+  function tally(){
+    var c={worked:0,back:0,unclear:0};
+    evCards.forEach(function(card){var v=load("ev-"+card.dataset.id); if(v) c[v]++;});
+    document.getElementById("tw").textContent="It worked: "+c.worked;
+    document.getElementById("tb").textContent="It backfired: "+c.back;
+    document.getElementById("tu").textContent="Unclear: "+c.unclear;
+    return c.worked+c.back+c.unclear;
+  }
+  evCards.forEach(function(card){
+    var v=load("ev-"+card.dataset.id); if(v) paintCard(card,v);
+    card.querySelectorAll(".pill").forEach(function(b){
+      b.addEventListener("click",function(){ save("ev-"+card.dataset.id,b.dataset.v); paintCard(card,b.dataset.v); update(); });
+    });
+  });
+
+  // policy radio
+  var pv=load("policy");
+  document.querySelectorAll("input[name=policy]").forEach(function(r){
+    if(pv && r.value===pv) r.checked=true;
+    r.addEventListener("change",function(){save("policy",r.value);update();});
+  });
+
+  // progress
+  function filled(id){var e=document.getElementById(id);return e && e.value.trim().length>2;}
+  var steps=[
+    function(){return !!load("mc1")},function(){return !!load("mc2")},function(){return !!load("mc3")},
+    function(){return filled("p1think")},
+    function(){return !!load("claim")},function(){return !!load("mc4")},
+    function(){return filled("f1")&&filled("f1s")},function(){return filled("f2")},function(){return filled("f3")},
+    function(){return tally()===evCards.length},
+    function(){return filled("p3a")},function(){return filled("p3b")},function(){return filled("p3c")},
+    function(){return !!load("policy")},function(){return filled("pos")},
+    function(){return filled("ev1")},function(){return filled("ev2")},function(){return filled("cnt")},function(){return filled("rep")}
+  ];
+  function update(){
+    tally();
+    var done=0; steps.forEach(function(f){if(f())done++;});
+    document.getElementById("ptext").textContent=done+" of "+steps.length+" steps";
+    document.getElementById("pfill").style.width=Math.round(done/steps.length*100)+"%";
+  }
+
+  // copy answers
+  function val(id){var e=document.getElementById(id);return e?e.value.trim():"";}
+  function build(){
+    var tags={worked:"It worked",back:"It backfired",unclear:"Unclear"};
+    var L=[];
+    L.push("Name: "+val("studentName"));
+    L.push("");
+    L.push("PART 1 REFLECTION");
+    L.push("Why do societies keep trying to control alcohol? "+val("p1think"));
+    L.push("");
+    L.push("PART 2 EVIDENCE LOG");
+    [1,2,3].forEach(function(n){L.push("Fact "+n+": "+val("f"+n)+(n===1?" (Source: "+val("f1s")+")":" (Source: "+val("f"+n+"s")+")"));});
+    L.push("");
+    L.push("PART 3 PROHIBITION");
+    evCards.forEach(function(card){
+      var v=load("ev-"+card.dataset.id);
+      L.push("- "+card.querySelector("p").textContent+" => "+(v?tags[v]:"not sorted"));
+    });
+    L.push("One thing it did well: "+val("p3a"));
+    L.push("One problem it made worse: "+val("p3b"));
+    L.push("Would a ban work today? "+val("p3c"));
+    L.push("");
+    L.push("PART 4 MY DECISION");
+    L.push("Policy: "+(load("policy")||"not chosen"));
+    L.push("Position: "+val("pos"));
+    L.push("Evidence 1: "+val("ev1"));
+    L.push("Evidence 2: "+val("ev2"));
+    L.push("Strongest argument against me: "+val("cnt"));
+    L.push("My reply: "+val("rep"));
+    return L.join("\n");
+  }
+  var out=document.getElementById("out"), outText=document.getElementById("outText"), status=document.getElementById("copyStatus");
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var text=build();
+    outText.value=text; out.hidden=false;
+    var done=false;
+    try{
+      navigator.clipboard.writeText(text).then(function(){status.textContent="Copied. Paste it into your assignment.";},function(){fallback();});
+      done=true;
+    }catch(e){}
+    function fallback(){outText.focus();outText.select();status.textContent="Your browser blocked automatic copying. Select the text below and copy it.";}
+    if(!done) fallback();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

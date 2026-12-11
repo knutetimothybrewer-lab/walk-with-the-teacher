@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Should alcohol be banned? Unit 4, Day 3 (`unit4-alcohol-prohibition/`)
+
+A self-paced read-through (about 40 to 50 minutes) on the history of alcohol, how often it is linked to crime and deaths, and what happened when America banned it from 1920 to 1933. Students answer four checkpoints, fact-check the claim "alcohol is involved in just about every crime," sort eight pieces of Prohibition evidence, and then take and defend a position. A button at the end copies their answers for Google Classroom. See `unit4-alcohol-prohibition/README.md`.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-alcohol-prohibition/`
+
 ## Inside the Influence: drugs & the teen brain (`inside-the-influence/`)
 
 An animated, self-paced 35-minute module for grades 9–12 on recreational, street and illegal drugs:
