@@ -4,6 +4,12 @@ CHM.fields = (function () {
   var seq = 0;
   function uid(p) { return p + (++seq); }
 
+  // Marks left by the last submitted attempt: data-mk = per-item mark, data-mkf = whole-field mark. They only show on parts the
+  // student has not changed since that attempt.
+  function badge(ok, text, attr) { var b = h('span.mkb.' + (ok ? 'ok' : 'bad'), ok ? '\u2713 ' + text : '\u2717 ' + text); b.setAttribute(attr || 'data-mk', '1'); return b; }
+  function clearIn(el, attr) { Array.prototype.forEach.call(el.querySelectorAll('[' + attr + ']'), function (n) { n.parentNode.removeChild(n); }); }
+  function setMark(el, ok) { el.classList.remove('mk-ok', 'mk-bad'); if (ok != null) el.classList.add(ok ? 'mk-ok' : 'mk-bad'); }
+
   function optRow(type, name, id, text, checked, onch, extra) {
     var inp = h('input', { type: type, name: name, value: id, checked: checked, onchange: onch });
     return h('label.opt' + (extra ? '.' + extra : ''), inp, h('span.opt-t', text));
@@ -35,20 +41,24 @@ CHM.fields = (function () {
   }
 
   function match(f, c) {
-    var val = Object.assign({}, c.initial || {}), rows = [], el;
+    var val = Object.assign({}, c.initial || {}), rows = [], mrows = {}, el;
+    function clearRow(row) { clearIn(row, 'data-mk'); setMark(row, null); }
     f.rows.forEach(function (r) {
       var name = uid('x'), pills = f.cats.map(function (k) {
-        return h('label.pill', h('input', { type: 'radio', name: name, value: k.id, checked: val[r.id] === k.id, onchange: function () { val[r.id] = k.id; c.onChange(); } }), h('span', k.t));
+        return h('label.pill', h('input', { type: 'radio', name: name, value: k.id, checked: val[r.id] === k.id, onchange: function () { val[r.id] = k.id; clearRow(mrows[r.id]); c.onChange(); } }), h('span', k.t));
       });
-      rows.push(h('div.mrow', { role: 'group', 'aria-label': r.t }, h('div.mrow-t', r.t), h('div.pills', pills)));
+      rows.push(mrows[r.id] = h('div.mrow', { role: 'group', 'aria-label': r.t }, h('div.mrow-t', r.t), h('div.pills', pills)));
     });
+    function mark(p, last) {
+      f.rows.forEach(function (r) { var row = mrows[r.id]; clearRow(row); if (p.rows && p.rows[r.id] != null && last && val[r.id] === last[r.id]) { setMark(row, p.rows[r.id]); row.insertBefore(badge(p.rows[r.id], p.rows[r.id] ? 'Right' : 'Try again'), row.querySelector('.pills')); } });
+    }
     el = legendWrap(f.label, [h('p.hint-s', 'Choose one category for every item.')].concat(rows), 'match');
-    return { el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var rid = null; i.closest('.mrow').getAttribute('aria-label'); f.rows.forEach(function (r) { if (r.t === i.closest('.mrow').getAttribute('aria-label')) rid = r.id; }); i.checked = val[rid] === i.value; }); } };
+    return { mark: mark, el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var rid = null; i.closest('.mrow').getAttribute('aria-label'); f.rows.forEach(function (r) { if (r.t === i.closest('.mrow').getAttribute('aria-label')) rid = r.id; }); i.checked = val[rid] === i.value; }); } };
   }
 
   function order(f, c) {
     var list = (c.initial && c.initial.length === f.items.length) ? c.initial.slice() : f.items.map(function (i) { return i.id; });
-    var ol = h('ol.order'), dragId = null, disabled = false;
+    var ol = h('ol.order'), dragId = null, disabled = false, marks = null;
     function draw(focusId, focusDir) {
       CHM.clear(ol);
       list.forEach(function (id, i) {
@@ -58,6 +68,7 @@ CHM.fields = (function () {
           h('span.oi-b',
             h('button.mini', { type: 'button', disabled: disabled || i === 0, 'aria-label': 'Move up: ' + CHM.optText(f.items, id), 'data-dir': 'up', onclick: function () { move(i, -1, id, 'up'); } }, '↑'),
             h('button.mini', { type: 'button', disabled: disabled || i === list.length - 1, 'aria-label': 'Move down: ' + CHM.optText(f.items, id), 'data-dir': 'down', onclick: function () { move(i, 1, id, 'down'); } }, '↓')));
+        if (marks && marks.ids[i] === id) { setMark(li, marks.pos[i]); li.appendChild(badge(marks.pos[i], marks.pos[i] ? 'Right spot' : 'Try again')); }
         li.addEventListener('dragstart', function (e) { dragId = id; try { e.dataTransfer.setData('text/plain', id); } catch (x) { /* ignore */ } li.classList.add('dragging'); });
         li.addEventListener('dragend', function () { li.classList.remove('dragging'); });
         li.addEventListener('dragover', function (e) { e.preventDefault(); });
@@ -69,7 +80,7 @@ CHM.fields = (function () {
     function move(i, d, id, dir) { var j = i + d; var t = list[i]; list[i] = list[j]; list[j] = t; draw(id, dir); CHM.announce(CHM.optText(f.items, id) + ' moved to position ' + (j + 1)); c.onChange(); }
     draw();
     var el = legendWrap(f.label, [h('p.hint-s', 'Use the arrow buttons or drag items to put them in order.'), ol]);
-    return { el: el, get: function () { return list.slice(); }, set: function (v) { if (v && v.length === f.items.length) { list = v.slice(); draw(); } }, disable: function (b) { disabled = b; draw(); } };
+    return { mark: function (p, last) { marks = (p.pos && last && last.length === list.length) ? { ids: last.slice(), pos: p.pos } : null; draw(); }, el: el, get: function () { return list.slice(); }, set: function (v) { if (v && v.length === f.items.length) { list = v.slice(); draw(); } }, disable: function (b) { disabled = b; draw(); } };
   }
 
   function num(f, c) {
@@ -120,17 +131,43 @@ CHM.fields = (function () {
     var sp = CHM.content.simplans[f.scenario], shared = CHM.shared[f.scenario] || (CHM.shared[f.scenario] = {});
     var val = Object.assign({}, shared, c.initial || {});
     Object.assign(shared, val);
+    var gEls = {};
+    function clearG(g) { clearIn(g, 'data-mk'); setMark(g, null); }
     var groups = sp.controls.map(function (ct) {
-      var name = uid('p'), g = h('fieldset.ctl', h('legend', ct.label));
-      ct.options.forEach(function (o) { g.appendChild(optRow('radio', name, o.id, o.t, val[ct.id] === o.id, function () { val[ct.id] = o.id; shared[ct.id] = o.id; CHM.emit('plan', f.scenario); c.onChange(); }, 'tight')); });
+      var name = uid('p'), g = gEls[ct.id] = h('fieldset.ctl', h('legend', ct.label));
+      ct.options.forEach(function (o) { g.appendChild(optRow('radio', name, o.id, o.t, val[ct.id] === o.id, function () { clearG(g); val[ct.id] = o.id; shared[ct.id] = o.id; CHM.emit('plan', f.scenario); c.onChange(); }, 'tight')); });
       return g;
     });
     var el = h('div.fld.plan', h('div.hint-s', 'Every choice below is part of the plan. Changes also update the lab on the left; exploring is unlimited and does not use an attempt.'), h('div.ctlgrid', groups));
-    return { el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Object.assign(shared, val); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var ct = null; sp.controls.forEach(function (x) { if (x.options.some(function (o) { return o.id === i.value; }) && i.closest('fieldset').firstChild.textContent === x.label) ct = x; }); i.checked = !!ct && val[ct.id] === i.value; }); CHM.emit('plan', f.scenario); } };
+    function mark(p, last) {
+      sp.controls.forEach(function (ct) { var g = gEls[ct.id]; clearG(g); if (p.ctl && p.ctl[ct.id] != null && last && val[ct.id] === last[ct.id]) { setMark(g, p.ctl[ct.id]); g.insertBefore(badge(p.ctl[ct.id], p.ctl[ct.id] ? 'Right' : 'Try again'), g.querySelector('legend').nextSibling); } });
+    }
+    return { mark: mark, el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Object.assign(shared, val); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var ct = null; sp.controls.forEach(function (x) { if (x.options.some(function (o) { return o.id === i.value; }) && i.closest('fieldset').firstChild.textContent === x.label) ct = x; }); i.checked = !!ct && val[ct.id] === i.value; }); CHM.emit('plan', f.scenario); } };
   }
 
   var R = { single: single, multi: multi, match: match, order: order, num: num, mapselect: mapselect, budget: budget, simplan: simplan };
-  return { render: function (f, ctx) { return R[f.type](f, ctx); } };
+  // Marks for a wrong attempt. p = parts[f.id] from the server, last = the response that was submitted.
+  function applyMarks(f, ctl, p, last) {
+    clearField(ctl.el); if (!p || !last) return;
+    if (ctl.mark) ctl.mark(p, last[f.id]);
+    if (JSON.stringify(ctl.get()) !== JSON.stringify(last[f.id])) return;   // changed since that attempt: no whole-field mark
+    var multi = !!(p.rows || p.pos || p.ctl), host = ctl.el.querySelector('legend') || ctl.el.querySelector('label.numlab') || ctl.el;
+    var b = badge(p.ok, p.ok ? (multi ? 'All parts right' : 'Right') : (multi ? 'Some parts need another look' : 'Not yet'), 'data-mkf');
+    if (host === ctl.el) ctl.el.insertBefore(b, ctl.el.firstChild); else host.appendChild(b);
+    setMark(ctl.el, p.ok);
+  }
+  function clearField(el) { clearIn(el, 'data-mkf'); setMark(el, null); }
+  // "2 of 5 parts right" for the feedback box. Whole-field answers count as one part.
+  function partCounts(parts) {
+    var right = 0, total = 0;
+    Object.keys(parts || {}).forEach(function (id) {
+      var p = parts[id], subs = p.rows || p.pos || p.ctl, vals = subs ? (Array.isArray(subs) ? subs : Object.keys(subs).map(function (k) { return subs[k]; })) : [p.ok];
+      vals.forEach(function (x) { total++; if (x) right++; });
+      if (subs && !p.ok && vals.every(Boolean)) total++;   // every item right but the combination is not
+    });
+    return { right: right, total: total };
+  }
+  return { render: function (f, ctx) { return R[f.type](f, ctx); }, applyMarks: applyMarks, clearField: clearField, partCounts: partCounts };
 })();
 
 CHM.emit = function (name, arg) { (CHM.listeners && CHM.listeners[name] || []).forEach(function (fn) { try { fn(arg); } catch (e) { /* listener error */ } }); };

@@ -115,6 +115,21 @@
     return true;
   }
 
+  // Per-part marks for a wrong attempt, so a student can see what was right and what was not. Never used for credit: a unit is
+  // credited only when every part is right. Multi-select, map, budget and numeric answers get a whole-field mark (per-option marks
+  // would hand over the key); match rows, order positions and plan controls get per-item marks.
+  function gradeParts(pub, unit, privUnit, response) {
+    var out = {};
+    unit.fields.forEach(function (f) {
+      var v = response[f.id], key = privUnit.keys[f.id], p = { ok: gradeField(pub, f, v, key) };
+      if (f.type === 'match') { p.rows = {}; f.rows.forEach(function (r) { var k = key[r.id]; p.rows[r.id] = Array.isArray(k) ? k.indexOf(v[r.id]) >= 0 : v[r.id] === k; }); }
+      else if (f.type === 'order') { p.pos = v.map(function (x, i) { return x === key[i]; }); }
+      else if (f.type === 'simplan') { var common = key.common || {}; p.ctl = {}; Object.keys(common).forEach(function (cid) { p.ctl[cid] = common[cid].indexOf(v[cid]) >= 0; }); }
+      out[f.id] = p;
+    });
+    return out;
+  }
+
   function creditFor(attempt) { return CREDIT[attempt - 1] || 0; }
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -186,7 +201,7 @@
     return r;
   }
 
-  var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField,
+  var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField, gradeParts: gradeParts,
     creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CHM_grading = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

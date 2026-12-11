@@ -79,7 +79,7 @@
       var us = {};
       unitList.forEach(function (u) {
         var x = s.units[u.id];
-        us[u.id] = { attempts: x.attempts, status: x.status, last: x.last, hint: x.hint, next: x.status === 'open' ? { attempt: x.attempts + 1, maxCredit: maxCreditNext(x, u) } : null,
+        us[u.id] = { attempts: x.attempts, status: x.status, last: x.last, hint: x.hint, parts: x.parts || null, next: x.status === 'open' ? { attempt: x.attempts + 1, maxCredit: maxCreditNext(x, u) } : null,
           earned: x.status === 'open' ? null : G.round2(x.earned), correctOn: x.correctOn };
       });
       var dl = deadlineOf(s);
@@ -157,6 +157,7 @@
       var correct = G.gradeUnit(pub, u, pu, response);
       su.attempts += 1;
       su.last = response;
+      su.parts = correct ? null : G.gradeParts(pub, u, pu, response);
       var attempt = su.attempts, res = { ok: true, unitId: unitId, attempt: attempt, correct: correct, requestId: requestId };
       var t = now();
       var earned = 0;
@@ -165,6 +166,7 @@
       else { su.hint = pu.hints[attempt - 1] || pu.hints[pu.hints.length - 1]; }
       res.status = su.status; res.locked = su.status !== 'open';
       if (res.locked) res.earned = G.round2(su.earned), res.max = u.points;
+      if (!correct) res.parts = su.parts;
       if (!correct && !res.locked) { res.hint = su.hint; res.next = { attempt: attempt + 1, maxCredit: G.round2(u.points * G.creditFor(attempt + 1)) }; }
       if (res.locked && s.revealMode === 'onLock') res.review = reviewUnit(s, u);
       s.ledger.push({ u: unitId, n: attempt, c: correct ? 1 : 0, e: G.round2(earned), t: t, r: requestId, p: JSON.stringify(response).slice(0, 1500) });

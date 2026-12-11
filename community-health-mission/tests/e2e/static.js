@@ -30,6 +30,16 @@ const ok = n => console.log('  ✓ ' + n);
   await page.waitForSelector('.tut'); await page.click('text=Begin the mission'); await page.waitForSelector('.county'); ok('right code (any case) starts the mission');
 
   const answer = async (u, kind) => fillUnit(page, u, kind === 'wrong' ? G.makeWrong(pub, u, priv.units[u.id]) : G.makeCorrect(pub, u, priv.units[u.id]), pub);
+  // Partly wrong attempt: the student must see which parts were right and which were not, keep that after a refresh, and stay on the same question.
+  { const u1 = pub.modules[0].units[0], f = u1.fields[0], pu = priv.units[u1.id], r = G.makeCorrect(pub, u1, pu), row = f.rows[1].id, ky = pu.keys[f.id][row];
+    const wrongCat = f.cats.map(k => k.id).find(id => !(Array.isArray(ky) ? ky.includes(id) : id === ky)); r[f.id][row] = wrongCat;
+    await page.click('.mission >> nth=0'); await page.waitForSelector('.qcard');
+    await fillUnit(page, u1, r, pub); await page.click('.qcard button.primary'); await page.waitForSelector('.fbox.warn');
+    const counts = async () => [(await page.$$('.mrow.mk-ok')).length, (await page.$$('.mrow.mk-bad')).length];
+    assert.deepEqual(await counts(), [f.rows.length - 1, 1]); assert(/5 of 6 parts right/.test(await page.textContent('.feedback')), await page.textContent('.feedback')); ok('a partly wrong attempt marks 5 rows right and the 1 wrong row');
+    await page.reload(); await page.waitForSelector('.qcard h2:has-text("' + u1.title + '")'); assert.deepEqual(await counts(), [f.rows.length - 1, 1]); ok('refresh keeps the marks and returns to the same question (not the map)');
+    await page.click('.mrow.mk-bad label.pill:not(:has(input:checked)) >> nth=0'); assert.equal((await page.$$('.mrow.mk-bad')).length, 0); assert.equal((await page.$$('.mrow.mk-ok')).length, f.rows.length - 1); ok('changing the wrong row clears only its mark');
+    await page.click('.brand'); await page.waitForSelector('.county'); await page.reload(); await page.waitForSelector('.county'); ok('refresh on the map stays on the map'); }
   let n = 0;
   for (const m of pub.modules) {
     await page.click('.mission >> nth=' + (m.id - 1)); await page.waitForSelector('.qcard');
@@ -44,7 +54,7 @@ const ok = n => console.log('  ✓ ' + n);
   assert.equal(n, pub.modules.reduce((a, m) => a + m.units.length, 0)); ok(n + ' units answered through the UI');
   await page.click('text=Final review and submit'); assert(await page.isDisabled('text=Submit final answers')); await page.check('.submitbox input[type=checkbox]'); await page.click('text=Submit final answers'); await page.waitForSelector('.res-head');
   const head = await page.textContent('.res-head');
-  assert(/Test Student/.test(head) && !/Roster ID/.test(head) && /Receipt ID/.test(head), head); assert(/99\.\d%|100\.0%/.test(head), head);
+  assert(/Test Student/.test(head) && !/Roster ID/.test(head) && /Receipt ID/.test(head), head); assert(/(98|99)\.\d+%|100\.0%/.test(head), head);
   assert(/Turn this in/.test(head) && !/gradebook/i.test(head) && !/on server/i.test(head), head); ok('results page shows name, score, receipt and the screenshot instruction; no gradebook/server claims');
   const rid = await page.textContent('.res-head .mono'); await page.reload(); await page.waitForSelector('.res-head'); assert.equal(await page.textContent('.res-head .mono'), rid); ok('refreshing after submit returns the same receipt');
   await page.waitForSelector('.rvd'); assert((await page.$$('.rvd')).length === n); ok('explanations unlock after submit');
