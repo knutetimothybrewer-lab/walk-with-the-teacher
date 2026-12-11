@@ -1615,9 +1615,9 @@ CHM.explorers.lab = function (data, ctx) {
     function allowed(db) { return 480 / Math.pow(2, (db - noise.rel) / noise.exchange); }
     function calc() {
       var db = noise.controls.level.filter(function (x) { return x.id === st.level; })[0].db + noise.controls.protect.filter(function (x) { return x.id === st.protect; })[0].adj + noise.controls.dist.filter(function (x) { return x.id === st.dist; })[0].adj;
-      var pct = st.minutes / allowed(db) * 100, band = pct < 50 ? 'under half' : pct <= 100 ? 'between half and all' : 'over';
+      var pct = st.minutes / allowed(db) * 100, band = pct < 50 ? 'uses under half of' : pct <= 100 ? 'uses between half and all of' : 'is more than';
       CHM.clear(out); out.appendChild(h('div.mtitle', 'Effect of your choices (illustrative)'));
-      out.appendChild(h('div.mtext', 'About ' + db + ' dBA at the ear · ' + st.minutes + ' min · uses ' + band + ' of the occupational recommended daily time for that level.'));
+      out.appendChild(h('div.mtext', 'About ' + db + ' dBA at the ear · ' + st.minutes + ' min · ' + band + ' the occupational recommended daily time for that level.'));
       out.appendChild(h('p.src', noise.caution));
       drawChart(db);
     }
@@ -1625,17 +1625,18 @@ CHM.explorers.lab = function (data, ctx) {
       CHM.clear(chart);
       var W = 480, H = 220, mx = 480, svg = S('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'nchart', role: 'img', 'aria-label': 'Bar chart: recommended minutes per day falls by half for every 3 dBA increase, from 480 minutes at 85 dBA to 3.75 minutes at 106 dBA' });
       svg.appendChild(S('line', { x1: 50, y1: 10, x2: 50, y2: 180, stroke: '#44566a' })); svg.appendChild(S('line', { x1: 50, y1: 180, x2: 470, y2: 180, stroke: '#44566a' }));
-      noise.table.forEach(function (r, i) {
-        var bh = Math.max(2, r.minutes / mx * 160), x = 62 + i * 51;
-        svg.appendChild(S('rect', { x: x, y: 180 - bh, width: 36, height: bh, fill: '#b45309' }));
-        svg.appendChild(S('text', { x: x + 18, y: 174 - bh, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#16212e' }, (r.minutes >= 10 ? Math.round(r.minutes) : r.minutes.toFixed(1)) + ' min'));
-        svg.appendChild(S('text', { x: x + 18, y: 196, 'text-anchor': 'middle', 'font-size': 11, fill: '#16212e' }, r.db));
-      });
-      svg.appendChild(S('text', { x: 260, y: 214, 'text-anchor': 'middle', 'font-size': 12, fill: '#16212e' }, 'Sound level (dBA)'));
-      svg.appendChild(S('text', { x: 12, y: 100, 'font-size': 11, fill: '#16212e', transform: 'rotate(-90 12 100)', 'text-anchor': 'middle' }, 'Minutes per day (linear, from 0)'));
       var near = noise.table.reduce(function (b, r, i) { return Math.abs(r.db - db) < Math.abs(noise.table[b].db - db) ? i : b; }, 0);
-      var nb = Math.max(2, noise.table[near].minutes / mx * 160), nx = 80 + near * 51, ny = Math.max(14, 180 - nb - 34);
-      svg.appendChild(S('polygon', { points: nx + ',' + (ny + 12) + ' ' + (nx - 8) + ',' + ny + ' ' + (nx + 8) + ',' + ny, fill: '#1d4ed8' })); svg.appendChild(S('text', { x: nx, y: ny - 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1d4ed8' }, 'your choice'));
+      noise.table.forEach(function (r, i) {
+        var bh = Math.max(4, r.minutes / mx * 156), x = 62 + i * 51, on = i === near;
+        if (on) svg.appendChild(S('rect', { x: x - 7, y: 1, width: 50, height: 203, rx: 6, fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 1.5 }));
+        svg.appendChild(S('rect', { x: x, y: 180 - bh, width: 36, height: bh, fill: on ? '#1d4ed8' : '#b45309' }));
+        svg.appendChild(S('text', { x: x + 18, y: 174 - bh, 'text-anchor': 'middle', 'font-size': on ? 14 : 13, 'font-weight': 700, fill: on ? '#1d4ed8' : '#16212e' }, (r.minutes >= 10 ? Math.round(r.minutes) : r.minutes.toFixed(1)) + ' min'));
+        svg.appendChild(S('text', { x: x + 18, y: 197, 'text-anchor': 'middle', 'font-size': on ? 14 : 12, 'font-weight': on ? 700 : 400, fill: on ? '#1d4ed8' : '#16212e' }, r.db));
+      });
+      svg.appendChild(S('text', { x: 260, y: 216, 'text-anchor': 'middle', 'font-size': 12, fill: '#16212e' }, 'Sound level (dBA)'));
+      svg.appendChild(S('text', { x: 12, y: 100, 'font-size': 11, fill: '#16212e', transform: 'rotate(-90 12 100)', 'text-anchor': 'middle' }, 'Minutes per day (linear, from 0)'));
+      var nb = Math.max(4, noise.table[near].minutes / mx * 156), nx = 80 + near * 51, ny = 180 - nb - 40;
+      if (ny >= 30) svg.appendChild(S('polygon', { points: nx + ',' + (ny + 12) + ' ' + (nx - 8) + ',' + ny + ' ' + (nx + 8) + ',' + ny, fill: '#1d4ed8' })); if (ny >= 30) svg.appendChild(S('text', { x: nx, y: ny - 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1d4ed8' }, 'your choice'));
       chart.appendChild(svg);
       chart.appendChild(h('details.dtwrap', h('summary', 'Data table version of this chart'), h('table.dt', h('caption', 'NIOSH recommended exposure limit (occupational guidance): 85 dBA for 8 hours; time halves for every 3 dBA increase'), h('thead', h('tr', h('th', { scope: 'col' }, 'Sound level (dBA)'), h('th', { scope: 'col' }, 'Recommended minutes per day'))), h('tbody', noise.table.map(function (r) { return h('tr', h('td.n', r.db), h('td.n', r.minutes >= 10 ? Math.round(r.minutes) : r.minutes.toFixed(2))); })))));
     }

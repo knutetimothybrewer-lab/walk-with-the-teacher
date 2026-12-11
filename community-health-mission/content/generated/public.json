@@ -1679,7 +1679,7 @@
      "points": 4,
      "minutes": 2,
      "title": "Loud concerts and the time-limit chart",
-     "prompt": "Use the noise chart in the lab. Each 3 dBA increase cuts the recommended time in half. Read or work out the answer, then choose the best conclusion.",
+     "prompt": "Open the Noise tab in the Investigate panel. Find the bar for 100 dBA and read its label. Each 3 dBA increase cuts the recommended time in half. Read or work out the answer, then choose the best conclusion.",
      "needsGraph": true,
      "fields": [
       {
