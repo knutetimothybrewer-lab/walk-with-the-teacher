@@ -211,6 +211,13 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
 .tm-table th{background:var(--surface2);white-space:nowrap}
 @media (max-width:700px){.tm-block{grid-template-columns:1fr}.tm-updated{margin-left:0}}
 
+/* marks from the last attempt */
+.mkb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.82em;font-weight:700;white-space:nowrap}
+.mkb.ok{background:var(--ok-bg);color:var(--ok)}.mkb.bad{background:var(--bad-bg);color:var(--bad)}
+.mk-ok.mrow,.mk-ok.oi,.mk-ok.ctl{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.mk-bad.mrow,.mk-bad.oi,.mk-bad.ctl{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.oi .mkb{margin-left:0}
+
 
 </style>
 </head>
@@ -339,6 +346,21 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     return true;
   }
 
+  // Per-part marks for a wrong attempt, so a student can see what was right and what was not. Never used for credit: a unit is
+  // credited only when every part is right. Multi-select, map, budget and numeric answers get a whole-field mark (per-option marks
+  // would hand over the key); match rows, order positions and plan controls get per-item marks.
+  function gradeParts(pub, unit, privUnit, response) {
+    var out = {};
+    unit.fields.forEach(function (f) {
+      var v = response[f.id], key = privUnit.keys[f.id], p = { ok: gradeField(pub, f, v, key) };
+      if (f.type === 'match') { p.rows = {}; f.rows.forEach(function (r) { var k = key[r.id]; p.rows[r.id] = Array.isArray(k) ? k.indexOf(v[r.id]) >= 0 : v[r.id] === k; }); }
+      else if (f.type === 'order') { p.pos = v.map(function (x, i) { return x === key[i]; }); }
+      else if (f.type === 'simplan') { var common = key.common || {}; p.ctl = {}; Object.keys(common).forEach(function (cid) { p.ctl[cid] = common[cid].indexOf(v[cid]) >= 0; }); }
+      out[f.id] = p;
+    });
+    return out;
+  }
+
   function creditFor(attempt) { return CREDIT[attempt - 1] || 0; }
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -410,7 +432,7 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     return r;
   }
 
-  var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField,
+  var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField, gradeParts: gradeParts,
     creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CHM_grading = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -696,6 +718,12 @@ CHM.fields = (function () {
   var seq = 0;
   function uid(p) { return p + (++seq); }
 
+  // Marks left by the last submitted attempt: data-mk = per-item mark, data-mkf = whole-field mark. They only show on parts the
+  // student has not changed since that attempt.
+  function badge(ok, text, attr) { var b = h('span.mkb.' + (ok ? 'ok' : 'bad'), ok ? '\u2713 ' + text : '\u2717 ' + text); b.setAttribute(attr || 'data-mk', '1'); return b; }
+  function clearIn(el, attr) { Array.prototype.forEach.call(el.querySelectorAll('[' + attr + ']'), function (n) { n.parentNode.removeChild(n); }); }
+  function setMark(el, ok) { el.classList.remove('mk-ok', 'mk-bad'); if (ok != null) el.classList.add(ok ? 'mk-ok' : 'mk-bad'); }
+
   function optRow(type, name, id, text, checked, onch, extra) {
     var inp = h('input', { type: type, name: name, value: id, checked: checked, onchange: onch });
     return h('label.opt' + (extra ? '.' + extra : ''), inp, h('span.opt-t', text));
@@ -727,20 +755,24 @@ CHM.fields = (function () {
   }
 
   function match(f, c) {
-    var val = Object.assign({}, c.initial || {}), rows = [], el;
+    var val = Object.assign({}, c.initial || {}), rows = [], mrows = {}, el;
+    function clearRow(row) { clearIn(row, 'data-mk'); setMark(row, null); }
     f.rows.forEach(function (r) {
       var name = uid('x'), pills = f.cats.map(function (k) {
-        return h('label.pill', h('input', { type: 'radio', name: name, value: k.id, checked: val[r.id] === k.id, onchange: function () { val[r.id] = k.id; c.onChange(); } }), h('span', k.t));
+        return h('label.pill', h('input', { type: 'radio', name: name, value: k.id, checked: val[r.id] === k.id, onchange: function () { val[r.id] = k.id; clearRow(mrows[r.id]); c.onChange(); } }), h('span', k.t));
       });
-      rows.push(h('div.mrow', { role: 'group', 'aria-label': r.t }, h('div.mrow-t', r.t), h('div.pills', pills)));
+      rows.push(mrows[r.id] = h('div.mrow', { role: 'group', 'aria-label': r.t }, h('div.mrow-t', r.t), h('div.pills', pills)));
     });
+    function mark(p, last) {
+      f.rows.forEach(function (r) { var row = mrows[r.id]; clearRow(row); if (p.rows && p.rows[r.id] != null && last && val[r.id] === last[r.id]) { setMark(row, p.rows[r.id]); row.insertBefore(badge(p.rows[r.id], p.rows[r.id] ? 'Right' : 'Try again'), row.querySelector('.pills')); } });
+    }
     el = legendWrap(f.label, [h('p.hint-s', 'Choose one category for every item.')].concat(rows), 'match');
-    return { el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var rid = null; i.closest('.mrow').getAttribute('aria-label'); f.rows.forEach(function (r) { if (r.t === i.closest('.mrow').getAttribute('aria-label')) rid = r.id; }); i.checked = val[rid] === i.value; }); } };
+    return { mark: mark, el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var rid = null; i.closest('.mrow').getAttribute('aria-label'); f.rows.forEach(function (r) { if (r.t === i.closest('.mrow').getAttribute('aria-label')) rid = r.id; }); i.checked = val[rid] === i.value; }); } };
   }
 
   function order(f, c) {
     var list = (c.initial && c.initial.length === f.items.length) ? c.initial.slice() : f.items.map(function (i) { return i.id; });
-    var ol = h('ol.order'), dragId = null, disabled = false;
+    var ol = h('ol.order'), dragId = null, disabled = false, marks = null;
     function draw(focusId, focusDir) {
       CHM.clear(ol);
       list.forEach(function (id, i) {
@@ -750,6 +782,7 @@ CHM.fields = (function () {
           h('span.oi-b',
             h('button.mini', { type: 'button', disabled: disabled || i === 0, 'aria-label': 'Move up: ' + CHM.optText(f.items, id), 'data-dir': 'up', onclick: function () { move(i, -1, id, 'up'); } }, '↑'),
             h('button.mini', { type: 'button', disabled: disabled || i === list.length - 1, 'aria-label': 'Move down: ' + CHM.optText(f.items, id), 'data-dir': 'down', onclick: function () { move(i, 1, id, 'down'); } }, '↓')));
+        if (marks && marks.ids[i] === id) { setMark(li, marks.pos[i]); li.appendChild(badge(marks.pos[i], marks.pos[i] ? 'Right spot' : 'Try again')); }
         li.addEventListener('dragstart', function (e) { dragId = id; try { e.dataTransfer.setData('text/plain', id); } catch (x) { /* ignore */ } li.classList.add('dragging'); });
         li.addEventListener('dragend', function () { li.classList.remove('dragging'); });
         li.addEventListener('dragover', function (e) { e.preventDefault(); });
@@ -761,7 +794,7 @@ CHM.fields = (function () {
     function move(i, d, id, dir) { var j = i + d; var t = list[i]; list[i] = list[j]; list[j] = t; draw(id, dir); CHM.announce(CHM.optText(f.items, id) + ' moved to position ' + (j + 1)); c.onChange(); }
     draw();
     var el = legendWrap(f.label, [h('p.hint-s', 'Use the arrow buttons or drag items to put them in order.'), ol]);
-    return { el: el, get: function () { return list.slice(); }, set: function (v) { if (v && v.length === f.items.length) { list = v.slice(); draw(); } }, disable: function (b) { disabled = b; draw(); } };
+    return { mark: function (p, last) { marks = (p.pos && last && last.length === list.length) ? { ids: last.slice(), pos: p.pos } : null; draw(); }, el: el, get: function () { return list.slice(); }, set: function (v) { if (v && v.length === f.items.length) { list = v.slice(); draw(); } }, disable: function (b) { disabled = b; draw(); } };
   }
 
   function num(f, c) {
@@ -812,17 +845,43 @@ CHM.fields = (function () {
     var sp = CHM.content.simplans[f.scenario], shared = CHM.shared[f.scenario] || (CHM.shared[f.scenario] = {});
     var val = Object.assign({}, shared, c.initial || {});
     Object.assign(shared, val);
+    var gEls = {};
+    function clearG(g) { clearIn(g, 'data-mk'); setMark(g, null); }
     var groups = sp.controls.map(function (ct) {
-      var name = uid('p'), g = h('fieldset.ctl', h('legend', ct.label));
-      ct.options.forEach(function (o) { g.appendChild(optRow('radio', name, o.id, o.t, val[ct.id] === o.id, function () { val[ct.id] = o.id; shared[ct.id] = o.id; CHM.emit('plan', f.scenario); c.onChange(); }, 'tight')); });
+      var name = uid('p'), g = gEls[ct.id] = h('fieldset.ctl', h('legend', ct.label));
+      ct.options.forEach(function (o) { g.appendChild(optRow('radio', name, o.id, o.t, val[ct.id] === o.id, function () { clearG(g); val[ct.id] = o.id; shared[ct.id] = o.id; CHM.emit('plan', f.scenario); c.onChange(); }, 'tight')); });
       return g;
     });
     var el = h('div.fld.plan', h('div.hint-s', 'Every choice below is part of the plan. Changes also update the lab on the left; exploring is unlimited and does not use an attempt.'), h('div.ctlgrid', groups));
-    return { el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Object.assign(shared, val); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var ct = null; sp.controls.forEach(function (x) { if (x.options.some(function (o) { return o.id === i.value; }) && i.closest('fieldset').firstChild.textContent === x.label) ct = x; }); i.checked = !!ct && val[ct.id] === i.value; }); CHM.emit('plan', f.scenario); } };
+    function mark(p, last) {
+      sp.controls.forEach(function (ct) { var g = gEls[ct.id]; clearG(g); if (p.ctl && p.ctl[ct.id] != null && last && val[ct.id] === last[ct.id]) { setMark(g, p.ctl[ct.id]); g.insertBefore(badge(p.ctl[ct.id], p.ctl[ct.id] ? 'Right' : 'Try again'), g.querySelector('legend').nextSibling); } });
+    }
+    return { mark: mark, el: el, get: function () { return Object.assign({}, val); }, set: function (v) { val = Object.assign({}, v || {}); Object.assign(shared, val); Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { var ct = null; sp.controls.forEach(function (x) { if (x.options.some(function (o) { return o.id === i.value; }) && i.closest('fieldset').firstChild.textContent === x.label) ct = x; }); i.checked = !!ct && val[ct.id] === i.value; }); CHM.emit('plan', f.scenario); } };
   }
 
   var R = { single: single, multi: multi, match: match, order: order, num: num, mapselect: mapselect, budget: budget, simplan: simplan };
-  return { render: function (f, ctx) { return R[f.type](f, ctx); } };
+  // Marks for a wrong attempt. p = parts[f.id] from the server, last = the response that was submitted.
+  function applyMarks(f, ctl, p, last) {
+    clearField(ctl.el); if (!p || !last) return;
+    if (ctl.mark) ctl.mark(p, last[f.id]);
+    if (JSON.stringify(ctl.get()) !== JSON.stringify(last[f.id])) return;   // changed since that attempt: no whole-field mark
+    var multi = !!(p.rows || p.pos || p.ctl), host = ctl.el.querySelector('legend') || ctl.el.querySelector('label.numlab') || ctl.el;
+    var b = badge(p.ok, p.ok ? (multi ? 'All parts right' : 'Right') : (multi ? 'Some parts need another look' : 'Not yet'), 'data-mkf');
+    if (host === ctl.el) ctl.el.insertBefore(b, ctl.el.firstChild); else host.appendChild(b);
+    setMark(ctl.el, p.ok);
+  }
+  function clearField(el) { clearIn(el, 'data-mkf'); setMark(el, null); }
+  // "2 of 5 parts right" for the feedback box. Whole-field answers count as one part.
+  function partCounts(parts) {
+    var right = 0, total = 0;
+    Object.keys(parts || {}).forEach(function (id) {
+      var p = parts[id], subs = p.rows || p.pos || p.ctl, vals = subs ? (Array.isArray(subs) ? subs : Object.keys(subs).map(function (k) { return subs[k]; })) : [p.ok];
+      vals.forEach(function (x) { total++; if (x) right++; });
+      if (subs && !p.ok && vals.every(Boolean)) total++;   // every item right but the combination is not
+    });
+    return { right: right, total: total };
+  }
+  return { render: function (f, ctx) { return R[f.type](f, ctx); }, applyMarks: applyMarks, clearField: clearField, partCounts: partCounts };
 })();
 
 CHM.emit = function (name, arg) { (CHM.listeners && CHM.listeners[name] || []).forEach(function (fn) { try { fn(arg); } catch (e) { /* listener error */ } }); };
@@ -1312,7 +1371,10 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     CHM.timerStart(r.serverTime);
     resendOutbox().then(function () {
       var done = CHM.state.activity.t || CHM.session.preview;
-      if (CHM.state.status === 'finalized') CHM.go('results'); else CHM.go(done ? 'map' : 'tutorial');
+      var pos = CHM.ls.get('pos.' + r.sessionId) || CHM.state.position;   // back to the same question after a refresh
+      if (CHM.state.status === 'finalized') CHM.go('results');
+      else if (done && pos && !pos.map && pos.module >= 1 && CHM.content.modules[pos.module - 1]) CHM.go('module', { id: pos.module, unit: pos.unit });
+      else CHM.go(done ? 'map' : 'tutorial');
     });
   };
   function resendOutbox() {
@@ -1346,6 +1408,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
 
   // ------------------------------------------------------------------------------------ map hub
   function renderMap() {
+    if (CHM.session) CHM.ls.set('pos.' + CHM.session.sessionId, Object.assign({}, CHM.position || CHM.state.position || {}, { map: true }));   // a refresh on the map stays on the map
     var mods = CHM.content.modules, prog = {}; mods.forEach(function (m) { prog[m.id] = CHM.modProgress(m); });
     var last = (CHM.state.position && CHM.state.position.module) || firstOpen() || 1;
     var cm = CHM.countyMap({ progress: prog, current: last, onGo: function (id) { travel(id); } });
@@ -1383,6 +1446,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var ui = arg.unit != null ? arg.unit : Math.max(0, m.units.findIndex(function (u) { return CHM.state.units[u.id].status === 'open'; }));
     ui = Math.min(ui, m.units.length - 1);
     CHM.position = { module: m.id, unit: ui };
+    if (CHM.session) { CHM.ls.set('pos.' + CHM.session.sessionId, CHM.position); checkpointSoon(); }
     document.documentElement.style.setProperty('--mod-a', m.colors.a); document.documentElement.style.setProperty('--mod-b', m.colors.b);
     var u = m.units[ui];
     var save = function (obj) { var k = 'x' + m.id; CHM.markDirty(k, Object.assign({}, CHM.state.activity[k] || {}, obj)); };
@@ -1411,13 +1475,14 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var fsWrap = h('fieldset.qfields', { disabled: !open });
     u.fields.forEach(function (f) {
       var ctl = CHM.fields.render(f, { initial: saved[f.id], onChange: function () {
-        err.textContent = '';
+        err.textContent = ''; if (ctl) CHM.fields.clearField(ctl.el);
         var v = {}; fields.forEach(function (x) { v[x.id] = x.ctl.get(); }); drafts[u.id] = v; CHM.drafts = drafts;
         CHM.markDirty('d' + m.id, Object.assign({}, CHM.state.activity['d' + m.id] || {}, (function () { var o = {}; o[u.id] = v; return o; })()));
         CHM.emit('draft', { unit: u.id, values: v });
       } });
       fields.push({ id: f.id, ctl: ctl }); fsWrap.appendChild(ctl.el);
     });
+    if (st.parts && st.last) fields.forEach(function (x, i) { CHM.fields.applyMarks(u.fields[i], x.ctl, st.parts[x.id], st.last); });
     var maxLine = open ? 'Attempt ' + st.next.attempt + ' of 3 · maximum credit if correct: ' + Math.round(st.next.maxCredit / u.points * 100) + '% (' + CHM.pts(st.next.maxCredit) + ' of ' + u.points + ' pts)' : null;
     var chip = statusChip(st, u);
     var submit = h('button.btn.primary', { type: 'button', disabled: !open, onclick: function () { doSubmit(); } }, open ? 'Submit attempt ' + st.next.attempt + ' of 3' : 'Finished');
@@ -1456,7 +1521,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     if (!open) {
       if (st.status === 'correct') fb.appendChild(h('div.fbox.ok', h('strong', '✓ Completed and correct'), ' on attempt ' + st.correctOn + '. Credit: ' + CHM.pts(st.earned) + ' of ' + u.points + ' points.'));
       else fb.appendChild(h('div.fbox.bad', h('strong', 'Completed, not correct.'), ' Credit: 0 of ' + u.points + ' points. Explanations are shown in the final review.'));
-    } else if (st.hint) fb.appendChild(h('div.fbox.warn', h('strong', 'Hint: '), st.hint));
+    } else if (st.hint) fb.appendChild(h('div.fbox.warn', h('strong', 'Hint: '), st.hint, partsLine(st.parts)));
     card.appendChild(h('header.qh', h('div', h('span.small', 'Question ' + (ui + 1) + ' of ' + m.units.length + ' · ' + u.points + ' points' + (u.needsGraph ? ' · uses a graph or table' : '')), h('h2', { id: 'q-' + u.id }, u.title)), chip));
     card.appendChild(h('p.prompt', u.prompt)); card.appendChild(fsWrap);
     if (open) { card.appendChild(h('p.attline', { 'aria-live': 'polite' }, maxLine)); card.appendChild(h('p.small', requirement(u))); }
@@ -1464,11 +1529,15 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     if (CHM.session.preview) card.appendChild(CHM.answerPanel(u));
     return card;
   };
+  function partsLine(parts) {
+    var n = CHM.fields.partCounts(parts); if (!parts || n.total < 2) return null;
+    return h('div.small', 'You have ' + n.right + ' of ' + n.total + ' parts right. \u2713 marks what is right and \u2717 marks what needs another look. Your answers are still in place, so change only the \u2717 parts.');
+  }
   CHM.resultBox = function (host, res, u) {
     CHM.clear(host);
     if (res.correct) host.appendChild(h('div.fbox.ok', h('strong', '✓ Correct on attempt ' + res.attempt + '.'), ' Credit: ' + CHM.pts(res.earned) + ' of ' + u.points + ' points (' + Math.round(res.earned / u.points * 100) + '%).'));
     else if (res.locked) host.appendChild(h('div.fbox.bad', h('strong', 'This question is now finished.'), ' It was not answered correctly in 3 attempts, so it earns 0 of ' + u.points + ' points. The explanation is in your final review. Move on to the next question.'));
-    else host.appendChild(h('div.fbox.warn', h('strong', 'Not correct yet. '), res.hint, h('div.small', 'Attempt ' + res.next.attempt + ' of 3 is available. Maximum credit is now ' + Math.round(res.next.maxCredit / u.points * 100) + '%.')));
+    else host.appendChild(h('div.fbox.warn', h('strong', 'Not correct yet. '), res.hint, partsLine(res.parts), h('div.small', 'Attempt ' + res.next.attempt + ' of 3 is available. Maximum credit is now ' + Math.round(res.next.maxCredit / u.points * 100) + '%.')));
   };
   function statusChip(st, u) {
     var done = st.status !== 'open';

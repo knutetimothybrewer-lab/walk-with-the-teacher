@@ -102,7 +102,10 @@
     CHM.timerStart(r.serverTime);
     resendOutbox().then(function () {
       var done = CHM.state.activity.t || CHM.session.preview;
-      if (CHM.state.status === 'finalized') CHM.go('results'); else CHM.go(done ? 'map' : 'tutorial');
+      var pos = CHM.ls.get('pos.' + r.sessionId) || CHM.state.position;   // back to the same question after a refresh
+      if (CHM.state.status === 'finalized') CHM.go('results');
+      else if (done && pos && !pos.map && pos.module >= 1 && CHM.content.modules[pos.module - 1]) CHM.go('module', { id: pos.module, unit: pos.unit });
+      else CHM.go(done ? 'map' : 'tutorial');
     });
   };
   function resendOutbox() {
@@ -136,6 +139,7 @@
 
   // ------------------------------------------------------------------------------------ map hub
   function renderMap() {
+    if (CHM.session) CHM.ls.set('pos.' + CHM.session.sessionId, Object.assign({}, CHM.position || CHM.state.position || {}, { map: true }));   // a refresh on the map stays on the map
     var mods = CHM.content.modules, prog = {}; mods.forEach(function (m) { prog[m.id] = CHM.modProgress(m); });
     var last = (CHM.state.position && CHM.state.position.module) || firstOpen() || 1;
     var cm = CHM.countyMap({ progress: prog, current: last, onGo: function (id) { travel(id); } });
@@ -173,6 +177,7 @@
     var ui = arg.unit != null ? arg.unit : Math.max(0, m.units.findIndex(function (u) { return CHM.state.units[u.id].status === 'open'; }));
     ui = Math.min(ui, m.units.length - 1);
     CHM.position = { module: m.id, unit: ui };
+    if (CHM.session) { CHM.ls.set('pos.' + CHM.session.sessionId, CHM.position); checkpointSoon(); }
     document.documentElement.style.setProperty('--mod-a', m.colors.a); document.documentElement.style.setProperty('--mod-b', m.colors.b);
     var u = m.units[ui];
     var save = function (obj) { var k = 'x' + m.id; CHM.markDirty(k, Object.assign({}, CHM.state.activity[k] || {}, obj)); };
@@ -201,13 +206,14 @@
     var fsWrap = h('fieldset.qfields', { disabled: !open });
     u.fields.forEach(function (f) {
       var ctl = CHM.fields.render(f, { initial: saved[f.id], onChange: function () {
-        err.textContent = '';
+        err.textContent = ''; if (ctl) CHM.fields.clearField(ctl.el);
         var v = {}; fields.forEach(function (x) { v[x.id] = x.ctl.get(); }); drafts[u.id] = v; CHM.drafts = drafts;
         CHM.markDirty('d' + m.id, Object.assign({}, CHM.state.activity['d' + m.id] || {}, (function () { var o = {}; o[u.id] = v; return o; })()));
         CHM.emit('draft', { unit: u.id, values: v });
       } });
       fields.push({ id: f.id, ctl: ctl }); fsWrap.appendChild(ctl.el);
     });
+    if (st.parts && st.last) fields.forEach(function (x, i) { CHM.fields.applyMarks(u.fields[i], x.ctl, st.parts[x.id], st.last); });
     var maxLine = open ? 'Attempt ' + st.next.attempt + ' of 3 · maximum credit if correct: ' + Math.round(st.next.maxCredit / u.points * 100) + '% (' + CHM.pts(st.next.maxCredit) + ' of ' + u.points + ' pts)' : null;
     var chip = statusChip(st, u);
     var submit = h('button.btn.primary', { type: 'button', disabled: !open, onclick: function () { doSubmit(); } }, open ? 'Submit attempt ' + st.next.attempt + ' of 3' : 'Finished');
@@ -246,7 +252,7 @@
     if (!open) {
       if (st.status === 'correct') fb.appendChild(h('div.fbox.ok', h('strong', '✓ Completed and correct'), ' on attempt ' + st.correctOn + '. Credit: ' + CHM.pts(st.earned) + ' of ' + u.points + ' points.'));
       else fb.appendChild(h('div.fbox.bad', h('strong', 'Completed, not correct.'), ' Credit: 0 of ' + u.points + ' points. Explanations are shown in the final review.'));
-    } else if (st.hint) fb.appendChild(h('div.fbox.warn', h('strong', 'Hint: '), st.hint));
+    } else if (st.hint) fb.appendChild(h('div.fbox.warn', h('strong', 'Hint: '), st.hint, partsLine(st.parts)));
     card.appendChild(h('header.qh', h('div', h('span.small', 'Question ' + (ui + 1) + ' of ' + m.units.length + ' · ' + u.points + ' points' + (u.needsGraph ? ' · uses a graph or table' : '')), h('h2', { id: 'q-' + u.id }, u.title)), chip));
     card.appendChild(h('p.prompt', u.prompt)); card.appendChild(fsWrap);
     if (open) { card.appendChild(h('p.attline', { 'aria-live': 'polite' }, maxLine)); card.appendChild(h('p.small', requirement(u))); }
@@ -254,11 +260,15 @@
     if (CHM.session.preview) card.appendChild(CHM.answerPanel(u));
     return card;
   };
+  function partsLine(parts) {
+    var n = CHM.fields.partCounts(parts); if (!parts || n.total < 2) return null;
+    return h('div.small', 'You have ' + n.right + ' of ' + n.total + ' parts right. \u2713 marks what is right and \u2717 marks what needs another look. Your answers are still in place, so change only the \u2717 parts.');
+  }
   CHM.resultBox = function (host, res, u) {
     CHM.clear(host);
     if (res.correct) host.appendChild(h('div.fbox.ok', h('strong', '✓ Correct on attempt ' + res.attempt + '.'), ' Credit: ' + CHM.pts(res.earned) + ' of ' + u.points + ' points (' + Math.round(res.earned / u.points * 100) + '%).'));
     else if (res.locked) host.appendChild(h('div.fbox.bad', h('strong', 'This question is now finished.'), ' It was not answered correctly in 3 attempts, so it earns 0 of ' + u.points + ' points. The explanation is in your final review. Move on to the next question.'));
-    else host.appendChild(h('div.fbox.warn', h('strong', 'Not correct yet. '), res.hint, h('div.small', 'Attempt ' + res.next.attempt + ' of 3 is available. Maximum credit is now ' + Math.round(res.next.maxCredit / u.points * 100) + '%.')));
+    else host.appendChild(h('div.fbox.warn', h('strong', 'Not correct yet. '), res.hint, partsLine(res.parts), h('div.small', 'Attempt ' + res.next.attempt + ' of 3 is available. Maximum credit is now ' + Math.round(res.next.maxCredit / u.points * 100) + '%.')));
   };
   function statusChip(st, u) {
     var done = st.status !== 'open';
