@@ -166,3 +166,12 @@
 .chart-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: .5rem; }
 .chart-note { color: var(--ink-faint); font-size: .84rem; margin-top: .4rem; }
 .cmp { padding: .5rem .8rem; border: 1px dashed var(--line-strong); border-radius: 10px; margin-top: .5rem; font-size: .92rem; }
+
+/* marks from the last wrong attempt: which parts were right */
+.mk-badge { display: inline-block; margin-left: .45rem; padding: .05rem .55rem; border-radius: 999px; border: 1.5px solid; font-size: .78rem; font-weight: 800; white-space: nowrap; vertical-align: middle; font-style: normal; }
+.mk-badge.ok { color: var(--good); border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.mk-badge.bad { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.mk-ok { box-shadow: inset 4px 0 0 var(--good); }
+.mk-bad { box-shadow: inset 4px 0 0 var(--bad); }
+.matchrow .mk-badge { justify-self: start; width: max-content; margin-left: 0; }
+.fb .partsline { margin-top: .45rem; font-weight: 600; }

@@ -1,6 +1,7 @@
 // Question renderers and the CHECK-ANSWER flow (3 attempts, no answer reveal until locked).
 import { h } from './util.js';
 import { canon, isComplete } from './canon.js';
+import { marksFor, hasParts } from './partmarks.js';
 import { presentation } from './engine.js';
 import { MAX_ATTEMPTS, creditFor } from './scoring.js';
 import { sfx } from './sound.js';
@@ -81,7 +82,7 @@ R.match = (q, p, st) => {
   (p.items || q.items).forEach(([k, t]) => {
     const sel = h('select.input', { 'aria-label': 'Match for ' + t }, h('option', { value: '' }, 'Choose…'), (p.choices || q.choices).map(([ck, ct]) => h('option', { value: ck, selected: val[k] === ck }, ct)));
     sel.addEventListener('change', () => { if (sel.value) val[k] = sel.value; else delete val[k]; st.onChange(); });
-    sels.push(sel); wrap.appendChild(h('div.matchrow', h('div.lbl', t), sel));
+    sels.push(sel); wrap.appendChild(h('div.matchrow', { 'data-k': k }, h('div.lbl', t), sel));
   });
   return { el: wrap, get: () => (Object.keys(val).length ? { ...val } : null), lock: (v) => sels.forEach((s) => { s.disabled = v; }) };
 };
@@ -175,7 +176,7 @@ R.slots = (q, p, st) => {
       return b;
     });
     groups.push(...btns);
-    row.append(...btns); rows.appendChild(h('div.slot-g', h('h4', s.label), row));
+    row.append(...btns); rows.appendChild(h('div.slot-g', { 'data-k': s.k }, h('h4', s.label), row));
   });
   wrap.append(rows);
   function paint() {
@@ -313,6 +314,37 @@ export function buildItem(q, ctx) {
   const status = () => (rec() ? rec().status : 'open');
   const lastCanon = () => { const a = rec() && rec().attempts.at(-1); return a ? a.c : null; };
 
+  // Marks from the last wrong attempt (see partmarks.js)
+  const salt = session.content && session.content.salt;
+  function lastWrong() { const r = rec(), a = r && r.status === 'open' && r.attempts.at(-1); return a && a.correct === false ? a : null; }
+  function markTarget(k) {
+    const el = rend.el, esc = (x) => String(x).replace(/["\\]/g, '\\$&');
+    if (q.type === 'multi' || q.type === 'spots') return el.querySelector(`.opt[data-k="${esc(k)}"]`);
+    if (q.type === 'sort') return el.querySelector(`.tile[data-k="${esc(k)}"]`);
+    if (q.type === 'match') return el.querySelector(`.matchrow[data-k="${esc(k)}"]`);
+    if (q.type === 'slots') return el.querySelector(`.slot-g[data-k="${esc(k)}"] h4`);
+    if (q.type === 'seq' || q.type === 'pick') return el.querySelectorAll('ol.seq > li')[Number(k)];
+    return null;
+  }
+  function paintMarks() {
+    card.querySelectorAll('.mk-badge').forEach((b) => b.remove());
+    card.querySelectorAll('.mk-ok, .mk-bad').forEach((e) => e.classList.remove('mk-ok', 'mk-bad'));
+    const a = lastWrong(); if (!a || !q.ph || !salt) return;
+    const m = marksFor(salt, q, rend.get(), a.resp), seq = q.type === 'seq' || q.type === 'pick', pick = q.type === 'multi' || q.type === 'spots';
+    Object.entries(m).forEach(([k, ok]) => {
+      const t = markTarget(k); if (!t) return;
+      const host = t.tagName === 'H4' ? t.parentNode : t;
+      host.classList.add(ok ? 'mk-ok' : 'mk-bad');
+      t.append(h('span.mk-badge.' + (ok ? 'ok' : 'bad'), (ok ? '\u2713 ' : '\u2717 ') + (seq ? (ok ? 'Right spot' : 'Wrong spot') : pick ? (ok ? 'Right pick' : 'Not one of them') : (ok ? 'Right' : 'Try again'))));
+    });
+  }
+  function partsLine() {
+    const a = lastWrong(); if (!a || !q.ph || !salt || !hasParts(q.type)) return '';
+    const v = Object.values(marksFor(salt, q, a.resp, a.resp)), right = v.filter(Boolean).length;
+    if (q.type === 'multi' || q.type === 'spots') return h('div.partsline', `${right} of the ${v.length} choice${v.length === 1 ? '' : 's'} you picked ${right === 1 ? 'is' : 'are'} right (\u2713). ` + (right === v.length ? 'Keep those: something is still missing, so look for another one to add.' : 'Unpick the \u2717 ones, and check whether a right one is still missing.'));
+    if (v.length < 2) return '';
+    return h('div.partsline', `You have ${right} of ${v.length} ${q.type === 'seq' || q.type === 'pick' ? 'steps in the right spot' : 'parts right'}. \u2713 marks what is right and \u2717 marks what needs another look. Your answer is still in place, so change only the \u2717 parts.`);
+  }
   function paintPips() {
     const r = rec(), used = r ? r.attempts.length : 0, hit = r && r.attempts.find((a) => a.correct);
     pips.replaceChildren(h('span.lbl', 'Attempts'), ...[1, 2, 3].map((n) => h('span.pip' + (hit && hit.n === n ? '.ok' : n <= used ? '.used' : ''))));
@@ -327,13 +359,13 @@ export function buildItem(q, ctx) {
     const hints = q.hints || [], hintText = hints[Math.min(n - 1, hints.length - 1)];
     const lastResp = r.attempts.at(-1).resp;
     const planNote = q.type === 'plan' && lastResp && typeof lastResp.met === 'number' ? ` Your plan meets ${lastResp.met} of 4 recommendations.` : '';
-    return h('div.fb.wrong', h('span.ico', { 'aria-hidden': 'true' }, '×'), h('div.msg', h('strong', 'Not correct.'), planNote, ' ', `${left} attempt${left === 1 ? '' : 's'} remaining. Maximum available credit: ${Math.round(next * 100)}%.`, hintText ? h('div.hintbox', h('b', 'Hint: '), hintText) : ''));
+    return h('div.fb.wrong', h('span.ico', { 'aria-hidden': 'true' }, '×'), h('div.msg', h('strong', 'Not correct.'), planNote, ' ', `${left} attempt${left === 1 ? '' : 's'} remaining. Maximum available credit: ${Math.round(next * 100)}%.`, partsLine(), hintText ? h('div.hintbox', h('b', 'Hint: '), hintText) : ''));
   }
   function refresh() {
     const s = status(), done = s !== 'open';
     card.classList.toggle('is-done', done); card.classList.toggle('locked-out', s === 'locked'); card.classList.toggle('gated', gated);
     st.locked = done || gated; rend.lock(done || gated);
-    paintPips(); updateFigs();
+    paintPips(); updateFigs(); paintMarks();
     const resp = rend.get();
     const complete = isComplete(q, resp);
     check.hidden = done;
