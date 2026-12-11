@@ -2,6 +2,24 @@
 import { h, mount, announce, rich } from './util.js';
 import { makeWidget } from './widgets.js';
 
+// "3 of 5 parts right" for the marks left by a wrong attempt. null when the question has only one part.
+export function partsSummary(item, pk) {
+  if (!pk) return null;
+  if (pk.picks) {
+    const v = Object.values(pk.picks), right = v.filter(Boolean).length;
+    const head = right + ' of the ' + v.length + ' option' + (v.length === 1 ? '' : 's') + ' you picked ' + (right === 1 ? 'is' : 'are') + ' right (\u2713). ';
+    return head + (right === v.length ? 'Keep those: something is still missing, so look for another right answer to add.' : 'Unpick the \u2717 ones, and check whether a right answer is still missing.');
+  }
+  const v = pk.map ? Object.values(pk.map) : pk.pos || [], right = v.filter(Boolean).length;
+  if (v.length < 2) return null;
+  return 'You have ' + right + ' of ' + v.length + (pk.pos ? ' steps in the right spot' : ' parts right') + '. \u2713 marks what is right and \u2717 marks what needs another look. Your answer is still in place, so change only the \u2717 parts.';
+}
+// The same answer twice would only use up an attempt.
+function sameAnswer(a, b) {
+  const canon = (r) => JSON.stringify(r && r.choices ? { choices: r.choices.slice().sort() } : r && r.map ? { map: Object.keys(r.map).sort().map((k) => [k, r.map[k]]) } : r);
+  return !!a && !!b && canon(a) === canon(b);
+}
+
 export function keyLines(item, entry) {
   const k = entry.key, lines = [];
   const opt = (id) => ((item.options || []).find((o) => o.id === id) || {}).text || id;
@@ -31,6 +49,7 @@ export function createItemView(item, env) {
   let busy = false, offline = false, lastWrong = false, errorMsg = '';
   const st0 = () => env.getState(item.id) || { a: 0, ok: 0, l: 0, c: null };
   const widget = makeWidget(item, { seed: env.seedBase + '|' + item.id, attempt: st0().a, content: env.content });
+  { const s0 = st0(); if (!(s0.ok || s0.l) && s0.lr) widget.restore(s0.lr); }   // back to the last answer after a refresh, with its marks
 
   const checkBtn = h('button.btn', { type: 'button', onclick: onCheck }, 'Check answer');
   const pips = h('span.pips', { 'aria-hidden': 'true' });
@@ -52,8 +71,10 @@ export function createItemView(item, env) {
   function updateButtons() {
     const st = st0(), done = !!(st.ok || st.l);
     const locked = !env.isUnlocked(item), gated = env.isGated() && !env.preview;
-    checkBtn.disabled = busy || done || locked || gated || !widget.isComplete();
+    const same = !done && !!st.lr && sameAnswer(widget.getResponse(), st.lr);
+    checkBtn.disabled = busy || done || locked || gated || !widget.isComplete() || same;
     checkBtn.textContent = busy ? 'Checking…' : 'Check answer';
+    checkBtn.title = same ? 'Change at least one answer marked \u2717 before checking again.' : '';
   }
 
   function render() {
@@ -76,6 +97,7 @@ export function createItemView(item, env) {
     const visible = !done ? [h('span', 'Attempts left: ' + left)] : [];
     status.replaceChildren(...visible);
     widget.setDisabled(done || busy || locked);
+    widget.setMarks(done ? null : st.pk, st.lr);
     updateButtons();
     renderFeedback(st, done);
     renderKey();
@@ -85,7 +107,9 @@ export function createItemView(item, env) {
     const kids = [];
     (st.hints || []).forEach((t, i) => kids.push(h('div.fb.hint', h('strong', 'Hint ' + (i + 1)), t)));
     if (st.fb) kids.push(h('div.fb.narr', st.fb));
-    if (lastWrong && !done) kids.unshift(h('div.fb.try', h('strong', 'Not quite.'), (3 - st.a) + (3 - st.a === 1 ? ' attempt' : ' attempts') + ' left. Read the hint, then change your answer and check again.'));
+    const ps = !done ? partsSummary(item, st.pk) : null;
+    if (ps && !lastWrong) kids.unshift(h('div.fb.try.parts-line', h('strong', 'From your last attempt: '), ps));
+    if (lastWrong && !done) kids.unshift(h('div.fb.try', h('strong', 'Not quite.'), (3 - st.a) + (3 - st.a === 1 ? ' attempt' : ' attempts') + ' left. ' + (ps ? ps + ' Read the hint, then check again.' : 'Read the hint, then change your answer and check again.')));
     if (offline) kids.unshift(h('div.fb.try', h('strong', 'Reconnecting…'), 'Your answer will be sent automatically as soon as the connection is back. Your attempt has not been used.'));
     if (errorMsg) kids.unshift(h('div.fb.try', h('strong', 'Check this first'), errorMsg));
     if (done) {

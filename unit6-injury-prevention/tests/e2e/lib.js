@@ -46,21 +46,26 @@ function itemsOf(pubContent) { const out = {}; pubContent.chapters.forEach((c) =
 async function answer(page, pub, keyEntry, correct, opts) {
   const root = '#item-' + pub.id;
   const key = keyEntry.key;
+  // The page keeps the last answer after a wrong attempt and will not check the same answer twice, so each wrong answer differs.
+  const n = await page.locator(root + ' .pips i.used').count();
   switch (pub.type) {
     case 'single': {
-      const id = correct ? key.correct : pub.options.map((o) => o.id).find((x) => x !== key.correct);
+      const wrong = pub.options.map((o) => o.id).filter((x) => x !== key.correct);
+      const id = correct ? key.correct : wrong[n % wrong.length];
       await page.locator(root + ' input[value="' + id + '"]').check({ force: true }); break;
     }
     case 'multi': {
-      const ids = correct ? key.correct : [key.correct[0]];
+      const bad = pub.options.map((o) => o.id).filter((x) => key.correct.indexOf(x) < 0);
+      const ids = correct ? key.correct : [[key.correct[0]], [bad[0]], [key.correct[0], bad[0]]][n % 3];
+      for (const o of pub.options) { const inp = page.locator(root + ' input[value="' + o.id + '"]'); if (ids.indexOf(o.id) < 0 && await inp.isChecked()) await inp.uncheck({ force: true }); }
       for (const id of ids) await page.locator(root + ' input[value="' + id + '"]').check({ force: true });
       break;
     }
     case 'numeric': {
-      await page.fill('#num-' + pub.id, String(correct ? key.value : key.value + 1)); break;
+      await page.fill('#num-' + pub.id, String(correct ? key.value : key.value + 1 + n)); break;
     }
     case 'slider': {
-      await page.locator('#sl-' + pub.id).evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, correct ? key.value : (key.value > 50 ? key.value - 40 : key.value + 40));
+      await page.locator('#sl-' + pub.id).evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, correct ? key.value : (key.value > 50 ? key.value - 40 - n : key.value + 40 + n));
       break;
     }
     case 'order': {
@@ -73,33 +78,40 @@ async function answer(page, pub, keyEntry, correct, opts) {
             await page.locator(root + ' .order-row[data-id="' + want[i] + '"] [data-dir="up"]').click();
           }
         }
-      } // wrong: the shipped order is scrambled and never equals the key
+      } else if (n > 0) {
+        // wrong: the shipped order is scrambled and never equals the key; a later wrong attempt moves the first step down
+        for (let guard = 0; guard < 5; guard++) {
+          await page.locator(root + ' .order-row').first().locator('[data-dir="down"]').click();
+          const cur = await page.$$eval(root + ' .order-row', (rows) => rows.map((r) => r.dataset.id));
+          if (cur.join() !== key.order.join()) break;
+        }
+      }
       break;
     }
     case 'assign': {
       const A = pub.assign;
       if (A.layout === 'thread') {
-        let flipped = false;
+        const flip = A.cards[n % A.cards.length].id;
         for (const c of A.cards) {
           let t = key.map[c.id];
-          if (!correct && !flipped) { t = A.targets.map((x) => x.id).find((x) => x !== t); flipped = true; }
+          if (!correct && c.id === flip) t = A.targets.map((x) => x.id).find((x) => x !== t);
           await page.locator(root + ' input[name="tag-' + pub.id + '-' + c.id + '"][value="' + t + '"]').check({ force: true });
         }
       } else if (A.mode === 'classify') {
-        let flipped = false;
+        const flip = A.cards[n % A.cards.length].id;
         for (const c of A.cards) {
           let t = key.map[c.id];
-          if (!correct && !flipped) { t = A.targets.map((x) => x.id).find((x) => x !== t); flipped = true; }
+          if (!correct && c.id === flip) t = A.targets.map((x) => x.id).find((x) => x !== t);
           const idx = A.targets.findIndex((x) => x.id === t);
           await page.locator(root + ' .cardchip[data-card="' + c.id + '"]').click();
           await page.locator(root + ' section.bucket').nth(idx).locator('.place-btn').click();
         }
       } else {
         const entries = Object.entries(key.map); // targetId -> cardId
-        let swapped = false;
+        const sw = n % entries.length;
         for (let i = 0; i < entries.length; i++) {
           let [t, c] = entries[i];
-          if (!correct && !swapped && entries.length > 1) { c = entries[(i + 1) % entries.length][1]; swapped = true; }
+          if (!correct && entries.length > 1 && (i === sw || i === (sw + 1) % entries.length)) c = entries[i === sw ? (sw + 1) % entries.length : sw][1];
           await page.locator(root + ' .cardchip[data-card="' + c + '"]').first().click();
           await page.locator(root + ' .slot[data-target="' + t + '"] .place-btn').click();
         }

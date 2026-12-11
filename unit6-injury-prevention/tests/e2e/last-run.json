@@ -1,106 +1,106 @@
 {
-  "when": "2026-10-15T18:35:18.561Z",
-  "node": "v22.22.0",
+  "when": "2026-12-11T16:00:42.889Z",
+  "node": "v22.23.5",
   "results": [
     {
       "name": "sign-in: wrong code, wrong block, empty fields, then success",
       "ok": true,
-      "ms": 760
+      "ms": 631
     },
     {
       "name": "sign-in: the same first + last name resumes; a second sign-in signs the first tab out; block and name are checked",
       "ok": true,
-      "ms": 2435
+      "ms": 2218
     },
     {
       "name": "refresh mid-item: page, attempts, hints and the running clock all come back",
       "ok": true,
-      "ms": 3405
+      "ms": 3185
     },
     {
       "name": "offline then online: the answer waits, no attempt is used, then it is graded once",
       "ok": true,
-      "ms": 2357
+      "ms": 2095
     },
     {
       "name": "server hiccups (dropped and 503 responses) are retried with the same request id",
       "ok": true,
-      "ms": 3575
+      "ms": 3411
     },
     {
       "name": "expiry during an item: the late answer is rejected and the work is auto-submitted",
       "ok": true,
-      "ms": 3214
+      "ms": 2924
     },
     {
       "name": "timer: normal, amber at 30, red at 10, banner at 5, aria-live announcements, 00:00 submits",
       "ok": true,
-      "ms": 3749
+      "ms": 3645
     },
     {
       "name": "hints, attempts and locking: hint after miss 1 and 2, lock + explanation after 3, credit labels",
       "ok": true,
-      "ms": 5143
+      "ms": 4617
+    },
+    {
+      "name": "part marks: after a wrong attempt the answer stays in place with a check or cross on every part, also after a refresh",
+      "ok": true,
+      "ms": 3515
     },
     {
       "name": "stage gating: the next scene opens only when the earlier one is correct or locked; evidence must be read first",
       "ok": true,
-      "ms": 3257
+      "ms": 2988
     },
     {
       "name": "every widget type works by CLICK ONLY (no drag): label, classify, order, single, multi, numeric",
       "ok": true,
-      "ms": 5480
+      "ms": 5296
     },
     {
       "name": "keyboard only: pick a card with Enter, place it with Enter, Escape cancels, order buttons work",
       "ok": true,
-      "ms": 1694
+      "ms": 1557
     },
     {
       "name": "drag and drop works with the mouse (classify)",
       "ok": true,
-      "ms": 2008
+      "ms": 1865
     },
     {
       "name": "final submit: review lists unanswered items, confirm dialog, completion with score, locked afterwards",
       "ok": true,
-      "ms": 5381
+      "ms": 5117
     },
     {
       "name": "teacher: password failure, HEALTH-TEACHER opens at once, monitor, reset (typed last name), student gets a fresh start",
       "ok": true,
-      "ms": 7218
+      "ms": 6787
     },
     {
       "name": "teacher: preview never touches student data; answer-key overlay; free navigation; reset my preview",
       "ok": true,
-      "ms": 3189
+      "ms": 2909
     },
     {
       "name": "teacher: settings, test connection, analytics, reference, CSV export",
       "ok": true,
-      "ms": 988
+      "ms": 815
     },
     {
       "name": "responsive and accessible basics: no horizontal scroll at 360px, every control named, reduced motion toggle",
       "ok": true,
-      "ms": 2228
+      "ms": 1985
     },
     {
       "name": "security: the page never receives answer keys; the public question file has none",
       "ok": true,
-      "ms": 2242
+      "ms": 2097
     },
     {
       "name": "demo mode (empty API_URL): the in-browser server runs a clearly-labeled practice set with no backend",
       "ok": true,
-      "ms": 3306
-    },
-    {
-      "name": "live bank: all 20 items solved through the UI, full score",
-      "ok": true,
-      "ms": 69821
+      "ms": 2414
     }
   ]
 }
