@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Challenge: Fact, Myth, or Half-Truth?</title>
+<meta name="claude:search" content="A survival-style claim verification game for high school health students. 36 claims about nicotine, alcohol, cannabis, prescription drugs, opioids, inhalants and addiction get harder across six levels. Students judge each claim Supported, Partially supported, or Not supported, and every answer is explained with a CDC, NIDA, FDA or SAMHSA source. Three strikes and the run ends, with a results card to screenshot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: deep navy ink on cool paper. Three verdict colors that never rely on color alone: teal = supported, amber = partial, red = not supported. One game card at a time, sticky scoreboard. */
+:root{
+  --bg:#eef1f5;--surface:#ffffff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;
+  --teal:#13675d;--teal-soft:#dcf1ec;--amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151d;--surface:#18212b;--ink:#e8edf3;--muted:#9eabb8;--line:#2b3846;
+  --navy:#9bbbe8;--navy-soft:#1c2a3d;
+  --teal:#5fd0bf;--teal-soft:#0f2e29;--amber:#f2ab45;--amber-soft:#33250e;--red:#f39289;--red-soft:#3a1b18;color-scheme:dark;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+a{color:var(--navy)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:17px;color:var(--navy)}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.chip{font-size:13px;font-weight:700;padding:4px 11px;border:1px solid var(--line);border-radius:99px;background:var(--bg);white-space:nowrap}
+.chip small{font-weight:600;color:var(--muted);margin-right:5px;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}
+.pip{width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--teal)}
+.pip.used{background:transparent;border-color:var(--red)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 40px}
+
+.hero{padding:40px 0 20px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-size:clamp(34px,7vw,56px);font-weight:400;margin:10px 0 14px;color:var(--ink)}
+.hero p.lead{max-width:60ch;color:var(--muted);font-size:19px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.name label{font-weight:700}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;max-width:320px}
+input[type=text]:focus{border-color:var(--navy)}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:12px;align-items:flex-start}
+.rules b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-size:14px}
+.key{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:6px}
+.key div{border-radius:10px;padding:12px 14px;font-size:15px;border:2px solid}
+.key .k-s{background:var(--teal-soft);border-color:var(--teal)}
+.key .k-p{background:var(--amber-soft);border-color:var(--amber)}
+.key .k-n{background:var(--red-soft);border-color:var(--red)}
+.key b{display:block;margin-bottom:2px}
+.k-s b{color:var(--teal)}.k-p b{color:var(--amber)}.k-n b{color:var(--red)}
+.btn{background:var(--navy);color:var(--surface);border:0;border-radius:10px;padding:13px 24px;font-weight:700;font-size:18px}
+.btn:hover:not(:disabled){filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+.track{display:flex;gap:6px;margin:22px 0 4px}
+.seg{flex:1;height:10px;border-radius:9px;background:var(--line)}
+.seg.done{background:var(--teal)}
+.seg.now{background:var(--navy)}
+.seglabels{display:flex;gap:6px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.seglabels span{flex:1;text-align:center}
+.lvl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.claim{font-family:var(--font-display);font-size:clamp(22px,4.4vw,31px);line-height:1.25;margin:14px 0 22px;font-weight:400}
+.answers{display:grid;gap:10px}
+.ans{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px;border:2.5px solid;background:var(--surface);color:var(--ink)}
+.ans kbd{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:14px;border:2px solid currentColor}
+.ans span small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.ans.s{border-color:var(--teal)}.ans.s kbd{color:var(--teal)}
+.ans.p{border-color:var(--amber)}.ans.p kbd{color:var(--amber)}
+.ans.n{border-color:var(--red)}.ans.n kbd{color:var(--red)}
+.ans:hover:not(:disabled){background:var(--navy-soft)}
+.ans:disabled{cursor:default}
+.ans.right{background:var(--teal-soft);border-width:4px}
+.ans.wrong{background:var(--red-soft);border-style:dashed}
+.ans.dim{opacity:.7}
+
+.fb{margin-top:22px;border-top:2px solid var(--line);padding-top:18px}
+.fb:focus{outline:none}
+.banner{display:inline-block;font-weight:700;font-size:15px;padding:5px 13px;border-radius:99px;margin-bottom:10px;letter-spacing:.03em}
+.banner.ok{background:var(--teal-soft);color:var(--teal);border:2px solid var(--teal)}
+.banner.no{background:var(--red-soft);color:var(--red);border:2px solid var(--red)}
+.fb h3{font-size:18px;margin:6px 0 8px}
+.fb h4{margin:16px 0 4px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fb p{margin:0 0 6px}
+.rewrite{background:var(--navy-soft);border-left:5px solid var(--navy);border-radius:8px;padding:10px 14px}
+.srcs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.srcs a{font-size:14px;font-weight:600;padding:5px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg)}
+.srcs a:hover{border-color:var(--navy)}
+.nextrow{margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.interlude h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,6vw,42px);margin:6px 0 10px}
+.interlude p{color:var(--muted);font-size:18px;max-width:56ch}
+
+.stamp{display:inline-block;font-family:var(--font-display);font-size:26px;letter-spacing:.04em;padding:6px 18px;border:4px solid;border-radius:10px;transform:rotate(-3deg)}
+.stamp.champ{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+.stamp.out{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+.result{border:3px solid var(--navy);scroll-margin-top:130px}
+.r-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.result h2{font-size:clamp(26px,5vw,38px);font-family:var(--font-display);font-weight:400;margin:4px 0 4px}
+.r-line{font-size:19px;font-weight:600;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.grid div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.grid dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.grid dd{margin:2px 0 0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.grid dd.sm{font-size:16px}
+.code{margin-top:14px;font-size:15px;color:var(--muted)}
+.code b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:var(--ink);letter-spacing:.1em}
+.miss{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:8px 0}
+.miss summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none}
+.miss summary::-webkit-details-marker{display:none}
+.miss summary small{display:block;font-weight:500;color:var(--muted)}
+.miss .in{padding:0 14px 12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
+footer h2{font-family:var(--font-display);font-weight:400;font-size:28px;margin-bottom:6px}
+footer ol{padding-left:26px;margin:12px 0}
+footer li{margin:5px 0;font-size:15px}
+footer li span{font-weight:700;color:var(--muted);margin-right:4px}
+@media (max-width:520px){.stats{margin-left:0}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">Claim Challenge</div>
+  <div class="stats" aria-live="off">
+    <span class="chip"><small>Level</small><span id="sLevel">–</span></span>
+    <span class="chip"><small>Claim</small><span id="sClaim">–</span></span>
+    <span class="chip"><small>Score</small><span id="sScore">0</span></span>
+    <span class="chip"><small>Strikes left</small><span class="pips" id="sPips" role="img" aria-label="3 strikes left"><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- INTRO -->
+<section id="intro" class="hero">
+  <div class="eyebrow">Health class challenge</div>
+  <h1>Fact, myth, or half-truth?</h1>
+  <p class="lead">You will see claims about drugs, alcohol and nicotine. Some are true. Some are myths. Some are only partly true. Decide which, and see how far you can get before three strikes.</p>
+
+  <div class="card">
+    <ul class="rules">
+      <li><b class="n">1</b><div><b>36 claims, 6 levels.</b> Each level is harder than the last. Level 1 is easy. Level 6 is built to trip up people who skim.</div></li>
+      <li><b class="n">2</b><div><b>Three strikes and your run is over.</b> A wrong answer costs one strike. You still see the explanation every time, so you learn even when you miss.</div></li>
+      <li><b class="n">3</b><div><b>No searching needed.</b> Every answer is explained with a CDC, NIDA, FDA or SAMHSA source, and the sources are listed at the bottom of the page.</div></li>
+      <li><b class="n">4</b><div><b>Your goal is the furthest claim.</b> Score breaks ties. At the end you get a results card to screenshot and turn in.</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <b>How to judge a claim</b>
+    <div class="key">
+      <div class="k-s"><b>Supported</b>The claim is accurate as it is written.</div>
+      <div class="k-p"><b>Partially supported / misleading</b>It has real truth in it, but it overstates, overgeneralizes, or leaves out context that changes the meaning.</div>
+      <div class="k-n"><b>Not supported</b>The main point is contradicted by the evidence.</div>
+    </div>
+    <p class="hint">Do not decide because a claim sounds scientific, or because it sounds scary. Look for words like <em>all, only, always, never, exactly</em>.</p>
+  </div>
+
+  <div class="card">
+    <div class="name"><label for="studentName">Your name</label><input type="text" id="studentName" placeholder="First and last name" autocomplete="off"></div>
+    <div class="actions" style="margin-bottom:0"><button class="btn" id="startBtn" disabled>Start Level 1</button></div>
+    <p class="hint" id="bestLine" hidden></p>
+  </div>
+</section>
+
+<!-- INTERLUDE -->
+<section id="interlude" class="card interlude" hidden>
+  <div class="eyebrow" id="ilEyebrow"></div>
+  <h2 id="ilTitle"></h2>
+  <p id="ilText"></p>
+  <div class="actions"><button class="btn" id="ilBtn">Begin</button></div>
+</section>
+
+<!-- PLAY -->
+<section id="play" hidden>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <div class="seglabels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="card" id="stage">
+    <div class="lvl"><span id="pLevel"></span><span id="pCount"></span></div>
+    <p class="claim" id="claimText"></p>
+    <div class="answers" id="answers" role="group" aria-label="Your verdict">
+      <button class="ans s" data-v="S"><kbd>1</kbd><span>Supported</span></button>
+      <button class="ans p" data-v="P"><kbd>2</kbd><span>Partially supported / misleading</span></button>
+      <button class="ans n" data-v="N"><kbd>3</kbd><span>Not supported</span></button>
+    </div>
+    <p class="hint">Tip: press 1, 2 or 3 on your keyboard.</p>
+    <div class="fb" id="fb" tabindex="-1" aria-live="polite" hidden></div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" hidden>
+  <div class="card result" id="results">
+    <div class="r-head">
+      <div>
+        <div class="eyebrow">Claim Challenge results</div>
+        <h2 id="rName"></h2>
+      </div>
+      <div class="stamp" id="rStamp"></div>
+    </div>
+    <div class="r-line" id="rLine"></div>
+    <dl class="grid">
+      <div><dt>Claims reached</dt><dd id="rReached"></dd></div>
+      <div><dt>Correct</dt><dd id="rCorrect"></dd></div>
+      <div><dt>Score</dt><dd id="rScore"></dd></div>
+      <div><dt>Best streak</dt><dd id="rStreak"></dd></div>
+      <div><dt>Accuracy</dt><dd id="rAcc"></dd></div>
+      <div><dt>Rank</dt><dd class="sm" id="rRank"></dd></div>
+      <div><dt>Attempt</dt><dd class="sm" id="rAttempt"></dd></div>
+      <div><dt>Spotted Supported</dt><dd class="sm" id="rS"></dd></div>
+      <div><dt>Spotted Partial</dt><dd class="sm" id="rP"></dd></div>
+      <div><dt>Spotted Not supported</dt><dd class="sm" id="rN"></dd></div>
+    </dl>
+    <div class="code">Finished <span id="rWhen"></span> &nbsp;·&nbsp; Completion code <b id="rCode"></b></div>
+  </div>
+  <p class="hint">To turn in: take a screenshot of the results card above. Your name, rank, and completion code must be visible.</p>
+  <div class="actions">
+    <button class="btn" id="againBtn">Try again</button>
+    <button class="btn ghost" id="copyBtn">Copy my results</button>
+    <span class="hint" id="copyMsg" role="status"></span>
+  </div>
+  <h2 style="font-size:24px;margin-top:26px">Review your misses</h2>
+  <p class="hint" style="margin-bottom:8px">Open a claim to see the verdict, the evidence, and the accurate version.</p>
+  <div id="miss"></div>
+</section>
+
+<footer id="sources">
+  <h2>Source library</h2>
+  <p>Every explanation in the game comes from one or more of these government health sources. You do not need to look anything up, but you can open any of them to read more.</p>
+  <ol id="srcList"></ol>
+</footer>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Sources ---------- */
+var SRC=[
+ null,
+ ["CDC","About E-Cigarettes (Vapes)","https://www.cdc.gov/tobacco/e-cigarettes/about.html"],
+ ["CDC","Health Effects of Vaping","https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html"],
+ ["FDA","Chemicals in Tobacco Products and Your Health","https://www.fda.gov/tobacco-products/health-effects-tobacco-use/chemicals-tobacco-products-and-your-health"],
+ ["CDC","E-cigarettes and Youth: What Parents Need to Know (PDF)","https://www.cdc.gov/tobacco/basic_information/e-cigarettes/pdfs/osh-e-cigarettes-and-youth-what-parents-need-to-know-508.pdf"],
+ ["NIDA","Cannabis (Marijuana)","https://nida.nih.gov/research-topics/cannabis-marijuana"],
+ ["CDC","Understanding Your Risk for Cannabis Use Disorder","https://www.cdc.gov/cannabis/health-effects/cannabis-use-disorder.html"],
+ ["CDC","Cannabis and Brain Health","https://www.cdc.gov/cannabis/health-effects/brain-health.html"],
+ ["CDC","Cannabis and Driving","https://www.cdc.gov/cannabis/health-effects/driving.html"],
+ ["FDA","FDA and Cannabis: Research and Drug Approval Process","https://www.fda.gov/news-events/public-health-focus/fda-and-cannabis-research-and-drug-approval-process"],
+ ["NIDA","Fentanyl","https://nida.nih.gov/research-topics/fentanyl"],
+ ["CDC","Get the Facts on Fake Pills (fact sheet, PDF)","https://www.cdc.gov/overdose-resources/media/pdfs/2025/09/Free-Mind-Fake-Pills-Fact-Sheet_YOUTH_508c.pdf"],
+ ["CDC","Lifesaving Naloxone","https://www.cdc.gov/stop-overdose/caring/naloxone.html"],
+ ["NIDA","Naloxone DrugFacts","https://nida.nih.gov/publications/drugfacts/naloxone"],
+ ["CDC","Alcohol Questions and Answers","https://www.cdc.gov/alcohol/faqs.htm"],
+ ["CDC","Vital Signs: Alcohol Poisoning Deaths (PDF)","https://www.cdc.gov/vitalsigns/pdf/2015-01-vitalsigns.pdf"],
+ ["CDC","MMWR: Vital Signs, Alcohol Poisoning Deaths, United States, 2010–2012","https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6353a2.htm"],
+ ["SAMHSA","2020 Report to Congress on the Prevention and Reduction of Underage Drinking (PDF)","https://library.samhsa.gov/sites/default/files/pep21-03-11-002.pdf"],
+ ["CDC","Impaired Driving","https://www.cdc.gov/impaired-driving/about/index.html"],
+ ["NIDA","Inhalants","https://nida.nih.gov/research-topics/inhalants"],
+ ["NIDA","Psychedelic and Dissociative Drugs","https://nida.nih.gov/research-topics/psychedelic-dissociative-drugs"],
+ ["NIDA","What You Need to Know About Prescription Stimulants","https://nida.nih.gov/research-topics/parents-educators/lesson-plans/what-you-need-know-about-prescription-stimulants"],
+ ["NIDA","Misuse of Prescription Drugs Research Report: What classes are commonly misused?","https://nida.nih.gov/publications/research-reports/misuse-prescription-drugs/what-classes-prescription-drugs-are-commonly-misused"],
+ ["FDA","Key Prescription Stimulant Label Updates (PDF)","https://fda.gov/media/168050/download?attachment="],
+ ["NIDA","Benzodiazepines and Opioids","https://nida.nih.gov/research-topics/opioids/benzodiazepines-opioids"],
+ ["CDC","The Risks and Consequences of Polysubstance Use (podcast transcript)","https://www.cdc.gov/overdose-resources/search/transcripts/cdc-podcast-the-risks-and-consequences-of-polysubstance-use_audio-transcript.html"],
+ ["NIDA","Drugs, Brains, and Behavior: Drug Misuse and Addiction","https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drug-misuse-addiction"],
+ ["NIDA","The Adolescent Brain and Substance Use","https://nida.nih.gov/research-topics/adolescent-brain-substance-use"],
+ ["NIDA","Drugs, Brains, and Behavior: Preventing Drug Misuse and Addiction","https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/preventing-drug-misuse-addiction-best-strategy"],
+ ["NIDA","Drugs A to Z","https://nida.nih.gov/research-topics/drugs-a-to-z"],
+ ["CDC","Cannabis and Teens","https://www.cdc.gov/cannabis/health-effects/cannabis-and-teens.html"],
+ ["FDA","Review of the Safety of Caffeine Added to Alcoholic Beverages (2010 scientific memo, PDF)","https://www.fda.gov/media/169548/download"],
+ ["NIDA","Hallucinogens and Dissociative Drugs Research Report (PDF)","https://nida.nih.gov/sites/default/files/hallucinogensrrs.pdf"],
+ ["NIDA","Start a Conversation: 10 Questions Teens Ask About Drugs and Health","https://nida.nih.gov/research-topics/education/conversation-starters/10-questions-teens-ask-about-drugs-and-health"]
+];
+
+/* ---------- Levels ---------- */
+var LEVELS=[
+ null,
+ {n:"Warm-up",rank:"Rookie",tip:"Big, familiar claims. Read them once, then decide."},
+ {n:"Getting Warmer",rank:"Reader",tip:"Same skills, more detail. Look for what the claim is actually saying."},
+ {n:"Heating Up",rank:"Analyst",tip:"Watch for words like any, only, always and mainly. They are where claims go wrong."},
+ {n:"Tricky",rank:"Investigator",tip:"Half-truths start to appear. A claim can be partly right and still misleading."},
+ {n:"Expert",rank:"Specialist",tip:"True-sounding claims with something missing. Read every word."},
+ {n:"Evidence Expert",rank:"Evidence Expert",tip:"The hardest claims. The true part and the missing part are both easy to miss."}
+];
+
+/* ---------- Claims (v: S supported, P partial, N not supported) ---------- */
+var CLAIMS=[
+/* Level 1 */
+{l:1,v:"N",t:"E-cigarettes only produce harmless water vapor.",
+ e:"CDC says e-cigarette aerosol is not harmless water vapor. It can contain nicotine, cancer-causing chemicals, heavy metals such as nickel, tin and lead, and tiny particles that get deep into the lungs.",
+ r:"E-cigarettes make an aerosol, not plain water vapor, and it can contain nicotine and other harmful substances.",s:[1,2]},
+{l:1,v:"S",t:"Alcohol can slow reaction time and impair judgment and coordination.",
+ e:"CDC says alcohol slows reaction time and impairs judgment and coordination, the same skills needed to drive. The more alcohol a person drinks, the greater the impairment.",
+ r:"Accurate as written. You can add that more alcohol means more impairment.",s:[14,18]},
+{l:1,v:"S",t:"Naloxone can quickly reverse an opioid overdose.",
+ e:"CDC says naloxone can restore normal breathing within a few minutes in a person whose breathing has slowed or stopped because of an opioid overdose. NIDA adds that it works only when opioids are involved.",
+ r:"Accurate as written. It reverses opioid overdoses, and the person still needs emergency care.",s:[12,13]},
+{l:1,v:"N",t:"Anyone who tries a drug even once will eventually become addicted.",
+ e:"NIDA explains that addiction risk depends on many factors, including genes, stage of development and environment. For cannabis, CDC estimates about 3 in 10 users develop cannabis use disorder, which means most users do not. Starting young does raise the risk.",
+ r:"Trying a drug does not guarantee addiction, but risk depends on factors such as genetics, environment, and age at first use.",s:[26,6]},
+{l:1,v:"N",t:"You can always tell if an illegal pill contains fentanyl by looking at it.",
+ e:"CDC says fake pills are made to look like real prescription medicine, and you cannot see, smell or taste fentanyl. A pill that looks like a normal prescription can still contain a deadly dose.",
+ r:"Fake pills can look identical to real medicine. You cannot see, smell or taste fentanyl in a pill.",s:[11,10]},
+{l:1,v:"S",t:"Sniffing household products such as spray paint or cleaning fluids can cause death, even the first time someone does it.",
+ e:"NIDA says inhalants include everyday products found at home, school and work. The chemicals can stop a person's breathing or heart, a condition called sudden sniffing death, and it can happen even with a single use.",
+ r:"Accurate as written. Legal everyday products can still kill when they are misused.",s:[19]},
+
+/* Level 2 */
+{l:2,v:"S",t:"Nicotine exposure during adolescence can harm brain development and affect learning, memory and attention.",
+ e:"CDC says the brain keeps developing until about age 25, and nicotine exposure during adolescence can harm that development. It can affect learning, memory and attention.",
+ r:"Accurate as written.",s:[4,1]},
+{l:2,v:"N",t:"Cannabis is natural, so it can't be addictive.",
+ e:"Being natural says nothing about addiction risk. CDC says about 3 in 10 people who use cannabis have cannabis use disorder, and the risk is higher for people who start in their teens or use it often.",
+ r:"Cannabis can be addictive. About 3 in 10 people who use it have cannabis use disorder.",s:[6,5]},
+{l:2,v:"N",t:"If a medicine is FDA-approved, it is always safe for anyone to take.",
+ e:"FDA approval covers a specific use under a prescriber's direction. It does not make a medicine risk-free for everyone or for any use. For example, FDA labels for prescription stimulants warn about misuse, dependence and addiction, and say some people can develop addiction even when taking the medicine as prescribed.",
+ r:"FDA-approved medicines are safest when taken as directed by the person they were prescribed for, and they still carry risks and warnings.",s:[23,22]},
+{l:2,v:"S",t:"As little as 2 milligrams of fentanyl can be a deadly dose.",
+ e:"CDC and NIDA both say about 2 milligrams, roughly what fits on a pencil tip, can be enough to cause a fatal overdose.",
+ r:"Accurate as written. A very small amount can be fatal, especially when a person does not know it is in a pill.",s:[10,11]},
+{l:2,v:"S",t:"Binge drinking can cause alcohol poisoning, which can be fatal.",
+ e:"CDC says alcohol poisoning is typically caused by binge drinking. Very high alcohol levels can shut down the parts of the brain that control breathing, heart rate and body temperature. CDC counted about 6 alcohol poisoning deaths a day in the U.S. during 2010 to 2012.",
+ r:"Accurate as written.",s:[15,16]},
+{l:2,v:"N",t:"Hallucinogens only change what a person sees. They do not affect emotions or thinking.",
+ e:"NIDA says psychedelic and dissociative drugs can change a person's mood, thoughts and perceptions. People report emotions ranging from joy to fear, anxiety and confusion.",
+ r:"Hallucinogens can change perception, mood and thinking.",s:[20]},
+
+/* Level 3 */
+{l:3,v:"N",t:"Drinking coffee can quickly sober someone up after they have been drinking alcohol.",
+ e:"SAMHSA says caffeine can mask alcohol's depressant effects without changing how intoxicated a person really is. An FDA review agrees that caffeine does not change blood or breath alcohol concentration. A person can feel more alert and still be impaired.",
+ r:"Coffee may make someone feel more alert, but it does not lower blood alcohol or reverse impairment.",s:[17,31]},
+{l:3,v:"S",t:"Cannabis can temporarily affect memory, attention, coordination and reaction time.",
+ e:"CDC says recent cannabis use has an immediate effect on thinking, attention, memory, coordination and movement, and it can slow reaction time and decision-making.",
+ r:"Accurate as written.",s:[7,8]},
+{l:3,v:"N",t:"Naloxone works as an antidote for overdoses from any type of drug.",
+ e:"NIDA says naloxone reverses opioid overdoses and has no effect on someone who has no opioids in their system. CDC adds that it will not harm a person overdosing on something else, so it is fine to give if you are unsure, but it will not reverse a non-opioid overdose.",
+ r:"Naloxone reverses opioid overdoses only. Call 911 for any suspected overdose.",s:[13,12]},
+{l:3,v:"S",t:"Misusing prescription medicines, such as taking someone else's, can lead to addiction, overdose and other serious health problems.",
+ e:"NIDA describes serious risks from misusing prescription drugs, including addiction, dangerous breathing problems with opioids, and irregular heartbeat with high doses of stimulants. FDA labels for stimulants also warn that misuse and abuse can lead to addiction.",
+ r:"Accurate as written.",s:[22,23]},
+{l:3,v:"N",t:"Cigarettes are dangerous mainly because of nicotine.",
+ e:"FDA says nicotine is what addicts people and keeps them using tobacco, but it is not what makes tobacco so deadly. The mix of thousands of other chemicals in tobacco and smoke is what causes serious disease and death.",
+ r:"Nicotine drives the addiction. Other chemicals in tobacco smoke cause most of the disease and death.",s:[3]},
+{l:3,v:"S",t:"Mixing opioids with alcohol or other depressants can raise the risk of a fatal overdose.",
+ e:"NIDA says taking opioids with other depressants such as benzodiazepines, alcohol or xylazine increases the risk of a life-threatening overdose. CDC says the combination can slow breathing enough to cause brain damage or death.",
+ r:"Accurate as written.",s:[24,25]},
+
+/* Level 4 */
+{l:4,v:"P",t:"Vaping is safer than smoking cigarettes.",
+ e:"There is some truth here. CDC says e-cigarette aerosol generally contains fewer harmful chemicals than cigarette smoke. But CDC also says that does not make e-cigarettes safe. No tobacco product is safe, and most e-cigarettes contain nicotine, which is a health danger for youth.",
+ r:"E-cigarette aerosol generally has fewer harmful chemicals than cigarette smoke, but vaping is not safe, and nicotine is especially risky for teens.",s:[2,1]},
+{l:4,v:"N",t:"Cannabis affects everyone in basically the same way.",
+ e:"NIDA says the effects of THC vary dramatically from person to person. Some people feel relaxed or hungry, and others feel irritable or anxious. Product strength also varies widely.",
+ r:"Cannabis affects people differently, depending on the person, the product and the amount.",s:[29,5]},
+{l:4,v:"S",t:"Cannabis can slow reaction time and distort perception, which makes driving after using it dangerous.",
+ e:"CDC says cannabis can slow reaction time and decision-making, impair coordination and distort perception. Those are skills driving depends on, and driving under the influence of cannabis is dangerous and illegal.",
+ r:"Accurate as written.",s:[8,18]},
+{l:4,v:"N",t:"Using a stimulant and a depressant together makes them cancel each other out.",
+ e:"CDC says mixing stimulants and depressants does not balance or cancel them out. The results are unpredictable, and one drug can mask the effects of the other, so a person may not realize how impaired they are.",
+ r:"Stimulants and depressants do not cancel out. Together they can be unpredictable and dangerous.",s:[25]},
+{l:4,v:"P",t:"All vaping products contain nicotine.",
+ e:"CDC says most e-cigarettes contain nicotine, so the claim is true for most products. But \"all\" goes too far. CDC notes some e-cigarettes can be used to deliver cannabis and other drugs instead.",
+ r:"Most e-cigarettes contain nicotine, but some products deliver cannabis or other drugs.",s:[1,2]},
+{l:4,v:"S",t:"A person can be physically dependent on a medicine without being addicted to it.",
+ e:"NIDA says physical dependence means the body adapts, so unpleasant withdrawal symptoms appear when the dose is cut back, and these can often be managed by tapering. Addiction is different: it involves compulsive drug seeking and use despite harmful consequences.",
+ r:"Accurate as written. Physical dependence and addiction are related but not the same thing.",s:[22,23]},
+
+/* Level 5 */
+{l:5,v:"P",t:"Cannabis is FDA-approved to treat seizure disorders.",
+ e:"FDA has approved one cannabis-derived medicine, a purified CBD drug called Epidiolex, along with three synthetic cannabis-related drugs. All are prescription-only. FDA has not approved the cannabis plant (marijuana) to treat any disease or condition, and it has not approved other cannabis or CBD products on the market.",
+ r:"One prescription CBD medicine is FDA-approved for certain seizure disorders. Marijuana and other cannabis products are not FDA-approved to treat any condition.",s:[9]},
+{l:5,v:"P",t:"A single dose of naloxone can reverse a fentanyl overdose.",
+ e:"The core is true: CDC says naloxone can reverse overdoses involving fentanyl. But CDC also says more than one dose may be needed when stronger opioids like fentanyl are involved, and the person should stay with someone until help arrives or for at least four hours.",
+ r:"Naloxone can reverse a fentanyl overdose, but more than one dose may be needed, and the person still needs emergency care.",s:[12,13]},
+{l:5,v:"N",t:"Most people who binge drink are alcohol dependent.",
+ e:"CDC reports that about 90% of binge drinkers are not alcohol dependent. That does not make binge drinking safe. It is the main cause of alcohol poisoning.",
+ r:"Most binge drinkers are not alcohol dependent, but binge drinking is still dangerous.",s:[16,15]},
+{l:5,v:"P",t:"Prescription stimulants are safe when taken as prescribed.",
+ e:"There is real support. NIDA says that when taken as prescribed, prescription stimulants can safely and effectively treat ADHD. But \"safe\" is not the same as risk-free. FDA labeling warns that these medicines can cause physical dependence, and that some people develop addiction even when taking them as prescribed.",
+ r:"Under a doctor's care, prescription stimulants can safely and effectively treat ADHD, but they still carry risks, including dependence and, for some people, addiction.",s:[21,23]},
+{l:5,v:"N",t:"People who can \"hold their liquor\" are less impaired, so they can drive safely.",
+ e:"CDC says any alcohol or drug use impairs the ability to drive safely, and the more alcohol consumed, the greater the impairment. Alcohol also impairs judgment, so how capable someone feels is not a reliable test.",
+ r:"Feeling fine does not mean a person is safe to drive. Alcohol impairs driving even when a person does not feel drunk.",s:[18,14]},
+{l:5,v:"S",t:"The brain keeps developing into the mid-20s, which can make teens more vulnerable to some effects of substance use.",
+ e:"NIDA says the parts of the brain that control judgment and decision-making do not fully develop until the early to mid 20s, and because the brain is still developing, drug use at this age has more potential to disrupt brain function. CDC says the teen brain develops until about age 25.",
+ r:"Accurate as written.",s:[28,30]},
+
+/* Level 6 */
+{l:6,v:"P",t:"Hallucinogens are not addictive.",
+ e:"There is some truth here. NIDA says psychedelics such as LSD and psilocybin are generally considered to have low addiction potential. But low is not zero: it is possible to develop a hallucinogen-related substance use disorder, and dissociative drugs such as PCP and ketamine can cause a withdrawal syndrome. Hallucinogens can also cause fear, panic and confusion.",
+ r:"Psychedelics such as LSD and psilocybin have low addiction potential but not zero, some dissociative drugs can cause withdrawal, and hallucinogens can cause serious psychological reactions.",s:[29,32,20]},
+{l:6,v:"P",t:"Alcohol is a stimulant because people often get more talkative and energetic when they start drinking.",
+ e:"The observation is real. An FDA scientific memo says relatively low concentrations of alcohol produce a feeling of stimulation. But FDA describes alcohol as primarily a depressant, and higher amounts depress the central nervous system. CDC lists slowed reaction time, poor judgment and loss of coordination among its effects.",
+ r:"Alcohol is primarily a central nervous system depressant. Small amounts can feel stimulating, but larger amounts slow the brain and body.",s:[31,14]},
+{l:6,v:"N",t:"If you take a prescription stimulant exactly as prescribed, you cannot become dependent or addicted.",
+ e:"FDA labeling says prescription stimulants may produce physical dependence, and that some individuals may develop addiction even when taking them as prescribed. The risk may be lower than with misuse, but \"cannot\" is contradicted by the label.",
+ r:"Prescription stimulants can cause physical dependence, and some people develop addiction even when taking them as prescribed.",s:[23]},
+{l:6,v:"S",t:"A person can take fentanyl without knowing it if it was added to counterfeit pills or other illegal drugs.",
+ e:"NIDA says this can happen when fentanyl is added to counterfeit prescription pills or other illegal drugs. CDC says fake pills often contain fentanyl, and half of pills tested in 2024 contained a potentially deadly dose.",
+ r:"Accurate as written. This is one reason fake pills are so dangerous.",s:[10,11]},
+{l:6,v:"N",t:"Vaping a liquid that has no nicotine is harmless.",
+ e:"NIDA says many vapes contain propylene glycol, glycerin, chemical flavorings and other compounds with unknown health effects, so people who vape even just flavoring may inhale potentially harmful chemicals. NIDA also notes that many teens do not realize flavors can contain nicotine.",
+ r:"Even products without nicotine can expose users to chemicals with unknown or harmful effects.",s:[33]},
+{l:6,v:"S",t:"Using two drugs together can mask the effects of one of them, which can make a person seem less impaired than they really are.",
+ e:"CDC says the results of combining drugs are unpredictable and can modify or even mask the effects of one or both drugs. SAMHSA gives a familiar example: caffeine can mask alcohol's depressant effects without changing how intoxicated a person is.",
+ r:"Accurate as written.",s:[25,17]}
+];
+
+/* ---------- Helpers ---------- */
+var VL={S:"Supported",P:"Partially supported / misleading",N:"Not supported"};
+var $=function(id){return document.getElementById(id)};
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+var KEY="claimChallenge.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+
+var store=load();
+var order=[],idx=0,run=null,answered=false;
+
+/* ---------- UI refs ---------- */
+var nameEl=$("studentName"),startBtn=$("startBtn");
+nameEl.value=store.name||"";
+function checkName(){startBtn.disabled=nameEl.value.trim().length<2;}
+nameEl.addEventListener("input",function(){store.name=nameEl.value;save(store);checkName();});
+checkName();
+
+function bestLine(){
+  var b=store.best,el=$("bestLine");
+  if(b){el.hidden=false;el.textContent="Your best run so far: reached claim "+b.reached+" of "+CLAIMS.length+" with a score of "+b.score+". Attempts: "+(store.attempts||0)+".";}
+}
+bestLine();
+
+function show(id){["intro","interlude","play","end"].forEach(function(s){$(s).hidden=(s!==id);});window.scrollTo({top:0});}
+
+/* ---------- Scoreboard ---------- */
+function board(){
+  $("sLevel").textContent=run&&run.level?run.level+" of 6":"–";
+  $("sClaim").textContent=run?(Math.min(idx+1,order.length))+" of "+order.length:"–";
+  $("sScore").textContent=run?run.score:0;
+  var pips=$("sPips").children,left=3-(run?run.strikes:0);
+  for(var i=0;i<3;i++){pips[i].className="pip"+(i<3-left?" used":"");}
+  $("sPips").setAttribute("aria-label",left+" strikes left");
+}
+function track(){
+  var t=$("track");t.innerHTML="";
+  for(var i=1;i<=6;i++){var s=document.createElement("div");s.className="seg"+(i<run.level?" done":(i===run.level?" now":""));t.appendChild(s);}
+}
+
+/* ---------- Run ---------- */
+function newOrder(){var o=[];for(var l=1;l<=6;l++){o=o.concat(shuffle(CLAIMS.filter(function(c){return c.l===l;})));}return o;}
+
+function startRun(){
+  store.attempts=(store.attempts||0)+1;save(store);
+  order=newOrder();idx=0;
+  run={level:1,score:0,strikes:0,streak:0,bestStreak:0,correct:0,answers:[],attempt:store.attempts,
+       tally:{S:[0,0],P:[0,0],N:[0,0]}};
+  board();showInterlude(1);
+}
+
+function showInterlude(l){
+  $("ilEyebrow").textContent="Level "+l+" of 6";
+  $("ilTitle").textContent=LEVELS[l].n;
+  $("ilText").textContent=LEVELS[l].tip+" This level has "+CLAIMS.filter(function(c){return c.l===l;}).length+" claims.";
+  $("ilBtn").textContent=l===1?"Begin Level 1":"Begin Level "+l;
+  show("interlude");$("ilBtn").focus();
+}
+
+function showClaim(){
+  var c=order[idx];run.level=c.l;answered=false;
+  track();board();
+  $("pLevel").textContent="Level "+c.l+": "+LEVELS[c.l].n;
+  $("pCount").textContent="Claim "+(idx+1)+" of "+order.length;
+  $("claimText").textContent=c.t;
+  var btns=$("answers").querySelectorAll(".ans");
+  for(var i=0;i<btns.length;i++){btns[i].disabled=false;btns[i].classList.remove("right","wrong","dim");}
+  $("fb").hidden=true;$("fb").innerHTML="";
+  show("play");
+}
+
+function answer(v){
+  if(answered||$("play").hidden)return;
+  answered=true;
+  var c=order[idx],ok=(v===c.v);
+  run.tally[c.v][1]++;
+  if(ok){
+    run.correct++;run.streak++;run.tally[c.v][0]++;
+    if(run.streak>run.bestStreak)run.bestStreak=run.streak;
+    run.score+=100*c.l+Math.min(run.streak-1,4)*25;
+  }else{run.strikes++;run.streak=0;}
+  run.answers.push({i:idx,claim:c,given:v,ok:ok});
+  var btns=$("answers").querySelectorAll(".ans");
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];b.disabled=true;
+    if(b.dataset.v===c.v)b.classList.add("right");
+    else if(b.dataset.v===v)b.classList.add("wrong");
+    else b.classList.add("dim");
+  }
+  var over=run.strikes>=3,last=idx>=order.length-1,finished=over||last;
+  var nextLabel;
+  if(finished)nextLabel="See my results";
+  else if(order[idx+1].l!==c.l)nextLabel="Finish Level "+c.l+" and continue";
+  else nextLabel="Next claim";
+  var fb=$("fb");
+  fb.innerHTML=
+    '<span class="banner '+(ok?'ok':'no')+'">'+(ok?"Correct":"Strike")+'</span>'+
+    '<h3>Best answer: '+VL[c.v]+(ok?"":' (you chose '+VL[v]+')')+'</h3>'+
+    '<h4>What the evidence says</h4><p>'+esc(c.e)+'</p>'+
+    '<h4>Accurate version</h4><div class="rewrite">'+esc(c.r)+'</div>'+
+    '<h4>Sources</h4><div class="srcs">'+c.s.map(function(n){return '<a href="'+SRC[n][2]+'" target="_blank" rel="noopener">'+SRC[n][0]+": "+esc(SRC[n][1].replace(/ \(PDF\)| \(fact sheet, PDF\)/,""))+'</a>';}).join("")+'</div>'+
+    (over?'<p style="margin-top:14px"><b>That was your third strike.</b> Your run is over, but read the explanation first.</p>':"")+
+    '<div class="nextrow"><button class="btn" id="nextBtn">'+nextLabel+'</button></div>';
+  fb.hidden=false;
+  board();
+  fb.focus({preventScroll:true});
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("nextBtn").addEventListener("click",function(){
+    if(finished){endRun(over?"out":"champ");return;}
+    idx++;
+    if(order[idx].l!==c.l){run.level=order[idx].l;showInterlude(order[idx].l);$("ilBtn").onclick=showClaim;}
+    else showClaim();
+  });
+}
+
+$("answers").addEventListener("click",function(e){var b=e.target.closest(".ans");if(b)answer(b.dataset.v);});
+document.addEventListener("keydown",function(e){
+  if($("play").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  var m={"1":"S","2":"P","3":"N"};if(m[e.key])answer(m[e.key]);
+});
+startBtn.addEventListener("click",function(){startRun();$("ilBtn").onclick=showClaim;});
+
+/* ---------- Results ---------- */
+function endRun(kind){
+  var reached=run.answers.length,total=order.length;
+  var lastLevel=run.answers.length?run.answers[run.answers.length-1].claim.l:1;
+  var champ=(kind==="champ");
+  var when=new Date();
+  var whenTxt=when.toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+when.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  var name=nameEl.value.trim();
+  run.final={reached:reached,champ:champ,level:lastLevel,when:whenTxt};
+  var prev=store.best;
+  if(!prev||reached>prev.reached||(reached===prev.reached&&run.score>prev.score)){store.best={reached:reached,score:run.score,attempt:run.attempt};}
+  save(store);
+  $("rName").textContent=name;
+  var st=$("rStamp");st.textContent=champ?"CHAMPION":"OUT AT "+reached;st.className="stamp "+(champ?"champ":"out");
+  $("rLine").textContent=champ?"Cleared all "+total+" claims across 6 levels.":"Eliminated on claim "+reached+" of "+total+" in Level "+lastLevel+": "+LEVELS[lastLevel].n+".";
+  $("rReached").textContent=reached+" / "+total;
+  $("rCorrect").textContent=run.correct;
+  $("rScore").textContent=run.score;
+  $("rStreak").textContent=run.bestStreak;
+  $("rAcc").textContent=reached?Math.round(100*run.correct/reached)+"%":"–";
+  $("rRank").textContent=champ?"Evidence Expert (champion)":LEVELS[lastLevel].rank;
+  $("rAttempt").textContent="#"+run.attempt+(store.best&&store.best.attempt===run.attempt?" (best so far)":" (best is #"+store.best.attempt+")");
+  $("rS").textContent=run.tally.S[0]+" of "+run.tally.S[1];
+  $("rP").textContent=run.tally.P[0]+" of "+run.tally.P[1];
+  $("rN").textContent=run.tally.N[0]+" of "+run.tally.N[1];
+  $("rWhen").textContent=whenTxt;
+  $("rCode").textContent=hashStr(name.toLowerCase()+"|"+reached+"|"+run.score+"|"+run.attempt);
+  var miss=run.answers.filter(function(a){return !a.ok;}),box=$("miss");
+  box.innerHTML="";
+  if(!miss.length){box.innerHTML='<p>No misses. Perfect run.</p>';}
+  miss.forEach(function(a){
+    var d=document.createElement("details");d.className="miss";
+    d.innerHTML='<summary>Claim '+(a.i+1)+': '+esc(a.claim.t)+'<small>You chose '+VL[a.given]+'. Best answer: '+VL[a.claim.v]+'.</small></summary>'+
+      '<div class="in"><p>'+esc(a.claim.e)+'</p><div class="rewrite">'+esc(a.claim.r)+'</div></div>';
+    box.appendChild(d);
+  });
+  board();show("end");
+  $("results").scrollIntoView({block:"start"});
+}
+
+$("againBtn").addEventListener("click",function(){startRun();$("ilBtn").onclick=showClaim;});
+$("copyBtn").addEventListener("click",function(){
+  var f=run.final,txt="Claim Challenge results\nName: "+nameEl.value.trim()+"\nResult: "+(f.champ?"Champion":"Out on claim "+f.reached+" of "+order.length+" (Level "+f.level+")")+
+   "\nScore: "+run.score+"\nCorrect: "+run.correct+"\nBest streak: "+run.bestStreak+"\nAttempt: #"+run.attempt+"\nCode: "+$("rCode").textContent;
+  var msg=$("copyMsg");
+  function ok(){msg.textContent="Copied.";}
+  function fail(){msg.textContent="Could not copy. Take a screenshot of the results card instead.";}
+  try{navigator.clipboard.writeText(txt).then(ok,fail);}catch(e){fail();}
+});
+
+/* ---------- Source library ---------- */
+var ol=$("srcList");
+for(var i=1;i<SRC.length;i++){
+  var li=document.createElement("li");
+  li.innerHTML='<span>'+SRC[i][0]+'</span> <a href="'+SRC[i][2]+'" target="_blank" rel="noopener">'+esc(SRC[i][1])+'</a>';
+  ol.appendChild(li);
+}
+
+window.__claimChallenge={claims:CLAIMS};
+board();
+})();
+</script>
+</body>
+</html>

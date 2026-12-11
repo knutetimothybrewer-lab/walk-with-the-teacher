@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Claim Challenge: fact, myth, or half-truth? Unit 4 (`unit4-claim-challenge/`)
+
+A survival-style game with 36 claims about nicotine, alcohol, cannabis, prescription drugs, opioids, inhalants and addiction. Students judge each claim Supported, Partially supported / misleading, or Not supported across six levels that get harder, with three strikes to a run. Every answer is explained with a CDC, NIDA, FDA or SAMHSA source. Each run ends with a results card (name, how far they got, rank, score, completion code) students screenshot and submit. See `unit4-claim-challenge/README.md`.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-claim-challenge/`
+
 ## Should alcohol be banned? Unit 4, Day 3 (`unit4-alcohol-prohibition/`)
 
 A self-paced read-through (about 30 minutes) on the history of alcohol, how often it is linked to crime and deaths, and what happened when America banned it from 1920 to 1933. Students answer three checkpoint questions, fact-check the claim "alcohol is involved in just about every crime," sort six pieces of Prohibition evidence, and then take and defend a position. The last section is a results card (name, COMPLETE stamp, scores, completion code) students screenshot and submit, plus a button that copies their answers. See `unit4-alcohol-prohibition/README.md`.
