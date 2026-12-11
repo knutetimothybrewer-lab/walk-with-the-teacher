@@ -54,6 +54,9 @@
     // Optional Google Sheet backend (see docs/TEACHER_SETUP.md, "Send results to a Google Sheet").
     // Leave url '' to keep the original behavior: nothing is sent anywhere and students hand in a downloaded file.
     // With a url set, students also enter a class code (checked against your Sheet) and results are sent when they submit.
+    // Static mode (no server): students type a class code checked against these SHA-256 hashes, and take a screenshot of the results.
+    staticMode: false,
+    classCodeHashes: [],
     backend: {
       url: '',                 // the Apps Script "Web app" URL, ends in /exec
       allowOfflineStart: true  // if the server cannot be reached at the start, let the student begin (the code is checked again on send)

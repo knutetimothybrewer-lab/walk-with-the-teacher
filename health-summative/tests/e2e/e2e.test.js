@@ -1,6 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { chromium } from 'playwright';
 import { serve } from '../../tools/serve.js';
 import { mockBackend } from './mockBackend.js';
@@ -9,6 +10,7 @@ import content from '../../content/index.js';
 
 const PORT = 8101;
 const BASE = `http://localhost:${PORT}/`;
+const STATIC_CODE = 'TEST-CODE1', STATIC_HASH = crypto.createHash('sha256').update('wwt-class:' + STATIC_CODE).digest('hex');
 let server, browser, backend;
 
 before(async () => {
@@ -19,7 +21,7 @@ before(async () => {
 after(async () => { await browser.close(); server.close(); backend.close(); });
 
 /** New page; optionally point config.js at the mock backend and add overrides. */
-async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion = 'reduce', withBackend = false, overrides = null, extra = null, touch = false } = {}) {
+async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion = 'reduce', withBackend = false, overrides = null, extra = null, touch = false, staticMode = false, hash = '' } = {}) {
   const ctx = await browser.newContext({ viewport, reducedMotion, hasTouch: touch, isMobile: touch });
   const page = await ctx.newPage();
   const errors = [];
@@ -29,6 +31,11 @@ async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion 
     await page.route('**/config.js', async route => {
       let src = fs.readFileSync(new URL('../../config.js', import.meta.url), 'utf8');
       src = src.replace(/url: '[^']*'/, `url: '${withBackend ? backend.url : ''}'`);
+      // The tests were written for numbered periods ('3'); the shipped config uses block names.
+      src = src.replace(/periods: \[[^\]]*\]/, "periods: ['1', '2', '3', '4', 'Other']");
+      // Tests use the sample codes TRAIL1..TRAIL4 (local list) unless a test exercises static mode with the hashed test code.
+      if (staticMode) src = src.replace(/classCodeHashes: \[/, `classCodeHashes: ['${STATIC_HASH}', `);
+      else src = src.replace('staticMode: true', 'staticMode: false').replace('classCodes: []', "classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4']");
       if (overrides) src = src.replace('studentOverrides: {', `studentOverrides: ${JSON.stringify(overrides)}, _unused: {`);
       if (extra) src = src.replace("assessmentVersion: 'mh-1.0'", `assessmentVersion: 'mh-1.0', ...${JSON.stringify(extra)}`);
       await route.fulfill({ contentType: 'text/javascript', body: src });
@@ -383,6 +390,42 @@ test('teacher mode: skip station, jump and skip-to-results shortcuts', { timeout
   await page.click('#tm-results');
   await page.waitForSelector('.final h1');
   assert.equal(await finalPercent(page), 100);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('static mode: typed or #CODE class code (hashed, no server), screenshot card with name, period, date and score', { timeout: 600000 }, async () => {
+  const cfgSrc = fs.readFileSync(new URL('../../config.js', import.meta.url), 'utf8');
+  assert.match(cfgSrc, /staticMode: true/, 'shipped config is static');
+  assert.match(cfgSrc, /^\s*url: '',/m, 'shipped config has no backend URL');
+  assert.doesNotMatch(cfgSrc, /classCodes: \['/, 'no plain-text class codes in the shipped config');
+  // wrong code refused, then the typed test code (any case) starts
+  let { page, ctx, errors } = await newPage({ staticMode: true });
+  const remote = []; page.on('request', r => { if (!r.url().startsWith(BASE)) remote.push(r.url()); });
+  await page.goto(BASE);
+  assert.equal(await page.locator('#static-note').count(), 1);
+  await D.startStudent(page, BASE, { first: 'Jordan', last: 'Rivera', code: 'WRONG-CODE' });
+  await page.waitForSelector('.form-err:not([hidden])');
+  assert.match(await page.locator('.form-err').innerText(), /didn't work/i);
+  await page.fill('#f-code', STATIC_CODE.toLowerCase());
+  await page.click('button[type=submit]');
+  await page.waitForSelector('.station-intro');
+  await D.playThrough(page, D.PERFECT);
+  await waitFinal(page);
+  const card = await page.locator('#shot-card').innerText();
+  assert.match(card, /Jordan Rivera/); assert.match(card, /Unit 2/); assert.match(card, /100%/);
+  assert.equal(await page.locator('.shot-banner').count(), 1);
+  assert.match(await page.locator('#syncStatus').innerText(), /screenshot/i);
+  await page.screenshot({ path: '/tmp/claude-0/wwt-static.png' });
+  assert.deepEqual(remote, [], 'nothing leaves the site'); assert.deepEqual(errors, []);
+  await ctx.close();
+  // code in the link: box hidden, start works
+  ({ page, ctx, errors } = await newPage({ staticMode: true }));
+  await page.goto(BASE + '#' + STATIC_CODE);
+  assert.equal(await page.locator('#f-code').isVisible(), false, 'code box hidden for a #CODE link');
+  await page.fill('#f-first', 'Sam'); await page.fill('#f-last', 'Lee'); await page.selectOption('#f-period', { index: 1 });
+  await page.click('button[type=submit]');
+  await page.waitForSelector('.station-intro');
   assert.deepEqual(errors, []);
   await ctx.close();
 });

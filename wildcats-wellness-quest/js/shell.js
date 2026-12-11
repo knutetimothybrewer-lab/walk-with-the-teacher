@@ -79,7 +79,7 @@
 
   /* ---------- footer note ---------- */
   Sh.footnote = function (state) {
-    return h('div.footnote.noprint', h('span', 'Saved only in this browser on this device. Clearing site data can erase it, so download a recovery file now and then. ' + (W.Sync.enabled() ? 'Only your final result is sent to your teacher, when you submit.' : 'Nothing is sent anywhere.')),
+    return h('div.footnote.noprint', h('span', 'Saved only in this browser on this device. Clearing site data can erase it, so download a recovery file now and then. ' + (W.Sync.enabled() ? 'Only your final result is sent to your teacher, when you submit.' : Sh.isStatic() ? 'Nothing is sent anywhere. At the end you take a screenshot of your results.' : 'Nothing is sent anywhere.')),
       h('span', h('span', { id: 'form-label', style: { marginRight: '12px' } }, (W.roster === 'short' ? 'Short form' : 'Full form') + ' (' + W.ITEMS.length + ' graded questions)'), h('button', { type: 'button', onclick: function () { Sh.teacher(); } }, 'Teacher reset')));
   };
 
@@ -196,6 +196,8 @@
     Sh._sync.now();
   };
 
+  Sh.isStatic = function () { return !!W.CONFIG.staticMode && !W.Sync.enabled(); };
+
   /* ---------- results (read-only) ---------- */
   Sh.results = function (state) {
     var rep = (state.final && state.final.report) || W.Report.build(state), wrap = h('div.page'), C = W.CONFIG;
@@ -204,6 +206,13 @@
       h('div.row.noprint', UI.btn('Download results (JSON)', { icon: 'download', cls: 'primary', onclick: Sh.downloadRecord }), UI.btn('Print / Save as PDF', { icon: 'print', onclick: function () { root.print(); } }), UI.btn('Review my answers', { icon: 'eye', onclick: function () { App().go({ m: 1, s: '1.1' }); } }))));
     if (state.session.timedOut) wrap.appendChild(h('div.callout.warn', { style: { marginBottom: '16px' } }, A.iconEl('alert'), h('div', h('b', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unanswered counts as 0.')));
     if (W.Sync.enabled() && !W.Teacher.active) wrap.appendChild(Sh.syncCard());
+    if (Sh.isStatic()) {
+      wrap.appendChild(h('div.shot-banner', { role: 'status' }, A.iconEl('check'), h('div', h('b', 'Take a screenshot of this box now. '), 'Turn it in the way your teacher tells you. Nothing is sent automatically.')));
+      wrap.appendChild(h('div.shot-card#shot-card', h('div.shot-name', rep.student.identifier || '(no name entered)'),
+        h('div.shot-meta', 'Unit 1 · Wildcats Wellness Quest · ' + (rep.student.period || 'No block') + ' · ' + (rep.session.submittedAt ? new Date(rep.session.submittedAt).toLocaleString() : new Date().toLocaleString())),
+        h('div.shot-score', h('span.shot-pct', rep.scores.percentDisplay + '%'), h('span.shot-pts', rep.scores.earnedDisplay + ' / 100 points')),
+        W.Teacher.active ? h('div.shot-meta', 'Teacher preview, not a student record') : null));
+    }
     wrap.appendChild(h('div.card.flat', { style: { marginBottom: '16px' } }, h('div.grid.c3', h('div', h('div.xs.muted', C.identifierLabel), h('b', rep.student.identifier || '(not entered)')), h('div', h('div.xs.muted', 'Class period'), h('b', rep.student.period || '—')), h('div', h('div.xs.muted', 'Submitted'), h('b', rep.session.submittedAt ? new Date(rep.session.submittedAt).toLocaleString() : '—'))),
       h('div.grid.c3', { style: { marginTop: '8px' } }, h('div', h('div.xs.muted', 'Session ID'), h('b', rep.session.id)), h('div', h('div.xs.muted', 'Assessment version'), h('b', rep.assessmentVersion)), h('div', h('div.xs.muted', 'Record type'), h('b', rep.session.teacherAuthorizedReset ? 'Teacher-authorized new attempt (local, unverified)' : 'Original session')))));
     var scoreNum = h('div.num', h('span', rep.scores.earnedDisplay), h('small', ' / 100'));
@@ -235,7 +244,7 @@
     }
     if (state.session.reset) wrap.appendChild(h('div.callout.info', { style: { marginTop: '16px' } }, A.iconEl('key'), h('div', h('b', 'Teacher-authorized new attempt. '), 'This session began after a teacher reset on ' + new Date(state.session.reset.at).toLocaleString() + '. This note is recorded locally and is not independently verified.')));
     wrap.appendChild(Sh.practiceSection(state));
-    wrap.appendChild(h('div.card.flat', { style: { marginTop: '16px' } }, h('h3', 'How to hand this in'), h('p.small', W.Sync.enabled() ? 'Your result is sent to your teacher automatically (see the box at the top). If it says “Not sent yet,” or your teacher asks for it, press “Download results (JSON)” and hand in that file the way they told you. The printed report can also be saved as a PDF.' : 'Press “Download results (JSON)” and give that file to your teacher the way they told you (for example, upload it to your class assignment). The printed report can also be saved as a PDF. Nothing is sent automatically.')));
+    wrap.appendChild(h('div.card.flat', { style: { marginTop: '16px' } }, h('h3', 'How to hand this in'), h('p.small', Sh.isStatic() ? 'Take a screenshot of the box with your name and score at the top of this page and turn it in the way your teacher told you. Nothing is sent automatically. You can also download your results or save the page as a PDF if your teacher asks.' : W.Sync.enabled() ? 'Your result is sent to your teacher automatically (see the box at the top). If it says “Not sent yet,” or your teacher asks for it, press “Download results (JSON)” and hand in that file the way they told you. The printed report can also be saved as a PDF.' : 'Press “Download results (JSON)” and give that file to your teacher the way they told you (for example, upload it to your class assignment). The printed report can also be saved as a PDF. Nothing is sent automatically.')));
     wrap.appendChild(h('p.xs.muted', 'Simulation points in Mission 6 are fictional teaching weights and never count toward your score. Practice questions never change your grade. This is a client-side record that can’t be independently verified.'));
     wrap.appendChild(Sh.footnote(state));
     return wrap;

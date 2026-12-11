@@ -60,7 +60,7 @@
 
   <h2>2. Check your Chromebook (30 seconds)</h2>
   <div class="panel">
-    <p>This tests whether your school network lets the assessment reach the place it saves your score. It does not send any of your information.</p>
+    <p>This checks that your Chromebook can open the assessment pages. It does not send any of your information.</p>
     <div class="check">
       <button id="runCheck" type="button">Check my Chromebook</button>
       <span class="small" id="status" role="status" aria-live="polite"></span>
@@ -76,8 +76,9 @@
   <h2>If something goes wrong</h2>
   <div class="panel">
     <ul class="rules">
-      <li><strong>Page will not load or says it cannot reach the server:</strong> raise your hand. Do not keep retrying. Your teacher can fix it.</li>
-      <li><strong>Your score does not send:</strong> take a screenshot of the score page and the completion code, then show your teacher. Later, reopen the same link on the same Chromebook and press "Try sending again".</li>
+      <li><strong>Page will not load:</strong> raise your hand. Do not keep retrying. Your teacher can fix it.</li>
+      <li><strong>At the end:</strong> every assessment shows a results card with your name and score. Take a screenshot of it and turn it in the way your teacher tells you. Nothing is sent automatically.</li>
+      <li><strong>You closed the page before your screenshot:</strong> reopen the same link on the same Chromebook. Your results card comes back.</li>
       <li><strong>Class code rejected:</strong> check for typos and spaces. Codes are not case-sensitive.</li>
     </ul>
   </div>
@@ -86,8 +87,7 @@
 <script>
 /* ===== TEACHER: edit only this block =====================================================
    Links are relative, so they work wherever this repo is hosted (GitHub Pages).
-   show:false hides a card. For the Community Health Mission set url to its Apps Script
-   /exec link (it is not stored in the repo); it stays greyed out while url is ''.
+   show:false hides a card. Every summative is a static page now (no Apps Script).
    Do NOT put class codes on this page. */
 var SUMMATIVES = [
   { show:true,  name:'The Wildcat Wellness Trail',        unit:'Mental Health',                 url:'health-summative/' },
@@ -96,10 +96,10 @@ var SUMMATIVES = [
   { show:true,  name:'Mission Safe: Injury Prevention',   unit:'Unit 6',                        url:'unit6-injury-prevention/' },
   { show:true,  name:'Nutrition & Physical Activity',     unit:'Unit 7',                        url:'unit7-nutrition-activity/' },
   { show:true,  name:'Life Decisions: Family Life',       unit:'Unit 8',                        url:'unit8-family-life/' },
-  { show:true,  name:'Wildcats Wellness Quest',           unit:'Small Choices, Whole Health',   url:'wildcats-wellness-quest/' },
+  { show:true,  name:'Wildcats Wellness Quest',           unit:'Personal Health (Unit 1)',      url:'wildcats-wellness-quest/' },
   { show:true,  name:'Outbreak City (game)',            unit:'Community Health: play to the end, then screenshot your Results page', url:'outbreak-city/' },
   { show:true,  name:'DEED & DEBT (game)',              unit:'Economics & Civics: play to the end, then use "Copy for Google Classroom/Canvas" on the Results page', url:'deed-and-debt/' },
-  { show:true,  name:'Community Health Mission',          unit:'Community Health',              url:'https://script.google.com/macros/s/AKfycbxPrfGxDhagYP9x9Kz2JNsg3Q_W9DopvKeb2oZFJASRAo3_rfKIGEOt2Wf7_2_j9eaiww/exec' }
+  { show:true,  name:'Community Health Mission',          unit:'Community Health',              url:'community-health-mission/dist/static/index.html' }
 ];
 /* ========================================================================================= */
 
@@ -119,12 +119,9 @@ var SUMMATIVES = [
   });
 
   /* Reachability only: a no-cors fetch resolves if the host can be reached and rejects if the
-     filter or network blocks it. It never touches any assessment backend, so a whole class can
-     run it at once without using the Apps Script execution quota. */
+     filter or network blocks it. The summatives are static pages, so this site is all they need. */
   var TESTS = [
-    { label: 'Assessment pages (this site)',          url: location.href.split('#')[0].split('?')[0] },
-    { label: 'Score saving (Google Apps Script)',     url: 'https://script.google.com/favicon.ico' },
-    { label: 'Score saving, second step',             url: 'https://script.googleusercontent.com/favicon.ico' }
+    { label: 'Assessment pages (this site)',          url: location.href.split('#')[0].split('?')[0] }
   ];
   function reach(url) {
     return new Promise(function (resolve) {

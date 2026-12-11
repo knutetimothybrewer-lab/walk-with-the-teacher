@@ -52,6 +52,16 @@ Full steps: [docs/TEACHER_SETUP.md](docs/TEACHER_SETUP.md) section 8. In short: 
 ### Share the link and collect reports (without a Sheet)
 Give students **one link**. Each student enters the alias or ID you assign, works, submits, then presses **Download results (JSON)** and gives you the file the way you collect work (for example upload to your LMS assignment). A printable page (**Print / Save as PDF**) is also provided. Nothing is submitted automatically; there is no cross-device sync.
 
+## Static mode: class code + screenshot (how it runs now)
+
+`js/teacher-config.js` sets `staticMode: true` and turns the Google Sheet backend off (the old Web app URL is kept in a comment there). Students:
+
+1. Open the link and type their **first and last name**, choose their **block**, and type the **class code** you give them (or open a link that ends in `#CODE`, which fills the code in).
+2. Do the quest. Grading happens in the browser; nothing is sent anywhere.
+3. At the end, the results page shows a box with their name, block, date and score. They take a **screenshot** and turn it in.
+
+Only a SHA-256 hash of the class code is stored (`classCodeHashes`). To change the code, run `node tools/make-class-code.js NEW-CODE` and paste the printed hash. The real code is kept out of this repository (`private/` is git-ignored) and in the teacher's Drive. The teacher passcode typed in the class-code box still opens teacher mode.
+
 ## Teacher setup in brief (full guide: [docs/TEACHER_SETUP.md](docs/TEACHER_SETUP.md))
 
 1. **Set a passcode** with `teacher/passcode-setup.html` (or `node tools/make-passcode.js --write`) and paste the block into `js/teacher-config.js`. **No passcode is active by default**; "Teacher reset" stays disabled until you do this.

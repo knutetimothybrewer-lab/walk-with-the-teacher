@@ -23,8 +23,17 @@ async function post(cfg, body, timeoutMs = 12000) {
 }
 
 /** Check the class code. Returns {ok, via:'server'|'local'|'offline-local', message?} */
+export async function hashClassCode(raw) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('wwt-class:' + String(raw || '').trim().toUpperCase()));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+async function localCodeOk(cfg, code) {
+  if ((cfg.classCodes || []).some(c => c.toLowerCase() === String(code).trim().toLowerCase())) return true;
+  const hashes = cfg.classCodeHashes || []; if (!hashes.length || !String(code || '').trim()) return false;
+  try { const hx = await hashClassCode(code); return hashes.some(x => String(x).toLowerCase() === hx); } catch { return false; }
+}
 export async function checkClassCode(cfg, student) {
-  const local = cfg.classCodes.some(c => c.toLowerCase() === String(student.code).trim().toLowerCase());
+  const local = await localCodeOk(cfg, student.code);
   if (!hasBackend(cfg)) return { ok: local, via: 'local', reason: local ? '' : 'code' };
   if (!cfg.backend.serverValidatesCode) return { ok: local, via: 'local', reason: local ? '' : 'code' };
   try {

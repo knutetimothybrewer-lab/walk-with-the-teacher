@@ -2,6 +2,8 @@
 module.exports.BROWSER = `
 // Tests run with the Sheet backend OFF unless a test sets window.__KEEP_BACKEND (so they never call the teacher's real Apps Script).
 document.addEventListener('DOMContentLoaded', () => { if (window.WWQ && !window.__KEEP_BACKEND) window.WWQ.CONFIG.backend.url = ''; });
+// Static mode (class code + screenshot) is OFF in tests unless a test sets window.__KEEP_STATIC; tests/e2e-static.js covers it.
+document.addEventListener('DOMContentLoaded', () => { if (window.WWQ && !window.__KEEP_STATIC) window.WWQ.CONFIG.staticMode = false; });
 // The browser suites below were written for the FULL form (49 items). A test can set window.__ROSTER = 'short' | 'auto' before this runs to exercise the short form or the automatic choice.
 document.addEventListener('DOMContentLoaded', () => { if (window.WWQ) window.WWQ.CONFIG.roster = window.__ROSTER || 'long'; });
 window.__T = {
