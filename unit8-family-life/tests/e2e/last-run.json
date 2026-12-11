@@ -1,107 +1,116 @@
 {
-  "when": "2026-12-11T16:02:13.501Z",
+  "when": "2026-12-11T19:06:19.067Z",
   "node": "v22.23.5",
   "results": [
     {
       "name": "sign-in: wrong code, wrong block, empty fields, then success",
       "ok": true,
-      "ms": 644
+      "ms": 842
     },
     {
       "name": "sign-in: duplicate ID resumes; a second sign-in signs the first tab out; block and name are checked",
       "ok": true,
-      "ms": 2272
+      "ms": 2354
     },
     {
       "name": "refresh mid-item: page, attempts, hints and the running clock all come back",
       "ok": true,
-      "ms": 3097
+      "ms": 3105
     },
     {
       "name": "offline then online: the answer waits, no attempt is used, then it is graded once",
       "ok": true,
-      "ms": 2116
+      "ms": 2173
     },
     {
       "name": "server hiccups (dropped and 503 responses) are retried with the same request id",
       "ok": true,
-      "ms": 3380
+      "ms": 3373
     },
     {
       "name": "expiry during an item: the late answer is rejected and the work is auto-submitted",
       "ok": true,
-      "ms": 2965
+      "ms": 3078
     },
     {
       "name": "timer: normal, amber at 30, red at 10, banner at 5, aria-live announcements, 00:00 submits",
       "ok": true,
-      "ms": 3653
+      "ms": 3659
     },
     {
       "name": "hints, attempts and locking: hint after miss 1 and 2, lock + explanation after 3, credit labels",
       "ok": true,
-      "ms": 4635
+      "ms": 4677
     },
     {
       "name": "part marks: after a wrong attempt the answer stays in place with a check or cross on every part, also after a refresh",
       "ok": true,
-      "ms": 3529
+      "ms": 3579
     },
     {
       "name": "stage gating: the next scene opens only when the earlier one is correct or locked; evidence must be read first",
       "ok": true,
-      "ms": 2951
+      "ms": 3064
     },
     {
       "name": "every widget type works by CLICK ONLY (no drag): label, classify, order, single, multi, numeric",
       "ok": true,
-      "ms": 5217
+      "ms": 5305
     },
     {
       "name": "keyboard only: pick a card with Enter, place it with Enter, Escape cancels, order buttons work",
       "ok": true,
-      "ms": 1546
+      "ms": 1542
     },
     {
       "name": "drag and drop works with the mouse (classify)",
       "ok": true,
-      "ms": 1875
+      "ms": 1878
     },
     {
       "name": "final submit: review lists unanswered items, confirm dialog, completion with score, locked afterwards",
       "ok": true,
-      "ms": 4902
+      "ms": 4965
     },
     {
       "name": "teacher: password failure, WALK-TEACHER opens at once, monitor, reset (typed last name), student gets a fresh start",
       "ok": true,
-      "ms": 6648
+      "ms": 6948
     },
     {
       "name": "teacher: preview never touches student data; answer-key overlay; free navigation; reset my preview",
       "ok": true,
-      "ms": 2959
+      "ms": 2961
     },
     {
       "name": "teacher: settings, test connection, analytics, reference, CSV export",
       "ok": true,
-      "ms": 787
+      "ms": 858
     },
     {
       "name": "responsive and accessible basics: no horizontal scroll at 360px, every control named, reduced motion toggle",
       "ok": true,
-      "ms": 1945
+      "ms": 2088
     },
     {
       "name": "security: the page never receives answer keys; the public question file has none",
       "ok": true,
-      "ms": 2105
+      "ms": 2172
     },
     {
       "name": "demo mode (empty API_URL): the in-browser server runs a clearly-labeled practice set with no backend",
-      "ok": false,
-      "ms": 30092,
-      "error": "page.waitForSelector: Timeout 30000ms exceeded. | Call log: | \u001b[2m  - waiting for locator('#first') to be visible\u001b[22m | "
+      "ok": true,
+      "ms": 2549
+    },
+    {
+      "name": "live bank: all 40 items solved through the UI, final score 100/100",
+      "ok": true,
+      "ms": 66076
+    },
+    {
+      "name": "static mode: name-only sign-in from the link, graded in the browser, results card with the name",
+      "ok": true,
+      "ms": 52078
     }
   ]
 }
