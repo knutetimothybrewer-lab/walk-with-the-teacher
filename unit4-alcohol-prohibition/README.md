@@ -4,7 +4,7 @@ A self-paced, interactive read-through for Health (Unit 4: Tobacco, Alcohol and 
 
 - **Time:** about 40 to 50 minutes for most students.
 - **Interactions:** four checkpoints with instant feedback, a "fact-check the claim" activity, a three-fact evidence log, an 8-card evidence sort, and a final position with evidence, a counterargument and a reply.
-- **Turning it in:** the last section has a **Copy my answers** button that gathers everything into one block of text to paste into Google Classroom.
+- **Turning it in:** the page ends with a **Your results** card that shows the student's name, a COMPLETE stamp (only when all 19 steps and the name are done), the finish time, checkpoint score, evidence cards sorted, policy choice, position, and a completion code. Students screenshot that card and submit it. While unfinished it shows IN PROGRESS and lists what is left. There is also a **Copy my answers** button that gathers all written answers into one block of text.
 - **Saving:** work saves in the student's own browser as they go. Nothing is sent anywhere.
 - **One file:** `index.html` has no build step. The only outside request is Google Fonts, and the page falls back to system fonts if that is blocked.
 

@@ -57,7 +57,7 @@ textarea{min-height:96px;resize:vertical}
 .how b{display:block;margin-bottom:2px}
 </style>
 <header class="bar"><div class="bar-in">
-  <nav aria-label="Parts"><a href="#p1">1 History</a><a href="#p2">2 Crime</a><a href="#p3">3 Prohibition</a><a href="#p4">4 Decide</a></nav>
+  <nav aria-label="Parts"><a href="#p1">1 History</a><a href="#p2">2 Crime</a><a href="#p3">3 Prohibition</a><a href="#p4">4 Decide</a><a href="#p5">5 Results</a></nav>
   <div class="prog" aria-live="polite"><span id="ptext">0 of 0 steps</span><div class="track" role="progressbar" aria-label="Progress"><div class="fill" id="pfill"></div></div></div>
 </div></header>
 
@@ -313,6 +313,53 @@ footer{padding:30px 0 60px}
   <div class="out" id="out" hidden><label for="outText" style="font-weight:600;display:block;margin-bottom:6px">Select all of this text and copy it (Ctrl+A, then Ctrl+C)</label><textarea id="outText" readonly></textarea></div>
 </section>
 
+</div>
+
+<style>
+.res{background:var(--surface);border:3px solid var(--ink);border-radius:14px;padding:22px 22px 18px;margin:6px 0 14px}
+.res-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.res-kicker{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.res-title{font-family:var(--font-display);font-size:22px;margin:2px 0 0}
+.res-name{font-family:var(--font-display);font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0 0;overflow-wrap:anywhere}
+.stamp{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;border:3px solid;border-radius:10px;padding:8px 14px;transform:rotate(-3deg)}
+.stamp.ok{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+.stamp.no{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.res-box{background:var(--bg);border-radius:8px;padding:10px 12px}
+.res-box span{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.res-box b{font-size:19px;font-variant-numeric:tabular-nums}
+.res-sec{margin:10px 0 0}
+.res-sec h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.res-sec p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.res-miss{margin:0;padding-left:20px;font-size:15px}
+.res-code{margin-top:14px;padding-top:12px;border-top:2px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.res-code b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.shot{background:var(--amber-soft);border-left:5px solid var(--amber);border-radius:8px;padding:12px 16px;font-size:16px;margin:0 0 14px}
+</style>
+
+<div class="wrap">
+<section class="part" id="p5">
+  <div class="part-head"><span class="part-num">5</span><h2>Your results</h2></div>
+  <p class="shot"><b>Turn-in:</b> When the stamp says COMPLETE and your name shows, take a screenshot of the whole results card below and submit it in Google Classroom. If the stamp says IN PROGRESS, the list shows what is left.</p>
+  <div class="res" id="resCard" aria-live="polite">
+    <div class="res-top">
+      <div><div class="res-kicker">Health class &middot; Unit 4 &middot; Day 3</div><div class="res-title">Should alcohol be banned?</div><div class="res-name" id="rName"></div></div>
+      <div class="stamp no" id="rStamp">In progress</div>
+    </div>
+    <div class="res-grid">
+      <div class="res-box"><span>Steps finished</span><b id="rSteps">0 of 0</b></div>
+      <div class="res-box"><span>Checkpoint questions</span><b id="rMC">0 of 4 correct</b></div>
+      <div class="res-box"><span>Evidence cards sorted</span><b id="rEv">0 of 8</b></div>
+      <div class="res-box"><span>Finished</span><b id="rWhen">Not yet</b></div>
+    </div>
+    <div class="res-sec" id="rMissWrap" hidden><h3>Still to do</h3><ul class="res-miss" id="rMiss"></ul></div>
+    <div class="res-sec"><h3>My policy choice</h3><p id="rPolicy"></p></div>
+    <div class="res-sec"><h3>My position</h3><p id="rPos"></p></div>
+    <div class="res-code"><span>Completion code <b id="rCode">------</b></span><span id="rUrl"></span></div>
+  </div>
+</section>
+</div>
+<div class="wrap">
 <footer>
   <h3 style="font-size:18px;margin-bottom:8px">Sources</h3>
   <ol class="src-list">
@@ -429,6 +476,35 @@ footer{padding:30px 0 60px}
     var done=0; steps.forEach(function(f){if(f())done++;});
     document.getElementById("ptext").textContent=done+" of "+steps.length+" steps";
     document.getElementById("pfill").style.width=Math.round(done/steps.length*100)+"%";
+    results(done);
+  }
+
+
+  var labels=["Checkpoint 1, question 1","Checkpoint 1, question 2","Checkpoint 1, question 3","Part 1 reflection","Fact-check the claim","Checkpoint 3 question","Evidence log, fact 1 and source","Evidence log, fact 2","Evidence log, fact 3","Sort all 8 evidence cards","Checkpoint 4, what Prohibition did well","Checkpoint 4, what it made worse","Checkpoint 4, would a ban work today","Choose a policy","Write your position","Evidence 1","Evidence 2","Strongest argument against you","Your reply"];
+  function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+  function results(done){
+    var name=val("studentName"), total=steps.length, complete=(done===total && name.length>1);
+    document.getElementById("rName").textContent=name||"Type your name at the top of the page";
+    var stamp=document.getElementById("rStamp");
+    stamp.textContent=complete?"Complete":"In progress";
+    stamp.className="stamp "+(complete?"ok":"no");
+    document.getElementById("rSteps").textContent=done+" of "+total;
+    var right=0; ["mc1","mc2","mc3","mc4"].forEach(function(id){var mc=document.querySelector('.mc[data-id='+id+']'); if(load(id)&&load(id)===mc.dataset.answer) right++;});
+    document.getElementById("rMC").textContent=right+" of 4 correct";
+    document.getElementById("rEv").textContent=tally()+" of "+evCards.length;
+    if(complete && !load("doneAt")) save("doneAt",String(Date.now()));
+    if(!complete){try{localStorage.removeItem(KEY+"doneAt");}catch(e){}}
+    var when="Not yet";
+    if(complete){var t=new Date(parseInt(load("doneAt"),10)||Date.now()); when=t.toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});}
+    document.getElementById("rWhen").textContent=when;
+    var miss=[]; steps.forEach(function(f,i){if(!f())miss.push(labels[i]);});
+    if(name.length<2) miss.unshift("Your name at the top of the page");
+    var ml=document.getElementById("rMiss"); ml.innerHTML="";
+    miss.forEach(function(m){var li=document.createElement("li");li.textContent=m;ml.appendChild(li);});
+    document.getElementById("rMissWrap").hidden=!miss.length;
+    document.getElementById("rPolicy").textContent=load("policy")||"Not chosen yet";
+    document.getElementById("rPos").textContent=val("pos")||"Not written yet";
+    document.getElementById("rCode").textContent=complete?hashStr(name.toLowerCase()+when):"------";
   }
 
   // copy answers
