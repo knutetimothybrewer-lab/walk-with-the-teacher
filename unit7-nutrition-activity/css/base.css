@@ -149,3 +149,13 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: .4
 table.data th { color: var(--ink-dim); font-weight: 700; }
 .pill { display: inline-block; padding: .08rem .55rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: .8rem; color: var(--ink-dim); }
 .pill.demo { border-color: var(--warn); color: var(--warn); }
+
+/* Static mode results: a banner and a card sized for one screenshot (name, block, date, score) */
+.shot-banner { border-color: var(--warn); margin-bottom: 1rem; }
+.shot-card { border: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1.2rem; text-align: center; background: var(--panel-solid); }
+.shot-name { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.shot-meta { color: var(--ink-dim); margin-top: 4px; }
+.shot-score { font-size: 2.6rem; font-weight: 800; margin-top: .4rem; }
+.shot-score span { font-size: 1.1rem; font-weight: 600; color: var(--ink-dim); }
+.static-note { margin: .2rem 0 .6rem; }
+@media print { .shot-banner { display: none; } }

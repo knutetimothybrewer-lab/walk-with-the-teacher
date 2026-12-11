@@ -1,5 +1,8 @@
 # SIGNAL: Substance Use Summative (Grade 10 Health)
 
+> **Static mode (since 2026-12-11).** No Apps Script and no Google Sheet: the page grades in the student's browser and, at the end, shows a results card (name, block, date, score) that the student screenshots and turns in. Students type the class code to begin, or open a link with it built in (`.../#CODE`). The code is stored only as a hash in `js/config.js`; the code itself is in `private/static-codes.json` (git-ignored) and the teacher's Drive. To change it, put the new code's hash in `js/config.js` (see the comment there). To reconnect the Sheet, put the old web app URL back in `backendUrl` (it is in a comment in `js/config.js`). The sections below about the Sheet describe that optional setup.
+
+
 An immersive, self-grading digital summative. Students move through eight "missions" (brain science, nicotine and vaping, alcohol, other substances, overdose response, social pressure, evidence evaluation, and a final synthesis case). Each mission looks and behaves differently, and the work is mostly interpreting evidence and making decisions rather than recalling facts.
 
 * **100 points per student**, about **45 minutes** on the short form that ships by default (see `teacher-private/BLUEPRINT.md` for the item-by-item time estimate). The short form leaves out 11 low-stakes questions listed in `authoring/short.js` and re-weights the rest to 100 points; nothing is deleted. `node tools/build.js --full` rebuilds the original 54-minute test.
