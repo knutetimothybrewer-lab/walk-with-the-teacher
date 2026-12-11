@@ -214,6 +214,7 @@ async function completeRoadLab(page) {
   await page.waitForFunction(() => /Simulation complete/.test((document.querySelector('.sim-summary') || {}).textContent || ''), null, { timeout: 5000 });
 }
 async function completeSim(page) {
+  await page.waitForSelector('.road-lab, .home-lab, .feed-lab, .crash-lab, .rescue-lab', { timeout: 10000 }).catch(() => {}); // sims load on demand
   if (await page.locator('.road-lab').count()) return completeRoadLab(page);
   if (await page.locator('.home-lab').count()) return completeHomeLab(page);
   if (await page.locator('.feed-lab').count()) return completeFeedLab(page);

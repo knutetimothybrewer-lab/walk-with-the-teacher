@@ -4,7 +4,8 @@
 // Dev-only extras (never part of the production backend):
 //   POST /dev/advance  {minutes}   moves the server clock forward (to test deadlines)
 //   POST /dev/reset                wipes .devdata
-// Environment: U5_TEACHER_PW (default "dev-teacher-pass-1"), U5_LIMIT_MIN (default 90).
+// Environment: U5_STATIC=1 serves the site in static mode (grading in the browser, static/sealed-bank.json),
+//   U5_TEACHER_PW (default "dev-teacher-pass-1"), U5_LIMIT_MIN (default 90).
 // Needs the private bank (authoring/).  Without it, use demo/ (public demo bank).
 const http = require('http');
 const fs = require('fs');
@@ -45,7 +46,7 @@ const { engine, store } = boot();
 setInterval(() => { try { engine.sweepExpired(); } catch (e) { /* ignore */ } }, 5000).unref();
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.ico': 'image/x-icon', '.md': 'text/plain; charset=utf-8' };
-const BLOCKED = /^\/(authoring|private|\.devdata|server|tools|tests(?!\/e2e\/(sim-harness|helpers-demo)\.html)|node_modules|\.git)(\/|$)/;
+const BLOCKED = /^\/(authoring|private|\.devdata|server\/apps-script|tools|tests(?!\/e2e\/(sim-harness|helpers-demo)\.html)|node_modules|\.git)(\/|$)/;
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -74,6 +75,11 @@ const server = http.createServer((req, res) => {
   let p = decodeURIComponent(url.pathname);
   if (p.endsWith('/')) p += 'index.html';
   if (BLOCKED.test(p)) { res.writeHead(404); return res.end('Not found'); }
+  if (p === '/js/config.js') {
+    // the dev server is the backend: never the deployed Apps Script URL; static mode only with U5_STATIC=1
+    const src = fs.readFileSync(path.join(ROOT, 'js/config.js'), 'utf8').replace(/backendUrl:\s*'[^']*'/, "backendUrl: ''").replace(/static:\s*(true|false)/, 'static: ' + (process.env.U5_STATIC === '1'));
+    res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-store' }); return res.end(src);
+  }
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (err, buf) => {

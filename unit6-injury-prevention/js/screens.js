@@ -25,8 +25,10 @@ export function loginScreen(root, app) {
   const btn = h('button.btn.big', { type: 'submit' }, 'Continue');
   let teacherOpened = false;
 
+  const fromLink = app.isStatic && app.linkCode;
+  if (fromLink) code.input.value = app.linkCode;
   code.input.addEventListener('input', () => {
-    if (normCode(code.input.value).replace(/[^A-Z0-9]/g, '') === 'HEALTHTEACHER' && !teacherOpened) { teacherOpened = true; code.input.value = ''; app.openTeacher(() => { teacherOpened = false; }); }
+    if (!app.isStatic && normCode(code.input.value).replace(/[^A-Z0-9]/g, '') === 'HEALTHTEACHER' && !teacherOpened) { teacherOpened = true; code.input.value = ''; app.openTeacher(() => { teacherOpened = false; }); }
   });
 
   const form = h('form.form', { novalidate: true, 'aria-labelledby': 'signin-h' },
@@ -34,7 +36,7 @@ export function loginScreen(root, app) {
     h('p.muted', 'Enter your details to begin. Your timer does not start until you press Begin on the next screen.'),
     err, first.field, last.field,
     h('div.field', h('label', { for: 'block' }, 'Class block'), block),
-    h('div.field', h('label', { for: 'code' }, 'Class code'), code.input, h('span.help', { id: 'code-help' }, 'Your teacher will tell you the code for your block.')),
+    fromLink ? null : h('div.field', h('label', { for: 'code' }, 'Class code'), code.input, h('span.help', { id: 'code-help' }, app.isStatic ? 'Your teacher will tell you the class code (or open the link your teacher posted).' : 'Your teacher will tell you the code for your block.')),
     btn);
 
   form.addEventListener('submit', async (e) => {
@@ -55,7 +57,8 @@ export function loginScreen(root, app) {
         h('li', h('b', '1'), h('span', 'Five missions. Plan on about 70 minutes of work. You have up to 90 minutes once you press Begin.')),
         h('li', h('b', '2'), h('span', 'In each mission you explore a simulation first, then answer questions about what you saw. There is nothing to write.')),
         h('li', h('b', '3'), h('span', 'Every person, post and place is fictional. The hands-on CPR check happens in person with your teacher.')),
-        h('li', h('b', '4'), h('span', 'If a topic is hard for you, tell your teacher. That is always okay.'))),
+        h('li', h('b', '4'), h('span', 'If a topic is hard for you, tell your teacher. That is always okay.')),
+        app.isStatic ? h('li', h('b', '5'), h('span', 'At the end you will see your name and your results. Take a screenshot of that page and turn it in.')) : null),
       app.isDemo ? h('div.banner.warn', h('div', h('strong', 'Demo mode. '), 'This is a practice run. Nothing is recorded. Class codes: ', Object.entries(app.demoCodes).map(([b, c]) => b + ' = ' + c).join(', '), '. Teacher password: ', h('code', app.demoTeacherPassword), '.')) : null),
     form)));
   if (app.notice) { mount(err, h('div.banner.' + (app.notice.kind || 'warn') + '.form-error', h('div', app.notice.text))); }
@@ -81,7 +84,7 @@ export function readyScreen(root, app, view) {
       h('div.fact', h('b', '3 tries'), h('span', 'Per question: full credit on try 1, 85% on try 2, 75% on try 3. After three misses the question locks and shows an explanation.')),
       h('div.fact', h('b', total ? total + ' questions' : '5 missions'), h('span', 'Five missions. You can move between pages freely and finish in any order.'))),
     h('ul',
-      h('li', 'Your answers save as you go. Look for “Saved” at the top.'),
+      app.isStatic ? h('li', 'Your answers save in this browser as you go. Use the same computer and browser until you finish.') : h('li', 'Your answers save as you go. Look for “Saved” at the top.'),
       h('li', 'All questions are choices, sorting, ordering, or a number. There is nothing to type.'),
       h('li', 'Hints appear after a miss. They help you think; they do not give the answer.'),
       h('li', 'Submit at the end from the Review page. If time runs out, your work is submitted automatically and anything unanswered scores 0.')),
@@ -119,7 +122,13 @@ export function doneScreen(root, app, completion, content) {
     h('table.results-table', h('thead', h('tr', ['#', 'Mission', 'Topic', 'Tries', 'Result', 'Points'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', completion.items.map((r) => h('tr', h('td.num', String(r.n)), h('td', missionsById[r.chapter] ? 'Mission ' + missionsById[r.chapter].n : r.chapter), h('td', (itemsById[r.id] || {}).topic || r.id), h('td.num', String(r.attempts)),
         h('td', r.status === 'correct' ? 'Correct' : r.status === 'locked' ? 'Not correct after 3 tries' : 'Not answered'), h('td.num', r.earned + ' / ' + r.points)))))) : null;
+  const shot = app.isStatic && st ? h('div.shot-card',
+    h('div.shot-name', st.firstName + ' ' + st.lastName),
+    h('div.shot-meta', 'Unit 6 · Mission Safe · ' + st.block + ' · ' + fmt(completion.submittedAt)),
+    completion.percent != null ? h('div.shot-score', completion.percent + '%', h('span', ' (' + completion.points + ' / ' + completion.possible + ' points)')) : null) : null;
   mount(root, h('div.center-screen', h('div.big-card', { style: { width: 'min(860px,100%)' }, role: 'status' },
+    app.isStatic ? h('div.banner.warn.shot-banner', h('div', h('strong', 'Take a screenshot now. '), 'Capture this page with your name and score showing, then turn the screenshot in to your teacher. (Chromebook: Ctrl + Show windows. Windows: Windows + Shift + S. Mac: Cmd + Shift + 4.)')) : null,
+    shot,
     h('div.kicker.small.muted', auto ? 'Time expired' : 'Submitted'),
     h('h1', auto ? 'Time is up. Your work was submitted.' : 'Your assessment is submitted.'),
     h('p', auto ? 'The 90-minute limit ended, so everything you finished was saved and submitted automatically. Questions you did not finish score 0.' : 'Your answers are locked. Thank you for your careful work.'),

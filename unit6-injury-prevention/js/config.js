@@ -5,8 +5,12 @@
  *          https://script.google.com/macros/s/AKfy.../exec
  *   - EMPTY  = DEMO MODE. The page runs a practice set with its own built-in pretend server. Nothing is recorded.
  *   - FILLED = LIVE MODE. Everything is graded and saved by your Apps Script web app.
+ * STATIC: true = STATIC MODE (wins over API_URL). No Apps Script: the page grades in the browser against the answer key
+ *          sealed with the class code (content/sealed-bank.json, built by tools/build-static.js). Students sign in with
+ *          their name (the class code rides in the link you post, ...#CODE) and screenshot the results page at the end.
  */
 window.W6_CONFIG = {
+  STATIC: true,
   API_URL: "https://script.google.com/macros/s/AKfycbzok8UNQ1KRrJCopfVP95oxVRBhNgYyepXdCrt72jGDjSkCy0JLLKkQ-E7adeOq_Hlo/exec",
   APP_VERSION: "1.0.0"
 };

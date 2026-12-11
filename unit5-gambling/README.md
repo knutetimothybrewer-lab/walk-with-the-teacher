@@ -16,6 +16,21 @@ A digital summative assessment for the Gambling unit. Students investigate six â
 
 ---
 
+## Static mode (no Apps Script) â€” the default now
+`js/config.js` has `static: true`. The page runs the grading engine in the browser against the question bank in
+`static/sealed-bank.json`, which is encrypted (AES-GCM) and opens only with the class code. Nothing is sent to Google:
+at the end each student sees a results card with their **name, block, date, score and receipt** and takes a screenshot to turn in.
+
+- **Student link:** post `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-gambling/#CLASSCODE`.
+  With the code in the link, students only type their first and last name and pick their block (no Student ID).
+- Progress is saved in the student's browser, so a refresh or a closed tab resumes. Students should finish on the same computer.
+- Teacher Mode and the Sheet are not used in static mode. To go back to Apps Script, set `static: false`.
+- Rebuild after changing the bank or the code: `node tools/build-static.js` (reads `private/KeyData.gs`; `--new-code` makes a new code).
+  Test: `node tests/e2e/static.mjs`.
+- This is a speed bump, not a vault: a student with the class code and the browser console could dig the bank out.
+
+---
+
 ## Setup (about 20 minutes, once)
 
 You need: a Google account that can create a Google Sheet and Apps Script project, and write access to this GitHub repository (GitHub Pages is already serving it).

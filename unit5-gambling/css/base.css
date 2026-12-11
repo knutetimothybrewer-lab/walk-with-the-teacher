@@ -160,3 +160,12 @@ html[data-motion="reduced"] .odds-bg { display: none; }
   .tool { min-width: 38px; height: 38px; padding: 0 .4rem; }
   .foot { padding-left: .6rem; padding-right: .6rem; }
 }
+
+/* static mode: the results card a student screenshots */
+.shot-banner { margin: 0 0 1rem; }
+.shot-card { border: 3px solid var(--accent); text-align: center; }
+.shot-name { font-size: 2rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.shot-meta { margin-top: .25rem; }
+.shot-score { font-size: 2.6rem; font-weight: 800; margin: .4rem 0; }
+.shot-score span { font-size: 1.1rem; font-weight: 600; color: var(--ink2); }
+@media print { .shot-banner { display: none; } }

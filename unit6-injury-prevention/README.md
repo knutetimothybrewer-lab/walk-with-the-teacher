@@ -6,6 +6,20 @@ A mission-based, auto-graded summative for High School Health. Five missions, ea
 
 The hands-on CPR skills check (Day 6) stays in person. This test covers knowledge and decisions only.
 
+## Static mode (no Apps Script) — the default now
+`js/config.js` has `STATIC: true`. The page grades everything in the browser against the answer key in
+`content/sealed-bank.json`, which is encrypted (AES-GCM) and opens only with the class code. Nothing is sent to Google:
+at the end each student sees a results card with their **name, block, date and score** and takes a screenshot to turn in.
+
+- **Student link:** post `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit6-injury-prevention/#CLASSCODE`.
+  With the code in the link, students only type their name and pick their block.
+- Progress is saved in the student's browser, so a refresh or a closed tab resumes. Students should finish on the same computer.
+- Teacher Mode, the Sheet and the Monitor are not used in static mode. To go back to Apps Script, set `STATIC: false`.
+- Rebuild after changing the key or the code: `node tools/build-static.js` (needs `private/itembank.json`; `--new-code` makes a new code).
+  If only the printable key is at hand: `node tools/bank-from-answerkey.js private/ANSWER_KEY.md` rebuilds `private/itembank.json`.
+- Like any page that grades in the browser, this is a speed bump, not a vault: a student with the class code and the browser
+  console could dig the key out.
+
 ## Try it now (no setup)
 Open `index.html` through any static server, for example `node tools/dev-server.js` (practice set) or `node tools/dev-server.js --bank=live` (the real questions; needs the private files, see SECURITY.md). With `API_URL` empty in `js/config.js` the page runs **demo mode**: a practice set and its own pretend server. Nothing is recorded.
 
