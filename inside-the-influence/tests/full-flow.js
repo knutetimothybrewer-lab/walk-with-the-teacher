@@ -94,5 +94,16 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
     const ow = await mp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || [...document.querySelectorAll('main *')].some(e => e.getBoundingClientRect().right > innerWidth + 2 && getComputedStyle(e).position !== 'fixed' && !e.closest('.scene')));
     if (ow) errs.push('mobile overflow on ' + h);
   }
+  // badge: complete for the finished run, not complete for a partial one
+  console.log('badge (finished):', (await p.textContent('#doneBadge')).replace(/\s+/g, ' ').trim());
+  const pc = await b.newContext({ viewport: { width: 1366, height: 768 } });
+  const resIdx = await p.evaluate(() => ITI.steps().length - 1);
+  await pc.addInitScript(i => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', 1); localStorage.setItem('iti-progress-v1', JSON.stringify({ v: 1, name: 'Partial Pat', period: '2', idx: i, maxIdx: i, time: {}, q: {}, practice: {}, cue: {}, scen: {}, flips: {} })); } }, resIdx);
+  const pp = await pc.newPage(); pp.on('pageerror', e => errs.push('P ' + e.message));
+  await pp.goto(URL + '#/results'); await pp.waitForTimeout(500);
+  const pb = (await pp.textContent('#doneBadge')).replace(/\s+/g, ' ').trim(), pcode = await pp.textContent('#code');
+  console.log('badge (partial):', pb, '| code:', pcode);
+  if (!/NOT COMPLETE/.test(pb) || /^[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(pcode.trim())) errs.push('partial run shows as complete');
+  await pp.screenshot({ path: SH + 'f-results-partial.png' }); await pc.close();
   console.log('ERRORS', errs); await b.close();
 })();

@@ -45,7 +45,7 @@ The results page shows:
 
 ## Collecting results
 
-**Screenshot (default):** the results page shows a blue-bordered box and the keyboard shortcut for taking a screenshot on each device. The box holds the student's name, period, finish time, score, first-try, second-try and needs-review counts, time spent and a completion code. Students screenshot the box and submit the image. It fits on one screen on Chromebooks and phones.
+**Screenshot (default):** the results page shows a blue-bordered box and the keyboard shortcut for taking a screenshot on each device. The box holds the student's name, period, finish time, score, first-try, second-try and needs-review counts, time spent and a completion code. At the top of the box, a green **COMPLETE** badge shows the student's name in large type once all 33 checks are answered. Until then, an orange **NOT COMPLETE** badge shows how many checks are left, and no completion code is given. Students screenshot the box and submit the image. It fits on one screen on Chromebooks and phones.
 
 **Checking a screenshot:** open `index.html?verify=1` and type in what you see: name, period, score, the three counts, the finish time and the code. Then click Check. The name isn't case-sensitive. If any of these values was edited, the code won't match. This deters casual editing, but it isn't secure: anyone who reads the page source can make a matching code. To make codes unique to your class, change `CODE_SALT` in `CONFIG` near the top of the script.
 
