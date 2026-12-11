@@ -263,7 +263,24 @@ details.deeper summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .opt .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);margin-top:1px}
 .opt[aria-checked="true"]{border-color:var(--pri);background:#F1F5FF}
 .opt[aria-checked="true"] .mk{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 4px #fff}
-.opt.tried{opacity:.5;text-decoration:line-through;cursor:not-allowed;background:#F2F2F2}
+.opt.tried{opacity:.75;cursor:not-allowed;background:#F2F2F2;border-color:#C9CED6}
+.opt.tried > span:last-child{text-decoration:line-through;text-decoration-color:#A3191B}
+.notx{display:block;font-size:13px;font-weight:800;color:#A3191B;text-decoration:none;margin-top:2px}
+.opt.tried .notx{text-decoration:none}
+.mchip.retry{border-color:#C2410C;background:#FFF7ED}
+.mchip.locked{color:#0F5F2E}
+.slot.ok .stext:before{content:"✔ ";color:var(--ok)}
+.slot.fixed{border-color:var(--danger);background:#FFF5F5}
+.slot .was{font-size:13px;font-weight:800;color:#A3191B}
+.pb{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0 10px}
+.pb-head{margin:0 0 6px;font-size:16px}
+.pb ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pb li{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:start;border-radius:8px;padding:5px 8px;font-size:16px}
+.pb-ok{background:var(--ok-bg)}.pb-no{background:var(--danger-bg)}
+.pb-mk{font-weight:900}.pb-ok .pb-mk{color:var(--ok)}.pb-no .pb-mk{color:var(--danger)}
+.pb-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pb-ok .pb-tag{color:var(--ok)}.pb-no .pb-tag{color:var(--danger)}
+.pb-fix{font-size:14px;font-weight:700;color:#0F5F2E}
 .opt.right{border-color:var(--ok);background:var(--ok-bg)}
 .opt.right .mk{background:var(--ok);border-color:var(--ok)}
 .opt.wrongfinal{border-color:var(--danger);background:var(--danger-bg)}
@@ -2412,14 +2429,25 @@ function mountQuestion(el, step, opts={}){
     fb.innerHTML = `<div class="feedback right"><h3>✔ Correct${rec.attempts === 2 ? ' on the second try' : ''}!</h3><p style="margin:0">${esc(q.explain)}</p></div>`;
   };
   const revealFeedback = () => {
-    fb.innerHTML = `<div class="feedback reveal"><h3>Here's the answer, and why</h3><p>${esc(q.reveal)}</p>
+    fb.innerHTML = `<div class="feedback reveal"><h3>Here's the answer, and why</h3>${pairBreakdown(rec.lastPlace, true)}<p>${esc(q.reveal)}</p>
       <div class="row">${replayBtn('↺ Replay the animation')}${rec.done ? '' : '<button type="button" class="btn small" id="gotIt">Got it</button>'}</div></div>`;
     wireReplay();
     const g = $('#gotIt', fb); if (g){ g.addEventListener('click', () => { finish(); g.remove(); }); g.focus(); }
   };
+  /* per-pair breakdown for a match attempt: which pairings were right and which were wrong */
+  const pairBreakdown = (placement, final) => {
+    if (q.type !== 'match' || !placement) return '';
+    const rows = q.pairs.map((p, l) => {
+      const r = placement[l]; const ok = +r === l;
+      if (ok) return `<li class="pb-ok"><span class="pb-mk" aria-hidden="true">✔</span><span><b>${esc(p.l)}</b> → ${esc(p.r)}</span><span class="pb-tag">Right</span></li>`;
+      return `<li class="pb-no"><span class="pb-mk" aria-hidden="true">✘</span><span><b>${esc(p.l)}</b> → <s>${r != null ? esc(q.pairs[r].r) : 'nothing'}</s>${final ? `<br><span class="pb-fix">Correct match: ${esc(p.r)}</span>` : ''}</span><span class="pb-tag">${final ? 'Wrong' : 'Wrong: try again'}</span></li>`;
+    });
+    const nRight = q.pairs.filter((p, l) => +placement[l] === l).length;
+    return `<div class="pb"><p class="pb-head"><strong>Your ${final ? 'last' : 'first'} attempt: ${nRight} of ${q.pairs.length} right.</strong> ${final ? '' : 'The right ones are locked in green. The wrong ones went back to the tray, and each one is marked with the match you already tried.'}</p><ul>${rows.join('')}</ul></div>`;
+  };
   const hintFeedback = (tag) => {
     const hint = q.type === 'mc' ? (q.options.find(o => o.tag === tag) || {}).hint : q.hint;
-    fb.innerHTML = `<div class="feedback hint"><h3>Not quite. Here's a hint</h3><p>${esc(hint || 'Look back at the mechanism in the animation.')}</p><div class="row">${replayBtn()}</div></div>`;
+    fb.innerHTML = `<div class="feedback hint"><h3>Not quite. Here's a hint</h3>${pairBreakdown(rec.attempt1 || rec.lastPlace, false)}<p>${esc(hint || 'Look back at the mechanism in the animation.')}</p><div class="row">${replayBtn()}</div></div>`;
     wireReplay();
   };
   const record = (ok, tag, chosen) => {
@@ -2441,7 +2469,7 @@ function mountQuestion(el, step, opts={}){
         const o = q.options[i]; const tried = rec.tried.includes(i);
         let cls = 'opt'; if (tried && !(finalState && o.correct)) cls += finalState && rec.result === 'missed' ? ' wrongfinal' : ' tried';
         if (finalState && o.correct) cls += ' right';
-        return `<button type="button" class="${cls}" role="radio" aria-checked="false" data-i="${i}" ${tried || finalState ? 'disabled' : ''} ${tried ? 'aria-label="' + esc(o.t) + ' (already tried)"' : ''}><span class="mk" aria-hidden="true"></span><span>${esc(o.t)}</span></button>`; }).join('')}</div>`;
+        return `<button type="button" class="${cls}" role="radio" aria-checked="false" data-i="${i}" ${tried || finalState ? 'disabled' : ''} ${tried ? 'aria-label="' + esc(o.t) + ' (already tried)"' : ''}><span class="mk" aria-hidden="true"></span><span>${esc(o.t)}${tried && !(finalState && o.correct) ? `<small class="notx">✘ ${finalState && rec.result === 'missed' && rec.tried[rec.tried.length-1] === i ? 'Your second answer: not correct' : 'Already tried: not correct'}</small>` : ''}</span></button>`; }).join('')}</div>`;
       act.innerHTML = finalState ? '' : `<button type="button" class="btn" id="qCheck" disabled>Check answer</button>`;
       $$('.opt:not(:disabled)', body).forEach(b => b.addEventListener('click', () => {
         sel = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-checked', String(x === b))); $('#qCheck', el).disabled = false; }));
@@ -2478,9 +2506,12 @@ function mountQuestion(el, step, opts={}){
         <div class="match"><div><div class="tray-title">Items</div><div class="tray" id="tray"></div></div>
         <div><div class="tray-title">Matches</div><div class="slots">${rights.map(r => `<button type="button" class="slot" data-r="${r}" aria-label="Slot: ${esc(q.pairs[r].r)}"><span class="stext">${esc(q.pairs[r].r)}</span><span class="sfill">Drop here</span></button>`).join('')}</div></div></div>`;
       const tray = $('#tray', body);
-      const chipHtml = l => `<button type="button" class="mchip ${finalState || (l in rec.placed) ? 'locked' : ''}" data-l="${l}" aria-pressed="false">${esc(q.pairs[l].l)}</button>`;
+      const triedFor = l => finalState ? [] : rec.banned.filter(b => b.split('-')[0] === String(l)).map(b => q.pairs[+b.split('-')[1]].r);
+      const chipHtml = (l, inSlot) => { const lk = finalState || (l in rec.placed), tr = inSlot ? [] : triedFor(l);
+        return `<button type="button" class="mchip ${lk ? 'locked' : ''} ${tr.length ? 'retry' : ''}" data-l="${l}" aria-pressed="false" aria-label="${esc(q.pairs[l].l)}${lk ? ' (correct, locked)' : ''}${tr.length ? '. Already tried, wrong: ' + esc(tr.join('; ')) : ''}">${lk ? '<span aria-hidden="true">✔ </span>' : ''}${esc(q.pairs[l].l)}${tr.length ? `<small class="notx">✘ Not: ${esc(tr.join(' · '))}</small>` : ''}</button>`; };
       lefts.forEach(l => { if (!(l in place)) tray.insertAdjacentHTML('beforeend', chipHtml(l)); });
-      Object.entries(place).forEach(([l,r]) => { const s = $(`.slot[data-r="${r}"] .sfill`, body); s.innerHTML = chipHtml(+l); if (finalState || (l in rec.placed)) $(`.slot[data-r="${r}"]`, body).classList.add('ok'); });
+      Object.entries(place).forEach(([l,r]) => { const s = $(`.slot[data-r="${r}"] .sfill`, body); s.innerHTML = chipHtml(+l, true); if (finalState || (l in rec.placed)) $(`.slot[data-r="${r}"]`, body).classList.add('ok'); });
+      if (finalState && rec.result === 'missed' && rec.lastPlace) Object.entries(rec.lastPlace).forEach(([l,r]) => { if (+l !== +r){ const s = $(`.slot[data-r="${l}"]`, body); s.classList.remove('ok'); s.classList.add('fixed'); s.insertAdjacentHTML('beforeend', `<span class="was">✘ You had: ${esc((q.pairs[+Object.keys(rec.lastPlace).find(k => +rec.lastPlace[k] === +l)] || {l:'nothing'}).l)}</span>`); } });
       if (!tray.children.length) tray.innerHTML = '<span class="note">All placed.</span>';
       act.innerHTML = finalState ? '' : `<button type="button" class="btn" id="qCheck" ${Object.keys(place).length === q.pairs.length ? '' : 'disabled'}>Check answer</button>`;
       if (finalState) return;
@@ -2493,7 +2524,7 @@ function mountQuestion(el, step, opts={}){
       const flash = r => { const s = $(`.slot[data-r="${r}"]`, body); s.classList.add('bad'); setTimeout(() => s.classList.remove('bad'), 700); };
       const redrawPlacement = () => {
         $$('.slot', body).forEach(s => { const r = +s.dataset.r; const l = Object.keys(place).find(k => place[k] === r);
-          $('.sfill', s).innerHTML = l != null ? chipHtml(+l) : 'Drop here'; s.setAttribute('aria-label', `Slot: ${q.pairs[r].r}${l != null ? '. Holding: ' + q.pairs[l].l : ''}`); });
+          $('.sfill', s).innerHTML = l != null ? chipHtml(+l, true) : 'Drop here'; s.setAttribute('aria-label', `Slot: ${q.pairs[r].r}${l != null ? '. Holding: ' + q.pairs[l].l : ''}`); });
         tray.innerHTML = ''; lefts.forEach(l => { if (!(l in place)) tray.insertAdjacentHTML('beforeend', chipHtml(l)); });
         if (!tray.children.length) tray.innerHTML = '<span class="note">All placed. Click a placed item to move it.</span>';
         $('#qCheck', el).disabled = Object.keys(place).length !== q.pairs.length;
@@ -2539,9 +2570,9 @@ function mountQuestion(el, step, opts={}){
         record(ok, ok ? null : q.tag, null);
         if (ok){ draw(); correctFeedback(); finish(); return; }
         if (rec.attempts < 2){
+          rec.attempt1 = Object.assign({}, place);
           Object.entries(place).forEach(([l,r]) => { if (+l === r) rec.placed[l] = r; else rec.banned.push(`${l}-${r}`); });
           save(true); draw(); hintFeedback(q.tag); setInd();
-          fb.insertAdjacentHTML('afterbegin', `<p class="note" style="margin:6px 0">${Object.keys(rec.placed).length} of ${q.pairs.length} pairs were right and are locked in green. The others went back to the tray.</p>`);
         } else { draw(); revealFeedback(); setInd(); }
       });
     };
