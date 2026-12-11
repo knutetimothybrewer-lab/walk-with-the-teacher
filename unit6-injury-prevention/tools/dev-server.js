@@ -74,6 +74,7 @@ function start(opts) {
     if (p === '/js/config.js') {
       // live mode points at this local server; demo mode must not pick up the real deployed URL from the repo's config.js
       res.writeHead(200, { 'content-type': MIME['.js'], 'cache-control': 'no-store' });
+      if (opts.staticMode) return res.end('window.W6_CONFIG = { STATIC: true, API_URL: "", APP_VERSION: "dev" };');
       return res.end('window.W6_CONFIG = { API_URL: "' + (opts.demoMode ? '' : '/api') + '", APP_VERSION: "dev" };');
     }
     // never serve secrets even locally

@@ -1,11 +1,14 @@
 // Transport + retry queue + save indicator.
 //   LIVE mode: POST text/plain JSON to the Apps Script web app (text/plain avoids a CORS preflight).
 //   DEMO mode: the same API served by an in-browser copy of the server core (js/mock-api.js).
+//   STATIC mode (STATIC: true): the real questions, graded in the page against the answer key sealed with the class code
+//     (js/static-api.js). No Apps Script; students screenshot their results.
 import { ServerClock } from './timer.js';
 import { sleep, uid } from './util.js';
 
 const cfg = window.W6_CONFIG || {};
-export const isDemo = !cfg.API_URL;
+export const isStatic = !!cfg.STATIC;
+export const isDemo = !isStatic && !cfg.API_URL;
 export const clock = new ServerClock();
 let transport = null;
 let saveState = 'saved';
@@ -14,7 +17,8 @@ export function onSaveState(fn) { saveListeners.add(fn); fn(saveState, {}); retu
 function setSave(s, info) { saveState = s; saveListeners.forEach((f) => f(s, info || {})); }
 
 export async function init() {
-  if (isDemo) { const m = await import('./mock-api.js'); transport = await m.create(); }
+  if (isStatic) { const m = await import('./static-api.js'); transport = await m.create(); }
+  else if (isDemo) { const m = await import('./mock-api.js'); transport = await m.create(); }
   else transport = httpTransport;
 }
 

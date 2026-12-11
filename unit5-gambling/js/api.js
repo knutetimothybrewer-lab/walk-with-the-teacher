@@ -1,6 +1,14 @@
 // Transport to the backend (Google Apps Script web app in production, the dev server locally).
 // Every mutating call carries a requestId, so a retry after a dropped connection can never use an extra attempt.
-import { endpoint } from './config.js';
+import { endpoint, CONFIG } from './config.js';
+
+let staticCall = null;
+async function viaStatic(action, payload) {
+  if (!staticCall) { const m = await import('./static-api.js'); staticCall = await m.createStatic(CONFIG.blocks); }
+  const r = await staticCall(action, payload);
+  const st = r && (r.serverTime || (r.state && r.state.serverTime)); if (st) { const sv = Date.parse(st); if (isFinite(sv)) offsetMs = sv - Date.now(); }
+  return r;
+}
 
 let offsetMs = 0;                       // serverNow - clientNow
 const listeners = new Set();
@@ -14,6 +22,7 @@ export const isConnected = () => !!endpoint();
 async function once(action, payload, timeoutMs) {
   const url = endpoint();
   if (!url) return { ok: false, code: 'NO_BACKEND', message: 'This site is not connected to a backend yet.' };
+  if (CONFIG.static) { try { return await viaStatic(action, JSON.parse(JSON.stringify(payload || {}))); } catch (e) { return { ok: false, code: 'STATIC_LOAD', message: 'This page could not load all of its files. Reload the page.' }; } }
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), timeoutMs);
   const t0 = Date.now();
   try {

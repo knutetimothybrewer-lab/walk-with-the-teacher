@@ -3,6 +3,7 @@ import { h, md, mount, store, sstore, fmt, reducedMotion, $ } from './util.js';
 import { S, nav } from './state.js';
 import { svg } from './charts.js';
 import { teardown } from './shell.js';
+import { CONFIG } from './config.js';
 
 function ring(pct) {
   const R = 64, C = 2 * Math.PI * R;
@@ -22,6 +23,15 @@ export function renderDone(root) {
   kids.push(h('div', { class: 'hero enter' }, h('div', { class: 'kicker' }, S.preview ? 'Teacher preview' : 'Assessment locked'),
     h('h1', { id: 'done-title', tabindex: '-1' }, expired ? 'Time expired' : 'Submitted'),
     h('p', null, expired ? 'Your finished answers were submitted automatically and the assessment is now locked. Any unanswered questions earn 0 points.' : 'Your answers are submitted and the assessment is locked. Thank you for your careful work.')));
+  if (CONFIG.static && !S.preview) {
+    const when = f.submittedAt ? new Date(f.submittedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    kids.push(h('div', { class: 'notice warn shot-banner enter', role: 'note' }, h('strong', null, 'Take a screenshot now. '), 'Capture this page with your name and score showing, then turn the screenshot in to your teacher. (Chromebook: Ctrl + Show windows. Windows: Windows + Shift + S. Mac: Cmd + Shift + 4.)'));
+    kids.push(h('div', { class: 'card shot-card enter' },
+      h('div', { class: 'shot-name' }, `${st.student.first} ${st.student.last}`),
+      h('div', { class: 'shot-meta muted' }, `Unit 5 · Behind the Odds · ${st.student.block} · ${when}`),
+      f.pct != null ? h('div', { class: 'shot-score' }, `${fmt(f.pct, 1)}%`, h('span', null, ` (${fmt(f.earned, 1)} / ${f.possible} points)`)) : null,
+      h('div', { class: 'muted small mono' }, `Receipt ${f.receipt}`)));
+  }
   const card = h('div', { class: 'card enter' });
   card.append(h('div', { class: 'row between' }, h('div', null, h('strong', null, f.typeLabel), h('div', { class: 'muted small' }, `Student: ${st.student.first} ${st.student.last} · ${st.student.block}`)), h('div', { class: 'muted small mono', style: 'text-align:right' }, `Receipt ${f.receipt}`, h('br'), `Time used: ${fmt(f.timeUsedMin, 1)} min`)));
   if (f.resultsShown !== 'hidden' && f.pct != null) {
@@ -29,7 +39,7 @@ export function renderDone(root) {
     if (f.chapters) card.append(h('div', { class: 'chapter-bars' }, f.chapters.map((c) => h('div', { class: 'bar-row' }, h('span', null, `${c.id}. ${c.title}`), h('span', { class: 'track', role: 'img', 'aria-label': `${fmt(c.earned, 1)} of ${c.possible} points` }, h('i', { style: `width:${c.possible ? Math.round(100 * c.earned / c.possible) : 0}%` })), h('span', { class: 'mono' }, `${fmt(c.earned, 1)}/${c.possible}`)))));
   } else card.append(h('p', { class: 'notice' }, 'Your teacher will share your results.'));
   kids.push(card);
-  kids.push(h('div', { class: 'card enter muted small' }, h('p', null, S.preview ? 'This was a teacher preview. No grade was recorded and no student record was changed.' : 'Your score is recorded in your teacher’s gradebook. You cannot change your answers. If you think something went wrong, tell your teacher; only a teacher can reopen the assessment.'),
+  kids.push(h('div', { class: 'card enter muted small' }, h('p', null, S.preview ? 'This was a teacher preview. No grade was recorded and no student record was changed.' : (CONFIG.static ? 'Your screenshot is your record: turn it in to your teacher. You cannot change your answers.' : 'Your score is recorded in your teacher’s gradebook. You cannot change your answers. If you think something went wrong, tell your teacher; only a teacher can reopen the assessment.')),
     h('p', null, md('If anything in this unit worried you, talk with your school counselor or another trusted adult. The National Problem Gambling Helpline is free, confidential and open 24/7: **1-800-GAMBLER** (1-800-426-2537) or **1-800-522-4700**, or visit ncpgambling.org.'))));
   const actions = h('div', { class: 'row', style: 'justify-content:center;margin-top:1rem' });
   if (S.preview) {

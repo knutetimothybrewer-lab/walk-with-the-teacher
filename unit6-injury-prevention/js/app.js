@@ -8,7 +8,7 @@ const lazyTeacher = () => import('./teacher.js');
 
 const root = document.getElementById('app');
 const app = {
-  isDemo: api.isDemo, content: null, ping: null, demoCodes: {}, demoTeacherPassword: '', assessment: null,
+  isDemo: api.isDemo, isStatic: api.isStatic, linkCode: '', content: null, ping: null, demoCodes: {}, demoTeacherPassword: '', assessment: null,
   token: null, notReady: false, mismatch: false
 };
 
@@ -21,7 +21,7 @@ function showLogin(notice) {
   destroyAssessment(); app.token = null; session.del('s');
   document.body.dataset.theme = 'lab';
   loginScreen(root, {
-    isDemo: app.isDemo, demoCodes: app.demoCodes, demoTeacherPassword: app.demoTeacherPassword,
+    isDemo: app.isDemo, isStatic: app.isStatic, linkCode: app.linkCode, demoCodes: app.demoCodes, demoTeacherPassword: app.demoTeacherPassword,
     notice: notice || (app.notReady ? { kind: 'warn', text: 'This assessment is not set up yet. Tell your teacher.' } : app.mismatch ? { kind: 'warn', text: 'This page and the assessment server are out of sync. Tell your teacher.' } : null),
     closed: app.ping && app.ping.open === false,
     onLogin, openTeacher: async (onClose) => { const t = await lazyTeacher(); t.openTeacherLogin(app, onClose); }
@@ -120,6 +120,7 @@ app.startPreview = async (tt, view) => {
 async function boot() {
   loadingScreen(root, 'Loading…');
   try { await api.init(); } catch (e) { errorScreen(root, 'Could not start', 'This page could not load all of its files. Reload the page. If it keeps happening, tell your teacher.', [h('button.btn', { onclick: () => location.reload() }, 'Reload')]); return; }
+  if (app.isStatic) { const m = await import('./static-api.js'); app.linkCode = m.linkCode(); }
   if (app.isDemo) {
     const m = await import('./mock-api.js');
     app.demoCodes = m.DEMO.codes; app.demoTeacherPassword = m.DEMO.teacherPassword;
@@ -140,7 +141,7 @@ async function boot() {
   }
   // teacher already signed in this tab?
   const tt = session.get('tt');
-  if (tt && tt.token && tt.exp > Date.now() + clockSkew()) { app.showTeacher(tt.token); return; }
+  if (!app.isStatic && tt && tt.token && tt.exp > Date.now() + clockSkew()) { app.showTeacher(tt.token); return; }
   // student resuming in this tab (refresh)?
   const saved = session.get('s');
   if (saved && saved.token && !app.notReady && !app.mismatch) {

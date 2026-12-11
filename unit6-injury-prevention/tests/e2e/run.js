@@ -465,6 +465,51 @@ async function main() {
       console.log('  ok   live bank: all ' + N + ' items solved through the UI, full score (' + (Date.now() - t0) + ' ms)');
     } catch (e) { results.push({ name: 'live bank: solve every item through the UI', ok: false, error: String(e.message).slice(0, 400) }); console.log('  FAIL live bank: ' + String(e.message).slice(0, 600)); }
     await ctxs.context.close(); await live.close();
+
+    /* static mode: no Apps Script; the page grades against the sealed key opened by the class code in the link */
+    const codesPath = path.join(__dirname, '..', '..', 'private', 'static-codes.json');
+    if (fs.existsSync(codesPath)) {
+      const code = JSON.parse(fs.readFileSync(codesPath, 'utf8')).codes[0];
+      const st = await start({ bank: 'live', staticMode: true });
+      const sx = await newPage({ viewport: { width: 1200, height: 900 } });
+      await sx.page.addInitScript(() => { window.__W6_SIM_SPEED = 8; });
+      const t1 = Date.now();
+      try {
+        const page = sx.page; const calls = []; page.on('request', (r) => { if (/\/api$|script\.google/.test(r.url())) calls.push(r.url()); });
+        await page.goto(st.url + '#WRONG-CODE'); await page.waitForSelector('#first');
+        assert.equal(await page.locator('#code').count(), 0, 'with a code in the link the student only types a name');
+        await page.fill('#first', 'Grace'); await page.fill('#last', 'Hopper'); await page.selectOption('#block', 'Block 3/4'); await page.click('form button[type=submit]');
+        await page.waitForSelector('.form-error'); assert.match(await page.locator('.form-error').innerText(), /class code was not found/);
+        await page.goto(st.url + '#' + code); await page.reload(); await page.waitForSelector('#first');
+        await page.fill('#first', 'Grace'); await page.fill('#last', 'Hopper'); await page.selectOption('#block', 'Block 3/4'); await page.click('form button[type=submit]');
+        await page.waitForSelector('#begin-btn'); await page.click('#begin-btn'); await page.waitForSelector('.hero');
+        let solved = 0, wrongOnce = false;
+        for (let guard = 0; guard < 80; guard++) {
+          if (await page.locator('main[data-page=review]').count()) break;
+          if (await page.locator('main[data-page=chapter]').count()) { await page.click('.hero .btn'); await page.waitForSelector('main[data-page=unit]'); continue; }
+          const ids = await page.$$eval('section.item', (s) => s.map((x) => x.id.replace('item-', '')));
+          if (await page.locator('.sim').count()) await L.completeSim(page);
+          const heads = await page.locator('.doc-head').count();
+          for (let i = 0; i < heads; i++) await page.locator('.doc-head').nth(i).click();
+          for (const id of ids) {
+            if (!wrongOnce && pubLive[id].type === 'assign') { await L.answer(page, pubLive[id], bankLive[id], false); assert.doesNotMatch(await L.feedback(page, id), /^Correct/); assert.ok(await page.locator('#item-' + id + ' .mk-ok, #item-' + id + ' .mk-bad').count(), 'part marks show in static mode'); wrongOnce = true; await page.reload(); await page.waitForSelector('#item-' + id); }
+            await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted in static mode');
+          }
+          await page.click('#next-btn'); await page.waitForTimeout(40);
+        }
+        assert.equal(solved, N);
+        await page.click('text=Submit assessment'); await page.click('#confirm-submit'); await page.waitForSelector('.shot-card');
+        const card = await page.locator('.shot-card').innerText();
+        assert.match(card, /Grace Hopper/); assert.match(card, /Block 3\/4/); assert.match(card, /9\d(\.\d)?%/);
+        assert.match(await page.locator('.shot-banner').innerText(), /screenshot/i);
+        assert.equal(calls.length, 0, 'static mode never calls a server');
+        const html = await (await fetch(st.url + 'content/sealed-bank.json')).text();
+        assert.equal(html.includes(bankLive['M1-01'].explanation.slice(0, 30)), false, 'the shipped file has no answers in the clear');
+        results.push({ name: 'static mode: name-only sign-in from the link, graded in the browser, results card with the name', ok: true, ms: Date.now() - t1 });
+        console.log('  ok   static mode: name-only sign-in from the link, graded in the browser, results card with the name (' + (Date.now() - t1) + ' ms)');
+      } catch (e) { results.push({ name: 'static mode', ok: false, error: String(e.message).slice(0, 400) }); console.log('  FAIL static mode: ' + String(e.message).slice(0, 600)); }
+      await sx.context.close(); await st.close();
+    }
   } else console.log('\n(live-bank scenario skipped: private/itembank.json not present)');
 
   await browser.close(); await demo.close();
