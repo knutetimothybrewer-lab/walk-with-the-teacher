@@ -27,7 +27,7 @@ export const CONFIG = {
   classCodeHashes: [
     'd9075eacd7713c14178a424ed5fffa1c25e0e947dcb62417f6f10f262f77d6b7' // the static-mode class code (one for all blocks)
   ],
-  demoCodeHash: '549ef479d872d0413f906e6f61e58dbc4179c91795c81c0b98a1ac5125636eda',         // DEMO2026: results are marked DEMO and never mixed with real data
+  demoCodeHash: '',   // practice code DEMO2026 turned OFF 2026-12-12; the tests switch it back on through tools/serve.js
 
   // --- Preview Mode (teacher/developer tools). Passcode is stored as a hash. Default passcode: see docs.
   previewSalt: 'sig-preview-v1',

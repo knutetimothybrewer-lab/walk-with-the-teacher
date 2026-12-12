@@ -9,7 +9,7 @@ import { playAll } from './driver.mjs';
 const priv = new URL('../../private/static-codes.json', import.meta.url);
 const CODE = fs.existsSync(priv) ? JSON.parse(fs.readFileSync(priv, 'utf8')).codes[0] : 'DEMO2026';
 const shots = process.argv[2];
-const srv = await start(8125);
+const srv = await start(8125, { testDemo: true });
 const URL0 = 'http://localhost:8125/index.html';
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
