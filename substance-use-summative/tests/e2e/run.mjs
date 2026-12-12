@@ -2,7 +2,7 @@ import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
 import { start } from '../../tools/serve.js';
 import { playAll } from './driver.mjs';
 const shots = process.argv[2];
-const srv = await start(8124);
+const srv = await start(8124, { testDemo: true });
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 const p = await ctx.newPage();

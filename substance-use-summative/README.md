@@ -23,7 +23,7 @@ npm test                 # unit + backend tests (Node 18+)
 node tests/e2e/run.mjs   # full browser playthrough (needs Playwright)
 ```
 
-Try it without a backend: open the page, use class code **DEMO2026**, any name and period.
+The practice code DEMO2026 is turned off on the published page (`demoCodeHash: ''` in `js/config.js`, Dec 12, 2026). Only the real class code (kept in git-ignored `private/static-codes.json`) opens the test. The browser tests switch DEMO2026 back on just for themselves through `tools/serve.js`.
 
 ## What you edit
 

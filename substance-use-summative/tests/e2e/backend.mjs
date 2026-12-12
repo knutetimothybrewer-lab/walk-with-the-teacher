@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { start } from '../../tools/serve.js';
+import { start, withTestDemo } from '../../tools/serve.js';
 import { playAll } from './driver.mjs';
 import { makeEnv } from '../gas-mock.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -14,7 +14,7 @@ const srv = await start(8131);
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 let failSubmits = 1, calls = [];
-await ctx.route('**/js/config.js', async (r) => { let t = fs.readFileSync(root + '/js/config.js', 'utf8').replace("backendUrl: ''", "backendUrl: 'https://script.example/exec'"); if (mode === 'server') t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); r.fulfill({ body: t, contentType: 'text/javascript' }); });
+await ctx.route('**/js/config.js', async (r) => { let t = withTestDemo(fs.readFileSync(root + '/js/config.js', 'utf8')).replace("backendUrl: ''", "backendUrl: 'https://script.example/exec'"); if (mode === 'server') t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); r.fulfill({ body: t, contentType: 'text/javascript' }); });
 await ctx.route('https://script.example/exec', async (r) => {
   const body = JSON.parse(r.request().postData()); calls.push(body.action);
   if (body.action === 'submit' && failSubmits-- > 0) return r.abort('failed');

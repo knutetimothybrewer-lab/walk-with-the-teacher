@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { start } from '../../tools/serve.js';
 import { loadAuthored, authored, solve } from './driver.mjs';
 await loadAuthored();
-const srv = await start(8127), URL = 'http://localhost:8127/index.html';
+const srv = await start(8127, { testDemo: true }), URL = 'http://localhost:8127/index.html';
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const results = []; const ok = (name, fn) => fn().then(() => { results.push('PASS ' + name); }).catch((e) => { results.push('FAIL ' + name + ': ' + String(e.message).split('\n')[0]); });
 async function fresh(vp = { width: 1366, height: 768 }) { const ctx = await b.newContext({ viewport: vp }); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); return { ctx, p }; }
