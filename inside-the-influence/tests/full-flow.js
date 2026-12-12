@@ -8,7 +8,7 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
   p.on('pageerror', e => errs.push('PAGE ' + e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto(URL + '?teacher=reset');
   await p.fill('#fName', 'Full Flow'); await p.selectOption('#fPeriod', '4'); await p.click('button[type=submit]');
-  const plan = []; let k = 0, shots = 0;
+  const plan = []; let k = 0, shots = 0, shotMatch = false;
   const t0 = Date.now();
   for (let guard = 0; guard < 200; guard++) {
     const st = await p.evaluate(() => { const s = ITI.steps()[ITI.state.idx]; return { id: s.id, type: s.type, q: s.q || null, ctype: s.data && s.data.type }; });
@@ -26,18 +26,18 @@ const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
       const q = st.q, mode = [0, 1, 2, 0][k % 4]; k++; plan.push(mode);
       const right = async () => {
         if (q.type === 'mc') { await p.click(`.opt:not(:disabled):has-text(${JSON.stringify(q.options.find(o => o.correct).t)})`); }
-        else for (let i = 0; i < q.pairs.length; i++) { const c = p.locator(`#tray .mchip:has-text(${JSON.stringify(q.pairs[i].l)})`); if (await c.count()) { await c.click(); await p.click(`.slot:has-text(${JSON.stringify(q.pairs[i].r)})`); } }
+        else for (let i = 0; i < q.pairs.length; i++) { const c = p.locator(`#tray .mchip[data-l="${i}"]`); if (await c.count()) { await c.click(); await p.click(`.slot[data-r="${i}"]`); } }
         await p.click('#qCheck');
       };
       const wrong = async (n) => {
         if (q.type === 'mc') { const w = q.options.filter(o => !o.correct)[n]; await p.click(`.opt:has-text(${JSON.stringify(w.t)})`); }
-        else { const L = q.pairs.length; for (let i = 0; i < L; i++) { const c = p.locator(`#tray .mchip:has-text(${JSON.stringify(q.pairs[i].l)})`); if (!(await c.count())) continue;
-            const ri = n === 0 ? (i + 1) % L : (i + 2) % L; await c.click(); await p.click(`.slot:has-text(${JSON.stringify(q.pairs[ri].r)})`); } }
+        else { const L = q.pairs.length; for (let i = 0; i < L; i++) { const c = p.locator(`#tray .mchip[data-l="${i}"]`); if (!(await c.count())) continue;
+            const ri = n === 0 ? (i + 1) % L : (i + 2) % L; await c.click(); await p.click(`.slot[data-r="${ri}"]`); } }
         await p.click('#qCheck');
       };
       if (mode === 0) await right();
       if (mode === 1) { await wrong(0); await right(); }
-      if (mode === 2) { await wrong(0); await wrong(1); if (k < 4) await p.screenshot({ path: SH + 'f-reveal.png' }); await p.click('#gotIt'); }
+      if (mode === 2) { await wrong(0); await wrong(1); if (q.type === 'match' && !shotMatch) { shotMatch = true; await p.screenshot({ path: SH + 'f-match-reveal.png', fullPage: true }); } if (k < 4) await p.screenshot({ path: SH + 'f-reveal.png' }); await p.click('#gotIt'); }
       const rec = await p.evaluate(id => ITI.state.q[id], q.id);
       const exp = [1, .5, 0][mode]; if (rec.credit !== exp) errs.push(`${q.id} credit ${rec.credit} expected ${exp}`);
     }
