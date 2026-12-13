@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Detective: Follow the Money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+:root{--navy:#14532d;--navy-soft:#dcfce7;--bg:#eef5ef}
+.bars2 .b2{display:grid;grid-template-columns:170px 1fr 80px;gap:10px;align-items:center;margin:8px 0}.bars2 i{display:block;height:22px;border-radius:6px;background:var(--navy)}
+.calc{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px}
+.coins{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}.coins i{font-style:normal;width:22px;height:22px;border-radius:50%;font-size:11px;display:grid;place-items:center;color:#fff;background:#14532d}.coins i.T{background:#b45309}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Data Detective</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
+<script>
+var CFG={key:"dataDetective.u5d2.v1",tag:"u5d2",eyebrow:"Health · Unit 5 · Day 2",title:"Data Detective: Follow the Money",short:"Data Detective",
+ intro:"You just saw the house edge in action. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet. About 15–20 minutes.",
+ scored:["jack","hold","ev1","ev2","fall","terms","exit1"],
+ parts:[["Real-world data",["jack","hold"]],["Expected value",["ev1","ev2"]],["Terms + fallacy",["fall","terms"]]],
+ written:[["Why the house wins","why"],["The Delaware kiosks","kiosk"]]};
+
+function stepJackpot(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 1 · The jackpot</div><h2>1 in 292,201,338</h2>'+
+  '<p>Those are the odds of winning the <b>Powerball</b> jackpot with one ticket (Powerball.com). Powerball is drawn <b>3 times a week</b>.</p>'+
+  '<div class="stat"><div><b>292 million</b>possible number combinations</div><div><b>3</b>drawings a week</div><div><b>156</b>drawings a year</div></div>'+
+  '<p class="muted">Picture it: 292 million is more people than 6 out of every 7 Americans, standing in one line. You get one guess.</p></div><div id="q"></div>';
+  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1,800 years","About 1.9 million years","About 190 million years"],2,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
+}
+function stepHold(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>A record year for sportsbooks</h2>'+
+  '<p>In 2024, Americans bet about <b>$148 billion</b> on sports with legal sportsbooks. The sportsbooks kept <b>$13.71 billion</b> of it as revenue, a record (American Gaming Association).</p>'+
+  '<div class="bars2"><div class="b2"><span>Bet (handle)</span><i style="width:100%"></i><b>$148 B</b></div><div class="b2"><span>Kept by sportsbooks</span><i style="width:9.3%;background:var(--red)"></i><b>$13.7 B</b></div></div>'+
+  '<p class="muted">All U.S. commercial gambling (casinos, sports betting and online casinos) took in a record $71.9 billion in 2024, the fourth record year in a row.</p></div><div id="q"></div>';
+  mcq($("q"),"hold","For every $100 bet on sports in 2024, about how much did the sportsbooks keep?",["About $1","About $9","About $50","Nothing; they pay out more than they take in"],1,"$13.71 B ÷ $148 B ≈ 9%. About $9 of every $100 stayed with the house. Some bettors won, but the group as a whole lost.",function(){nextBtn($("q"),"Next case",true)});
+}
+function stepEV(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 3 · Expected value</div><h2>What happens on average?</h2>'+
+  '<p><b>Expected value (EV)</b> = (chance of winning × what you win) − what it costs. It’s the average result per play if you played many, many times.</p>'+
+  '<div class="calc"><p><b>Try the calculator.</b> A game costs <b>$2</b>. You have a <b>1 in 10</b> chance to win <b>$10</b>.</p>'+
+  '<div class="row"><label>Cost $<input type="number" id="c" value="2" min="0" step="1"></label><label>Chance 1 in <input type="number" id="n" value="10" min="1" step="1"></label><label>Prize $<input type="number" id="p" value="10" min="0" step="1"></label><button class="btn" id="run">Play 1,000 times</button></div>'+
+  '<div id="out" class="muted" style="margin-top:8px"></div></div></div><div id="q"></div>';
+  function run(){var c=+$("c").value,n=Math.max(1,+$("n").value),p=+$("p").value,net=0,w=0;for(var i=0;i<1000;i++){net-=c;if(Math.random()<1/n){net+=p;w++;}}
+    var ev=p/n-c;$("out").innerHTML="1,000 plays: won "+w+" times. Net result: <b>"+(net<0?"−$":"$")+Math.abs(net).toLocaleString()+"</b>. That’s about <b>"+(net/1000<0?"−$":"$")+Math.abs(net/1000).toFixed(2)+"</b> per play. The math says EV = "+(1/n).toFixed(2)+" × $"+p+" − $"+c+" = <b>"+(ev<0?"−$":"$")+Math.abs(ev).toFixed(2)+"</b>.";S.answers.ranEV=true;save();}
+  $("run").onclick=run;
+  mcq($("q"),"ev1","For the $2 game with a 1-in-10 chance to win $10, what is the expected result per play?",["Win $8","Break even ($0)","Lose $1","Lose $2"],2,"0.1 × $10 = $1 back on average, minus the $2 cost = −$1 per play.",function(){
+    if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
+    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0","About −$0.53","About −$5"],2,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
+}
+function stepFallacy(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 4 · The streak</div><h2>“It’s due!”</h2>'+
+  '<p>Flip a fair coin 200 times and look for streaks.</p><button class="btn" id="fl">Flip 200 coins</button><div id="coins" class="coins"></div><div id="cs" class="muted"></div></div><div id="q"></div>';
+  $("fl").onclick=function(){var h="",run=1,best=1,last="",out=[];for(var i=0;i<200;i++){var t=Math.random()<.5?"H":"T";out.push(t);if(t===last){run++;best=Math.max(best,run)}else run=1;last=t;}
+    $("coins").innerHTML=out.map(function(t){return '<i class="'+t+'">'+t+'</i>'}).join("");$("cs").innerHTML="Longest streak: <b>"+best+" in a row</b>. Streaks like this happen by chance all the time.";};
+  mcq($("q"),"fall","A fair coin lands heads 5 times in a row. What is true about the next flip?",["Tails is more likely because it’s due","Heads is more likely because it’s on a streak","Heads and tails are still 50/50","You can’t know the odds"],2,"The coin has no memory. Believing a result is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"Next case",true)});
+}
+function stepTerms(app){
+  app.innerHTML='<div class="eyebrow" style="margin-top:12px">Case 5 · Know the words</div><div id="q"></div>';
+  sortQ($("q"),"terms","Match each description to the right term.",[
+   ["The math of how likely something is, like 1 in 6 for a die",0,"Probability is the real chance."],
+   ["The average built-in advantage that lets the casino profit over time",1,"5.26% on a roulette color bet."],
+   ["“I’ve lost 6 times, so I’m due for a win”",2,"Past random results don’t change the next one."],
+   ["The average result per play if you played many times",3,"Usually negative for the player."]],
+   ["Probability","House edge","Gambler’s fallacy","Expected value"],"",function(){nextBtn($("q"),"Next",true)});
+}
+function stepKiosk(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 6 · Close to home</div><h2>Betting at the corner store</h2>'+
+  '<p>In summer 2026, the Delaware Lottery put sports-betting kiosks in <b>89</b> convenience stores, tobacco shops, restaurants and bars around the state (WHYY). You must be <b>21</b> to bet. A leader from the Delaware Council on Gambling Problems worried that teens can reach the machines; the Lottery says clerks keep under-21s away and winners must show ID to collect.</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"kiosk","Should sports-betting kiosks be in stores where teens shop? Take a side and use one fact from today.",50);
+  writeQ(h,"why","In your own words: why do casinos and sportsbooks make money over time, even though some players win? Use the words house edge or expected value.",60);
+  gateNext(h,function(){return (S.answers.kiosk||"").trim().length>=50&&(S.answers.why||"").trim().length>=60},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div><h2>One more</h2></div><div id="q"></div>';
+  mcq($("q"),"exit1","Maya wins $200 on her first sports bet and says she has a “system.” What does the data say?",["She found a way to beat the house","One win is one sample; over many bets the house edge still works against her","Sportsbooks lose money to people like Maya","Her chances are now better than 50%"],1,"Short-term wins happen. Over thousands of bets, expected value wins.",function(){nextBtn($("q"),"See my results",true)});
+}
+var STEPS=[stepStart,stepJackpot,stepHold,stepEV,stepFallacy,stepTerms,stepKiosk,stepExit,stepResults];
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, then 0 with explanation */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.scores[id]=tries===1?1:tries===2?0.5:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":"Correct on the second try. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+render();
+</script>
+</body>
+</html>
