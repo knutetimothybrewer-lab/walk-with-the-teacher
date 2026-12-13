@@ -8,6 +8,18 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Lesson slide decks (`slides/`)
+
+Interactive HTML presentations for the 15-minute lecture block of each day, shown on the projector and posted in Schoology for absent students. Each day has its own color theme with the same layout and controls. Slides include one-click reveals, guess-then-reveal sliders, class polls, flip cards, animated charts and count-up stats, an interactive synapse model (Day 1) and blood-alcohol calculator (Day 3), think-pair-share timers, and speaker notes (press N). Index: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/`
+
+- Unit 4 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day1.html`
+- Unit 4 · Day 2: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day2.html`
+- Unit 4 · Day 3: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day3.html`
+- Unit 4 · Day 4: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day4.html`
+- Unit 4 · Day 5: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day5.html`
+- Unit 4 · Day 6: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day6.html`
+- Unit 5 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day1.html`
+
 ## Is My Phone a Slot Machine? Unit 5, Day 1 (`unit5-day1-phone-slot-machine/`)
 
 A self-paced bridge from Unit 4 into gambling (about 45 minutes, works on Chromebooks). Students sort what the DSM-5-TR actually says: gambling disorder is official, internet gaming disorder is listed for more research, and phone or social media "addiction" isn't a diagnosis. They refresh a predictable feed and a variable-reward feed to feel the slot-machine hook (B. F. Skinner), match app design features to the hooks they use, and read the data (Pew 2025, U.S. Surgeon General 2023). They compare Jonathan Haidt's case with Candice Odgers' critique, alongside Cal Newport and Anna Lembke. A private self-check uses the gaming-disorder criteria as a lens, and its answers stay off the results card. Students finish with a 7-day phone experiment, exit questions, and a results card with a completion code.
