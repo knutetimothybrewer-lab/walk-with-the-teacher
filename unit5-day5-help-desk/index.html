@@ -125,7 +125,7 @@ function stepSteps(app){
 }
 function stepRefuse(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Call 4 · Say no</div><h2>The group chat</h2><div class="txt"><p class="t">Dev: “cmon just put in $20, everybody’s in 💰”</p></div></div><div id="q"></div>';
-  mcq($("q"),"refuse","Which is the clearest refusal?",["“Um, maybe, I don’t know…”","“You’re dumb for betting.”","“No thanks, I’m out. But I’ll do a free pick’em with you.”","Ignore the chat for a week"],2,"Clear no + an alternative. Same moves as the Unit 4 group chat.",function(){
+  mcq($("q"),"refuse","Which is the clearest refusal?",["“No thanks, I’m out. Free pick’em instead?”","“Um, maybe, I don’t know… let me think about it…”","“You’re dumb for betting and I’m telling everyone.”","Ignore the group chat for a week and hope it stops"],0,"Clear no + an alternative. Same moves as the Unit 4 group chat.",function(){
     if($("w"))return;var d=document.createElement("div");d.id="w";$("q").appendChild(d);
     writeQ(d,"myno","Now write your own refusal in your own words (use at least one move: clear no, reason, alternative, humor, leave).",30);
     gateNext(d,function(){return (S.answers.myno||"").trim().length>=30},"Last call");});
@@ -133,7 +133,7 @@ function stepRefuse(app){
 function stepHelp(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Call 5 · Where to send them</div><h2>Real help</h2>'+
   '<div class="helpcard"><div><b>1-800-GAMBLER</b> National problem gambling helpline, free and confidential, 24/7</div><div><b>(888) 850-8888</b> Delaware Gambling Helpline, free, 24/7</div><div><b>Your school counselor</b> or another trusted adult</div><div><b>988</b> Call or text if you feel hopeless or unsafe</div></div></div><div id="q"></div>';
-  mcq($("q"),"help","Riley’s brother is 17 and scared to tell his parents. What is the BEST first step?",["Wait until he turns 18","Talk to a school counselor or call 1-800-GAMBLER together","Win the money back first, then tell someone","Post about it online for advice"],1,"Help is free, confidential and works better early. You don’t have to fix it alone.",function(){nextBtn($("q"),"See my results",true)});
+  mcq($("q"),"help","Riley’s brother is 17 and scared to tell his parents. What is the BEST first step?",["Talk to a counselor or call 1-800-GAMBLER together","Wait until he turns 18 so he can handle it all by himself","Win the money back first, then tell his parents","Post about it online to get advice from strangers"],0,"Help is free, confidential and works better early. You don’t have to fix it alone.",function(){nextBtn($("q"),"See my results",true)});
 }
 var STEPS=[stepStart,stepSigns,stepCons,stepSteps,stepRefuse,stepHelp,stepResults];
 

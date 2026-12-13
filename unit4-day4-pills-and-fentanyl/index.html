@@ -184,7 +184,7 @@ function stepPills(app){
   $("pb").onclick=function(){if(P.batches.length>=3)return;var b=[];for(var i=0;i<50;i++){b.push(Math.exp(Math.log(1.9)+0.8*randn()));}P.batches.push(b.map(function(v){return Math.round(v*100)/100}));save();draw();};
   function quiz(){if($("pq").childNodes.length)return;
     var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Real data:</b> in DEA lab testing, <b>5 in 10</b> fentanyl pills had a potentially deadly dose in 2024 (down from 7 in 10 in 2023), and about <b>3 in 10</b> in 2025. Delaware’s overdose deaths fell 36% from 2023 to 2024, but 338 people still died.</p>';$("pq").appendChild(c);
-    mcq($("pq"),"pills","A friend says, “I’ll just take half, so I’ll be fine.” Based on your pill press, what’s the problem?",["Half a pill has no fentanyl","Fentanyl clumps unevenly, so one half could hold most of it, and you can’t see which half","Half a pill is always safe","Fentanyl only matters if you snort it"],1,
+    mcq($("pq"),"pills","A friend says, “I’ll just take half, so I’ll be fine.” Based on your pill press, what’s the problem?",["Fentanyl clumps, so one half could hold most of it","Half a pill can’t hold enough fentanyl to hurt anyone","Half a pill is always safe if you’ve taken one before","Fentanyl only matters if you snort it, not swallow it"],0,
       "There’s no safe way to test a pill by looking, splitting or taking “a little.” The only safe pill is one prescribed to you from a pharmacy.",function(){if(!$("pn"))nextBtn($("pq"),"Next: prescription drugs",true).id="pn";});}
   draw();
 }
@@ -232,7 +232,7 @@ function stepOverdose(app){
   if(!done&&O.order.length===5){var b=document.createElement("button");b.className="btn";b.textContent="Check my order";b.onclick=function(){S.scores.odOrder=O.order.filter(function(k,i){return k===i}).length/5;save();stepOverdose(app)};$("ofb").appendChild(b);}
   if(!done&&O.order.length){var u=document.createElement("button");u.className="btn alt";u.style.marginLeft="8px";u.textContent="Start over";u.onclick=function(){O.order=[];save();stepOverdose(app)};$("ofb").appendChild(u);}
   if(done){$("ofb").innerHTML='<div class="fb '+(S.scores.odOrder===1?"good":"bad")+'">'+(S.scores.odOrder===1?"Perfect order.":"Green steps are in the right place; red ones aren’t.")+' The right order: check, call 911, naloxone, recovery position, stay (and give a second dose if needed). If you have naloxone in your hand, giving it right away while someone else calls is also right. Speed matters more than perfection.</div>';
-    mcq($("oq"),"odQ","You’re not sure if your friend took opioids or just drank a lot. Should you give naloxone?",["No, it could hurt them if they didn’t take opioids","Yes. It’s safe even if there are no opioids, and you should still call 911","Only if a doctor says so","Only if you see the pill"],1,
+    mcq($("oq"),"odQ","You’re not sure if your friend took opioids or just drank a lot. Should you give naloxone?",["No, it could hurt them if they didn’t take opioids","Only if a doctor or nurse says it’s okay to use","Yes. It’s safe without opioids, and still call 911","Only if you actually saw them take the pill yourself"],2,
       "Naloxone won’t harm someone who didn’t take opioids. When in doubt, give it and call 911.",function(){if(!$("on"))nextBtn($("oq"),"Next: exit ticket",true).id="on";});}
 }
 
@@ -240,9 +240,9 @@ function stepOverdose(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Why is a pill bought from a friend or online so dangerous right now?",["It’s always weaker than a real pill","It may be counterfeit with fentanyl, and you can’t tell by looking","Pills are only dangerous with alcohol","It’s only dangerous the first time"],1,"It may be a fake with fentanyl, unevenly mixed, that looks identical to the real thing.",function(){
+  mcq(h,"exit1","Why is a pill bought from a friend or online so dangerous right now?",["It’s always weaker than a real pill, so people take more","Pills are only dangerous when mixed with alcohol","It’s only dangerous the first time you take one","It may be fake and laced with fentanyl you can’t see"],3,"It may be a fake with fentanyl, unevenly mixed, that looks identical to the real thing.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","What does naloxone (Narcan) do?",["Cures addiction","Reverses an opioid overdose for a short time, so you still need 911","Makes someone sober from alcohol","Prevents fentanyl from being in pills"],1,"It buys time, 30 to 90 minutes. The overdose can return when it wears off, so 911 is a must.",function(){
+    mcq(d,"exit2","What does naloxone (Narcan) do?",["Reverses an opioid overdose for a short time; still call 911","Cures opioid addiction so the person stops craving the drug for good","Makes someone sober quickly after drinking too much alcohol","Removes fentanyl from pills so they’re safe to take"],0,"It buys time, 30 to 90 minutes. The overdose can return when it wears off, so 911 is a must.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Someone in your group chat says, “It’s just a Percocet, my cousin gets them all the time.”</b> Write what you would reply. Use at least one thing from today’s lab.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);

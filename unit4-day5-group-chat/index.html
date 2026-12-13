@@ -166,7 +166,7 @@ function stepInfluence(app){
     if(Object.keys(A).length===INF.length&&!done&&!$("ic")){var b=document.createElement("button");b.className="btn";b.id="ic";b.textContent="Check my sort";b.onclick=function(){done=true;S.scores.inf=INF.filter(function(it,i){return A[i]===it[1]}).length/INF.length;save();draw();after()};$("ifb").appendChild(b);}
   }
   function after(){$("ifb").innerHTML='<div class="fb good">You placed '+Math.round(S.scores.inf*INF.length)+' of '+INF.length+' correctly. Red items show where they really belong. Two of these were <b>protective</b>: the team rule and the grandparent. Peers and family can protect as strongly as they can push.</div>';
-    mcq($("iq"),"infQ","On Day 1 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do","When you know most people don’t use, “everyone’s doing it” loses its power, and saying no feels normal","It means drugs are safe","It means you will never be offered anything"],1,
+    mcq($("iq"),"infQ","On Day 1 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do, only what you do","It means the drugs people do use must be fairly safe","If most don’t use, “everyone’s doing it” loses its power","It means you’ll probably never be offered anything at all"],2,
       "Teens tend to overestimate how many peers use. The real norm is on your side.",function(){if(!$("in"))nextBtn($("iq"),"Next: the moves",true).id="in";});}
   draw();if(done)after();
 }
@@ -186,7 +186,7 @@ function stepSkills(app){
   var seen=S.answers.seen=S.answers.seen||{};
   MOVES.forEach(function(m,i){var b=document.createElement("button");b.className="move"+(seen[i]?" open":"");b.innerHTML="<b>"+esc(m[0])+"</b>"+(seen[i]?"<span>"+esc(m[1])+"</span>":"<span class='muted'>Tap to see</span>");b.onclick=function(){seen[i]=1;save();stepSkills(app)};$("mv").appendChild(b);});
   if(Object.keys(seen).length===MOVES.length){
-    mcq($("sq"),"skillQ","Someone offers you a vape. You say “No thanks.” They say “Come on, why not?” Which move is the broken record?",["“Okay, maybe one hit.”","“No thanks.” (calmly, again)","“Because vaping gives you popcorn lung and it’s super gross and…”","“Why are you even asking me?”"],1,
+    mcq($("sq"),"skillQ","Someone offers you a vape. You say “No thanks.” They say “Come on, why not?” Which move is the broken record?",["“Okay, maybe one hit.”","“Because vaping gives you popcorn lung and it’s super gross and…”","“No thanks.” (calmly, again)","“Why are you even asking me?”"],2,
       "Same words, same calm tone. Explaining more gives them something to argue with.",function(){if(!$("sn"))nextBtn($("sq"),"Next: the group chats",true).id="sn";});}
 }
 
@@ -232,7 +232,7 @@ function chatScore(){var t=0,n=0;CHATS.forEach(function(ch,i){ch.rounds.forEach(
 function chatsDone(app){
   var pct=Math.round(chatScore()*100);
   app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Debrief</div><h2>You handled the chats at '+pct+'%</h2><p>In real life you don’t get a menu, so the moves need to be ready before the moment. Notice that the best replies were short and often came with a new plan.</p></div><div id="dq"></div>';
-  mcq($("dq"),"chatQ","Which reply combines two refusal moves?",["“No.”","“Nah, I’ve got a game tomorrow. Let’s go get food instead.”","“Maybe later.”","“Ugh fine.”"],1,"A reason plus a different plan. Stacking moves makes the no stick.",function(){if(!$("dn"))nextBtn($("dq"),"Next: your script",true).id="dn";});
+  mcq($("dq"),"chatQ","Which reply combines two refusal moves?",["“Maybe later, I’m kind of busy right now, we’ll see.”","“Ugh, fine, but only one, and don’t tell anyone.”","“No, no, no, no. I said no, okay? No.”","“Nah, I’ve got a game tomorrow. Let’s get food.”"],3,"A reason plus a different plan. Stacking moves makes the no stick.",function(){if(!$("dn"))nextBtn($("dq"),"Next: your script",true).id="dn";});
 }
 
 /* ---------- 4. Personal script ---------- */
@@ -255,9 +255,9 @@ function stepScript(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Which is a protective influence?",["A friend who keeps saying “just once”","A coach and team with a no-use rule you care about","Ads near school","Feeling bored"],1,"Protective influences make not using easier: people, rules and goals you care about.",function(){
+  mcq(h,"exit1","Which is a protective influence?",["A coach and team with a no-use rule you care about","A friend who keeps saying “just once won’t hurt you”","Vape and beer ads on the walk to and from school","Feeling bored with nothing to do after school"],0,"Protective influences make not using easier: people, rules and goals you care about.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","Your ride has been drinking. What’s the best move?",["Ride, but make them drive slowly","Don’t get in; call or text a parent or trusted adult for a ride","Drive yourself even though you’ve had one drink too","Wait 10 minutes, then ride"],1,"Don’t get in, and use your backup plan.",function(){
+    mcq(d,"exit2","Your ride has been drinking. What’s the best move?",["Ride, but make them promise to drive slowly","Drive yourself, even though you had one drink too","Don’t get in; text a parent or trusted adult","Wait 10 minutes for them to sober up, then ride"],2,"Don’t get in, and use your backup plan.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Think of a younger student, like a 7th grader, who is about to start high school.</b> What one piece of advice from today would you give them about handling pressure? Explain why it works.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);

@@ -174,7 +174,7 @@ function stepMath(app){
   $("age").value=a.age;$("wk").value=a.wk;$("age").oninput=function(){a.age=+this.value;upd()};$("wk").oninput=function(){a.wk=+this.value;upd()};upd();
   var h=$("mq");
   var q=document.createElement("div");q.className="card";q.innerHTML='<p><b>The companies knew this.</b> In 1981, a researcher at Philip Morris wrote in a report that was later made public in the tobacco lawsuits:</p><p class="quote">“Today’s teenager is tomorrow’s potential regular customer, and the overwhelming majority of smokers first begin to smoke while still in their teens.”</p><p>He was right. Nearly 9 in 10 adults who smoke daily tried their first cigarette before age 18 (U.S. Surgeon General).</p>';h.appendChild(q);
-  mcq(h,"math","Using yesterday’s Synapse Lab, why is a teenager the most valuable customer?",["Teens have the most money to spend","A teen brain’s reward system is strong while its brakes are still developing, so a teen is easier to hook and stays a customer for more years","Teens don’t get addicted, so they’re safe to sell to","Adults aren’t allowed to buy nicotine"],1,
+  mcq(h,"math","Using yesterday’s Synapse Lab, why is a teenager the most valuable customer?",["Teens have the most spending money and buy the most products","Teens don’t get addicted, so it’s safe to keep selling to them","Adults aren’t allowed to buy nicotine, so teens are the only market","Teen brains hook faster, and a hooked teen buys for many years"],3,
     "Easier to hook plus more years of buying. That’s the whole business model, and it’s why the legal age to buy any tobacco or vape in the U.S. has been 21 since 2019.",function(){if(!$("mn"))nextBtn(h,"Next: nicotine and your brain",true).id="mn";});
 }
 
@@ -187,10 +187,10 @@ function stepNicotine(app){
   '<div class="stat"><div><b>27.5%</b>of high schoolers vaped in 2019, the peak</div><div><b>7.8%</b>of high schoolers vaped in 2024, the lowest in a decade</div><div><b>87.6%</b>of teens who vape use flavored products</div><div><b>55.6%</b>of teens who vape use disposables</div><div><b>26.3%</b>of teens who vape do it every day</div></div>'+
   '<p class="muted" style="font-size:14px">That big drop happened while companies kept advertising. More than 9 in 10 high schoolers don’t vape. The norm is not vaping.</p></div><div id="nq"></div>';
   var h=$("nq");
-  mcq(h,"nic1","A friend says, “It’s basically flavored water vapor.” Which response is accurate?",["True, vapes only release water","It’s an aerosol that can carry nicotine, ultrafine particles, flavoring chemicals and metals like nickel and lead","It’s exactly the same as cigarette smoke","It’s only dangerous if it smells bad"],1,
+  mcq(h,"nic1","A friend says, “It’s basically flavored water vapor.” Which response is accurate?",["It’s an aerosol that can carry nicotine, chemicals and metals","True, vapes only release water and a little bit of flavor","It’s exactly the same as cigarette smoke, with all the same tar","It’s only dangerous if it smells bad or burns your throat"],0,
     "Aerosol, not vapor. It’s different from cigarette smoke and usually has fewer toxic chemicals, but “fewer” isn’t “none,” and it still delivers an addictive drug to a developing brain.",function(){
     if($("n2"))return;var d=document.createElement("div");d.id="n2";h.appendChild(d);
-    mcq(d,"nic2","About 1 in 4 teens who vape do it every day. What does daily use most likely show, based on the Synapse Lab?",["They really like the flavor","Tolerance and withdrawal have set in, so they vape to stop feeling bad","Vaping helps them focus","They have more free time"],1,
+    mcq(d,"nic2","About 1 in 4 teens who vape do it every day. What does daily use most likely show, based on the Synapse Lab?",["They really like the flavor and want to taste it more often","Vaping helps them focus, so they use it before every class","Tolerance and withdrawal set in; they vape to feel normal","They have more free time and get bored more than other teens"],2,
       "Daily use is a sign of dependence: the brain has adjusted, and vaping now mostly relieves withdrawal.",function(){if(!$("nn"))nextBtn(d,"Next: join the ad agency",true).id="nn";});});
 }
 
@@ -247,7 +247,7 @@ function stepAgency(app){
     var r=$("rep");r.innerHTML='<div class="card"><h2>Campaign report</h2><p>Your ad used <b>'+used.length+'</b> of the 11 tactics that real nicotine companies have used to reach teens. Here is what each of your choices was really doing:</p><table class="report"><tr><th>Your choice</th><th>The tactic</th><th>Why it works on teens</th></tr>'+
       AGENCY.map(function(c,i){var o=c.o[sel[i]];var t=TACTICS[o[1]];return '<tr><td>'+esc(o[0])+'</td><td>'+(t?"<b>"+esc(t[0])+"</b>":"No teen tactic")+'</td><td>'+(t?esc(t[1]):"This choice appeals more to adults, so it wouldn’t sell well to teens.")+'</td></tr>';}).join("")+
       '</table><p class="muted" style="font-size:14px">If it felt easy to come up with, that’s the point. These tactics work because they are aimed at what teens care about: fitting in, freedom, fun and stress.</p></div><div id="aq"></div>';
-    mcq($("aq"),"agency","Why do companies use flavors like Blue Razz and Cotton Candy?",["Adults asked for candy flavors","Flavors hide the harsh taste and appeal to young people, which is why almost 9 in 10 teens who vape use them","Flavors make the nicotine weaker","Flavors are required by law"],1,
+    mcq($("aq"),"agency","Why do companies use flavors like Blue Razz and Cotton Candy?",["Adults asked for candy flavors, so companies added them","Flavors make the nicotine weaker and safer to breathe in","Flavors are required by law to cover up the chemical smell","Flavors hide the harsh taste and appeal to young people"],3,
       "Flavors are bait. That’s why the FDA has refused to authorize most flavored vapes and has gone after illegal flavored disposables.",function(){if(!$("an"))nextBtn($("aq"),"Next: switch sides",true).id="an";});
   }
   draw();if(locked)report();
@@ -285,7 +285,7 @@ function stepRegulator(app){
 function regDone(app){
   var tot=0;ADS.forEach(function(a,i){tot+=S.scores["reg"+i]||0});var pct=Math.round(tot/ADS.length*100);
   app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Inspection report</div><h2>You scored '+pct+'% as a regulator</h2><p>The tactic you saw most often was <b>flavors</b>, and three ads targeted where teens already are: their phones and the store counter. Real regulators use this same kind of checklist. In 2019, Congress raised the legal age to buy any tobacco or vape to 21, and the FDA requires that nicotine warning on every package and ad.</p></div><div id="rq"></div>';
-  mcq($("rq"),"regQ","The ZEN DROP pouch ad says “no smoke, no smell, no one knows.” What is that line really selling?",["Better health","That it is easy to hide from parents and teachers","That it has no nicotine","That it is approved for teens"],1,
+  mcq($("rq"),"regQ","The ZEN DROP pouch ad says “no smoke, no smell, no one knows.” What is that line really selling?",["That it is easy to hide from parents and teachers","That it is better for your health than smoking or vaping","That it has no nicotine, so it can’t be addictive","That it is approved for teens because it has no smoke"],0,
     "“No one knows” is a hideability pitch. Pouches are small and easy to conceal, and 2.4% of high schoolers used them in 2024.",function(){if(!$("rn"))nextBtn($("rq"),"Next: flip it",true).id="rn";});
 }
 
@@ -326,9 +326,9 @@ function stepFlip(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Which choice describes how nicotine hooks a teen, using the Synapse Lab?",["Nicotine slowly builds muscle memory","Nicotine floods the reward system with dopamine; the brain adapts with tolerance, and then withdrawal makes the teen feel they need the next hit","Nicotine only affects the lungs","Nicotine is only addictive in cigarettes, not vapes"],1,"Dopamine, tolerance, withdrawal: same loop as Day 1, in any product that delivers nicotine.",function(){
+  mcq(h,"exit1","Which choice describes how nicotine hooks a teen, using the Synapse Lab?",["Nicotine slowly builds muscle memory until the habit feels automatic","Nicotine only affects the lungs, so the brain isn’t really involved at all","Dopamine floods in, tolerance builds, withdrawal pushes the next hit","Nicotine is addictive in cigarettes but not in vapes or pouches"],2,"Dopamine, tolerance, withdrawal: same loop as Day 1, in any product that delivers nicotine.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","A post shows a popular streamer holding a bright vape with “#ad” in tiny letters. Which tactics are being used?",["Only flavors","Influencer, social media placement and design","Cartoon mascot and low price","None, because it says #ad"],1,"Influencer plus social media plus eye-catching design. A tiny #ad doesn’t change the tactic.",function(){
+    mcq(d,"exit2","A post shows a popular streamer holding a bright vape with “#ad” in tiny letters. Which tactics are being used?",["Only flavors, since the vape is a bright color","Cartoon mascot and a low price on the vape","None, because the post says #ad so it’s honest","Influencer, social media placement and design"],3,"Influencer plus social media plus eye-catching design. A tiny #ad doesn’t change the tactic.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Your younger cousin says, “Vapes are just flavored water, and the ads show everybody uses them.”</b> Write what you would say back. Use one fact and one tactic from today.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);

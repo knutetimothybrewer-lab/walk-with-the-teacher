@@ -160,7 +160,7 @@ function stepMap(app){
     $("ml").appendChild(d);});
   if(!done&&Object.keys(A).length===MAP.length){var b=document.createElement("button");b.className="btn";b.textContent="Check";b.onclick=function(){S.scores.map=MAP.filter(function(m,i){return A[i]===m[1]}).length/MAP.length;save();stepMap(app)};$("mfb").appendChild(b);}
   if(done){$("mfb").innerHTML='<div class="fb good">You placed '+Math.round(S.scores.map*MAP.length)+' of '+MAP.length+' correctly.</div>';
-    mcq($("mq"),"mapQ","A friend says, “Phone addiction isn’t real because it’s not in the DSM.” What’s the most accurate reply?",["They’re right, so there’s nothing to worry about","It isn’t an official diagnosis yet, but heavy use can cause real problems, and researchers are studying it; gaming disorder is already listed for more research","It’s an official diagnosis, just like gambling disorder","Only drugs can affect the reward system"],1,
+    mcq($("mq"),"mapQ","A friend says, “Phone addiction isn’t real because it’s not in the DSM.” What’s the most accurate reply?",["They’re right, so heavy phone use is nothing to worry about","It’s an official diagnosis, just like gambling disorder","Only drugs can change the reward system, not phones","It’s not a diagnosis, but heavy use can still cause harm"],3,
       "Not official is not the same as not real. Gambling disorder shows that a behavior can become an addiction.",function(){if(!$("mn"))nextBtn($("mq"),"Next: the feed",true).id="mn";});}
 }
 
@@ -180,7 +180,7 @@ function stepSlot(app){
   $("rb").onclick=function(){if(F.b.length>=10)return;var r=Math.random(),l=r<.45?0:r<.85?Math.ceil(Math.random()*12):100+Math.floor(Math.random()*400);if(F.b.length===6&&!F.b.some(function(x){return x[1]>=100}))l=247;F.b.push([POSTS[Math.floor(Math.random()*POSTS.length)],l]);save();show()};
   function after(){if($("sq").childNodes.length)return;
     var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>What just happened?</b> Feed A was boring fast because you knew what was coming. Feed B used a <b>variable reward</b>: rewards that come at random times and in random sizes. In the 1950s, psychologist B. F. Skinner found that animals pressed a lever most often, and kept going longest, when food came after an unpredictable number of presses. Slot machines use the same schedule. So does pull-to-refresh: every swipe might be the jackpot.</p><p>Remember the dopamine signal from the Synapse Lab? Dopamine responds strongly to rewards we’re <i>hoping</i> for, especially uncertain ones. That’s the “one more” feeling.</p>';$("sq").appendChild(c);
-    mcq($("sq"),"slotQ","Why does Feed B make people keep refreshing?",["It has better posts","Unpredictable rewards (a variable reward schedule) keep the brain hoping the next refresh will pay off, just like a slot machine","It is faster","Because it has ads"],1,"The uncertainty is the hook. That’s the bridge from phones to gambling, which is the rest of this unit.",function(){if(!$("sn"))nextBtn($("sq"),"Next: built to hook",true).id="sn";});}
+    mcq($("sq"),"slotQ","Why does Feed B make people keep refreshing?",["Unpredictable rewards keep you hoping the next refresh pays off","It has better posts from the people you actually know and follow","It loads faster, so refreshing takes less effort each time","It shows more ads, and ads are designed to be exciting"],0,"The uncertainty is the hook. That’s the bridge from phones to gambling, which is the rest of this unit.",function(){if(!$("sn"))nextBtn($("sq"),"Next: built to hook",true).id="sn";});}
   show();
 }
 
@@ -216,10 +216,10 @@ function stepData(app){
   '<div class="quotebox"><b>Candice Odgers</b>, psychologist, reviewing the book in <i>Nature</i> (2024): most studies find only small links between social media and mental health, and they mostly show correlation, not cause. She warns that blaming phones can distract from other causes like poverty, academic pressure and lack of mental health care.</div></div>'+
   '<p style="margin-top:12px">Two more voices: <b>Cal Newport</b>, a computer science professor who doesn’t use social media, argues in <i>Digital Minimalism</i> (2019) that people should decide on purpose which technology earns a place in their life. <b>Anna Lembke</b>, a Stanford addiction psychiatrist, explains in <i>Dopamine Nation</i> (2021) that the brain balances pleasure with pain, so constant easy rewards can leave us feeling worse in between.</p></div><div id="dq"></div>';
   var h=$("dq");
-  mcq(h,"dataQ1","The Surgeon General says teens on social media more than 3 hours a day have double the risk of depression and anxiety symptoms. What can we conclude?",["Social media definitely causes depression","Heavy use and these symptoms go together, which is worth taking seriously, but this kind of finding alone doesn’t prove which causes which","There is no link at all","Only people who are already depressed use social media"],1,
+  mcq(h,"dataQ1","The Surgeon General says teens on social media more than 3 hours a day have double the risk of depression and anxiety symptoms. What can we conclude?",["Social media definitely causes depression in every single heavy user","There is no link at all between social media and mood","They’re linked, but that alone doesn’t prove what causes what","Only people who are already depressed use social media a lot"],2,
     "Correlation is a warning sign, not proof of cause. It could go both ways, and both experts agree heavy use deserves attention.",function(){
     if($("d2"))return;var d=document.createElement("div");d.id="d2";h.appendChild(d);
-    mcq(d,"dataQ2","Which statement would BOTH Haidt and Odgers most likely agree with?",["Phones are the only cause of teen anxiety","Teen mental health deserves serious attention, and we need good evidence about what helps","Social media is completely harmless","Teens should never use technology"],1,
+    mcq(d,"dataQ2","Which statement would BOTH Haidt and Odgers most likely agree with?",["Phones are the only real cause of rising teen anxiety","Social media is completely harmless for nearly all teens","Teens should never use phones or social media at all","Teen mental health matters, and we need good evidence"],3,
       "They disagree about how much phones are to blame, not about whether teen mental health matters.",function(){if(!$("dn"))nextBtn(d,"Next: check yourself",true).id="dn";});});
 }
 
@@ -269,9 +269,9 @@ function stepPlan(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 7 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Which behavior is listed in the DSM-5-TR in the same chapter as substance use disorders?",["Social media use","Gambling","Online shopping","Gaming"],1,"Gambling disorder. Internet gaming disorder is listed separately as needing more research.",function(){
+  mcq(h,"exit1","Which behavior is listed in the DSM-5-TR in the same chapter as substance use disorders?",["Social media use","Online shopping","Gambling","Gaming"],2,"Gambling disorder. Internet gaming disorder is listed separately as needing more research.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","What do a slot machine and pull-to-refresh have in common?",["Both cost money","Both use variable rewards: you never know when the next pull will pay off","Both are illegal for teens","Nothing"],1,"Variable rewards keep us pulling. That’s the hook we’ll follow into gambling next.",function(){
+    mcq(d,"exit2","What do a slot machine and pull-to-refresh have in common?",["Both use variable rewards: you never know when it pays off","Both cost you real money every single time you pull or refresh","Both are illegal for teens under 18 in most states","Nothing; one is gambling and the other is just an app"],0,"Variable rewards keep us pulling. That’s the hook we’ll follow into gambling next.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Do you think “phone addiction” should become an official diagnosis someday?</b> Take a side and support it with at least one piece of evidence from today (a number, an expert or the DSM).</p><textarea id="ew" maxlength="900"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=50);
