@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Hijacked: The Synapse Lab. Unit 4, Day 1 (`unit4-day1-synapse-lab/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks, so absent students can do it alone) on how drugs hijack the brain's reward system. Students guess and then see how many teens actually don't use (Monitoring the Future 2025), run five rounds of an animated synapse (natural reward, a drug flood, tolerance as receptors disappear, withdrawal, and recovery over weeks), sort 9 of the 11 DSM-5-TR substance use disorder criteria into four groups and apply them to two cases, sort risk and protective factors for two teens, and answer exit questions. Scores count first tries fully and second tries at half. The last section is a results card (name, score by section, time, completion code) students screenshot and submit, plus a button that copies their answers. Work saves in the browser; add `?reset` to the link to start over. A help box with 988 and the SAMHSA helpline stays on screen.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day1-synapse-lab/`
+
 ## Claim Challenge: fact, myth, or half-truth? Unit 4 (`unit4-claim-challenge/`)
 
 A survival-style game with 36 claims about nicotine, alcohol, cannabis, prescription drugs, opioids, inhalants and addiction. Students judge each claim Supported, Partially supported / misleading, or Not supported across six levels that get harder, with three strikes to a run. Every answer is explained with a CDC, NIDA, FDA or SAMHSA source. Each run ends with a results card (name, how far they got, rank, score, completion code) students screenshot and submit. See `unit4-claim-challenge/README.md`.
