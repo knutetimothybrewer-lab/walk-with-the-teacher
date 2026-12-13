@@ -319,4 +319,4 @@ Self-paced pages with locked steps, auto-checked questions (full credit first tr
 
 ## Spanish reader (`i18n/`)
 
-Every Unit 4 sim and slide deck has an **Español** button. Sims show it at the bottom left. Decks show it in the top controls. Pressing it reloads the page in Spanish, and pressing **English** switches back. The choice is remembered on that Chromebook, and student progress is kept. Translations are hand-written dictionaries (`i18n/es-*.js`) applied by `i18n/i18n.js`, so nothing is sent to an outside translation service. Speaker notes stay in English. Unit 5 is coming next.
+Every Unit 4 and Unit 5 sim and slide deck has an **Español** button. Sims show it at the bottom left. Decks show it in the top controls. Pressing it reloads the page in Spanish, and pressing **English** switches back. The choice is remembered on that Chromebook, and student progress is kept. Translations are hand-written dictionaries (`i18n/es-*.js`) applied by `i18n/i18n.js`, so nothing is sent to an outside translation service. Speaker notes stay in English. The older House Edge lab (`house-edge/`) does not have it yet.
