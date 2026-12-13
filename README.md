@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## The Group Chat. Unit 4, Day 5 (`unit4-day5-group-chat/`)
+
+A self-paced refusal-skills simulation (about 40 minutes, works on Chromebooks). Students sort ten influences by where they come from (peers, family, media, inside you) and notice which are protective, learn seven refusal moves, and then handle three phone-style group chats (a vape at a friend's house, a friend's Adderall during finals, a ride with a driver who has been drinking) with feedback on every reply. They finish by picking their two go-to moves, writing their own words and a private code word for a pickup, then answer exit questions. The results card shows their score, moves and script, plus a completion code to screenshot. The code word stays off the card.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day5-group-chat/`
+
 ## Not What It Says: Cannabis, Pills and Fentanyl. Unit 4, Day 4 (`unit4-day4-pills-and-fentanyl/`)
 
 A self-paced simulation (about 40 minutes, works on Chromebooks). Students judge seven cannabis claims as myth or fact (CDC on cannabis use disorder and THC potency, Monitoring the Future 2025), try to pick the real pill out of two identical "M 30" pills, then press three batches of counterfeit pills in a model of uneven fentanyl mixing and see how many reach a potentially deadly 2 mg (with DEA's 2023–2025 testing numbers and Delaware overdose data). They sort safe and risky prescription drug choices, put the five steps of an opioid overdose response in order (911, naloxone, recovery position, second dose), and learn about Delaware's 911 Good Samaritan law. It ends with exit questions, a written reply to a group chat, and a results card with a completion code to screenshot.
