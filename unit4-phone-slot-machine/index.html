@@ -84,15 +84,16 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-phone-slot-machine.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Slot Machine Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
-<main class="wrap" id="app"></main>
-<div class="help">Feeling stuck, anxious or down? Talk to your school counselor, or call or text <b>988</b>. Worried about gambling? Call or text <b>1-800-GAMBLER</b>.</div>
+<main class="wrap" id="app" aria-live="polite"></main>
+<div class="help">Feeling stuck, anxious or down? Talk to your school counselor, or call or text <b>988</b> (Suicide &amp; Crisis Lifeline). Worried about gambling? Call <b>1-800-MY-RESET</b> or the Delaware Gambling Helpline, <b>888-850-8888</b>.</div>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
 function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-var KEY="phoneSlot.u5d1.v1";
+var KEY="phoneSlot.u4d1.v1";
+try{if(!localStorage.getItem(KEY)&&localStorage.getItem("phoneSlot.u5d1.v1"))localStorage.setItem(KEY,localStorage.getItem("phoneSlot.u5d1.v1"))}catch(e){}
 var S=load()||{step:0,name:"",scores:{},answers:{}};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -103,7 +104,7 @@ function mcq(host,id,q,opts,correct,explain,onDone){
   var tries=0,done=S.scores[id]!==undefined;
   var box=document.createElement("div");box.className="card";
   box.innerHTML="<p><b>"+esc(q)+"</b></p>";
-  var fb=document.createElement("div");
+  var fb=document.createElement("div");fb.setAttribute("aria-live","polite");
   opts.forEach(function(o,i){
     var b=document.createElement("button");b.className="opt";b.textContent=o;
     b.onclick=function(){
@@ -131,7 +132,7 @@ function render(){
   $("who").textContent=S.name?S.name:"";
   STEPS[S.step](app);
 }
-function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function alertBox(msg){var o=document.getElementById("alertMsg");if(o)o.remove();var d=document.createElement("div");d.id="alertMsg";d.className="fb bad";d.setAttribute("role","alert");d.textContent=msg;$("app").appendChild(d);}
 
 /* ---------- 0. Start ---------- */
 function stepStart(app){
@@ -179,7 +180,7 @@ function stepSlot(app){
   $("ra").onclick=function(){if(F.a.length>=10)return;F.a.push(POSTS[F.a.length%POSTS.length]);save();show()};
   $("rb").onclick=function(){if(F.b.length>=10)return;var r=Math.random(),l=r<.45?0:r<.85?Math.ceil(Math.random()*12):100+Math.floor(Math.random()*400);if(F.b.length===6&&!F.b.some(function(x){return x[1]>=100}))l=247;F.b.push([POSTS[Math.floor(Math.random()*POSTS.length)],l]);save();show()};
   function after(){if($("sq").childNodes.length)return;
-    var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>What just happened?</b> Feed A was boring fast because you knew what was coming. Feed B used a <b>variable reward</b>: rewards that come at random times and in random sizes. In the 1950s, psychologist B. F. Skinner found that animals pressed a lever most often, and kept going longest, when food came after an unpredictable number of presses. Slot machines use the same schedule. So does pull-to-refresh: every swipe might be the jackpot.</p><p>Remember the dopamine signal from the Synapse Lab? Dopamine responds strongly to rewards we’re <i>hoping</i> for, especially uncertain ones. That’s the “one more” feeling.</p>';$("sq").appendChild(c);
+    var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>What just happened?</b> Feed A was boring fast because you knew what was coming. Feed B used a <b>variable reward</b>: rewards that come at random times and in random sizes. In the 1950s, psychologist B. F. Skinner found that animals pressed a lever most often, and kept going longest, when food came after an unpredictable number of presses. Slot machines use the same schedule. So does pull-to-refresh: every swipe might be the jackpot.</p><p>Here’s the surprise: dopamine is a <b>learning signal</b>, not a pleasure chemical. Neuroscientist Wolfram Schultz found it fires hardest when a reward is <b>better than expected</b>, stays flat when a reward is exactly as expected, and dips when it’s worse. Feed A became predictable, so your dopamine went quiet and it got boring. Feed B kept surprising you, so it kept firing. That’s the “one more” feeling.</p>';$("sq").appendChild(c);
     mcq($("sq"),"slotQ","Why does Feed B make people keep refreshing?",["Unpredictable rewards keep you hoping the next refresh pays off","It has better posts from the people you actually know and follow","It loads faster, so refreshing takes less effort each time","It shows more ads, and ads are designed to be exciting"],0,"The uncertainty is the hook. Drugs hit this same reward system even harder (the rest of this unit), and gambling uses the very same hook (Unit 5).",function(){if(!$("sn"))nextBtn($("sq"),"Next: built to hook",true).id="sn";});}
   show();
 }
@@ -198,8 +199,8 @@ function stepDesign(app){
   var A=S.answers.feat=S.answers.feat||{},done=S.scores.feat!==undefined;
   app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Built to hook</div><h2>Match the feature to the hook</h2><p>App designers are paid to increase “time on app.” For each feature, pick what it does to you.</p><div id="fl"></div><div id="ffb"></div></div><div id="fq"></div>';
   var opts=Object.keys(FEAT_G);
-  FEAT.forEach(function(f,i){var d=document.createElement("div");d.className="card";d.style.margin="8px 0";d.innerHTML="<p style='margin:0 0 6px'><b>"+f[0]+"</b></p>";
-    var sel=document.createElement("select");sel.disabled=done;sel.innerHTML='<option value="">Pick one…</option>'+opts.map(function(k){return '<option value="'+k+'"'+(A[i]===k?" selected":"")+'>'+FEAT_G[k]+'</option>'}).join("");
+  FEAT.forEach(function(f,i){var d=document.createElement("div");d.className="card";d.style.margin="8px 0";d.innerHTML="<p style='margin:0 0 6px'><label for='fs"+i+"'><b>"+f[0]+"</b></label></p>";
+    var sel=document.createElement("select");sel.id="fs"+i;sel.setAttribute("aria-label",f[0]+": what does it do to you?");sel.disabled=done;sel.innerHTML='<option value="">Pick one…</option>'+opts.map(function(k){return '<option value="'+k+'"'+(A[i]===k?" selected":"")+'>'+FEAT_G[k]+'</option>'}).join("");
     sel.onchange=function(){A[i]=sel.value||undefined;if(!sel.value)delete A[i];save();stepDesign(app)};d.appendChild(sel);
     if(done){var p=document.createElement("div");p.className="fb "+(A[i]===f[1]?"good":"bad");p.textContent=(A[i]===f[1]?"✓ ":"✗ It’s “"+FEAT_G[f[1]]+".” ")+f[2];d.appendChild(p);}
     $("fl").appendChild(d);});
@@ -237,7 +238,7 @@ var AUDIT=[
 ];
 function stepAudit(app){
   var A=S.answers.audit=S.answers.audit||{};
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Check yourself (private)</div><h2>The DSM as a lens</h2><p>These nine statements are based on the DSM’s proposed criteria for internet gaming disorder, reworded for phones and social media. Answer honestly about the <b>past 12 months</b>. <b>This is not a diagnosis</b>, and your answers do not appear on your results card.</p><p>Also check your real number: on a Chromebook or phone, open <b>Settings → Screen time</b> (or Digital Wellbeing) and look at your daily average.</p><div id="al"></div><div id="afb"></div></div>';
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Check yourself (private)</div><h2>The DSM as a lens</h2><p>These nine statements are based on the DSM’s proposed criteria for internet gaming disorder, reworded for phones and social media. Answer honestly about the <b>past 12 months</b>. <b>This is not a diagnosis</b>, and your answers do not appear on your results card.</p><p>Also check your real number <b>on your phone</b>: iPhone: <b>Settings → Screen Time</b>. Android: <b>Settings → Digital Wellbeing</b>. Look at your daily average. (Chromebooks don’t have this. No phone? Use your YouTube watch history or a game console’s play time.)</p><p class="muted">Why these questions? A 2025 study in <i>JAMA</i> followed 4,285 U.S. kids from age 10. Total screen time wasn’t linked to later problems, but a growing pattern of <b>losing control</b> was. So this check asks about control, not hours.</p><div id="al"></div><div id="afb"></div></div>';
   AUDIT.forEach(function(c,i){var d=document.createElement("div");d.className="row";d.style.cssText="margin:8px 0;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px";d.innerHTML='<span style="flex:1;min-width:240px">'+esc(c[1])+'</span>';
     [["y","Yes"],["n","No"]].forEach(function(o){var b=document.createElement("button");b.className=A[i]===o[0]?"btn":"btn alt";b.textContent=o[1];b.onclick=function(){A[i]=o[0];save();stepAudit(app)};d.appendChild(b);});$("al").appendChild(d);});
   if(Object.keys(A).length===AUDIT.length){var n=AUDIT.filter(function(c,i){return A[i]==="y"}).length;
@@ -247,21 +248,21 @@ function stepAudit(app){
 
 /* ---------- 6. Plan ---------- */
 var RULES=[
- "Phone stays out of my bedroom at night (charge it somewhere else)",
- "Turn off all non-human notifications (only texts and calls from people)",
- "Delete one app from my phone for 7 days (I can still use it on a computer)",
- "No phone for the first 30 minutes after I wake up",
- "Phone in my bag, not my pocket, during school and homework",
- "Replace one hour of scrolling with something real (a sport, a walk, a friend, a hobby)"
+ "If I get in bed, then my phone goes on the dresser.",
+ "If I start homework, then my phone goes in my bag on silent.",
+ "If I wake up, then I don’t check my phone for 30 minutes.",
+ "If an app sends a notification that isn’t from a person, then I turn that notification off.",
+ "If I catch myself scrolling with no reason, then I put the phone down and do one real thing.",
+ "If I open my most-used app, then I set a 15-minute timer first."
 ];
 function stepPlan(app){
   var P=S.answers.plan=S.answers.plan||{rules:[]};
   app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Your 7-day experiment</div><h2>Take back control</h2>'+
-  '<p>Cal Newport recommends a “digital declutter”: step back from optional technology for a while, rediscover what you actually enjoy, then add back only what really helps. Anna Lembke suggests that taking a break from a constant reward can help the brain’s balance reset. Try a small version: pick <b>two rules</b> for the next 7 days.</p><div class="chips" id="rl"></div>'+
-  '<h3>What will you do with the time you get back?</h3><textarea id="pw" maxlength="400"></textarea></div><div class="card"><h3>Your plan</h3><div class="mycard" id="pc"></div></div><div id="pn"></div>';
+  '<p>Cal Newport recommends a “digital declutter”: step back from optional technology for a while, rediscover what you actually enjoy, then add back only what really helps. Anna Lembke suggests that taking a break from a constant reward can help the brain’s balance reset. Try a small version. Plans written as <b>if-then</b> (“If I get in bed, then my phone goes on the dresser”) work better than vague rules, because the situation itself reminds you. Pick <b>two if-then plans</b> for the next 7 days.</p><div class="chips" id="rl"></div>'+
+  '<h3><label for="pw">How will you measure it?</label></h3><p class="muted" style="margin-top:0">Example: “I’ll write down today’s Screen Time number and compare it next week.” On Day 7 you’ll compare your number privately.</p><textarea id="pw" maxlength="400"></textarea></div><div class="card"><h3>Your plan</h3><div class="mycard" id="pc"></div></div><div id="pn"></div>';
   RULES.forEach(function(r,i){var b=document.createElement("button");b.className="chipbtn"+(P.rules.indexOf(i)>-1?" sel":"");b.textContent=r;b.onclick=function(){var k=P.rules.indexOf(i);if(k>-1)P.rules.splice(k,1);else{if(P.rules.length>=2)P.rules.shift();P.rules.push(i);}save();stepPlan(app)};$("rl").appendChild(b);});
   var pw=$("pw");pw.value=P.instead||"";var nb=nextBtn($("pn"),"Next: exit ticket",false);
-  function prev(){$("pc").innerHTML='<div class="small">FOR 7 DAYS I WILL</div><ul>'+P.rules.map(function(i){return "<li>"+esc(RULES[i])+"</li>"}).join("")+'</ul><div class="small">INSTEAD I WILL</div><p>'+esc(P.instead||"")+'</p>';nb.disabled=!(P.rules.length===2&&(P.instead||"").trim().length>=15);}
+  function prev(){$("pc").innerHTML='<div class="small">MY IF-THEN PLANS FOR 7 DAYS</div><ul>'+P.rules.map(function(i){return "<li>"+esc(RULES[i])+"</li>"}).join("")+'</ul><div class="small">HOW I’LL MEASURE IT</div><p>'+esc(P.instead||"")+'</p>';nb.disabled=!(P.rules.length===2&&(P.instead||"").trim().length>=15);}
   pw.oninput=function(){P.instead=pw.value;save();prev()};prev();
 }
 
@@ -271,7 +272,7 @@ function stepExit(app){
   var h=$("eq");
   mcq(h,"exit1","Which behavior is listed in the DSM-5-TR in the same chapter as substance use disorders?",["Social media use","Online shopping","Gambling","Gaming"],2,"Gambling disorder. Internet gaming disorder is listed separately as needing more research.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","What do a slot machine and pull-to-refresh have in common?",["Both use variable rewards: you never know when it pays off","Both cost you real money every single time you pull or refresh","Both are illegal for teens under 18 in most states","Nothing; one is gambling and the other is just an app"],0,"Variable rewards keep us pulling. That’s the hook we’ll follow into gambling next.",function(){
+    mcq(d,"exit2","What do a slot machine and pull-to-refresh have in common?",["Both use variable rewards: you never know when it pays off","Both cost you real money every single time you pull or refresh","Both give you exactly the same reward every time you try","Nothing; one is gambling and the other is just an app"],0,"Variable rewards keep us pulling. Drugs hit the same reward system even harder, and that’s the rest of this unit.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Do you think “phone addiction” should become an official diagnosis someday?</b> Take a side and support it with at least one piece of evidence from today (a number, an expert or the DSM).</p><textarea id="ew" maxlength="900"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=50);
@@ -284,21 +285,21 @@ function stepResults(app){
   var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
   S.finished=S.finished||Date.now();save();
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
-  var code=hashStr(S.name.toLowerCase()+"|u5d1|"+pct+"|"+S.finished);
+  var code=hashStr(S.name.toLowerCase()+"|u4d1|"+pct+"|"+S.finished);
   var P=S.answers.plan||{rules:[]};
   app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 1</div><h2>Slot Machine Lab Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
   '<div class="grid"><div>DSM map: <b>'+Math.round((S.scores.map||0)*100)+'%</b></div><div>Design hooks: <b>'+Math.round((S.scores.feat||0)*100)+'%</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
-  '<div class="mycard" style="text-align:left"><div class="small">MY 7-DAY EXPERIMENT</div><ul>'+P.rules.map(function(i){return "<li>"+esc(RULES[i])+"</li>"}).join("")+'</ul></div>'+
+  '<div class="mycard" style="text-align:left"><div class="small">MY 7-DAY IF-THEN PLANS</div><ul>'+P.rules.map(function(i){return "<li>"+esc(RULES[i])+"</li>"}).join("")+'</ul></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment. (Your self-check answers are not included.)</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
-  var T_="Is My Phone a Slot Machine? (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy 7-day rules: "+P.rules.map(function(i){return RULES[i]}).join("; ")+"\nInstead I will: "+(P.instead||"")+"\n\nShould phone addiction be a diagnosis? "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="Is My Phone a Slot Machine? (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy if-then plans: "+P.rules.map(function(i){return RULES[i]}).join("; ")+"\nHow I’ll measure it: "+(P.instead||"")+"\n\nShould phone addiction be a diagnosis? "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d1")};
-  $("cp").onclick=function(){var t="Is My Phone a Slot Machine? (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy 7-day rules: "+P.rules.map(function(i){return RULES[i]}).join("; ")+"\nInstead I will: "+(P.instead||"")+"\n\nShould phone addiction be a diagnosis? "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="Is My Phone a Slot Machine? (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy if-then plans: "+P.rules.map(function(i){return RULES[i]}).join("; ")+"\nHow I’ll measure it: "+(P.instead||"")+"\n\nShould phone addiction be a diagnosis? "+(S.answers.exitWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){
