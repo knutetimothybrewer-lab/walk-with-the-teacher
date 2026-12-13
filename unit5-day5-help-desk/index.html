@@ -125,7 +125,7 @@ function stepSteps(app){
 }
 function stepRefuse(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Call 4 · Say no</div><h2>The group chat</h2><div class="txt"><p class="t">Dev: “cmon just put in $20, everybody’s in 💰”</p></div></div><div id="q"></div>';
-  mcq($("q"),"refuse","Which is the clearest refusal?",["“Um, maybe, I don’t know…”","“You’re dumb for betting.”","“No thanks, I’m out. But I’ll do a free pick’em with you.”","Ignore the chat for a week"],2,"Clear no + an alternative. Same moves as the Unit 4 group chat.",function(){
+  mcq($("q"),"refuse","Which is the clearest refusal?",["“No thanks, I’m out. Free pick’em instead?”","“Um, maybe, I don’t know… let me think about it…”","“You’re dumb for betting and I’m telling everyone.”","Ignore the group chat for a week and hope it stops"],0,"Clear no + an alternative. Same moves as the Unit 4 group chat.",function(){
     if($("w"))return;var d=document.createElement("div");d.id="w";$("q").appendChild(d);
     writeQ(d,"myno","Now write your own refusal in your own words (use at least one move: clear no, reason, alternative, humor, leave).",30);
     gateNext(d,function(){return (S.answers.myno||"").trim().length>=30},"Last call");});
@@ -133,7 +133,7 @@ function stepRefuse(app){
 function stepHelp(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Call 5 · Where to send them</div><h2>Real help</h2>'+
   '<div class="helpcard"><div><b>1-800-GAMBLER</b> National problem gambling helpline, free and confidential, 24/7</div><div><b>(888) 850-8888</b> Delaware Gambling Helpline, free, 24/7</div><div><b>Your school counselor</b> or another trusted adult</div><div><b>988</b> Call or text if you feel hopeless or unsafe</div></div></div><div id="q"></div>';
-  mcq($("q"),"help","Riley’s brother is 17 and scared to tell his parents. What is the BEST first step?",["Wait until he turns 18","Talk to a school counselor or call 1-800-GAMBLER together","Win the money back first, then tell someone","Post about it online for advice"],1,"Help is free, confidential and works better early. You don’t have to fix it alone.",function(){nextBtn($("q"),"See my results",true)});
+  mcq($("q"),"help","Riley’s brother is 17 and scared to tell his parents. What is the BEST first step?",["Talk to a counselor or call 1-800-GAMBLER together","Wait until he turns 18 so he can handle it all by himself","Win the money back first, then tell his parents","Post about it online to get advice from strangers"],0,"Help is free, confidential and works better early. You don’t have to fix it alone.",function(){nextBtn($("q"),"See my results",true)});
 }
 var STEPS=[stepStart,stepSigns,stepCons,stepSteps,stepRefuse,stepHelp,stepResults];
 
@@ -268,6 +268,17 @@ function saveCardPNG(el,name,tag){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
 
+/* Bonus challenge round: does not count toward the score */
+var CH=[["A friend shows warning signs but says, “I’ve got it under control.” What’s the best response?", ["Drop it, since they said they have it under control", "Lend them money so they can stop chasing their losses", "Say what you’ve noticed and offer to see a counselor together", "Post about it in the group chat so that everyone can step in and help"], 2, "Name what you see, stay caring, and connect them to real help. Lending money feeds the problem."], ["Which is a social consequence, not a financial one?", ["Losing friends’ trust after lying about bets", "Owing $300 to an online sportsbook account", "Spending all of your birthday money on parlays", "Selling a game console to cover a loss"], 0, "Trust and relationships are social. Money, debt and selling things are financial."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>

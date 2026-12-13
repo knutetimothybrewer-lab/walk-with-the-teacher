@@ -103,14 +103,14 @@ function stepJackpot(app){
   '<p>Those are the odds of winning the <b>Powerball</b> jackpot with one ticket (Powerball.com). Powerball is drawn <b>3 times a week</b>.</p>'+
   '<div class="stat"><div><b>292 million</b>possible number combinations</div><div><b>3</b>drawings a week</div><div><b>156</b>drawings a year</div></div>'+
   '<p class="muted">Picture it: 292 million is more people than 6 out of every 7 Americans, standing in one line. You get one guess.</p></div><div id="q"></div>';
-  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1,800 years","About 1.9 million years","About 190 million years"],2,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
+  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","About 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepHold(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>A record year for sportsbooks</h2>'+
   '<p>In 2024, Americans bet about <b>$148 billion</b> on sports with legal sportsbooks. The sportsbooks kept <b>$13.71 billion</b> of it as revenue, a record (American Gaming Association).</p>'+
   '<div class="bars2"><div class="b2"><span>Bet (handle)</span><i style="width:100%"></i><b>$148 B</b></div><div class="b2"><span>Kept by sportsbooks</span><i style="width:9.3%;background:var(--red)"></i><b>$13.7 B</b></div></div>'+
   '<p class="muted">All U.S. commercial gambling (casinos, sports betting and online casinos) took in a record $71.9 billion in 2024, the fourth record year in a row.</p></div><div id="q"></div>';
-  mcq($("q"),"hold","For every $100 bet on sports in 2024, about how much did the sportsbooks keep?",["About $1","About $9","About $50","Nothing; they pay out more than they take in"],1,"$13.71 B ÷ $148 B ≈ 9%. About $9 of every $100 stayed with the house. Some bettors won, but the group as a whole lost.",function(){nextBtn($("q"),"Next case",true)});
+  mcq($("q"),"hold","For every $100 bet on sports in 2024, about how much did the sportsbooks keep?",["About $9","About $1","About $50","Nothing; they pay out more than they take in"],0,"$13.71 B ÷ $148 B ≈ 9%. About $9 of every $100 stayed with the house. Some bettors won, but the group as a whole lost.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepEV(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 3 · Expected value</div><h2>What happens on average?</h2>'+
@@ -123,14 +123,14 @@ function stepEV(app){
   $("run").onclick=run;
   mcq($("q"),"ev1","For the $2 game with a 1-in-10 chance to win $10, what is the expected result per play?",["Win $8","Break even ($0)","Lose $1","Lose $2"],2,"0.1 × $10 = $1 back on average, minus the $2 cost = −$1 per play.",function(){
     if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
-    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0","About −$0.53","About −$5"],2,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
+    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0","About −$5","About −$0.53"],3,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
 }
 function stepFallacy(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 4 · The streak</div><h2>“It’s due!”</h2>'+
   '<p>Flip a fair coin 200 times and look for streaks.</p><button class="btn" id="fl">Flip 200 coins</button><div id="coins" class="coins"></div><div id="cs" class="muted"></div></div><div id="q"></div>';
   $("fl").onclick=function(){var h="",run=1,best=1,last="",out=[];for(var i=0;i<200;i++){var t=Math.random()<.5?"H":"T";out.push(t);if(t===last){run++;best=Math.max(best,run)}else run=1;last=t;}
     $("coins").innerHTML=out.map(function(t){return '<i class="'+t+'">'+t+'</i>'}).join("");$("cs").innerHTML="Longest streak: <b>"+best+" in a row</b>. Streaks like this happen by chance all the time.";};
-  mcq($("q"),"fall","A fair coin lands heads 5 times in a row. What is true about the next flip?",["Tails is more likely because it’s due","Heads is more likely because it’s on a streak","Heads and tails are still 50/50","You can’t know the odds"],2,"The coin has no memory. Believing a result is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"Next case",true)});
+  mcq($("q"),"fall","A fair coin lands heads 5 times in a row. What is true about the next flip?",["Tails is more likely because it’s due","Heads and tails are still 50/50","Heads is more likely because it’s on a streak","You can’t know the odds"],1,"The coin has no memory. Believing a result is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepTerms(app){
   app.innerHTML='<div class="eyebrow" style="margin-top:12px">Case 5 · Know the words</div><div id="q"></div>';
@@ -150,7 +150,7 @@ function stepKiosk(app){
 }
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div><h2>One more</h2></div><div id="q"></div>';
-  mcq($("q"),"exit1","Maya wins $200 on her first sports bet and says she has a “system.” What does the data say?",["She found a way to beat the house","One win is one sample; over many bets the house edge still works against her","Sportsbooks lose money to people like Maya","Her chances are now better than 50%"],1,"Short-term wins happen. Over thousands of bets, expected value wins.",function(){nextBtn($("q"),"See my results",true)});
+  mcq($("q"),"exit1","Maya wins $200 on her first sports bet and says she has a “system.” What does the data say?",["She found a way to beat the house that the books missed","Sportsbooks lose money overall to beginners like Maya","Her chances on the next bet are now better than 50%","One win is luck; over many bets the house edge wins"],3,"Short-term wins happen. Over thousands of bets, expected value wins.",function(){nextBtn($("q"),"See my results",true)});
 }
 var STEPS=[stepStart,stepJackpot,stepHold,stepEV,stepFallacy,stepTerms,stepKiosk,stepExit,stepResults];
 
@@ -285,6 +285,17 @@ function saveCardPNG(el,name,tag){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
 
+/* Bonus challenge round: does not count toward the score */
+var CH=[["A raffle sells 500 tickets for $5 each. The only prize is $1,000. What is the expected value of one ticket?", ["About +$2 per ticket", "About −$5 per ticket", "About −$3 per ticket", "Exactly $0 per ticket"], 2, "$1,000 ÷ 500 = $2 back on average, minus the $5 cost = −$3."], ["A slot machine pays back 92% over time. Someone puts in $50 an hour for 4 hours. About how much should they expect to lose?", ["About $4 total", "About $46 total", "About $184 total", "About $16 total"], 3, "4 × $50 = $200 played. The house keeps 8%: 0.08 × $200 = $16."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>

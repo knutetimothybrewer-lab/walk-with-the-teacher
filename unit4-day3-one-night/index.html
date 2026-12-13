@@ -165,7 +165,7 @@ function stepPour(app){
   function reveal(){var close=0;POURS.forEach(function(p){var oz=P[p.id],ok=Math.abs(oz-p.target)<=p.target*.25;if(ok)close++;
       $("r"+p.id).innerHTML='<div class="fb '+(ok?"good":"bad")+'">Real answer: <b>'+p.target+' oz</b>. You poured '+oz.toFixed(2)+' oz, which is <b>'+(oz/p.target).toFixed(1)+'</b> standard drinks.</div>';});
     $("pfb").innerHTML='<div class="card"><p>You were close (within 25%) on '+close+' of 3. Most people overpour, often by double, especially liquor in a big cup. A full red cup of wine is more than 3 drinks, and a cup of “punch” at a party could hold any amount. Nobody at a party is measuring.</p></div><div id="pq"></div>';
-    mcq($("pq"),"pourQ","Which of these has the most alcohol?",["One 12-oz can of regular beer","One 5-oz glass of wine","One 1.5-oz shot of vodka","They all have about the same amount"],3,
+    mcq($("pq"),"pourQ","Which of these has the most alcohol?",["One 12-oz can of regular beer (the biggest drink)","They all have about the same amount","One 5-oz glass of wine, because wine is stronger","One 1.5-oz shot of vodka, because liquor is strongest"],1,
       "Each is one standard drink with about 14 grams of alcohol. A beer isn’t a “lighter” drink unless you count by the can.",function(){if(!$("pn"))nextBtn($("pq"),"Next: blood alcohol",true).id="pn";});}
   if(!done){var b=document.createElement("button");b.className="btn";b.textContent="Check my pours";b.onclick=function(){var close=0;POURS.forEach(function(p){if(Math.abs(P[p.id]-p.target)<=p.target*.25)close++;});S.scores.pour=close/3;save();stepPour(app);};$("pfb").appendChild(b);}
   else reveal();
@@ -192,9 +192,9 @@ function stepBAC(app){
   $("rm").onclick=function(){m.r=0.68;upd()};$("rf").onclick=function(){m.r=0.55;upd()};upd();
   var h=$("bq");
   var law=document.createElement("div");law.className="card";law.innerHTML='<p><b>The law in Delaware.</b> 0.08 is the limit for adult drivers. For drivers <b>under 21 it is 0.02</b>, about one drink, and a first offense costs your license for 2 months (21 Del. C. § 4177L). It is also illegal to drink at all under 21.</p><p><b>Try it:</b> set 150 lb and 1 drink at 0 hours. That one drink already puts a 150-lb person over 0.02.</p>';h.appendChild(law);
-  mcq(h,"bac1","Alex drank 4 drinks and wants to sober up fast before going home. What actually works?",["Drinking black coffee","A cold shower","Eating a big meal now","Only time, about 0.015 BAC per hour"],3,"Only time. Coffee makes a drunk person more awake, not less drunk.",function(){
+  mcq(h,"bac1","Alex drank 4 drinks and wants to sober up fast before going home. What actually works?",["Only time, about 0.015 BAC per hour","Drinking a few cups of strong black coffee","Taking a cold shower to wake up","Eating a big, greasy meal right now"],0,"Only time. Coffee makes a drunk person more awake, not less drunk.",function(){
     if($("b2"))return;var d=document.createElement("div");d.id="b2";h.appendChild(d);
-    mcq(d,"bac2","Two friends each drink 3 drinks in an hour. One weighs 120 lb, the other 200 lb. Use the model. What happens?",["Same BAC, same drinks","The 120-lb friend ends up with a much higher BAC","The 200-lb friend ends up higher","Weight doesn’t matter, only age"],1,
+    mcq(d,"bac2","Two friends each drink 3 drinks in an hour. One weighs 120 lb, the other 200 lb. Use the model. What happens?",["Same BAC, since they had the same number of drinks","The 200-lb friend ends up higher because they’re bigger","The 120-lb friend ends up with a much higher BAC","Weight doesn’t matter, only age and how often they drink"],2,
       "Same alcohol spread through less body water means a higher BAC. Set the sliders and check: about 0.10 vs. 0.05.",function(){if(!$("bn"))nextBtn(d,"Next: the night",true).id="bn";});});
 }
 
@@ -269,7 +269,7 @@ function nightEnd(app){
    '<polyline fill="none" stroke="#1d3557" stroke-width="3" points="'+pts.join(" ")+'"/>'+marks+labels+'</svg>'+
    '<p class="muted" style="font-size:14px">Green dots: you chose the safest move on the first try. Orange: it took more than one try.</p>'+
    '<p>Look at the shape. Five drinks went in over about 2 hours, but it takes until around <b>'+zt.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+'</b> the next morning for Alex to reach 0.00. The riskiest decision, the drive home, came when Alex <i>felt</i> the most fine.</p></div><div id="neq"></div>';
-  mcq($("neq"),"nightQ","Why did Alex feel “totally fine” at 12:30 AM with a BAC near 0.10?",["Alex’s body had cleared most of the alcohol","Alcohol impairs the same judgment you would use to tell if you’re impaired, and people get used to the feeling","Feeling fine means BAC is under 0.02","The food at the party worked"],1,
+  mcq($("neq"),"nightQ","Why did Alex feel “totally fine” at 12:30 AM with a BAC near 0.10?",["Alcohol impairs the judgment you’d use to notice you’re impaired","Alex’s body had already cleared most of the alcohol by then","Feeling fine is a reliable sign that BAC has already dropped below 0.02","The food Alex ate at the party soaked up most of the alcohol"],0,
     "Alcohol hides its own effects. That’s why the plan has to be made before the first drink, not at midnight.",function(){if(!$("nn"))nextBtn($("neq"),"Next: exit ticket",true).id="nn";});
 }
 
@@ -277,7 +277,7 @@ function nightEnd(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","At a party, you find someone who threw up, can’t be woken up, and has cold, bluish skin. What do you do?",["Let them sleep it off","Call 911, turn them on their side, and stay with them","Give them coffee","Put them in a cold shower"],1,"PUBS sign means call 911, recovery position, stay.",function(){
+  mcq(h,"exit1","At a party, you find someone who threw up, can’t be woken up, and has cold, bluish skin. What do you do?",["Let them sleep it off on the couch and check later","Give them strong coffee and water to wake them up","Put them in a cold shower to bring them around","Call 911, turn them on their side, and stay"],3,"PUBS sign means call 911, recovery position, stay.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
     mcq(d,"exit2","What is the legal BAC limit for a driver under 21 in Delaware?",["0.00 to 0.01","0.02","0.05","0.08"],1,"0.02, about one drink for many people. A first offense costs your license for 2 months.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
@@ -335,6 +335,17 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Bonus challenge round: does not count toward the score */
+var CH=[["Alex’s BAC is 0.10 at midnight. The body removes about 0.015 per hour. About when will Alex be back under 0.02?", ["About 1:00 AM", "About 5:20 AM", "About 3:00 AM", "About 8:00 AM"], 1, "0.10 − 0.02 = 0.08 to burn off. 0.08 ÷ 0.015 ≈ 5.3 hours, so about 5:20 AM. Only time works."], ["One standard drink has about 0.6 oz of pure alcohol. A 16-oz can of an 8% drink has about 1.3 oz. How many standard drinks is the can?", ["About half of a drink", "About 1 drink", "About 2 drinks", "About 4 drinks"], 2, "1.3 ÷ 0.6 ≈ 2. One big can can count as two drinks."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>

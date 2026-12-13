@@ -131,7 +131,7 @@ function stepSlot(app){
     app.innerHTML='<div class="card"><div class="eyebrow">Chapter 2 · What just happened</div><h2>Your near-miss data</h2>'+
     '<div class="stat"><div><b>'+avg(n).toFixed(1)+' / 5</b>how close near misses felt ('+n.length+' spins)</div><div><b>'+avg(l).toFixed(1)+' / 5</b>how close clear losses felt ('+l.length+' spins)</div><div><b>$0</b>paid by both</div></div>'+
     '<p>A <b>near miss</b> is a loss that looks almost like a win. In a brain-scan study, near misses lit up the same reward areas as real wins and made people want to keep playing (Clark and others, <i>Neuron</i>, 2009). Some real machines show near misses more often than chance would, because it keeps people spinning.</p></div><div id="q"></div>';
-    mcq($("q"),"nmQ","Why do near misses keep people gambling?",["They pay out a little money","The brain reacts almost like it’s a win, so it feels like you’re getting closer","They mean a jackpot is coming soon","They only happen to skilled players"],1,"A near miss is a full loss, but the reward system treats it as almost winning. Nothing about the next spin changed.",function(){nextBtn($("q"),"Next chapter",true)});
+    mcq($("q"),"nmQ","Why do near misses keep people gambling?",["The brain reacts almost like it’s a win, so it feels close","They pay back a little money, so the loss doesn’t feel bad","They’re a signal that a jackpot is coming in the next spins","They mostly happen to skilled players who are improving"],0,"A near miss is a full loss, but the reward system treats it as almost winning. Nothing about the next spin changed.",function(){nextBtn($("q"),"Next chapter",true)});
   }
 }
 function stepSeason(app){
@@ -148,9 +148,9 @@ function stepBrain(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Chapter 4 · Inside Jordan’s brain</div><h2>Strong gas pedal, brakes still being built</h2>'+
   '<div class="split"><div class="gas"><b>Reward system</b><br>Fully active in the teen years. Big response to wins, risks and friends.</div><div class="brake"><b>Prefrontal cortex</b><br>Judgment, impulse control, planning ahead. Keeps developing into the mid-20s.</div></div>'+
   '<p>Researchers found that <b>43%</b> of U.S. teens ages 13–17 gambled in the past year, and about <b>11%</b> of those teen gamblers were at high risk of a gambling problem (Rutgers, 2026, 1,677 young people ages 13–27).</p></div><div id="q"></div>';
-  mcq($("q"),"brain1","Which statement describes the mismatch in the teen brain?",["The prefrontal cortex matures first, then the reward system","The reward system is fully active while the prefrontal cortex is still developing","Both finish developing at 13","Teens don’t release dopamine"],1,"The gas pedal is ready before the brakes.",function(){
+  mcq($("q"),"brain1","Which statement describes the mismatch in the teen brain?",["The prefrontal cortex matures first, then the reward system","Teens don’t release dopamine until the brain finishes growing","The reward system is fully active, but the brakes aren’t yet","Both the reward system and the brakes finish at about 13"],2,"The gas pedal is ready before the brakes.",function(){
     if($("b2"))return;var d=document.createElement("div");d.id="b2";$("q").appendChild(d);
-    mcq(d,"brain2","Why does that mismatch make teens more vulnerable to gambling problems?",["Teens are worse at math","The pull of a win is strong while the brakes that stop chasing are weaker","Teens can’t legally gamble","It doesn’t; risk is the same at every age"],1,"Strong reward + weaker impulse control = harder to stop. Starting young raises the risk of a problem later.",function(){nextBtn(d,"Next chapter",true)});});
+    mcq(d,"brain2","Why does that mismatch make teens more vulnerable to gambling problems?",["Teens are worse at math, so they can’t figure out the odds","Teens can’t legally gamble, so they hide it and bet more","It doesn’t; the risk is exactly the same at every age","Wins pull hard while the brakes on chasing are still weak"],3,"Strong reward + weaker impulse control = harder to stop. Starting young raises the risk of a problem later.",function(){nextBtn(d,"Next chapter",true)});});
 }
 function stepRisk(app){
   app.innerHTML='<div class="eyebrow" style="margin-top:12px">Chapter 5 · What raised Jordan’s risk?</div><div id="q"></div>';
@@ -174,7 +174,7 @@ function stepTurn(app){
 }
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
-  mcq($("q"),"exit1","Jordan says, “I’m due for a win after all these losses, so I should bet more.” Which TWO ideas from this unit does this show?",["Tolerance and house edge","Chasing losses and the gambler’s fallacy","Near miss and probability","Variable reward and expected value"],1,"Betting more to win it back is chasing; believing a win is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"See my results",true)});
+  mcq($("q"),"exit1","Jordan says, “I’m due for a win after all these losses, so I should bet more.” Which TWO ideas from this unit does this show?",["Tolerance and the house edge on slots","Near misses and the odds of a jackpot","Chasing losses and the gambler’s fallacy","Variable rewards and negative expected value"],2,"Betting more to win it back is chasing; believing a win is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"See my results",true)});
 }
 var STEPS=[stepStart,stepMeet,stepSlot,stepSeason,stepBrain,stepRisk,stepTurn,stepExit,stepResults];
 
@@ -309,6 +309,17 @@ function saveCardPNG(el,name,tag){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
 
+/* Bonus challenge round: does not count toward the score */
+var CH=[["Which example is a near miss?", ["A loot box gives out a rare skin at random times", "Betting $40 after losing $20 to win it back", "A scratch-off shows two jackpots and one blank", "Needing $50 bets now to feel the old thrill"], 2, "Almost winning is still a loss. The others are variable reward, chasing and tolerance."], ["Which example shows tolerance?", ["Needing bigger bets to feel the same excitement", "A slot that stops one symbol short of a jackpot", "Doubling a bet to win back what you just lost", "Winning at random times, so you keep playing"], 0, "Tolerance means needing more for the same effect. The others are a near miss, chasing and variable reward."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>
