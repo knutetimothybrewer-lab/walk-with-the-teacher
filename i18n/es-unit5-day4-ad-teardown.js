@@ -1,6 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
 "Ad Teardown": "Desarmando anuncios",
-"Health · Unit 5 · Day 4": "Salud · Unidad 5 · Día 4",
+"Health · Unit 5 · Day 3": "Salud · Unidad 5 · Día 3",
 "The Ad Break: Sports Betting Teardown": "La pausa comercial: desarmando anuncios de apuestas deportivas",
 "Sports betting ads are everywhere: during games, on podcasts, in your feed. Today you’ll learn how a sportsbook makes money, tear down five ads (all fictional brands), read the fine print on a “risk-free” bet, and make a counter-ad. About 35 minutes.": "Los anuncios de apuestas deportivas están en todos lados: durante los partidos, en los podcasts, en tu feed. Hoy aprenderás cómo gana dinero una casa de apuestas, desarmarás cinco anuncios (todas son marcas inventadas), leerás la letra pequeña de una apuesta “sin riesgo” y harás un contraanuncio. Unos 35 minutos.",
 "Part 1 · How a sportsbook wins": "Parte 1 · Cómo gana una casa de apuestas",

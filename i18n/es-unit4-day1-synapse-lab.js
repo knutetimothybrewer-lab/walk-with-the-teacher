@@ -1,6 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
 "Synapse Lab": "Laboratorio de la sinapsis",
-"Health · Unit 4 · Day 1": "Salud · Unidad 4 · Día 1",
+"Health · Unit 4 · Day 2": "Salud · Unidad 4 · Día 2",
 "Hijacked: The Synapse Lab": "Secuestrado: el laboratorio de la sinapsis",
 "Why can the same drug affect two people so differently, and why are teenagers at special risk? In this lab you will run a synapse, watch a drug take it over, and see how doctors decide when use has become a disorder. About 40 minutes.": "¿Por qué la misma droga puede afectar a dos personas de forma tan distinta, y por qué los adolescentes corren un riesgo especial? En este laboratorio harás funcionar una sinapsis, verás cómo una droga se apodera de ella y aprenderás cómo los médicos deciden cuándo el consumo se ha convertido en un trastorno. Unos 40 minutos.",
 "Start the lab": "Empezar el laboratorio",
@@ -39,7 +39,7 @@ window.ES=Object.assign(window.ES||{},{
 "Part 4 · How doctors decide": "Parte 4 · Cómo deciden los médicos",
 "The DSM-5-TR": "El DSM-5-TR",
 "Doctors use the <b>DSM-5-TR</b>, the American Psychiatric Association’s diagnostic manual, to diagnose a <b>substance use disorder</b>. It lists <b>11 criteria</b> in four groups. Having <b>2–3</b> in the same year is <b>mild</b>, <b>4–5</b> is <b>moderate</b>, and <b>6 or more</b> is <b>severe</b>.": "Los médicos usan el <b>DSM-5-TR</b>, el manual de diagnóstico de la Asociación Americana de Psiquiatría, para diagnosticar un <b>trastorno por consumo de sustancias</b>. Incluye <b>11 criterios</b> en cuatro grupos. Tener <b>2–3</b> en el mismo año es <b>leve</b>, <b>4–5</b> es <b>moderado</b> y <b>6 o más</b> es <b>grave</b>.",
-"The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You will dig into that, and into phones and social media, in Unit 5.": "El mismo capítulo del DSM también incluye una conducta que no es una droga: el <b>trastorno por juego de apuestas</b>, porque cambia el mismo sistema de recompensa. Lo estudiarás, junto con los teléfonos y las redes sociales, en la Unidad 5.",
+"The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You saw that on Day 1 with phones, and you will dig into gambling in Unit 5.": "El mismo capítulo del DSM también incluye una conducta que no es una droga: el <b>trastorno por juego de apuestas</b>, porque cambia el mismo sistema de recompensa. Lo viste el Día 1 con los teléfonos, y estudiarás el juego de apuestas en la Unidad 5.",
 "<b>Sort it:</b> here are 9 of the 11. Tap a criterion, then tap the group it belongs to.": "<b>Clasifícalos:</b> aquí hay 9 de los 11. Toca un criterio y luego toca el grupo al que pertenece.",
 "Uses more, or for longer, than planned": "Consume más, o por más tiempo, de lo planeado",
 "Wants to cut down but can't": "Quiere reducir el consumo pero no puede",

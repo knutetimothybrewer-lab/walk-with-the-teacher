@@ -1,6 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
 "Data Detective": "Detective de datos",
-"Health · Unit 5 · Day 2": "Salud · Unidad 5 · Día 2",
+"Health · Unit 5 · Day 1": "Salud · Unidad 5 · Día 1",
 "Data Detective: Follow the Money": "Detective de datos: sigue el dinero",
 "You just saw the house edge in action. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet. About 15–20 minutes.": "Acabas de ver la ventaja de la casa en acción. Ahora compárala con los <b>números reales</b>: un premio mayor real, un año real de apuestas deportivas en EE. UU. y las matemáticas detrás de cada apuesta. Unos 15–20 minutos.",
 "Case 1 · The jackpot": "Caso 1 · El premio mayor",

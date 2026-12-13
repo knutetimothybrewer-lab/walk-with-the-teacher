@@ -1,8 +1,8 @@
 window.ES=Object.assign(window.ES||{},{
-"Health · Unit 5 · Day 5": "Salud · Unidad 5 · Día 5",
+"Health · Unit 5 · Day 4": "Salud · Unidad 5 · Día 4",
 "Know the Signs, Know Where to Go": "Conoce las señales, sabe a dónde ir",
 "Warning signs, decisions, saying no, and real help. Then the unit test.": "Señales de alerta, decisiones, decir que no y ayuda real. Luego, el examen de la unidad.",
-"Health · Unit 5 · Day 5 · Getting Help": "Salud · Unidad 5 · Día 5 · Buscar ayuda",
+"Health · Unit 5 · Day 4 · Getting Help": "Salud · Unidad 5 · Día 4 · Buscar ayuda",
 "If a friend had a gambling problem, how would you know?": "Si un amigo tuviera un problema con el juego, ¿cómo lo sabrías?",
 "Warning signs": "Señales de alerta",
 "When it’s a problem": "Cuando es un problema",

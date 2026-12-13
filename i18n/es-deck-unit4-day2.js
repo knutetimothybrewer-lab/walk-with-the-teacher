@@ -1,8 +1,8 @@
 window.ES=Object.assign(window.ES||{},{
-"Health · Unit 4 · Day 2": "Salud · Unidad 4 · Día 2",
+"Health · Unit 4 · Day 3": "Salud · Unidad 4 · Día 3",
 "Hooked on Purpose: Nicotine and Marketing": "Enganchados a propósito: la nicotina y la publicidad",
 "Who wants you hooked, and how they try.": "Quién quiere que te enganches y cómo lo intenta.",
-"Health · Unit 4 · Day 2 · Hooked on Purpose": "Salud · Unidad 4 · Día 2 · Enganchados a propósito",
+"Health · Unit 4 · Day 3 · Hooked on Purpose": "Salud · Unidad 4 · Día 3 · Enganchados a propósito",
 "Why would a company want a <b>15-year-old</b> customer more than a 40-year-old one?": "¿Por qué una compañía querría más a un cliente de <b>15 años</b> que a uno de 40?",
 "Do the math": "Haz las cuentas",
 "What one hooked customer is worth": "Lo que vale un cliente enganchado",
