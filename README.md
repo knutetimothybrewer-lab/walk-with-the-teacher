@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Is My Phone a Slot Machine? Unit 5, Day 1 (`unit5-day1-phone-slot-machine/`)
+
+A self-paced bridge from Unit 4 into gambling (about 45 minutes, works on Chromebooks). Students sort what the DSM-5-TR actually says: gambling disorder is official, internet gaming disorder is listed for more research, and phone or social media "addiction" isn't a diagnosis. They refresh a predictable feed and a variable-reward feed to feel the slot-machine hook (B. F. Skinner), match app design features to the hooks they use, and read the data (Pew 2025, U.S. Surgeon General 2023). They compare Jonathan Haidt's case with Candice Odgers' critique, alongside Cal Newport and Anna Lembke. A private self-check uses the gaming-disorder criteria as a lens, and its answers stay off the results card. Students finish with a 7-day phone experiment, exit questions, and a results card with a completion code.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day1-phone-slot-machine/`
+
 ## Unit 4 Case Files. Unit 4, Day 6 review (`unit4-day6-case-files/`)
 
 A self-paced review (about 25 minutes, works on Chromebooks) before the unit test. There are five cases, one from each day (the brain and DSM, nicotine marketing, alcohol and BAC, counterfeit pills and overdose response, refusal skills), with three questions each, two tries and an explanation every time. Students write a short reflection. The results card shows a score for each day, lists which days to review, and gives a completion code.
