@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Not What It Says: Cannabis, Pills and Fentanyl. Unit 4, Day 4 (`unit4-day4-pills-and-fentanyl/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks). Students judge seven cannabis claims as myth or fact (CDC on cannabis use disorder and THC potency, Monitoring the Future 2025), try to pick the real pill out of two identical "M 30" pills, then press three batches of counterfeit pills in a model of uneven fentanyl mixing and see how many reach a potentially deadly 2 mg (with DEA's 2023–2025 testing numbers and Delaware overdose data). They sort safe and risky prescription drug choices, put the five steps of an opioid overdose response in order (911, naloxone, recovery position, second dose), and learn about Delaware's 911 Good Samaritan law. It ends with exit questions, a written reply to a group chat, and a results card with a completion code to screenshot.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day4-pills-and-fentanyl/`
+
 ## One Night, Five Decisions. Unit 4, Day 3 (`unit4-day3-one-night/`)
 
 A self-paced alcohol simulation (about 40 minutes, works on Chromebooks). Students pour what they think is one standard drink of wine, beer and vodka and see how far off they were, then run a blood alcohol (BAC) model with weight, body type, drinks and hours (Widmark estimate, with Delaware's 0.02 under-21 limit). Next they follow Alex through a party night: at each of five moments (the ride, the dare, a friend with alcohol poisoning, a bystander moment, the drive home) they estimate Alex's BAC and then choose what to do, with consequences explained. A graph of Alex's whole night shows BAC doesn't reach zero until the next morning. It ends with exit questions (PUBS signs, the under-21 limit), a written ride-home plan, and a results card with a completion code to screenshot. It pairs with the Prohibition read-through (`unit4-alcohol-prohibition/`) or replaces it on Day 3.
