@@ -19,6 +19,10 @@ Interactive HTML presentations for the 15-minute lecture block of each day, show
 - Unit 4 · Day 5: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day5.html`
 - Unit 4 · Day 6: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day6.html`
 - Unit 5 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day1.html`
+- Unit 5 · Day 2: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day2.html`
+- Unit 5 · Day 3: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day3.html`
+- Unit 5 · Day 4: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day4.html`
+- Unit 5 · Day 5: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day5.html`
 
 ## Is My Phone a Slot Machine? Unit 5, Day 1 (`unit5-day1-phone-slot-machine/`)
 
@@ -303,3 +307,12 @@ Static and offline. Progress is saved only in the student's own browser and noth
 An interactive, self-grading, ~1-hour Grade 10 Health summative on nutrition, labels, physical activity and FITT, marketing literacy, SMART goals and food systems (Food, Inc. 2 concepts). Seven missions, five simulations, plan builder, clickable labels/maps/posts, interactive graphs, three attempts per question (100/85/75/0), required class-block dropdown (Block 1/2, 3/4, 6/7, 8/9), a Google Sheets gradebook that routes each submission to its block (with item analysis and live class analytics), a **teacher analytics dashboard** ("What should I reteach?", block comparison, individual reports, CSV and grade export), Preview Mode and demo data.
 
 Student link once GitHub Pages is on: `https://YOUR-USER.github.io/walk-with-the-teacher/unit7-nutrition-activity/`. Start with `unit7-nutrition-activity/README.md` (setup and deploy), `docs/DISCREPANCIES.md` (the unit's slides were not available when this was built) and `docs/BLUEPRINT.md`.
+
+## Unit 5, Days 2-5 activities
+
+Self-paced pages with locked steps, auto-checked questions (full credit first try, half credit second try), written answers and a Download screenshot results card.
+
+- Day 2, Data Detective (`unit5-day2-data-detective/`): lottery odds, house hold, expected value, gambler's fallacy, Delaware kiosks. Use after `house-edge/`. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day2-data-detective/`
+- Day 3, Jordan's Case File (`unit5-day3-near-miss/`): near-miss lab, chasing losses, tolerance, variable reward, teen risk data. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day3-near-miss/`
+- Day 4, Ad Teardown (`unit5-day4-ad-teardown/`): the vig, five fictional ads, "risk-free" fine print, build a counter-PSA. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day4-ad-teardown/`
+- Day 5, Help Desk (`unit5-day5-help-desk/`): warning signs, consequences, decision steps, refusal, where to get help. Then the unit summative (`unit5-gambling/`). `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day5-help-desk/`

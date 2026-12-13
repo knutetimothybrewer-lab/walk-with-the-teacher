@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So Close: Jordan’s Case File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+:root{--navy:#5b21b6;--navy-soft:#ede9fe;--bg:#f3f0fa}
+.slot{display:flex;justify-content:center;gap:12px;margin:14px 0}.slot span{font-size:56px;width:96px;height:96px;display:grid;place-items:center;background:#1e1036;border-radius:16px;box-shadow:inset 0 0 0 4px #f5c542}
+.gas,.brake{border-radius:12px;padding:14px;color:#fff}.gas{background:#be123c}.brake{background:#1d4ed8}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Jordan’s Case File</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
+<script>
+var CFG={key:"jordanCase.u5d3.v1",tag:"u5d3",eyebrow:"Health · Unit 5 · Day 3",title:"So Close: Jordan’s Case File",short:"Jordan’s Case File",
+ intro:"Jordan is a fictional 17-year-old. Over one football season, a free game turns into real bets. Follow the case, try the same slot machine Jordan played, and figure out what the brain was doing at each step. About 35 minutes. No real money is used.",
+ scored:["nmQ","terms","brain1","brain2","risk","exit1"],
+ parts:[["Near-miss lab",["nmQ"]],["Name the pattern",["terms"]],["Teen brain",["brain1","brain2"]],["Risk factors",["risk"]]],
+ written:[["Turning point","turn"],["What I’d tell Jordan","tell"]],
+ extra:function(){var r=S.answers.nm;if(!r)return "";return '<div class="mycard" style="text-align:left"><div class="small">MY NEAR-MISS LAB</div>Near misses felt <b>'+r.near.toFixed(1)+'</b> / 5 close to winning. Clear losses felt <b>'+r.lose.toFixed(1)+'</b> / 5. Both paid $0.</div>'}};
+var SYM=["🍒","🍋","🔔","⭐","7️⃣"];
+/* fixed sequence: N = near miss, L = clear loss, W = small win */
+var SEQ=["L","N","L","W","N","L","N","L","N","L","N","L"];
+function spinFor(t){var a=SYM[Math.floor(Math.random()*5)];
+  if(t==="W")return [a,a,a];
+  if(t==="N"){return ["7️⃣","7️⃣",SYM[Math.floor(Math.random()*4)]];}
+  var r=shuffle(SYM).slice(0,3);return r;}
+function stepMeet(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 1 · September</div><h2>Just a game</h2>'+
+  '<div class="txt"><p class="t">Jordan, 17: “Downloaded a free slots game. Got 10,000 free coins 😂”</p><p class="t">Jordan: “bro I was ONE seven away from the jackpot like 6 times”</p><p class="t">Jordan: “ok one more spin then I’m done for real”</p></div>'+
+  '<p>Jordan’s game used fake coins. It still kept Jordan playing for hours. Why? Try the same kind of machine. You get <b>12 spins</b>. After each one, rate how close you felt to winning.</p></div>';
+  nextBtn(app,"Open the slot machine",true);
+}
+function stepSlot(app){
+  var R=S.answers.rate=S.answers.rate||[];
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 2 · The near-miss lab</div><h2>Spin '+Math.min(R.length+1,12)+' of 12</h2>'+
+  '<div class="slot"><span id="r0">❔</span><span id="r1">❔</span><span id="r2">❔</span></div><div id="msg" class="muted" style="text-align:center;min-height:24px"></div>'+
+  '<div style="text-align:center;margin:10px 0"><button class="btn" id="spin">Spin</button></div>'+
+  '<div id="rate" hidden><p><b>How close to winning did that feel?</b></p><div class="row" id="rb"></div></div></div><div id="nx"></div>';
+  if(R.length>=12){showSum();return;}
+  $("spin").onclick=function(){
+    $("spin").disabled=true;var t=SEQ[R.length],res=spinFor(t),k=0;
+    var iv=setInterval(function(){for(var i=0;i<3;i++)$("r"+i).textContent=SYM[Math.floor(Math.random()*5)];if(++k>10){clearInterval(iv);for(var j=0;j<3;j++)$("r"+j).textContent=res[j];
+      $("msg").textContent=t==="W"?"Small win! +5 coins (you bet 10, so you’re still down 5)":t==="N"?"SO CLOSE! 7 · 7 · …":"No match.";
+      $("rate").hidden=false;$("rb").innerHTML="";[1,2,3,4,5].forEach(function(v){var b=document.createElement("button");b.className="seg";b.textContent=v+(v===1?" not close":v===5?" almost won":"");
+        b.onclick=function(){R.push({t:t,v:v});save();render();};$("rb").appendChild(b);});}},70);
+  };
+  function showSum(){
+    var n=R.filter(function(x){return x.t==="N"}),l=R.filter(function(x){return x.t==="L"});
+    var avg=function(a){return a.reduce(function(s,x){return s+x.v},0)/Math.max(1,a.length)};
+    S.answers.nm={near:avg(n),lose:avg(l)};save();
+    app.innerHTML='<div class="card"><div class="eyebrow">Chapter 2 · What just happened</div><h2>Your near-miss data</h2>'+
+    '<div class="stat"><div><b>'+avg(n).toFixed(1)+' / 5</b>how close near misses felt ('+n.length+' spins)</div><div><b>'+avg(l).toFixed(1)+' / 5</b>how close clear losses felt ('+l.length+' spins)</div><div><b>$0</b>paid by both</div></div>'+
+    '<p>A <b>near miss</b> is a loss that looks almost like a win. In a brain-scan study, near misses lit up the same reward areas as real wins and made people want to keep playing (Clark and others, <i>Neuron</i>, 2009). Some real machines show near misses more often than chance would, because it keeps people spinning.</p></div><div id="q"></div>';
+    mcq($("q"),"nmQ","Why do near misses keep people gambling?",["They pay out a little money","The brain reacts almost like it’s a win, so it feels like you’re getting closer","They mean a jackpot is coming soon","They only happen to skilled players"],1,"A near miss is a full loss, but the reward system treats it as almost winning. Nothing about the next spin changed.",function(){nextBtn($("q"),"Next chapter",true)});
+  }
+}
+function stepSeason(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 3 · October to December</div><h2>Real money</h2>'+
+  '<p>A friend’s older brother starts placing bets for Jordan on an app. Read Jordan’s texts.</p></div><div id="q"></div>';
+  sortQ($("q"),"terms","Which pattern does each text show?",[
+   ["“Lost $40 on Sunday. Putting $80 on Monday night to win it back.”",0,"Betting more to win back losses is chasing."],
+   ["“$5 bets are boring now. Doesn’t feel like anything unless it’s $50.”",1,"Needing bigger bets for the same thrill is tolerance."],
+   ["“The parlay missed by ONE leg. I almost had $600!!”",2,"A loss that feels almost like a win."],
+   ["“You never know which bet will hit. That’s what makes it fun.”",3,"Unpredictable payoffs are the slot-machine hook."]],
+   ["Chasing losses","Tolerance","Near miss","Variable reward"],"These are the same patterns as substance addiction.",function(){nextBtn($("q"),"Next chapter",true)});
+}
+function stepBrain(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 4 · Inside Jordan’s brain</div><h2>Strong gas pedal, brakes still being built</h2>'+
+  '<div class="split"><div class="gas"><b>Reward system</b><br>Fully active in the teen years. Big response to wins, risks and friends.</div><div class="brake"><b>Prefrontal cortex</b><br>Judgment, impulse control, planning ahead. Keeps developing into the mid-20s.</div></div>'+
+  '<p>Researchers found that <b>43%</b> of U.S. teens ages 13–17 gambled in the past year, and about <b>11%</b> of those teen gamblers were at high risk of a gambling problem (Rutgers, 2026, 1,677 young people ages 13–27).</p></div><div id="q"></div>';
+  mcq($("q"),"brain1","Which statement describes the mismatch in the teen brain?",["The prefrontal cortex matures first, then the reward system","The reward system is fully active while the prefrontal cortex is still developing","Both finish developing at 13","Teens don’t release dopamine"],1,"The gas pedal is ready before the brakes.",function(){
+    if($("b2"))return;var d=document.createElement("div");d.id="b2";$("q").appendChild(d);
+    mcq(d,"brain2","Why does that mismatch make teens more vulnerable to gambling problems?",["Teens are worse at math","The pull of a win is strong while the brakes that stop chasing are weaker","Teens can’t legally gamble","It doesn’t; risk is the same at every age"],1,"Strong reward + weaker impulse control = harder to stop. Starting young raises the risk of a problem later.",function(){nextBtn(d,"Next chapter",true)});});
+}
+function stepRisk(app){
+  app.innerHTML='<div class="eyebrow" style="margin-top:12px">Chapter 5 · What raised Jordan’s risk?</div><div id="q"></div>';
+  sortQ($("q"),"risk","Does each one raise the risk of a gambling problem, or protect against it?",[
+   ["Starting to bet young",0,"The earlier the start, the higher the risk."],
+   ["A family member who gambles a lot",0,"In the Rutgers study, 3 out of 4 high-risk teen gamblers had a family member who gambled."],
+   ["A betting app that’s always on your phone",0,"Easy access, 24/7."],
+   ["Being very impulsive or a thrill-seeker",0,"Harder to stop once started."],
+   ["Knowing the real odds and house edge",1,"You’re harder to fool."],
+   ["A trusted adult you can talk to",1,"One of the strongest protective factors."],
+   ["Friends who do other things for fun",1,"Belonging without betting."]],
+   ["Raises risk","Protects"],"",function(){nextBtn($("q"),"Next chapter",true)});
+}
+function stepTurn(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 6 · January</div><h2>The turning point</h2>'+
+  '<div class="txt"><p class="t">Jordan: “I’m down $900. I took $200 from my mom’s purse. I’ll put it back after this weekend.”</p></div>'+
+  '<p>Jordan is now hiding losses, chasing them and taking money. These are warning signs of a gambling problem.</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"turn","Look back at the case. At what point could Jordan have stopped, and what made it hard? Use one term from today (near miss, chasing, tolerance, variable reward, prefrontal cortex).",60);
+  writeQ(h,"tell","You’re Jordan’s friend. Write what you would actually text Jordan, including one place Jordan could get help.",40);
+  gateNext(h,function(){return (S.answers.turn||"").trim().length>=60&&(S.answers.tell||"").trim().length>=40},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Jordan says, “I’m due for a win after all these losses, so I should bet more.” Which TWO ideas from this unit does this show?",["Tolerance and house edge","Chasing losses and the gambler’s fallacy","Near miss and probability","Variable reward and expected value"],1,"Betting more to win it back is chasing; believing a win is “due” is the gambler’s fallacy.",function(){nextBtn($("q"),"See my results",true)});
+}
+var STEPS=[stepStart,stepMeet,stepSlot,stepSeason,stepBrain,stepRisk,stepTurn,stepExit,stepResults];
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, then 0 with explanation */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.scores[id]=tries===1?1:tries===2?0.5:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":"Correct on the second try. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+render();
+</script>
+</body>
+</html>
