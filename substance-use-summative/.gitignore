@@ -2,3 +2,7 @@ node_modules/
 dist/
 .DS_Store
 private/
+# Answer files live in the private health-tickets-private repo (substance-use-summative-private/).
+authoring/
+teacher-private/
+google-apps-script/KeyData.gs

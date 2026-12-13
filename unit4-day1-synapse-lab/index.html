@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijacked: The Synapse Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* Synapse lab */
+.lab{display:grid;grid-template-columns:1fr 150px;gap:14px}
+@media (max-width:640px){.lab{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:block}
+.meter{background:var(--navy-soft);border-radius:12px;padding:10px;text-align:center}
+.meter .tube{height:220px;width:44px;margin:8px auto;border:3px solid var(--navy);border-radius:22px;position:relative;overflow:hidden;background:#fff}
+.meter .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--gold),#f26b38);transition:height .5s}
+.meter .base{position:absolute;left:-4px;right:-4px;height:0;border-top:3px dashed var(--teal)}
+.meter b{font-size:30px;font-variant-numeric:tabular-nums}
+.stage{font-weight:700;color:var(--navy)}
+.log{font-size:15px;border-collapse:collapse;width:100%;margin-top:10px}
+.log td,.log th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Synapse Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b> (free, confidential, 24/7).</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var KEY="synapseLab.u4d1.v1";
+var S=load()||{step:0,name:"",scores:{},answers:{}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(location.search.indexOf("reset")>-1){localStorage.removeItem(KEY);S={step:0,name:"",scores:{},answers:{}};}
+
+/* ---------- Scored question helper: 1st try 100%, 2nd 50%, then 0 with explanation ---------- */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+
+var STEPS=[stepStart,stepNorms,stepLabIntro,stepLab,stepDSM,stepTeens,stepExit,stepResults];
+function render(){
+  var app=$("app");app.innerHTML="";
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name?S.name:"";
+  STEPS[S.step](app);
+}
+
+/* ---------- 0. Start ---------- */
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 1</div><h1>Hijacked: The Synapse Lab</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Why can the same drug affect two people so differently, and why are teenagers at special risk? In this lab you will run a synapse, watch a drug take it over, and see how doctors decide when use has become a disorder. About 40 minutes.</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start the lab</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+
+/* ---------- 1. Norms guess ---------- */
+function stepNorms(app){
+  var g=S.answers.normGuess;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · What is normal?</div><h2>Make a guess</h2>'+
+  '<p>Out of every 100 high school <b>seniors</b> in the U.S., how many used <b>no alcohol, no marijuana and no nicotine</b> at all in the past 30 days?</p>'+
+  '<input type="range" id="sl" min="0" max="100" value="'+(g==null?40:g)+'"><p>My guess: <span class="big" id="gv"></span> out of 100</p>'+
+  '<button class="btn" id="lock">Lock in my guess</button><div id="rev"></div></div>';
+  var sl=$("sl"),gv=$("gv");function upd(){gv.textContent=sl.value}upd();sl.oninput=upd;
+  function reveal(){
+    sl.disabled=true;$("lock").hidden=true;
+    var diff=66-S.answers.normGuess;
+    $("rev").innerHTML='<div class="fb good"><p class="big" style="margin:0">66 out of 100</p><p>That is from <b>Monitoring the Future</b>, a national survey of 23,726 students in 2025. For 10th graders it was <b>82</b>, and for 8th graders <b>91</b>.</p>'+
+    '<p>You guessed <b>'+S.answers.normGuess+'</b>, '+(diff>0?(diff+' lower than the real number.'):diff<0?(-diff+' higher than the real number.'):'exactly right.')+' Most people guess far too low.</p>'+
+    '<p>This matters: teens who think "everyone does it" are more likely to start. Correcting that belief is one of the better-supported ways to prevent substance use.</p></div>';
+    var h=document.createElement("div");$("rev").appendChild(h);
+    mcq(h,"norms","Why might believing “everyone uses” make a teen more likely to try a substance?",
+      ["People tend to move toward what they think is normal among their peers","Believing it makes drugs easier to buy","It changes how the drug affects the brain","It doesn't matter what people believe"],0,
+      "People drift toward what they think is normal. That's why an accurate picture of peers is protective.",function(){nb.disabled=false});
+    var nb=nextBtn($("rev"),"Next: the synapse",S.scores.norms!==undefined);
+  }
+  $("lock").onclick=function(){S.answers.normGuess=+sl.value;save();reveal();};
+  if(g!=null){sl.value=g;upd();reveal();}
+}
+
+/* ---------- 2. Lab intro ---------- */
+function stepLabIntro(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · How brain cells talk</div><h2>The reward synapse</h2>'+
+  '<p>Brain cells (neurons) pass messages across a tiny gap called a <b>synapse</b>. In the brain’s reward system, the messenger is <b>dopamine</b>.</p>'+
+  '<ul><li>The <b>sending neuron</b> (top) releases dopamine (gold dots).</li><li>Dopamine crosses the gap and locks into <b>receptors</b> (the cups) on the <b>receiving neuron</b> (bottom). Each locked-in dot adds to the <b>reward signal</b>: the feeling of “that was good, do it again.”</li>'+
+  '<li><b>Reuptake pumps</b> (the arrows on the sides) pull dopamine back so the signal ends.</li></ul>'+
+  '<p>Healthy rewards like a good meal, a win or time with friends give a small, short dopamine signal. Many drugs cause a much bigger flood, or block the pumps so dopamine piles up.</p>'+
+  '<p>The part of the brain that puts on the brakes, the <b>prefrontal cortex</b>, is one of the last areas to finish developing, into the mid-to-late 20s. The reward system is already fully active in the teen years.</p></div><div id="q"></div>';
+  var nb;
+  mcq($("q"),"intro","What do the reuptake pumps do?",["Make more dopamine","Pull dopamine back out of the gap so the signal ends","Create new receptors","Send dopamine to the prefrontal cortex"],1,
+    "Reuptake pumps recycle dopamine and end the signal. Some drugs, like cocaine, block them, so dopamine piles up.",function(){if(nb)nb.disabled=false});
+  nb=nextBtn(app,"Open the Synapse Lab",S.scores.intro!==undefined);
+}
+
+/* ---------- 3. Synapse Lab ---------- */
+var LAB_STAGES=[
+ {key:"natural",title:"Round 1 · A natural reward",text:"Press the button to give the brain a natural reward, like a great meal. Watch how many dopamine dots lock into receptors.",btn:"Give a natural reward",release:3,block:false},
+ {key:"drug",title:"Round 2 · A drug",text:"Now give a drug dose. It releases a flood of dopamine and blocks the reuptake pumps. Watch the reward signal.",btn:"Give a drug dose",release:15,block:true},
+ {key:"tolerance",title:"Round 3 · Repeated use",text:"The drug is used again and again. Press the button four times. Watch what the brain does to its receptors to protect itself, and watch the signal from the same dose.",btn:"Use the drug again",release:15,block:true,repeat:4},
+ {key:"withdrawal",title:"Round 4 · The drug is gone",text:"The person stops. Give the same natural reward as Round 1. The brain has fewer receptors now and releases less dopamine on its own.",btn:"Give a natural reward",release:2,block:false},
+ {key:"recovery",title:"Round 5 · Weeks without the drug",text:"Drag the slider forward through weeks without the drug, then give a natural reward.",btn:"Give a natural reward",release:3,block:false}
+];
+function stepLab(app){
+  if(S.lab==null){S.lab={stage:0,receptors:8,runs:{},uses:0,weeks:0};save();}
+  var L=S.lab;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · The Synapse Lab</div><h2 class="stage" id="st"></h2><p id="stt"></p>'+
+  '<div class="lab"><canvas id="cv" width="640" height="380" aria-label="Animated synapse"></canvas>'+
+  '<div class="meter"><div style="font-weight:700">Reward signal</div><div class="tube"><div class="base" id="base"></div><div class="fill" id="fill"></div></div><b id="mv">0</b><div class="muted" style="font-size:13px">dashed line = Round 1</div></div></div>'+
+  '<div id="wk" hidden><label>Weeks without the drug: <b id="wkv">0</b></label><input type="range" id="wks" min="0" max="8" value="0"></div>'+
+  '<div class="row" style="margin-top:12px"><button class="btn teal" id="act"></button><span class="muted" id="rc"></span></div>'+
+  '<table class="log"><thead><tr><th>Round</th><th>Dopamine released</th><th>Receptors</th><th>Reward signal</th></tr></thead><tbody id="lg"></tbody></table></div><div id="lq"></div>';
+  var cv=$("cv"),ctx=cv.getContext("2d");
+  var parts=[],meter=0,anim=null;
+  var recX=[];for(var i=0;i<8;i++)recX.push(70+i*72);
+  function drawScene(){
+    ctx.clearRect(0,0,640,380);
+    // sending neuron
+    ctx.fillStyle="#3b5f8f";ctx.beginPath();ctx.roundRect?ctx.roundRect(40,10,560,90,40):ctx.rect(40,10,560,90);ctx.fill();
+    ctx.fillStyle="#cfe0f5";ctx.font="bold 16px Libre Franklin, Arial";ctx.fillText("SENDING NEURON",250,60);
+    // pumps
+    var blocked=LAB_STAGES[L.stage].block&&anim;
+    [[18,150],[598,150]].forEach(function(p){ctx.fillStyle=blocked?"#a5302a":"#5fd0bf";ctx.fillRect(p[0],p[1],24,60);ctx.fillStyle="#fff";ctx.font="bold 18px Arial";ctx.fillText(blocked?"✕":"↑",p[0]+6,p[1]+36);});
+    // receiving neuron
+    ctx.fillStyle="#2a4a3f";ctx.fillRect(40,300,560,70);
+    ctx.fillStyle="#cdeee6";ctx.font="bold 16px Libre Franklin, Arial";ctx.fillText("RECEIVING NEURON",240,350);
+    for(var i=0;i<8;i++){var on=i<L.receptors;ctx.strokeStyle=on?"#e0a100":"rgba(255,255,255,.15)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(recX[i]-16,270);ctx.lineTo(recX[i]-12,300);ctx.lineTo(recX[i]+12,300);ctx.lineTo(recX[i]+16,270);ctx.stroke();
+      if(!on){ctx.fillStyle="rgba(255,255,255,.35)";ctx.font="12px Arial";ctx.fillText("gone",recX[i]-13,292);}}
+    parts.forEach(function(p){ctx.fillStyle="#ffd24a";ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();});
+  }
+  function release(n,block){
+    // deterministic number bound: each dot binds with chance receptors/8, capped at receptors
+    var bound=Math.min(L.receptors,Math.round(n*L.receptors/8));
+    var targets=shuffle(recX.slice(0,L.receptors)).slice(0,bound);
+    parts=[];for(var i=0;i<n;i++){var t=i<bound?targets[i]:null;parts.push({x:200+Math.random()*240,y:100,tx:t!=null?t:60+Math.random()*520,ty:t!=null?282:200+Math.random()*60,bind:t!=null,life:0});}
+    var t0=performance.now();var dur=block?3200:1800;
+    cancelAnimationFrame(anim);
+    function frame(now){var k=Math.min(1,(now-t0)/900);
+      parts.forEach(function(p){p.x+=(p.tx-p.x)*0.08;p.y+=(p.ty-p.y)*0.08;});
+      var cur=Math.round(bound*k);setMeter(cur);
+      if(now-t0>dur&&!block){parts.forEach(function(p){p.tx=p.x<320?30:610;p.ty=180});}
+      if(now-t0>dur+900&&!block){parts=[];anim=null;drawScene();setMeter(0,true);return;}
+      if(now-t0>dur&&block){anim=null;drawScene();return;}
+      drawScene();anim=requestAnimationFrame(frame);}
+    anim=requestAnimationFrame(frame);
+    return bound;
+  }
+  function setMeter(v,fade){$("fill").style.height=(v/8*100)+"%";if(!fade)$("mv").textContent=v;}
+  var baseline=L.runs.natural?L.runs.natural.signal:null;
+  function showBase(){if(L.runs.natural){$("base").style.bottom=(L.runs.natural.signal/8*100)+"%";}else $("base").style.display="none";}
+  function logRow(name,rel,rec,sig){var tr=document.createElement("tr");tr.innerHTML="<td>"+name+"</td><td>"+rel+"</td><td>"+rec+" of 8</td><td>"+sig+"</td>";$("lg").appendChild(tr);}
+  function setup(){
+    var st=LAB_STAGES[L.stage];$("st").textContent=st.title;$("stt").textContent=st.text;$("act").textContent=st.btn;$("act").disabled=false;
+    $("rc").textContent="Receptors: "+L.receptors+" of 8";$("wk").hidden=st.key!=="recovery";showBase();drawScene();
+    if(st.key==="recovery"){var w=$("wks");w.value=L.weeks;$("wkv").textContent=L.weeks;w.oninput=function(){L.weeks=+w.value;$("wkv").textContent=L.weeks;L.receptors=Math.min(8,4+Math.floor(L.weeks/2));$("rc").textContent="Receptors: "+L.receptors+" of 8";save();drawScene();};}
+    if(L.runs[st.key]&&!(st.repeat&&L.uses<st.repeat))askQ();
+  }
+  $("act").onclick=function(){
+    var st=LAB_STAGES[L.stage];
+    if(st.key==="recovery"&&L.weeks<8){$("stt").innerHTML=esc(st.text)+" <b>Move the slider all the way to 8 weeks first.</b>";return;}
+    var rel=st.release;
+    if(st.key==="tolerance"){L.uses++;var sig=release(rel,true);logRow("3 · use #"+L.uses,"flood ("+rel+")",L.receptors,sig);
+      if(L.uses<4){L.receptors=Math.max(4,L.receptors-1);$("rc").textContent="Receptors: "+L.receptors+" of 8 (the brain removed one)";}
+      if(L.uses>=st.repeat){L.runs.tolerance={signal:sig};$("act").disabled=true;save();askQ();}
+      save();return;}
+    var sig2=release(rel,st.block);L.runs[st.key]={signal:sig2,rec:L.receptors};
+    logRow(st.title.split("·")[0].trim(),st.block?"flood ("+rel+")":rel,L.receptors,sig2);
+    $("act").disabled=true;save();askQ();
+  };
+  // rebuild log
+  ["natural","drug","tolerance","withdrawal","recovery"].forEach(function(k){if(L.runs[k])logRow(k,"—",L.runs[k].rec||"",L.runs[k].signal)});
+  var QS={
+    natural:["The natural reward locked in "+(L.runs.natural?L.runs.natural.signal:"a few")+" dots. What does that signal tell the brain?",["“That was good. Remember it and do it again.”","“Stop all activity.”","“You are in danger.”","Nothing; dopamine has no effect."],0,"Dopamine is a learning signal: it marks what was rewarding so you'll repeat it. That's helpful for food and friends."],
+    drug:["Compared with Round 1, what happened with the drug?",["The signal was about the same","Every receptor filled and dopamine stayed in the gap because the pumps were blocked","The receptors disappeared right away","Dopamine was not released"],1,"The drug maxed out the signal and kept it there. The brain learns, “This matters more than anything.”"],
+    tolerance:["After repeated use, the same dose gave a smaller signal. What is this called, and why did it happen?",["Withdrawal: the drug was gone","Tolerance: the brain removed receptors to protect itself, so the same dose does less","Addiction: the person chose to use more","Recovery: the brain healed"],1,"That's tolerance. To get the old feeling back, a person would need more of the drug, which raises the risk of harm."],
+    withdrawal:["The natural reward now gives a signal below the dashed Round 1 line. What does this model?",["Tolerance","Withdrawal and physical dependence: without the drug, normal life feels flat or worse than before","Recovery","An allergic reaction"],1,"This is withdrawal. When a person needs the drug just to feel normal, that's physical dependence."],
+    recovery:["After weeks without the drug, the signal from a natural reward came back. What does this show?",["The brain can't change","Recovery is possible: receptors return over time, but it takes weeks, which is why early recovery is hard","Drugs have no lasting effect","Only medicine can bring receptors back"],1,"The brain can recover. Recovery takes time and support, and treatment works. This model is simplified: real recovery involves many brain systems, not just dopamine."]
+  };
+  function askQ(){
+    var st=LAB_STAGES[L.stage];var q=QS[st.key];var h=$("lq");h.innerHTML="";
+    if(st.key==="natural")q[0]="The natural reward locked in "+L.runs.natural.signal+" dots. What does that signal tell the brain?";
+    mcq(h,"lab_"+st.key,q[0],q[1],q[2],q[3],function(){
+      if(h.querySelector(".btn"))return;
+      if(L.stage<LAB_STAGES.length-1){var b=document.createElement("button");b.className="btn";b.textContent="Next round";b.onclick=function(){L.stage++;save();stepLab($("app"))};h.appendChild(b);}
+      else{nextBtn(h,"Next: how doctors diagnose it",true);}
+    });
+  }
+  setup();
+}
+
+/* ---------- 4. DSM-5-TR ---------- */
+var DSM_GROUPS=["Loss of control","Social problems","Risky use","Physical signs"];
+var DSM_ITEMS=[
+ ["Uses more, or for longer, than planned",0],["Wants to cut down but can't",0],["Strong cravings or urges",0],
+ ["Keeps missing school, work or family duties because of use",1],["Gives up sports, hobbies or friends to use",1],
+ ["Uses in dangerous situations, like before driving",2],["Keeps using even though it is clearly causing health problems",2],
+ ["Needs more to get the same effect (tolerance)",3],["Feels sick or shaky when stopping (withdrawal)",3]
+];
+function stepDSM(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · How doctors decide</div><h2>The DSM-5-TR</h2>'+
+  '<p>Doctors use the <b>DSM-5-TR</b>, the American Psychiatric Association’s diagnostic manual, to diagnose a <b>substance use disorder</b>. It lists <b>11 criteria</b> in four groups. Having <b>2–3</b> in the same year is <b>mild</b>, <b>4–5</b> is <b>moderate</b>, and <b>6 or more</b> is <b>severe</b>.</p>'+
+  '<p>The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You will dig into that, and into phones and social media, in Unit 5.</p>'+
+  '<p><b>Sort it:</b> here are 9 of the 11. Tap a criterion, then tap the group it belongs to.</p><div class="chips" id="pool"></div><div class="bins" id="bins"></div><div id="dfb"></div></div><div id="dq"></div>';
+  var placed=S.answers.dsm||{};var sel=null;
+  var bins=$("bins");DSM_GROUPS.forEach(function(g,gi){var d=document.createElement("div");d.className="bin";d.innerHTML="<h3>"+g+"</h3>";d.onclick=function(){if(sel==null)return;placed[sel]=gi;sel=null;draw();};bins.appendChild(d);});
+  function draw(){
+    var pool=$("pool");pool.innerHTML="";
+    DSM_ITEMS.forEach(function(it,i){if(placed[i]!=null)return;var b=document.createElement("button");b.className="chipbtn"+(sel===i?" sel":"");b.textContent=it[0];b.onclick=function(e){e.stopPropagation();sel=i;draw();};pool.appendChild(b);});
+    Array.prototype.forEach.call(bins.children,function(bn,gi){Array.prototype.slice.call(bn.querySelectorAll(".placed")).forEach(function(x){x.remove()});
+      DSM_ITEMS.forEach(function(it,i){if(placed[i]===gi){var p=document.createElement("div");p.className="placed"+(S.scores.dsmSort!==undefined?(it[1]===gi?" ok":" no"):"");p.textContent=it[0];p.onclick=function(e){if(sel!=null)return;e.stopPropagation();if(S.scores.dsmSort!==undefined)return;delete placed[i];draw();};p.title="Tap to take it back out";bn.appendChild(p);}});});
+    var all=Object.keys(placed).length===DSM_ITEMS.length;
+    if(all&&S.scores.dsmSort===undefined){$("dfb").innerHTML='<button class="btn" id="chk">Check my sort</button>';$("chk").onclick=check;}
+  }
+  function check(){var right=0;DSM_ITEMS.forEach(function(it,i){if(placed[i]===it[1])right++;});S.scores.dsmSort=right/DSM_ITEMS.length;S.answers.dsm=placed;save();
+    $("dfb").innerHTML='<div class="fb '+(right>=7?"good":"bad")+'">You placed '+right+' of '+DSM_ITEMS.length+' correctly. Green is right; red shows where the item really belongs: '+DSM_ITEMS.map(function(it){return it[0]+" → "+DSM_GROUPS[it[1]]}).filter(function(x,i){return placed[i]!==DSM_ITEMS[i][1]}).join("; ")+'</div>';draw();cases();}
+  function cases(){var h=$("dq");h.innerHTML="";
+    mcq(h,"dsmMarcus","Marcus took prescribed pain medicine exactly as directed for three weeks after surgery. When he stopped, he felt achy and restless for a few days. He never craved it or took extra. How many DSM criteria count?",
+      ["Zero: tolerance and withdrawal from a medicine taken as prescribed don't count","Two: tolerance and withdrawal, so a mild disorder","Six: a severe disorder","It depends on his age"],0,
+      "None count. The DSM-5-TR leaves out tolerance and withdrawal when a medicine is taken as prescribed. Marcus had physical dependence, not addiction.",function(){
+      if(h.querySelector("#q2"))return;var d=document.createElement("div");d.id="q2";h.appendChild(d);
+      mcq(d,"dsmTaylor","Over the past year, Taylor vaped more than planned, tried to quit twice and failed, has strong cravings in class, and quit the swim team because practice got in the way of vaping. How severe would this be?",
+        ["Not a disorder: Taylor never used in a dangerous situation","Mild (2–3 criteria)","Moderate (4–5 criteria)","Severe (6 or more)"],2,
+        "Four criteria: more than planned, can't cut down, cravings, giving up activities. That's moderate. Notice that nicotine counts too.",function(){if(!h.querySelector(".btn"))nextBtn(h,"Next: two teens",true)});});
+  }
+  draw();if(S.scores.dsmSort!==undefined)check();
+}
+
+/* ---------- 5. Two teens ---------- */
+var CARDS=[
+ ["J","Jordan plays club soccer, and the coach checks in with every player each week.","P"],
+ ["J","Jordan's parents have a clear rule about no alcohol or vaping, and they explain why.","P"],
+ ["J","Jordan has felt stressed and anxious since starting high school and hasn't told anyone.","R"],
+ ["J","Jordan's best friend doesn't vape and usually leaves parties early.","P"],
+ ["J","Jordan thinks “basically everyone” at school vapes.","R"],
+ ["J","Jordan has a weekend job and is saving for a car.","P"],
+ ["R","Riley's older cousin drinks heavily and often offers Riley alcohol.","R"],
+ ["R","Riley's father has struggled with alcohol use disorder.","R"],
+ ["R","Most of Riley's friends vape and share devices at lunch.","R"],
+ ["R","Riley is home alone most afternoons with no adult around.","R"],
+ ["R","Riley is close to a grandmother and talks with her most days.","P"],
+ ["R","A teacher noticed Riley's art and invited Riley to join the mural club.","P"]
+];
+function stepTeens(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Same party, different risk</div><h2>Jordan and Riley</h2>'+
+  '<p>Jordan and Riley are both 14. At the same party, both are offered a vape and a drink. For each fact, decide: does it tip the balance toward <b>risk</b> or toward <b>protection</b>?</p><div id="cards"></div><div id="tfb"></div></div><div id="tq"></div>';
+  var ans=S.answers.teens||{};var host=$("cards");
+  CARDS.forEach(function(c,i){var d=document.createElement("div");d.className="card";d.style.margin="8px 0";
+    d.innerHTML="<p style='margin:0 0 8px'><b>"+(c[0]==="J"?"Jordan":"Riley")+":</b> "+esc(c[1])+"</p>";
+    var r=document.createElement("div");r.className="row";
+    [["R","Risk"],["P","Protective"]].forEach(function(o){var b=document.createElement("button");b.className="btn alt";b.textContent=o[1];if(ans[i]===o[0]){b.className="btn"}
+      b.onclick=function(){if(S.scores.teens!==undefined)return;ans[i]=o[0];S.answers.teens=ans;save();stepTeens(app)};r.appendChild(b);});
+    if(S.scores.teens!==undefined){var m=document.createElement("span");m.className="muted";m.textContent=ans[i]===c[2]?"✓ correct":"✗ This is "+(c[2]==="R"?"a risk":"a protective")+" factor.";r.appendChild(m);}
+    d.appendChild(r);host.appendChild(d);});
+  var done=Object.keys(ans).length===CARDS.length;
+  if(done&&S.scores.teens===undefined){var b=document.createElement("button");b.className="btn";b.textContent="Check my sort";b.onclick=function(){var right=0;CARDS.forEach(function(c,i){if(ans[i]===c[2])right++});S.scores.teens=right/CARDS.length;save();stepTeens(app)};$("tfb").appendChild(b);}
+  if(S.scores.teens!==undefined){
+    $("tfb").innerHTML='<div class="fb good">You sorted '+Math.round(S.scores.teens*CARDS.length)+' of 12 correctly. Jordan has 4 protective and 2 risk factors. Riley has 4 risk and 2 protective factors, including a family history of alcohol use disorder, which raises risk through genes and environment.</div>';
+    var h=$("tq");
+    mcq(h,"teensQ","Riley is at higher risk. Which is the most accurate conclusion?",["Riley will definitely develop an addiction","Riley's risk is higher, but it isn't destiny: protective factors like the grandmother and mural club can grow, and delaying use protects a developing brain","Risk factors don't matter if you're smart","Jordan is completely safe"],1,
+      "Risk is a balance, not a verdict. And starting to drink before 15 raises the risk of alcohol use disorder later (NIAAA), so delay is one of the most protective choices.",function(){
+      if(h.querySelector("textarea"))return;
+      var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>In your own words:</b> pick one of Riley’s risk factors. What could a friend, family member or school do to tip it back toward protection?</p><textarea id="tw" maxlength="600"></textarea>';h.appendChild(c);
+      var tw=$("tw");tw.value=S.answers.teensWhy||"";var nb=nextBtn(h,"Next: exit ticket",tw.value.trim().length>=25);
+      tw.oninput=function(){S.answers.teensWhy=tw.value;save();nb.disabled=tw.value.trim().length<25;};});
+  }
+}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
+  var h=$("eq");
+  mcq(h,"exit1","In the lab, why did the same drug dose give a smaller signal by the fourth use?",["The drug got weaker","The brain removed receptors to protect itself (tolerance)","The pumps stopped working","The person was less stressed"],1,"Tolerance: fewer receptors means the same dose does less.",function(){
+    if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
+    mcq(d,"exit2","Why are teenagers at special risk from substance use?",["Teen brains have no reward system yet","The reward system is fully active, but the prefrontal cortex (the brakes) is still developing into the mid-to-late 20s","Teens break down drugs faster","Only adults can become addicted"],1,"Strong gas pedal, brakes still being built. That's why delaying use matters.",function(){
+      if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
+      c.innerHTML='<p><b>A friend says, “My uncle could quit drinking if he really wanted to.”</b> Write what you would say back, using at least one idea from the Synapse Lab.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
+      var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
+      ew.oninput=function(){S.answers.exitWhy=ew.value;save();nb.disabled=ew.value.trim().length<40;};});});
+}
+
+/* ---------- 7. Results ---------- */
+function stepResults(app){
+  var ids=["norms","intro","lab_natural","lab_drug","lab_tolerance","lab_withdrawal","lab_recovery","dsmSort","dsmMarcus","dsmTaylor","teens","teensQ","exit1","exit2"];
+  var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|u4d1|"+pct+"|"+S.finished);
+  var labPct=Math.round(["lab_natural","lab_drug","lab_tolerance","lab_withdrawal","lab_recovery"].reduce(function(a,k){return a+(S.scores[k]||0)},0)/5*100);
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 1</div><h2>Synapse Lab Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid"><div>Synapse Lab: <b>'+labPct+'%</b></div><div>DSM sort: <b>'+Math.round((S.scores.dsmSort||0)*100)+'%</b></div><div>Two Teens sort: <b>'+Math.round((S.scores.teens||0)*100)+'%</b></div><div>Norms guess: <b>'+S.answers.normGuess+'</b> (real: 66)</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  '<p>Completion code <span class="code">'+code+'</span></p></div>'+
+  '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
+  var T_="Synapse Lab (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
+  var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
+  tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
+  var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
+  dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d1")};
+  $("cp").onclick=function(){var t="Synapse Lab (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
+}
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+render();
+</script>
+</body>
+</html>

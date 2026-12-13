@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not What It Says: Cannabis, Pills and Fentanyl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+/* Day 4 */
+.pillbtn{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:700}
+.pillbtn:hover{border-color:var(--navy)}
+.ord{padding-left:22px}
+.ord li{background:var(--navy-soft);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.ord li.ok{background:var(--teal-soft);cursor:default}.ord li.no{background:var(--red-soft);cursor:default}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Pill Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Overdose? Call <b>911</b> and give naloxone. Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b>. Delaware help: HelpIsHereDE.com</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var KEY="pillLab.u4d4.v1";
+var S=load()||{step:0,name:"",scores:{},answers:{}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(location.search.indexOf("reset")>-1){localStorage.removeItem(KEY);S={step:0,name:"",scores:{},answers:{}};}
+
+/* ---------- Scored question helper: 1st try 100%, 2nd 50%, then 0 with explanation ---------- */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+
+var STEPS=[stepStart,stepCannabis,stepPills,stepRx,stepOverdose,stepExit,stepResults];
+function render(){
+  var app=$("app");app.innerHTML="";
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name?S.name:"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+
+/* ---------- 0. Start ---------- */
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 4</div><h1>Not What It Says: Cannabis, Pills and Fentanyl</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Today’s cannabis is stronger than your parents’, a pill can look perfect and be fake, and one emergency can need you to act in minutes. In this lab you will test myths, press a batch of counterfeit pills, and practice saving a life. About 40 minutes.</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+
+/* ---------- 1. Cannabis myth or fact ---------- */
+var CLAIMS=[
+ ["Cannabis isn’t addictive.",false,"About 3 in 10 people who use cannabis have cannabis use disorder, and the risk is higher for people who start as teens (CDC)."],
+ ["Cannabis today is much stronger than it used to be.",true,"Average THC in seized cannabis almost doubled, from about 9% in 2008 to 17% in 2017, and vapes and concentrates can be far stronger (CDC)."],
+ ["It’s legal for adults in Delaware, so it’s safe for teens.",false,"Delaware made cannabis legal for adults 21 and older in 2023. Legal for adults doesn’t mean safe for a developing brain, the same as alcohol."],
+ ["Edibles can take 30 minutes to 2 hours to kick in, so people often take too much.",true,"Because nothing seems to happen, people eat more. Edibles are a common reason teens and young kids end up in the emergency room."],
+ ["Driving high is safe as long as you drive slowly.",false,"Cannabis slows reaction time and hurts coordination and judgment. Driving high is illegal and raises crash risk."],
+ ["Most high school seniors used cannabis in the past year.",false,"In 2025, about 26% of 12th graders used cannabis in the past year (Monitoring the Future). About 3 in 4 did not."],
+ ["Regular teen use is linked to problems with memory, attention and learning.",true,"THC affects brain areas for memory and attention, which are still developing in teens (CDC)."]
+];
+function stepCannabis(app){
+  var A=S.answers.claims=S.answers.claims||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Cannabis</div><h2>Myth or fact?</h2><p>Tap <b>Fact</b> or <b>Myth</b> for each claim. You get one shot per claim, and the explanation shows right away.</p></div><div id="cl"></div><div id="cfb"></div>';
+  CLAIMS.forEach(function(c,i){var d=document.createElement("div");d.className="card";d.style.margin="8px 0";d.innerHTML="<p style='margin:0 0 8px'><b>"+esc(c[0])+"</b></p>";
+    var r=document.createElement("div");r.className="row";
+    [[true,"Fact"],[false,"Myth"]].forEach(function(o){var b=document.createElement("button");b.className=A[i]===o[0]?(o[0]===c[1]?"btn teal":"btn"):"btn alt";b.textContent=o[1];
+      b.onclick=function(){if(A[i]!==undefined)return;A[i]=o[0];save();stepCannabis(app)};r.appendChild(b);});d.appendChild(r);
+    if(A[i]!==undefined){var f=document.createElement("div");f.className="fb "+(A[i]===c[1]?"good":"bad");f.textContent=(A[i]===c[1]?"Right. ":"Not quite: it’s a "+(c[1]?"fact":"myth")+". ")+c[2];d.appendChild(f);}
+    $("cl").appendChild(d);});
+  if(Object.keys(A).length===CLAIMS.length){var right=CLAIMS.filter(function(c,i){return A[i]===c[1]}).length;S.scores.claims=right/CLAIMS.length;save();
+    $("cfb").innerHTML='<div class="card"><p>You got <b>'+right+' of '+CLAIMS.length+'</b>. The pattern: a lot of what teens hear about cannabis is out of date, because the product changed.</p></div>';nextBtn($("cfb"),"Next: the pill press",true);}
+}
+
+/* ---------- 2. Counterfeit pill press ---------- */
+function randn(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function pillSVG(fake){return '<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#7fb3e6" stroke="#4a7fb5" stroke-width="3"/><text x="24" y="72" font-size="32" font-weight="700" fill="#2f5d8a" font-family="Arial">M</text><line x1="60" y1="35" x2="60" y2="85" stroke="#2f5d8a" stroke-width="3"/><text x="67" y="72" font-size="28" font-weight="700" fill="#2f5d8a" font-family="Arial">30</text></svg>';}
+function stepPills(app){
+  var P=S.answers.pills=S.answers.pills||{batches:[]};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The pill press</div><h2>Which one is real?</h2><p>One of these is a real 30 mg oxycodone pill from a pharmacy. The other was made in an illegal pill press and contains fentanyl. Pick the real one.</p><div class="row" style="justify-content:center;gap:40px" id="two"></div><div id="tfb"></div></div><div id="press"></div>';
+  [0,1].forEach(function(k){var b=document.createElement("button");b.className="pillbtn";b.innerHTML=pillSVG()+"<div>Pill "+(k?"B":"A")+"</div>";b.onclick=function(){if(P.guess!=null)return;P.guess=k;save();stepPills(app)};$("two").appendChild(b);});
+  if(P.guess==null)return;
+  $("tfb").innerHTML='<div class="fb bad">Trick question: you can’t tell, and neither can anyone else. Counterfeit pills are pressed to look exactly like real ones, down to the “M 30” stamp. DEA reports that almost all “M 30” pills it seizes are fakes. If a pill didn’t come from a pharmacy with your name on the label, you can’t know what’s in it.</div>';
+  var h=$("press");
+  h.innerHTML='<div class="card"><h2>Press a batch</h2><p>Fentanyl is so strong that about <b>2 milligrams</b> can kill. That’s about the size of a few grains of salt. Illegal labs mix it into powder by hand, so it doesn’t spread evenly. Some pills get a little; some get a deadly clump. This is called the “chocolate chip cookie” problem.</p>'+
+   '<p>Press a batch of 50 fake pills and see how much fentanyl each one got. Each dot is a pill. Red dots are over 2 mg. (This is a model set to match DEA’s 2024 testing, so each batch comes out a little different.)</p><button class="btn" id="pb">Press 50 pills</button> <span class="muted" id="pc"></span><div id="strip"></div><div id="pst"></div></div><div id="pq"></div>';
+  function draw(){var s=$("strip");if(!P.batches.length){s.innerHTML="";return;}
+    var W=640,H=60+P.batches.length*34,out='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;background:#fbfcfe;border-radius:12px;margin-top:10px">';
+    var x=function(mg){return 40+Math.min(mg,6)/6*(W-60)};
+    out+='<line x1="'+x(2)+'" x2="'+x(2)+'" y1="10" y2="'+(H-24)+'" stroke="#a5302a" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(x(2)+6)+'" y="22" font-size="12" fill="#a5302a">2 mg: potentially deadly</text>';
+    [0,1,2,3,4,5,6].forEach(function(m){out+='<text x="'+x(m)+'" y="'+(H-6)+'" font-size="12" text-anchor="middle" fill="#4d5b69">'+m+(m===6?"+":"")+' mg</text>';});
+    P.batches.forEach(function(bt,bi){var y=44+bi*34;out+='<text x="6" y="'+(y+4)+'" font-size="11" fill="#4d5b69">#'+(bi+1)+'</text>';bt.forEach(function(mg,k){out+='<circle cx="'+x(mg).toFixed(1)+'" cy="'+(y+((k%5)-2)*4)+'" r="4.5" fill="'+(mg>=2?"#a5302a":"#13675d")+'" opacity=".8"/>';});});
+    s.innerHTML=out+'</svg>';
+    var last=P.batches[P.batches.length-1],n=last.filter(function(m){return m>=2}).length;
+    $("pst").innerHTML='<p>Batch #'+P.batches.length+': <b>'+n+' of 50</b> pills had a potentially deadly dose. Same press, same powder, same look.</p>';
+    $("pc").textContent=P.batches.length+" of 3 batches";
+    if(P.batches.length>=3){$("pb").disabled=true;quiz();}}
+  $("pb").onclick=function(){if(P.batches.length>=3)return;var b=[];for(var i=0;i<50;i++){b.push(Math.exp(Math.log(1.9)+0.8*randn()));}P.batches.push(b.map(function(v){return Math.round(v*100)/100}));save();draw();};
+  function quiz(){if($("pq").childNodes.length)return;
+    var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Real data:</b> in DEA lab testing, <b>5 in 10</b> fentanyl pills had a potentially deadly dose in 2024 (down from 7 in 10 in 2023), and about <b>3 in 10</b> in 2025. Delaware’s overdose deaths fell 36% from 2023 to 2024, but 338 people still died.</p>';$("pq").appendChild(c);
+    mcq($("pq"),"pills","A friend says, “I’ll just take half, so I’ll be fine.” Based on your pill press, what’s the problem?",["Half a pill has no fentanyl","Fentanyl clumps unevenly, so one half could hold most of it, and you can’t see which half","Half a pill is always safe","Fentanyl only matters if you snort it"],1,
+      "There’s no safe way to test a pill by looking, splitting or taking “a little.” The only safe pill is one prescribed to you from a pharmacy.",function(){if(!$("pn"))nextBtn($("pq"),"Next: prescription drugs",true).id="pn";});}
+  draw();
+}
+
+/* ---------- 3. Rx safe or risky ---------- */
+var RX=[
+ ["Taking your own prescription exactly as your doctor says",true],
+ ["Taking a friend’s Adderall to study for a test",false],
+ ["Taking a leftover pain pill from a family member’s surgery",false],
+ ["Dropping old pills at a drug take-back box at a pharmacy or police station",true],
+ ["Buying a “Xanax” or “Percocet” from someone on Snapchat",false],
+ ["Keeping opioid pain medicine locked up at home",true],
+ ["Mixing a prescription opioid with alcohol",false],
+ ["Asking a pharmacist what a medicine is and how it interacts with others",true]
+];
+function stepRx(app){
+  var A=S.answers.rx=S.answers.rx||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Prescription drugs</div><h2>Safe or risky?</h2><p>Prescription drugs are safe when they are used the way a doctor prescribed for the person they were prescribed to. Sort each choice.</p></div><div id="rl"></div><div id="rfb"></div>';
+  RX.forEach(function(c,i){var d=document.createElement("div");d.className="card";d.style.margin="8px 0";d.innerHTML="<p style='margin:0 0 8px'>"+esc(c[0])+"</p>";
+    var r=document.createElement("div");r.className="row";
+    [[true,"Safe"],[false,"Risky"]].forEach(function(o){var b=document.createElement("button");b.className=A[i]===o[0]?"btn":"btn alt";b.textContent=o[1];b.onclick=function(){if(S.scores.rx!==undefined)return;A[i]=o[0];save();stepRx(app)};r.appendChild(b);});
+    if(S.scores.rx!==undefined){var m=document.createElement("span");m.className="muted";m.textContent=A[i]===c[1]?"✓ correct":"✗ This one is "+(c[1]?"safe":"risky")+".";r.appendChild(m);}
+    d.appendChild(r);$("rl").appendChild(d);});
+  if(Object.keys(A).length===RX.length&&S.scores.rx===undefined){var b=document.createElement("button");b.className="btn";b.textContent="Check my sort";b.onclick=function(){S.scores.rx=RX.filter(function(c,i){return A[i]===c[1]}).length/RX.length;save();stepRx(app)};$("rfb").appendChild(b);}
+  if(S.scores.rx!==undefined){$("rfb").innerHTML='<div class="fb good">You sorted '+Math.round(S.scores.rx*RX.length)+' of '+RX.length+' correctly. Pills bought online or from a friend are the riskiest of all: they may be counterfeit. Opioids plus alcohol (or plus “benzos” like Xanax) is especially dangerous because both slow breathing.</div>';nextBtn($("rfb"),"Next: save a life",true);}
+}
+
+/* ---------- 4. Overdose response ---------- */
+var STEPS_OD=[
+ ["Check: shout their name and rub hard on their breastbone with your knuckles. No response.",0],
+ ["Call 911. Say they aren’t breathing well and might have taken a pill.",1],
+ ["Give naloxone (Narcan): one spray in one nostril.",2],
+ ["Support breathing: roll them onto their side (recovery position) so they don’t choke.",3],
+ ["Stay with them. If they don’t respond in 2 to 3 minutes, give a second dose of naloxone.",4]
+];
+function stepOverdose(app){
+  var O=S.answers.od=S.answers.od||{order:[]};var done=S.scores.odOrder!==undefined;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Save a life</div><h2>Opioid overdose: 5 steps</h2>'+
+   '<p>Opioids like fentanyl slow breathing until it stops. <b>Naloxone</b> (brand name Narcan) is a nasal spray that reverses an opioid overdose for 30 to 90 minutes. It’s sold over the counter, without a prescription, and it won’t hurt someone who didn’t take opioids. Delaware’s 911 Good Samaritan law (2013) protects people who call for help during an alcohol or drug overdose from many charges.</p>'+
+   '<p><b>The scene:</b> at a friend’s house, Jordan took a pill someone sold him as Percocet. Now he won’t wake up. His lips are bluish, his pupils are tiny, and he’s making a gurgling, snoring sound.</p>'+
+   '<p><b>Tap the steps in the order you would do them.</b></p><div id="pool"></div><ol id="ord" class="ord"></ol><div id="ofb"></div></div><div id="oq"></div>';
+  var shuffled=S.answers.odShuf||(S.answers.odShuf=shuffle([0,1,2,3,4]));save();
+  shuffled.forEach(function(k){if(O.order.indexOf(k)>-1)return;var b=document.createElement("button");b.className="opt";b.textContent=STEPS_OD[k][0];b.onclick=function(){if(done)return;O.order.push(k);save();stepOverdose(app)};$("pool").appendChild(b);});
+  O.order.forEach(function(k,i){var li=document.createElement("li");li.textContent=STEPS_OD[k][0];if(done)li.className=k===i?"ok":"no";if(!done){li.title="Tap to remove";li.onclick=function(){O.order.splice(i);save();stepOverdose(app)};}$("ord").appendChild(li);});
+  if(!done&&O.order.length===5){var b=document.createElement("button");b.className="btn";b.textContent="Check my order";b.onclick=function(){S.scores.odOrder=O.order.filter(function(k,i){return k===i}).length/5;save();stepOverdose(app)};$("ofb").appendChild(b);}
+  if(!done&&O.order.length){var u=document.createElement("button");u.className="btn alt";u.style.marginLeft="8px";u.textContent="Start over";u.onclick=function(){O.order=[];save();stepOverdose(app)};$("ofb").appendChild(u);}
+  if(done){$("ofb").innerHTML='<div class="fb '+(S.scores.odOrder===1?"good":"bad")+'">'+(S.scores.odOrder===1?"Perfect order.":"Green steps are in the right place; red ones aren’t.")+' The right order: check, call 911, naloxone, recovery position, stay (and give a second dose if needed). If you have naloxone in your hand, giving it right away while someone else calls is also right. Speed matters more than perfection.</div>';
+    mcq($("oq"),"odQ","You’re not sure if your friend took opioids or just drank a lot. Should you give naloxone?",["No, it could hurt them if they didn’t take opioids","Yes. It’s safe even if there are no opioids, and you should still call 911","Only if a doctor says so","Only if you see the pill"],1,
+      "Naloxone won’t harm someone who didn’t take opioids. When in doubt, give it and call 911.",function(){if(!$("on"))nextBtn($("oq"),"Next: exit ticket",true).id="on";});}
+}
+
+/* ---------- 5. Exit ---------- */
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
+  var h=$("eq");
+  mcq(h,"exit1","Why is a pill bought from a friend or online so dangerous right now?",["It’s always weaker than a real pill","It may be counterfeit with fentanyl, and you can’t tell by looking","Pills are only dangerous with alcohol","It’s only dangerous the first time"],1,"It may be a fake with fentanyl, unevenly mixed, that looks identical to the real thing.",function(){
+    if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
+    mcq(d,"exit2","What does naloxone (Narcan) do?",["Cures addiction","Reverses an opioid overdose for a short time, so you still need 911","Makes someone sober from alcohol","Prevents fentanyl from being in pills"],1,"It buys time, 30 to 90 minutes. The overdose can return when it wears off, so 911 is a must.",function(){
+      if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
+      c.innerHTML='<p><b>Someone in your group chat says, “It’s just a Percocet, my cousin gets them all the time.”</b> Write what you would reply. Use at least one thing from today’s lab.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
+      var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
+      ew.oninput=function(){S.answers.exitWhy=ew.value;save();nb.disabled=ew.value.trim().length<40;};});});
+}
+
+/* ---------- 6. Results ---------- */
+function stepResults(app){
+  var ids=["claims","pills","rx","odOrder","odQ","exit1","exit2"];
+  var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|u4d4|"+pct+"|"+S.finished);
+  var all=[].concat.apply([],(S.answers.pills||{batches:[]}).batches),deadly=all.filter(function(m){return m>=2}).length;
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 4</div><h2>Cannabis, Pills and Fentanyl Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid"><div>Cannabis myths: <b>'+Math.round((S.scores.claims||0)*100)+'%</b></div><div>Rx sort: <b>'+Math.round((S.scores.rx||0)*100)+'%</b></div><div>Overdose steps: <b>'+Math.round((S.scores.odOrder||0)*100)+'%</b></div><div>My pill press: <b>'+deadly+' of '+all.length+'</b> deadly</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  '<p>Completion code <span class="code">'+code+'</span></p></div>'+
+  '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answer into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answer</button> <span class="muted" id="cpd"></span></div>';
+  var T_="Cannabis, Pills and Fentanyl (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
+  var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
+  tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
+  var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
+  dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d4")};
+  $("cp").onclick=function(){var t="Cannabis, Pills and Fentanyl (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
+}
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+render();
+</script>
+</body>
+</html>

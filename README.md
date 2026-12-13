@@ -8,6 +8,60 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Lesson slide decks (`slides/`)
+
+Interactive HTML presentations for the 15-minute lecture block of each day, shown on the projector and posted in Schoology for absent students. Each day has its own color theme with the same layout and controls. Slides include one-click reveals, guess-then-reveal sliders, class polls, flip cards, animated charts and count-up stats, an interactive synapse model (Day 1) and blood-alcohol calculator (Day 3), think-pair-share timers, and speaker notes (press N). Index: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/`
+
+- Unit 4 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day1.html`
+- Unit 4 · Day 2: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day2.html`
+- Unit 4 · Day 3: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day3.html`
+- Unit 4 · Day 4: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day4.html`
+- Unit 4 · Day 5: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day5.html`
+- Unit 4 · Day 6: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day6.html`
+- Unit 5 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit5-day1.html`
+
+## Is My Phone a Slot Machine? Unit 5, Day 1 (`unit5-day1-phone-slot-machine/`)
+
+A self-paced bridge from Unit 4 into gambling (about 45 minutes, works on Chromebooks). Students sort what the DSM-5-TR actually says: gambling disorder is official, internet gaming disorder is listed for more research, and phone or social media "addiction" isn't a diagnosis. They refresh a predictable feed and a variable-reward feed to feel the slot-machine hook (B. F. Skinner), match app design features to the hooks they use, and read the data (Pew 2025, U.S. Surgeon General 2023). They compare Jonathan Haidt's case with Candice Odgers' critique, alongside Cal Newport and Anna Lembke. A private self-check uses the gaming-disorder criteria as a lens, and its answers stay off the results card. Students finish with a 7-day phone experiment, exit questions, and a results card with a completion code.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day1-phone-slot-machine/`
+
+## Unit 4 Case Files. Unit 4, Day 6 review (`unit4-day6-case-files/`)
+
+A self-paced review (about 25 minutes, works on Chromebooks) before the unit test. There are five cases, one from each day (the brain and DSM, nicotine marketing, alcohol and BAC, counterfeit pills and overdose response, refusal skills), with three questions each, two tries and an explanation every time. Students write a short reflection. The results card shows a score for each day, lists which days to review, and gives a completion code.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day6-case-files/`
+
+## The Group Chat. Unit 4, Day 5 (`unit4-day5-group-chat/`)
+
+A self-paced refusal-skills simulation (about 40 minutes, works on Chromebooks). Students sort ten influences by where they come from (peers, family, media, inside you) and notice which are protective, learn seven refusal moves, and then handle three phone-style group chats (a vape at a friend's house, a friend's Adderall during finals, a ride with a driver who has been drinking) with feedback on every reply. They finish by picking their two go-to moves, writing their own words and a private code word for a pickup, then answer exit questions. The results card shows their score, moves and script, plus a completion code to screenshot. The code word stays off the card.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day5-group-chat/`
+
+## Not What It Says: Cannabis, Pills and Fentanyl. Unit 4, Day 4 (`unit4-day4-pills-and-fentanyl/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks). Students judge seven cannabis claims as myth or fact (CDC on cannabis use disorder and THC potency, Monitoring the Future 2025), try to pick the real pill out of two identical "M 30" pills, then press three batches of counterfeit pills in a model of uneven fentanyl mixing and see how many reach a potentially deadly 2 mg (with DEA's 2023–2025 testing numbers and Delaware overdose data). They sort safe and risky prescription drug choices, put the five steps of an opioid overdose response in order (911, naloxone, recovery position, second dose), and learn about Delaware's 911 Good Samaritan law. It ends with exit questions, a written reply to a group chat, and a results card with a completion code to screenshot.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day4-pills-and-fentanyl/`
+
+## One Night, Five Decisions. Unit 4, Day 3 (`unit4-day3-one-night/`)
+
+A self-paced alcohol simulation (about 40 minutes, works on Chromebooks). Students pour what they think is one standard drink of wine, beer and vodka and see how far off they were, then run a blood alcohol (BAC) model with weight, body type, drinks and hours (Widmark estimate, with Delaware's 0.02 under-21 limit). Next they follow Alex through a party night: at each of five moments (the ride, the dare, a friend with alcohol poisoning, a bystander moment, the drive home) they estimate Alex's BAC and then choose what to do, with consequences explained. A graph of Alex's whole night shows BAC doesn't reach zero until the next morning. It ends with exit questions (PUBS signs, the under-21 limit), a written ride-home plan, and a results card with a completion code to screenshot. It pairs with the Prohibition read-through (`unit4-alcohol-prohibition/`) or replaces it on Day 3.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day3-one-night/`
+
+## Hijacked: The Synapse Lab. Unit 4, Day 1 (`unit4-day1-synapse-lab/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks, so absent students can do it alone) on how drugs hijack the brain's reward system. Students guess and then see how many teens actually don't use (Monitoring the Future 2025), run five rounds of an animated synapse (natural reward, a drug flood, tolerance as receptors disappear, withdrawal, and recovery over weeks), sort 9 of the 11 DSM-5-TR substance use disorder criteria into four groups and apply them to two cases, sort risk and protective factors for two teens, and answer exit questions. Scores count first tries fully and second tries at half. The last section is a results card (name, score by section, time, completion code) students screenshot and submit, plus a button that copies their answers. Work saves in the browser; add `?reset` to the link to start over. A help box with 988 and the SAMHSA helpline stays on screen.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day1-synapse-lab/`
+
+## Hooked on Purpose: The Vape Ad Lab. Unit 4, Day 2 (`unit4-day2-vape-ad-lab/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks) on nicotine marketing. Students work out what a teen customer is worth over a lifetime (with the 1981 Philip Morris "today's teenager" memo), learn how nicotine hooks the brain and what is really in vape aerosol (National Youth Tobacco Survey 2024 data), then build an ad for a made-up vape aimed at 15-year-olds and get a report on the 11 industry tactics they used. Next they switch sides as regulators and catch the tactics in five made-up ads, then build an accurate counter-ad (false "facts" are rejected). It ends with exit questions and a results card (score, regulator accuracy, their counter-ad, completion code) to screenshot, plus a copy-answers button. The help box shows Text DITCHVAPE to 88709 and 988.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day2-vape-ad-lab/`
+
 ## Claim Challenge: fact, myth, or half-truth? Unit 4 (`unit4-claim-challenge/`)
 
 A survival-style game with 36 claims about nicotine, alcohol, cannabis, prescription drugs, opioids, inhalants and addiction. Students judge each claim Supported, Partially supported / misleading, or Not supported across six levels that get harder, with three strikes to a run. Every answer is explained with a CDC, NIDA, FDA or SAMHSA source. Each run ends with a results card (name, how far they got, rank, score, completion code) students screenshot and submit. See `unit4-claim-challenge/README.md`.

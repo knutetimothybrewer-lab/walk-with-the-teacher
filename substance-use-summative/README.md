@@ -52,7 +52,7 @@ docs/                 setup guides, scoring, security, testing checklist, troubl
 
 ## Protecting the answer key (important)
 
-GitHub Pages publishes everything in the branch. `authoring/` and `teacher-private/` contain the answers in plain text. Either keep the repository private, or run `node tools/release.js` and publish only the generated `dist/` folder (student files only). Details: [`docs/SECURITY_AND_INTEGRITY.md`](docs/SECURITY_AND_INTEGRITY.md).
+Since Dec 2026, `authoring/`, `teacher-private/` and `google-apps-script/KeyData.gs` are **not in this public repo**. They live in the private `health-tickets-private` repo under `substance-use-summative-private/`, and they are git-ignored here. To edit questions, rebuild, or run the tests, copy `authoring/` from the private repo into this folder first (see that folder's README). Only commit `content/public.js` and docs here. Older copies of these files are still in this repo's git history, so treat the questions as known and change the class code each term. More details: [`docs/SECURITY_AND_INTEGRITY.md`](docs/SECURITY_AND_INTEGRITY.md).
 
 ## Documentation index
 
