@@ -313,6 +313,17 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Bonus challenge round: does not count toward the score */
+var CH=[["You’ve said no twice and Mia keeps pushing. What’s the best next move?", ["Give in just once so that she’ll finally stop asking", "Argue with her until you win the debate in front of everyone", "Leave the situation; you’ve already been clear twice", "Make up a big lie about an allergy so she backs off"], 2, "After two clear no’s, walking away is a strong refusal move. You don’t owe more reasons."], ["66 of 100 seniors didn’t use any substance last month. A friend says “only nerds don’t drink.” What does the data show?", ["Most seniors don’t use, so the friend’s claim is a false norm", "The friend is right, since parties are where most seniors go on weekends", "The data proves that no high school seniors drink at all", "Surveys can’t tell us anything true about what teens do"], 0, "Two out of three seniors didn’t use. “Everyone does it” is a myth the data busts."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>
