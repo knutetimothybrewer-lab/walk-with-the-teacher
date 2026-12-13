@@ -132,7 +132,7 @@ function render(){
 
 /* ---------- 0. Start ---------- */
 function stepStart(app){
-  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 1</div><h1>Hijacked: The Synapse Lab</h1>'+
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 2</div><h1>Hijacked: The Synapse Lab</h1>'+
   '<p class="muted" style="font-size:19px;max-width:60ch">Why can the same drug affect two people so differently, and why are teenagers at special risk? In this lab you will run a synapse, watch a drug take it over, and see how doctors decide when use has become a disorder. About 40 minutes.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start the lab</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
@@ -285,7 +285,7 @@ var DSM_ITEMS=[
 function stepDSM(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · How doctors decide</div><h2>The DSM-5-TR</h2>'+
   '<p>Doctors use the <b>DSM-5-TR</b>, the American Psychiatric Association’s diagnostic manual, to diagnose a <b>substance use disorder</b>. It lists <b>11 criteria</b> in four groups. Having <b>2–3</b> in the same year is <b>mild</b>, <b>4–5</b> is <b>moderate</b>, and <b>6 or more</b> is <b>severe</b>.</p>'+
-  '<p>The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You will dig into that, and into phones and social media, in Unit 5.</p>'+
+  '<p>The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You saw that on Day 1 with phones, and you will dig into gambling in Unit 5.</p>'+
   '<p><b>Sort it:</b> here are 9 of the 11. Tap a criterion, then tap the group it belongs to.</p><div class="chips" id="pool"></div><div class="bins" id="bins"></div><div id="dfb"></div></div><div id="dq"></div>';
   var placed=S.answers.dsm||{};var sel=null;
   var bins=$("bins");DSM_GROUPS.forEach(function(g,gi){var d=document.createElement("div");d.className="bin";d.innerHTML="<h3>"+g+"</h3>";d.onclick=function(){if(sel==null)return;placed[sel]=gi;sel=null;draw();};bins.appendChild(d);});
@@ -372,18 +372,18 @@ function stepResults(app){
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
   var code=hashStr(S.name.toLowerCase()+"|u4d1|"+pct+"|"+S.finished);
   var labPct=Math.round(["lab_natural","lab_drug","lab_tolerance","lab_withdrawal","lab_recovery"].reduce(function(a,k){return a+(S.scores[k]||0)},0)/5*100);
-  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 1</div><h2>Synapse Lab Results</h2><div class="stamp">COMPLETE</div>'+
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 2</div><h2>Synapse Lab Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
   '<div class="grid"><div>Synapse Lab: <b>'+labPct+'%</b></div><div>DSM sort: <b>'+Math.round((S.scores.dsmSort||0)*100)+'%</b></div><div>Two Teens sort: <b>'+Math.round((S.scores.teens||0)*100)+'%</b></div><div>Norms guess: <b>'+S.answers.normGuess+'</b> (real: 66)</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
-  var T_="Synapse Lab (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d1")};
-  $("cp").onclick=function(){var t="Synapse Lab (U4 D1) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){

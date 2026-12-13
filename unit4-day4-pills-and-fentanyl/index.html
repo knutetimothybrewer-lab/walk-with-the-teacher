@@ -127,7 +127,7 @@ function alertBox(msg){var d=document.createElement("div");d.className="fb bad";
 
 /* ---------- 0. Start ---------- */
 function stepStart(app){
-  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 4</div><h1>Not What It Says: Cannabis, Pills and Fentanyl</h1>'+
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 5</div><h1>Not What It Says: Cannabis, Pills and Fentanyl</h1>'+
   '<p class="muted" style="font-size:19px;max-width:60ch">Today’s cannabis is stronger than your parents’, a pill can look perfect and be fake, and one emergency can need you to act in minutes. In this lab you will test myths, press a batch of counterfeit pills, and practice saving a life. About 40 minutes.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
@@ -257,18 +257,18 @@ function stepResults(app){
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
   var code=hashStr(S.name.toLowerCase()+"|u4d4|"+pct+"|"+S.finished);
   var all=[].concat.apply([],(S.answers.pills||{batches:[]}).batches),deadly=all.filter(function(m){return m>=2}).length;
-  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 4</div><h2>Cannabis, Pills and Fentanyl Results</h2><div class="stamp">COMPLETE</div>'+
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 5</div><h2>Cannabis, Pills and Fentanyl Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
   '<div class="grid"><div>Cannabis myths: <b>'+Math.round((S.scores.claims||0)*100)+'%</b></div><div>Rx sort: <b>'+Math.round((S.scores.rx||0)*100)+'%</b></div><div>Overdose steps: <b>'+Math.round((S.scores.odOrder||0)*100)+'%</b></div><div>My pill press: <b>'+deadly+' of '+all.length+'</b> deadly</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answer into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answer</button> <span class="muted" id="cpd"></span></div>';
-  var T_="Cannabis, Pills and Fentanyl (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="Cannabis, Pills and Fentanyl (U4 D5) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d4")};
-  $("cp").onclick=function(){var t="Cannabis, Pills and Fentanyl (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="Cannabis, Pills and Fentanyl (U4 D5) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy reply: "+(S.answers.exitWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){

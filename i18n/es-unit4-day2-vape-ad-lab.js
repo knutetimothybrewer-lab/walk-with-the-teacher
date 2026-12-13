@@ -1,6 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
 "Vape Ad Lab": "Laboratorio de anuncios de vapeo",
-"Health · Unit 4 · Day 2": "Salud · Unidad 4 · Día 2",
+"Health · Unit 4 · Day 3": "Salud · Unidad 4 · Día 3",
 "Hooked on Purpose: The Vape Ad Lab": "Enganchados a propósito: el laboratorio de anuncios de vapeo",
 "Nicotine companies need new customers to replace the ones who quit or die. In this lab you will do the math they do, work for a (fake) vape company, then switch sides and become the regulator who catches them. About 40 minutes.": "Las compañías de nicotina necesitan clientes nuevos para reemplazar a los que dejan de fumar o mueren. En este laboratorio harás las cuentas que ellas hacen, trabajarás para una compañía de vapeo (falsa) y luego cambiarás de lado para ser el regulador que las atrapa. Unos 40 minutos.",
 "Start the lab": "Empezar el laboratorio",
@@ -126,7 +126,7 @@ window.ES=Object.assign(window.ES||{},{
 "Nicotine only affects the lungs, so the brain isn’t really involved at all": "La nicotina solo afecta los pulmones, así que el cerebro no tiene nada que ver",
 "Dopamine floods in, tolerance builds, withdrawal pushes the next hit": "Llega una inundación de dopamina, crece la tolerancia y la abstinencia empuja al siguiente jalón",
 "Nicotine is addictive in cigarettes but not in vapes or pouches": "La nicotina es adictiva en los cigarrillos, pero no en los vapes ni en las bolsitas",
-"Dopamine, tolerance, withdrawal: same loop as Day 1, in any product that delivers nicotine.": "Dopamina, tolerancia, abstinencia: el mismo ciclo del Día 1, en cualquier producto que lleve nicotina.",
+"Dopamine, tolerance, withdrawal: same loop as Day 2, in any product that delivers nicotine.": "Dopamina, tolerancia, abstinencia: el mismo ciclo del Día 2, en cualquier producto que lleve nicotina.",
 "A post shows a popular streamer holding a bright vape with “#ad” in tiny letters. Which tactics are being used?": "Una publicación muestra a un streamer popular con un vape llamativo y “#ad” en letras diminutas. ¿Qué tácticas se usan?",
 "Only flavors, since the vape is a bright color": "Solo sabores, porque el vape es de un color llamativo",
 "Cartoon mascot and a low price on the vape": "Mascota de caricatura y un precio bajo en el vape",

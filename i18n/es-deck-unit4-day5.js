@@ -1,8 +1,8 @@
 window.ES=Object.assign(window.ES||{},{
-"Health · Unit 4 · Day 5": "Salud · Unidad 4 · Día 5",
+"Health · Unit 4 · Day 6": "Salud · Unidad 4 · Día 6",
 "The Group Chat": "El chat de grupo",
 "Influences, pressure, and having your no ready.": "Influencias, presión y tener tu no listo.",
-"Health · Unit 4 · Day 5 · The Group Chat": "Salud · Unidad 4 · Día 5 · El chat de grupo",
+"Health · Unit 4 · Day 6 · The Group Chat": "Salud · Unidad 4 · Día 6 · El chat de grupo",
 "What’s the hardest part about saying no to a friend?": "¿Qué es lo más difícil de decirle que no a un amigo?",
 "How many high school seniors do you think used alcohol, cannabis or nicotine in the past month?": "¿Cuántos estudiantes de último año crees que consumieron alcohol, cannabis o nicotina el mes pasado?",
 "Almost everyone": "Casi todos",

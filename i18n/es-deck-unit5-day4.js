@@ -1,8 +1,8 @@
 window.ES=Object.assign(window.ES||{},{
-"Health · Unit 5 · Day 4": "Salud · Unidad 5 · Día 4",
+"Health · Unit 5 · Day 3": "Salud · Unidad 5 · Día 3",
 "The Ad Break": "La pausa comercial",
 "How sportsbooks make money, and how ads make betting feel normal.": "Cómo ganan dinero las casas de apuestas deportivas y cómo los anuncios hacen que apostar parezca normal.",
-"Health · Unit 5 · Day 4 · The Ad Break": "Salud · Unidad 5 · Día 4 · La pausa comercial",
+"Health · Unit 5 · Day 3 · The Ad Break": "Salud · Unidad 5 · Día 3 · La pausa comercial",
 "How many betting ads or odds graphics do you think you see during one NFL game?": "¿Cuántos anuncios de apuestas o gráficos de momios crees que ves durante un partido de la NFL?",
 "How a sportsbook wins": "Cómo gana una casa de apuestas",
 "Bet $110 to win $100": "Apuesta $110 para ganar $100",

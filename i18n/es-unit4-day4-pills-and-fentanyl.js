@@ -1,6 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
 "Pill Lab": "Laboratorio de pastillas",
-"Health · Unit 4 · Day 4": "Salud · Unidad 4 · Día 4",
+"Health · Unit 4 · Day 5": "Salud · Unidad 4 · Día 5",
 "Not What It Says: Cannabis, Pills and Fentanyl": "No es lo que dice: cannabis, pastillas y fentanilo",
 "Today’s cannabis is stronger than your parents’, a pill can look perfect and be fake, and one emergency can need you to act in minutes. In this lab you will test myths, press a batch of counterfeit pills, and practice saving a life. About 40 minutes.": "El cannabis de hoy es más fuerte que el de la época de tus papás, una pastilla puede verse perfecta y ser falsa, y una emergencia puede exigir que actúes en minutos. En este laboratorio pondrás a prueba mitos, prensarás un lote de pastillas falsificadas y practicarás cómo salvar una vida. Unos 40 minutos.",
 "Overdose? Call <b>911</b> and give naloxone. Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b>. Delaware help: HelpIsHereDE.com": "¿Sobredosis? Llama al <b>911</b> y da naloxona. ¿Te preocupas por ti o por otra persona? Habla con tu consejero escolar, o llama o envía un mensaje de texto al <b>988</b>. Línea de ayuda de SAMHSA: <b>1-800-662-4357</b>. Ayuda en Delaware: HelpIsHereDE.com",

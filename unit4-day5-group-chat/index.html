@@ -139,7 +139,7 @@ function alertBox(msg){var d=document.createElement("div");d.className="fb bad";
 
 /* ---------- 0. Start ---------- */
 function stepStart(app){
-  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 5</div><h1>The Group Chat</h1>'+
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 6</div><h1>The Group Chat</h1>'+
   '<p class="muted" style="font-size:19px;max-width:60ch">Most teens don’t use, but almost everyone gets offered something at some point. In this simulation you will sort what pushes people toward using, learn the moves that work, and then handle three real-feeling group chats. About 40 minutes.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
@@ -166,7 +166,7 @@ function stepInfluence(app){
     if(Object.keys(A).length===INF.length&&!done&&!$("ic")){var b=document.createElement("button");b.className="btn";b.id="ic";b.textContent="Check my sort";b.onclick=function(){done=true;S.scores.inf=INF.filter(function(it,i){return A[i]===it[1]}).length/INF.length;save();draw();after()};$("ifb").appendChild(b);}
   }
   function after(){$("ifb").innerHTML='<div class="fb good">You placed '+Math.round(S.scores.inf*INF.length)+' of '+INF.length+' correctly. Red items show where they really belong. Two of these were <b>protective</b>: the team rule and the grandparent. Peers and family can protect as strongly as they can push.</div>';
-    mcq($("iq"),"infQ","On Day 1 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do, only what you do","It means the drugs people do use must be fairly safe","If most don’t use, “everyone’s doing it” loses its power","It means you’ll probably never be offered anything at all"],2,
+    mcq($("iq"),"infQ","On Day 2 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do, only what you do","It means the drugs people do use must be fairly safe","If most don’t use, “everyone’s doing it” loses its power","It means you’ll probably never be offered anything at all"],2,
       "Teens tend to overestimate how many peers use. The real norm is on your side.",function(){if(!$("in"))nextBtn($("iq"),"Next: the moves",true).id="in";});}
   draw();if(done)after();
 }
@@ -272,19 +272,19 @@ function stepResults(app){
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
   var code=hashStr(S.name.toLowerCase()+"|u4d5|"+pct+"|"+S.finished);
   var P=S.answers.script||{moves:[]};
-  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 5</div><h2>Group Chat Results</h2><div class="stamp">COMPLETE</div>'+
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 6</div><h2>Group Chat Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
   '<div class="grid"><div>Group chats: <b>'+Math.round(chatScore()*100)+'%</b></div><div>Influence sort: <b>'+Math.round((S.scores.inf||0)*100)+'%</b></div><div>My moves: <b>'+P.moves.map(function(i){return esc(MOVES[i][0])}).join(" + ")+'</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
   '<div class="mycard" style="text-align:left"><div class="small">WHAT I’LL SAY</div><p>“'+esc(P.say||"")+'”</p></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment. (Your code word isn’t on the card, so it stays private.)</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
-  var T_="The Group Chat (U4 D5) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="The Group Chat (U4 D6) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d5")};
-  $("cp").onclick=function(){var t="The Group Chat (U4 D5) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="The Group Chat (U4 D6) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){

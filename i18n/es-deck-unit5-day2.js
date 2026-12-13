@@ -1,8 +1,8 @@
 window.ES=Object.assign(window.ES||{},{
-"Health · Unit 5 · Day 2": "Salud · Unidad 5 · Día 2",
+"Health · Unit 5 · Day 1": "Salud · Unidad 5 · Día 1",
 "The House Always Wins (Eventually)": "La casa siempre gana (tarde o temprano)",
 "Probability, expected value, and why casinos never lose over time.": "Probabilidad, valor esperado y por qué los casinos nunca pierden con el tiempo.",
-"Health · Unit 5 · Day 2 · The House Edge": "Salud · Unidad 5 · Día 2 · La ventaja de la casa",
+"Health · Unit 5 · Day 1 · The House Edge": "Salud · Unidad 5 · Día 1 · La ventaja de la casa",
 "If casinos lose money to some players every night, how are they still the most profitable buildings in Las Vegas?": "Si los casinos le pierden dinero a algunos jugadores cada noche, ¿cómo siguen siendo los edificios más rentables de Las Vegas?",
 "A fair coin lands heads 5 times in a row. The next flip is…": "Una moneda justa cae en cara 5 veces seguidas. El siguiente lanzamiento es…",
 "More likely tails": "Más probable que sea cruz",
