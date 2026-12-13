@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 Case Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+.casefile{border-left:8px solid var(--amber)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Case Files</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b>. Overdose? Call <b>911</b> and give naloxone.</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var KEY="caseFiles.u4d6.v1";
+var S=load()||{step:0,name:"",scores:{},answers:{}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(location.search.indexOf("reset")>-1){localStorage.removeItem(KEY);S={step:0,name:"",scores:{},answers:{}};}
+
+/* ---------- Scored question helper: 1st try 100%, 2nd 50%, then 0 with explanation ---------- */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+
+var CASES=[
+ {day:"Day 1 · The brain",title:"Why can’t he just stop?",story:"Marcus’s older cousin has used opioids for two years. He says he hates it, and he’s tried to quit three times. Each time he got sick, anxious and couldn’t sleep, and he used again within days.",
+  qs:[["Using the Synapse Lab, what explains the sickness when he tries to stop?",["He’s being dramatic","Withdrawal: his brain removed receptors and depends on the drug to feel normal","The drug is still too strong","He didn’t really want to quit"],1,"Tolerance cut his receptors, so without the drug his reward signal crashes below normal."],
+      ["How many DSM-5-TR criteria are shown here: wanting to quit but failing, withdrawal, and using to stop withdrawal?",["None, he’s just tired","At least 2, so it meets the threshold for a substance use disorder","Only 1","You can’t use the DSM for opioids"],1,"Two or more criteria in a year meets the threshold (2–3 mild, 4–5 moderate, 6+ severe)."],
+      ["What gives his recovery the best chance?",["Willpower alone","Treatment (like medication for opioid use disorder plus counseling) and support, over time","Switching to alcohol","Quitting cold turkey alone at home"],1,"Addiction changes the brain, so treatment and time help it recover, the way the receptors came back in Round 5."]]},
+ {day:"Day 2 · Nicotine marketing",title:"The sponsored post",story:"A gamer with 3 million followers posts a stream holding a glowing purple vape that looks like a highlighter. The caption says “stay chill during ranked 😮‍💨 #partner.” The required nicotine warning isn’t visible.",
+  qs:[["Which tactics are in this post?",["Only flavors","Influencer, social media placement, design, a stress-relief claim and a hidden warning","Low price and cartoons","None, it’s just a stream"],1,"Five tactics in one post. That’s why sponsored content works on teens."],
+      ["Why does “stay chill” mislead?",["Nicotine really cures anxiety","Nicotine withdrawal causes stress, and the next hit relieves it, so it only feels like stress relief","Vapes have no nicotine","It’s true for adults only"],1,"Nicotine creates the stress it seems to fix."],
+      ["What share of high schoolers vaped in 2024 (NYTS)?",["About 1 in 2","About 1 in 4","About 8 in 100","Nobody"],2,"7.8%, the lowest in a decade, down from 27.5% in 2019."]]},
+ {day:"Day 3 · Alcohol",title:"The kitchen at midnight",story:"Taylor, about 130 lb, had 4 drinks between 9 and 11 PM. At midnight Taylor says, “I feel fine, I’ll drive.” Meanwhile Jess is on the couch, threw up, and won’t wake up when you shake her.",
+  qs:[["Who needs help first, and how?",["Taylor; take the keys","Jess; she shows signs of alcohol poisoning, so call 911, roll her on her side and stay with her","Neither; let them sleep","Jess; give her coffee"],1,"Unresponsive and vomiting are PUBS signs. 911 first, then deal with the keys."],
+      ["Is Taylor safe to drive?",["Yes, Taylor feels fine","Yes, if Taylor drinks water first","No. Taylor’s BAC is likely well over 0.02 (the under-21 limit) and likely at or above 0.08, and feeling fine isn’t evidence","Only on back roads"],2,"Four drinks in a lighter body, three hours later, is still well above 0.02. Only time lowers BAC."],
+      ["What is one standard drink of wine?",["A full red cup","5 ounces","12 ounces","1.5 ounces"],1,"5 oz of wine, 12 oz of beer, or 1.5 oz of 80-proof liquor."]]},
+ {day:"Day 4 · Pills and fentanyl",title:"The Snapchat “Xanax”",story:"Before a test, a friend buys a “Xanax” from someone on Snapchat. It looks exactly like a real one. Later he’s breathing very slowly, his lips are blue, and he’s making a snoring sound.",
+  qs:[["What most likely happened?",["The pill was real and he’s just tired","The pill was probably counterfeit and contained fentanyl, an opioid that slows breathing","He’s allergic to studying","He drank too much water"],1,"Pills from social media are often fake. Slow breathing, blue lips and snoring point to an opioid overdose."],
+      ["What should you do first?",["Wait to see if it wears off","Call 911 and give naloxone if you have it, then put him on his side and stay","Make him throw up","Put him in a cold shower"],1,"911 and naloxone. Naloxone is safe even if you’re not sure opioids were involved."],
+      ["Your friend is scared to call because he might get in trouble. What’s true in Delaware?",["Callers are always arrested","Delaware’s 911 Good Samaritan law protects people who call for help in an overdose from many charges","Only adults can call 911","You have to give your Social Security number"],1,"Calling saves lives, and the law is designed to protect the caller."]]},
+ {day:"Day 5 · Pressure",title:"Saturday at the lake",story:"You’re at the lake with friends. Someone brings a cooler of hard seltzers and an edible. “Come on, it’s a holiday weekend,” they say.",
+  qs:[["Which reply uses two refusal moves?",["“Maybe.”","“Nah, I’m driving later. Who wants to swim to the dock?”","“Ugh, fine.”","“You guys are losers.”"],1,"A reason plus a new plan. Short, friendly, done."],
+      ["Someone says the edible “isn’t hitting” after 20 minutes and takes another. What’s the risk?",["None","Edibles can take 30 minutes to 2 hours to kick in, so taking more can lead to taking way too much","Edibles never cause problems","The second one cancels the first"],1,"Delayed effects are why edibles send people to the ER."],
+      ["Which is a protective factor here?",["A friend who stands with you and also says no","Being near water","The holiday weekend","The cooler"],0,"Backup from one friend makes saying no much easier."]]}
+];
+var STEPS=[stepStart].concat(CASES.map(function(c,i){return function(app){stepCase(app,i)}})).concat([stepReflect,stepResults]);
+function render(){
+  var app=$("app");app.innerHTML="";
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name?S.name:"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 6</div><h1>Unit 4 Case Files</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Five cases, one from each day of the unit. Each case has three questions. You get two tries per question and an explanation every time. Use it to review before the unit test. About 25 minutes.</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Open the first case</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will screenshot your results card, which shows which days to review.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+function stepCase(app,i){
+  var c=CASES[i];
+  app.innerHTML='<div class="card casefile"><div class="eyebrow">Case '+(i+1)+' of 5 · '+esc(c.day)+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.story)+'</p></div><div id="cq"></div>';
+  var host=$("cq");
+  function ask(k){if(k>=c.qs.length){if(!$("cn"))nextBtn(host,i+1<CASES.length?"Next case":"Finish",true).id="cn";return;}
+    var d=document.createElement("div");d.id="q"+i+"_"+k;host.appendChild(d);var q=c.qs[k];
+    mcq(d,"c"+i+"_"+k,q[0],q[1],q[2],q[3],function(){if(!$("q"+i+"_"+(k+1))&&!(k+1>=c.qs.length&&$("cn")))ask(k+1);});}
+  ask(0);
+}
+function caseScore(i){return CASES[i].qs.reduce(function(a,q,k){return a+(S.scores["c"+i+"_"+k]||0)},0)/CASES[i].qs.length;}
+function stepReflect(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Reflection</div><h2>One thing that stuck</h2><p>Out of the whole unit, what is one thing you learned that you think will actually matter in your life? Why?</p><textarea id="ew" maxlength="800"></textarea></div><div id="rn"></div>';
+  var ew=$("ew");ew.value=S.answers.reflect||"";var nb=nextBtn($("rn"),"See my results",ew.value.trim().length>=40);
+  ew.oninput=function(){S.answers.reflect=ew.value;save();nb.disabled=ew.value.trim().length<40;};
+}
+function stepResults(app){
+  var tot=0;CASES.forEach(function(c,i){tot+=caseScore(i)});var pct=Math.round(tot/CASES.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|u4d6|"+pct+"|"+S.finished);
+  var weak=CASES.map(function(c,i){return [c.day,caseScore(i)]}).filter(function(x){return x[1]<0.75});
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 6</div><h2>Case Files Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+CASES.map(function(c,i){return '<div>'+esc(c.day)+': <b>'+Math.round(caseScore(i)*100)+'%</b></div>'}).join("")+'<div>Time: <b>'+mins+' min</b></div></div>'+
+  '<p><b>'+(weak.length?"Review before the test: "+weak.map(function(w){return esc(w[0])}).join(", "):"You’re ready for the unit test.")+'</b></p>'+
+  '<p>Completion code <span class="code">'+code+'</span></p></div>'+
+  '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology, then copy your reflection into the same assignment.</p><button class="btn" id="cp">Copy my reflection</button> <span class="muted" id="cpd"></span></div>';
+  $("cp").onclick=function(){var t="Unit 4 Case Files (U4 D6) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nReflection: "+(S.answers.reflect||"");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
+}
+render();
+</script>
+</body>
+</html>

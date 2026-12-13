@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## Unit 4 Case Files. Unit 4, Day 6 review (`unit4-day6-case-files/`)
+
+A self-paced review (about 25 minutes, works on Chromebooks) before the unit test. There are five cases, one from each day (the brain and DSM, nicotine marketing, alcohol and BAC, counterfeit pills and overdose response, refusal skills), with three questions each, two tries and an explanation every time. Students write a short reflection. The results card shows a score for each day, lists which days to review, and gives a completion code.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day6-case-files/`
+
 ## The Group Chat. Unit 4, Day 5 (`unit4-day5-group-chat/`)
 
 A self-paced refusal-skills simulation (about 40 minutes, works on Chromebooks). Students sort ten influences by where they come from (peers, family, media, inside you) and notice which are protective, learn seven refusal moves, and then handle three phone-style group chats (a vape at a friend's house, a friend's Adderall during finals, a ride with a driver who has been drinking) with feedback on every reply. They finish by picking their two go-to moves, writing their own words and a private code word for a pickup, then answer exit questions. The results card shows their score, moves and script, plus a completion code to screenshot. The code word stays off the card.
