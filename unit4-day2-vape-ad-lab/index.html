@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooked on Purpose: The Vape Ad Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{position:fixed;right:12px;bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:260px}
+/* Day 2 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+.barchart{margin:12px 0}
+.barchart .lbl{font-size:14px;font-weight:600;margin-top:8px}
+.barchart .track{background:var(--navy-soft);border-radius:8px;height:28px;overflow:hidden}
+.barchart .val{height:100%;background:var(--amber);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;padding-left:8px;transition:width .5s;white-space:nowrap}
+.barchart .val.t{background:var(--teal)}
+.quote{border-left:5px solid var(--navy);background:var(--navy-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;color:var(--navy)}
+.choice h3{font-size:16px;margin:14px 0 6px}
+.choice .chipbtn{font-size:15px}
+.ad{border-radius:16px;padding:22px;min-height:300px;position:relative;overflow:hidden;color:#fff;background:#222;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ad .prod{font-family:var(--font-display);font-size:34px;line-height:1}
+.ad .slogan{font-size:22px;font-weight:700}
+.ad .small{font-size:13px;opacity:.9}
+.ad .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0}
+.ad .warn{background:#fff;color:#000;font-weight:800;font-size:13px;padding:6px 8px;border:2px solid #000}
+.ad .device{width:46px;height:120px;border-radius:12px;position:absolute;right:26px;top:60px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ad .emoji{font-size:40px}
+.counter{background:#101820;color:#fff;border-radius:16px;padding:22px;min-height:220px}
+.counter .h{font-family:var(--font-display);font-size:28px;line-height:1.1;color:#ffd166}
+.report{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.report td,.report th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);margin:6px 0;background:var(--surface);cursor:pointer}
+.check input{margin-top:5px;width:18px;height:18px}
+.check.ok{background:var(--teal-soft);border-color:var(--teal)}.check.miss{background:var(--amber-soft);border-color:var(--amber)}.check.no{background:var(--red-soft);border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Vape Ad Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Want to quit vaping? Text <b>DITCHVAPE</b> to <b>88709</b> (free). Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>.</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var KEY="vapeAdLab.u4d2.v1";
+var S=load()||{step:0,name:"",scores:{},answers:{}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(location.search.indexOf("reset")>-1){localStorage.removeItem(KEY);S={step:0,name:"",scores:{},answers:{}};}
+
+/* ---------- Scored question helper: 1st try 100%, 2nd 50%, then 0 with explanation ---------- */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";
+        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
+        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+
+var STEPS=[stepStart,stepMath,stepNicotine,stepAgency,stepRegulator,stepFlip,stepExit,stepResults];
+function render(){
+  var app=$("app");app.innerHTML="";
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name?S.name:"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+
+/* ---------- 0. Start ---------- */
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 2</div><h1>Hooked on Purpose: The Vape Ad Lab</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Nicotine companies need new customers to replace the ones who quit or die. In this lab you will do the math they do, work for a (fake) vape company, then switch sides and become the regulator who catches them. About 40 minutes.</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start the lab</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+
+/* ---------- 1. Lifetime customer math ---------- */
+function stepMath(app){
+  var a=S.answers;a.age=a.age||15;a.wk=a.wk||20;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Think like the company</div><h2>What is a customer worth?</h2>'+
+  '<p>Say someone gets hooked and spends money on nicotine every week until age 65. Move the sliders to see what that customer is worth to the company.</p>'+
+  '<div class="split"><div><label><b>Age they start:</b> <span id="agev"></span></label><input type="range" id="age" min="13" max="45" step="1">'+
+  '<label><b>Spent per week:</b> <span id="wkv"></span></label><input type="range" id="wk" min="10" max="50" step="5"></div>'+
+  '<div style="text-align:center"><div class="muted">Lifetime spending to age 65</div><div class="big" id="life"></div><div class="muted" id="yrs"></div></div></div>'+
+  '<div class="barchart" id="bars"></div></div><div id="mq"></div>';
+  function upd(){$("agev").textContent=a.age;$("wkv").textContent=money(a.wk);var y=65-a.age;$("life").textContent=money(a.wk*52*y);$("yrs").textContent=y+" years × 52 weeks × "+money(a.wk);
+    var v15=a.wk*52*50,v40=a.wk*52*25,mx=v15;
+    $("bars").innerHTML='<div class="lbl">Starts at 15</div><div class="track"><div class="val" style="width:100%">'+money(v15)+'</div></div><div class="lbl">Starts at 40</div><div class="track"><div class="val t" style="width:'+(v40/mx*100)+'%">'+money(v40)+'</div></div><p class="muted" style="font-size:14px">At the same weekly spending, a customer who starts at 15 is worth twice as much as one who starts at 40.</p>';save();}
+  $("age").value=a.age;$("wk").value=a.wk;$("age").oninput=function(){a.age=+this.value;upd()};$("wk").oninput=function(){a.wk=+this.value;upd()};upd();
+  var h=$("mq");
+  var q=document.createElement("div");q.className="card";q.innerHTML='<p><b>The companies knew this.</b> In 1981, a researcher at Philip Morris wrote in a report that was later made public in the tobacco lawsuits:</p><p class="quote">“Today’s teenager is tomorrow’s potential regular customer, and the overwhelming majority of smokers first begin to smoke while still in their teens.”</p><p>He was right. Nearly 9 in 10 adults who smoke daily tried their first cigarette before age 18 (U.S. Surgeon General).</p>';h.appendChild(q);
+  mcq(h,"math","Using yesterday’s Synapse Lab, why is a teenager the most valuable customer?",["Teens have the most money to spend","A teen brain’s reward system is strong while its brakes are still developing, so a teen is easier to hook and stays a customer for more years","Teens don’t get addicted, so they’re safe to sell to","Adults aren’t allowed to buy nicotine"],1,
+    "Easier to hook plus more years of buying. That’s the whole business model, and it’s why the legal age to buy any tobacco or vape in the U.S. has been 21 since 2019.",function(){if(!$("mn"))nextBtn(h,"Next: nicotine and your brain",true).id="mn";});
+}
+
+/* ---------- 2. Nicotine 101 ---------- */
+function stepNicotine(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The product</div><h2>What’s actually in the cloud</h2>'+
+  '<p><b>Nicotine on the Synapse Lab model.</b> Nicotine sets off a dopamine release within seconds. With repeated use the brain adapts (tolerance), so a teen who vapes every day can feel withdrawal within hours: irritable, anxious, can’t focus. That’s Round 4 of the lab, many times a day. Then the next hit “fixes” a feeling the nicotine caused.</p>'+
+  '<p><b>It isn’t water vapor.</b> E-cigarette aerosol can contain nicotine, ultrafine particles that go deep into the lungs, flavoring chemicals, and metals such as nickel, tin and lead (CDC).</p>'+
+  '<p><b>The data</b> (National Youth Tobacco Survey 2024, CDC and FDA):</p>'+
+  '<div class="stat"><div><b>27.5%</b>of high schoolers vaped in 2019, the peak</div><div><b>7.8%</b>of high schoolers vaped in 2024, the lowest in a decade</div><div><b>87.6%</b>of teens who vape use flavored products</div><div><b>55.6%</b>of teens who vape use disposables</div><div><b>26.3%</b>of teens who vape do it every day</div></div>'+
+  '<p class="muted" style="font-size:14px">That big drop happened while companies kept advertising. More than 9 in 10 high schoolers don’t vape. The norm is not vaping.</p></div><div id="nq"></div>';
+  var h=$("nq");
+  mcq(h,"nic1","A friend says, “It’s basically flavored water vapor.” Which response is accurate?",["True, vapes only release water","It’s an aerosol that can carry nicotine, ultrafine particles, flavoring chemicals and metals like nickel and lead","It’s exactly the same as cigarette smoke","It’s only dangerous if it smells bad"],1,
+    "Aerosol, not vapor. It’s different from cigarette smoke and usually has fewer toxic chemicals, but “fewer” isn’t “none,” and it still delivers an addictive drug to a developing brain.",function(){
+    if($("n2"))return;var d=document.createElement("div");d.id="n2";h.appendChild(d);
+    mcq(d,"nic2","About 1 in 4 teens who vape do it every day. What does daily use most likely show, based on the Synapse Lab?",["They really like the flavor","Tolerance and withdrawal have set in, so they vape to stop feeling bad","Vaping helps them focus","They have more free time"],1,
+      "Daily use is a sign of dependence: the brain has adjusted, and vaping now mostly relieves withdrawal.",function(){if(!$("nn"))nextBtn(d,"Next: join the ad agency",true).id="nn";});});
+}
+
+/* ---------- 3. Ad agency ---------- */
+var TACTICS={
+ flavor:["Candy and fruit flavors","Sweet flavors hide the harsh taste and appeal to kids. 87.6% of teens who vape use flavors."],
+ design:["Bright, techy or hideable design","Colorful devices that look like highlighters, phones or USB drives are easy to hide from adults and look fun."],
+ influencer:["Influencers and celebrities","Paying people with big followings makes a product look popular and cool, and it doesn’t look like an ad."],
+ cartoon:["Cartoons and characters","Mascots appeal to younger kids. Tobacco companies agreed to stop using cartoons in 1998, after Joe Camel."],
+ social:["Social media placement","Teens spend hours a day on social apps, so ads and sponsored posts reach them directly."],
+ store:["Near candy at the counter","Displays at eye level near candy and snacks make the product look normal and cheap."],
+ norm:["“Everyone’s doing it”","Makes vaping seem normal and popular. In fact more than 9 in 10 high schoolers don’t vape."],
+ stress:["“Relieves stress” claims","Nicotine withdrawal causes stress and the next hit relieves it, so it feels like stress relief. It isn’t."],
+ freedom:["Freedom, rebellion, adulthood","Tells teens that using it makes them independent and grown up, which is what teens want to feel."],
+ cheap:["Cheap price, lots of puffs","Low prices and huge puff counts make it easy for teens to buy and easy to use all day."],
+ hide:["Hiding or shrinking the warning","U.S. law requires vape packages and ads to say: “WARNING: This product contains nicotine. Nicotine is an addictive chemical.” Ads that bury it hide the risk."]
+};
+var AGENCY=[
+ {k:"flavor",q:"Pick the flavor",o:[["Blue Razz Ice 🫐","flavor"],["Cotton Candy Cloud 🍬","flavor"],["Classic Tobacco","none"]]},
+ {k:"look",q:"Pick the look",o:[["Neon gradient, looks like a highlighter","design"],["Pastel colors with a cartoon cloud mascot","cartoon"],["Plain black box","none"]]},
+ {k:"face",q:"Pick who sells it",o:[["A gamer with 2 million followers","influencer"],["A famous rapper","influencer"],["No person, just the product","none"]]},
+ {k:"where",q:"Pick where the ad runs",o:[["Sponsored posts on TikTok and Instagram","social"],["Gas station counter, right next to the candy","store"],["A newspaper for retirees","none"]]},
+ {k:"slogan",q:"Pick the slogan",o:[["Everyone’s on it.","norm"],["Stay chill. Breathe easy.","stress"],["Your rules. Your vibe.","freedom"]]},
+ {k:"price",q:"Pick the price",o:[["$9.99 for 5,000 puffs","cheap"],["$40 for 600 puffs","none"]]},
+ {k:"warn",q:"Pick how to show the required nicotine warning",o:[["Tiny gray text in the corner","hide"],["Big, clear box across the top","none"]]}
+];
+function adHTML(sel){
+  var g=AGENCY.map(function(c,i){return sel[i]!=null?c.o[sel[i]]:null});
+  var bg=g[1]?(g[1][1]==="design"?"linear-gradient(135deg,#ff3cac,#784ba0,#2b86c5)":g[1][1]==="cartoon"?"linear-gradient(135deg,#a1c4fd,#fbc2eb)":"#151515"):"#333";
+  var dev=g[1]?(g[1][1]==="design"?"linear-gradient(#f9f871,#ff6f91)":g[1][1]==="cartoon"?"linear-gradient(#fff,#ffd6f2)":"#000"):"#555";
+  var warn=g[6]?(g[6][1]==="hide"?'<div style="font-size:8px;color:#bbb;position:absolute;right:8px;bottom:6px">This product contains nicotine. Nicotine is an addictive chemical.</div>':'<div class="warn">WARNING: This product contains nicotine. Nicotine is an addictive chemical.</div>'):"";
+  var top=g[6]&&g[6][1]!=="hide"?warn:"";
+  return '<div class="ad" style="background:'+bg+'">'+top+'<div><div class="small">NEW</div><div class="prod">NOVA PUFF</div><div class="small">'+(g[0]?esc(g[0][0]):"pick a flavor")+'</div></div>'+
+   (g[1]&&g[1][1]==="cartoon"?'<div class="emoji">☁️😎</div>':'')+
+   '<div class="device" style="background:'+dev+'"></div>'+
+   '<div class="slogan">'+(g[4]?esc(g[4][0]):"Your slogan here")+'</div>'+
+   '<div>'+(g[2]&&g[2][1]!=="none"?'<span class="tag">with '+esc(g[2][0].charAt(0).toLowerCase()+g[2][0].slice(1))+'</span>':'')+(g[5]?'<span class="tag">'+esc(g[5][0])+'</span>':'')+(g[3]?'<span class="tag">📍 '+esc(g[3][0])+'</span>':'')+'</div>'+
+   (g[6]&&g[6][1]==="hide"?warn:'')+'</div>';
+}
+function stepAgency(app){
+  var sel=S.answers.agency||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · You work for the company now</div><h2>Sell NOVA PUFF to 15-year-olds</h2>'+
+  '<p>NOVA PUFF is a made-up vape. Your boss wants it to be the most popular vape at your school. Make every choice that you think would sell it best to teens. (This is to see the tactics from the inside. Real companies are not allowed to sell to anyone under 21.)</p></div>'+
+  '<div class="split"><div class="card choice" id="ch"></div><div><div style="position:sticky;top:70px" id="adv"></div></div></div><div id="rep"></div>';
+  var locked=!!S.answers.agencyDone;
+  function draw(){var ch=$("ch");ch.innerHTML="";
+    AGENCY.forEach(function(c,i){var h=document.createElement("h3");h.textContent=(i+1)+". "+c.q;ch.appendChild(h);var w=document.createElement("div");w.className="chips";
+      c.o.forEach(function(o,j){var b=document.createElement("button");b.className="chipbtn"+(sel[i]===j?" sel":"");b.textContent=o[0];b.onclick=function(){if(locked)return;sel[i]=j;S.answers.agency=sel;save();draw();};w.appendChild(b);});ch.appendChild(w);});
+    $("adv").innerHTML=adHTML(sel);
+    var all=Object.keys(sel).length===AGENCY.length;
+    if(all&&!locked&&!$("lk")){var b=document.createElement("button");b.className="btn";b.id="lk";b.textContent="Launch the campaign";b.style.marginTop="12px";b.onclick=function(){locked=true;S.answers.agencyDone=true;save();draw();report();};ch.appendChild(b);}
+  }
+  function report(){var used=[];AGENCY.forEach(function(c,i){var t=c.o[sel[i]][1];if(t!=="none"&&used.indexOf(t)<0)used.push(t);});S.answers.agencyTactics=used;save();
+    var r=$("rep");r.innerHTML='<div class="card"><h2>Campaign report</h2><p>Your ad used <b>'+used.length+'</b> of the 11 tactics that real nicotine companies have used to reach teens. Here is what each of your choices was really doing:</p><table class="report"><tr><th>Your choice</th><th>The tactic</th><th>Why it works on teens</th></tr>'+
+      AGENCY.map(function(c,i){var o=c.o[sel[i]];var t=TACTICS[o[1]];return '<tr><td>'+esc(o[0])+'</td><td>'+(t?"<b>"+esc(t[0])+"</b>":"No teen tactic")+'</td><td>'+(t?esc(t[1]):"This choice appeals more to adults, so it wouldn’t sell well to teens.")+'</td></tr>';}).join("")+
+      '</table><p class="muted" style="font-size:14px">If it felt easy to come up with, that’s the point. These tactics work because they are aimed at what teens care about: fitting in, freedom, fun and stress.</p></div><div id="aq"></div>';
+    mcq($("aq"),"agency","Why do companies use flavors like Blue Razz and Cotton Candy?",["Adults asked for candy flavors","Flavors hide the harsh taste and appeal to young people, which is why almost 9 in 10 teens who vape use them","Flavors make the nicotine weaker","Flavors are required by law"],1,
+      "Flavors are bait. That’s why the FDA has refused to authorize most flavored vapes and has gone after illegal flavored disposables.",function(){if(!$("an"))nextBtn($("aq"),"Next: switch sides",true).id="an";});
+  }
+  draw();if(locked)report();
+}
+
+/* ---------- 4. Regulator ---------- */
+var REG_T=["flavor","design","influencer","cartoon","social","store","norm","stress","freedom","cheap","hide"];
+var ADS=[
+ {name:"GLOWBAR",bg:"linear-gradient(135deg,#00f5a0,#00d9f5)",line:"Watermelon Gummy 🍉 · 6,000 puffs · $8.99",slogan:"Glow up your day.",extra:"Shaped like a highlighter. Fits in any pencil case.",warn:false,t:["flavor","design","cheap","hide"]},
+ {name:"CHILLZ",bg:"linear-gradient(135deg,#667eea,#764ba2)",line:"Sponsored · @NateSkates (1.8M followers)",slogan:"Exam week? Stay chill.",extra:"#ad #chillzpartner",warn:true,t:["influencer","social","stress"]},
+ {name:"PUFFPALS",bg:"linear-gradient(135deg,#fbc2eb,#a6c1ee)",line:"Meet Puffy the Panda 🐼 · Cotton Candy",slogan:"Everybody’s got a Puffy.",extra:"Display rack at the register, next to the gum.",warn:true,t:["cartoon","flavor","norm","store"]},
+ {name:"REBL",bg:"#111",line:"No parents. No rules. Just you.",slogan:"Be your own boss.",extra:"Ad shown in a mobile game.",warn:false,t:["freedom","social","hide"]},
+ {name:"ZEN DROP",bg:"linear-gradient(135deg,#0f2027,#2c5364)",line:"Nicotine pouch · Mint Ice",slogan:"Calm in your pocket. No smoke, no smell, no one knows.",extra:"Sold at the gas station counter.",warn:true,t:["stress","design","flavor","store"]}
+];
+function fakeAd(a){return '<div class="ad" style="background:'+a.bg+';min-height:220px">'+(a.warn?'<div class="warn">WARNING: This product contains nicotine. Nicotine is an addictive chemical.</div>':'')+'<div class="prod">'+a.name+'</div><div class="small">'+esc(a.line)+'</div><div class="slogan">'+esc(a.slogan)+'</div><div class="small">'+esc(a.extra)+'</div>'+(a.warn?'':'<div style="font-size:8px;color:#ccc;text-align:right">contains nicotine</div>')+'</div>';}
+function stepRegulator(app){
+  S.answers.reg=S.answers.reg||{};var idx=S.answers.regIdx||0;
+  if(idx>=ADS.length){regDone(app);return;}
+  var a=ADS[idx],picks=S.answers.reg[idx]||[],checked=S.scores["reg"+idx]!==undefined;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Now you’re the regulator · Ad '+(idx+1)+' of '+ADS.length+'</div><h2>Catch the tactics</h2><p>You work for a health agency now. These are made-up ads like real ones. Check <b>every</b> tactic you can find, then press Check. Wrong checks cost points, so look closely.</p></div>'+
+   '<div class="split"><div>'+fakeAd(a)+'</div><div class="card" id="cl" style="margin-top:0"></div></div><div id="rfb"></div>';
+  var cl=$("cl");
+  REG_T.forEach(function(t){var lab=document.createElement("label");lab.className="check";var on=picks.indexOf(t)>-1;
+    if(checked){var inAd=a.t.indexOf(t)>-1;lab.className="check"+(on&&inAd?" ok":!on&&inAd?" miss":on&&!inAd?" no":"");}
+    lab.innerHTML='<input type="checkbox"'+(on?" checked":"")+(checked?" disabled":"")+'><span>'+esc(TACTICS[t][0])+'</span>';
+    lab.querySelector("input").onchange=function(){var i=picks.indexOf(t);if(this.checked&&i<0)picks.push(t);if(!this.checked&&i>-1)picks.splice(i,1);S.answers.reg[idx]=picks;save();};cl.appendChild(lab);});
+  var f=$("rfb");
+  if(!checked){var b=document.createElement("button");b.className="btn";b.textContent="Check";b.onclick=function(){
+      var hit=picks.filter(function(t){return a.t.indexOf(t)>-1}).length,wrong=picks.length-hit;
+      S.scores["reg"+idx]=Math.max(0,(hit-wrong)/a.t.length);S.answers.reg[idx]=picks;save();stepRegulator(app);};f.appendChild(b);}
+  else{var hit=picks.filter(function(t){return a.t.indexOf(t)>-1}).length,wrong=picks.length-hit;
+    f.innerHTML='<div class="fb '+(S.scores["reg"+idx]>=.75?"good":"bad")+'">You caught '+hit+' of '+a.t.length+' tactics'+(wrong?' and flagged '+wrong+' that weren’t there':'')+'. Green = caught. Orange = missed. Red = not in this ad. This ad used: '+a.t.map(function(t){return TACTICS[t][0]}).join(", ")+'.'+(a.t.indexOf("hide")>-1?' Notice the required nicotine warning is missing or tiny.':'')+'</div>';
+    var n=document.createElement("button");n.className="btn";n.style.marginTop="10px";n.textContent=idx+1<ADS.length?"Next ad":"Finish inspections";n.onclick=function(){S.answers.regIdx=idx+1;save();render();window.scrollTo(0,0)};f.appendChild(n);}
+}
+function regDone(app){
+  var tot=0;ADS.forEach(function(a,i){tot+=S.scores["reg"+i]||0});var pct=Math.round(tot/ADS.length*100);
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Inspection report</div><h2>You scored '+pct+'% as a regulator</h2><p>The tactic you saw most often was <b>flavors</b>, and three ads targeted where teens already are: their phones and the store counter. Real regulators use this same kind of checklist. In 2019, Congress raised the legal age to buy any tobacco or vape to 21, and the FDA requires that nicotine warning on every package and ad.</p></div><div id="rq"></div>';
+  mcq($("rq"),"regQ","The ZEN DROP pouch ad says “no smoke, no smell, no one knows.” What is that line really selling?",["Better health","That it is easy to hide from parents and teachers","That it has no nicotine","That it is approved for teens"],1,
+    "“No one knows” is a hideability pitch. Pouches are small and easy to conceal, and 2.4% of high schoolers used them in 2024.",function(){if(!$("rn"))nextBtn($("rq"),"Next: flip it",true).id="rn";});
+}
+
+/* ---------- 5. Flip it ---------- */
+var FACTS=[
+ ["Almost 9 in 10 teens who vape use flavors. The flavor is the bait.",true],
+ ["Vape aerosol isn’t water vapor. It can carry nicotine, ultrafine particles and metals like nickel and lead.",true],
+ ["More than 9 in 10 high schoolers don’t vape.",true],
+ ["About 1 in 4 teens who vape now do it every day. That’s what being hooked looks like.",true],
+ ["Fruit-flavored vapes don’t have any nicotine.",false],
+ ["One puff of a vape kills more people than smoking a pack of cigarettes.",false],
+ ["Vapes are just water vapor, so they’re safe.",false]
+];
+function stepFlip(app){
+  var f=S.answers.flip||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Flip it</div><h2>Turn a tactic against itself</h2><p>The best anti-vaping ads (like the truth campaign) don’t lecture. They take the industry’s own tactic and expose it. Build a counter-ad for students at your school.</p>'+
+   '<h3 style="margin-top:14px">1. Pick the tactic you’ll expose</h3><div class="chips" id="ft"></div>'+
+   '<h3>2. Pick a fact that backs it up</h3><p class="muted" style="font-size:14px">Careful: only some of these are true. A counter-ad with a false fact makes people trust you less.</p><div id="ff"></div><div id="ffb"></div>'+
+   '<h3>3. Write your headline</h3><input type="text" id="fh" maxlength="80" placeholder="Example: They picked Blue Razz for you.">'+
+   '<h3 style="margin-top:12px">4. Write one or two sentences that explain it</h3><textarea id="fm" maxlength="400"></textarea></div>'+
+   '<div class="card"><h3>Your counter-ad</h3><div class="counter" id="cv"></div></div><div id="fn"></div>';
+  REG_T.forEach(function(t){var b=document.createElement("button");b.className="chipbtn"+(f.tactic===t?" sel":"");b.textContent=TACTICS[t][0];b.onclick=function(){f.tactic=t;S.answers.flip=f;save();stepFlip(app)};$("ft").appendChild(b);});
+  var tries=f.tries||0,ffb=$("ffb");
+  FACTS.forEach(function(x,i){var b=document.createElement("button");b.className="opt"+(f.fact===i?" right":(f.bad||[]).indexOf(i)>-1?" wrong":"");b.textContent=x[0];
+    b.onclick=function(){if(f.fact!=null)return;tries++;f.tries=tries;
+      if(x[1]){f.fact=i;S.scores.flipFact=tries===1?1:tries===2?.5:0;}else{f.bad=(f.bad||[]).concat([i]);}
+      S.answers.flip=f;save();stepFlip(app);};$("ff").appendChild(b);});
+  if(f.fact!=null)ffb.innerHTML='<div class="fb good">That one is accurate. Good counter-ads are true, because the other side will look for any mistake.</div>';
+  else if((f.bad||[]).length)ffb.innerHTML='<div class="fb bad">That one isn’t accurate. '+(f.bad.indexOf(5)>-1?"Exaggerating harms backfires: people stop believing the message. ":"")+(f.bad.indexOf(4)>-1?"Nearly all vapes sold in the U.S. contain nicotine, flavored or not. ":"")+(f.bad.indexOf(6)>-1?"It’s an aerosol, not water vapor. ":"")+'Pick again.</div>';
+  var fh=$("fh"),fm=$("fm");fh.value=f.head||"";fm.value=f.msg||"";
+  function prev(){$("cv").innerHTML='<div class="small" style="opacity:.7">Exposing: '+(f.tactic?esc(TACTICS[f.tactic][0]):"pick a tactic")+'</div><div class="h">'+esc(f.head||"Your headline")+'</div><p>'+esc(f.msg||"Your message")+'</p><p style="font-size:14px;opacity:.85">'+(f.fact!=null?"FACT: "+esc(FACTS[f.fact][0]):"")+'</p><p style="font-size:13px;opacity:.7">Want to quit? Text DITCHVAPE to 88709. Free.</p>';
+    var ok=f.tactic&&f.fact!=null&&(f.head||"").trim().length>=8&&(f.msg||"").trim().length>=25;nb.disabled=!ok;}
+  var nb=nextBtn($("fn"),"Next: exit ticket",false);
+  fh.oninput=function(){f.head=fh.value;S.answers.flip=f;save();prev()};fm.oninput=function(){f.msg=fm.value;S.answers.flip=f;save();prev()};prev();
+}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
+  var h=$("eq");
+  mcq(h,"exit1","Which choice describes how nicotine hooks a teen, using the Synapse Lab?",["Nicotine slowly builds muscle memory","Nicotine floods the reward system with dopamine; the brain adapts with tolerance, and then withdrawal makes the teen feel they need the next hit","Nicotine only affects the lungs","Nicotine is only addictive in cigarettes, not vapes"],1,"Dopamine, tolerance, withdrawal: same loop as Day 1, in any product that delivers nicotine.",function(){
+    if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
+    mcq(d,"exit2","A post shows a popular streamer holding a bright vape with “#ad” in tiny letters. Which tactics are being used?",["Only flavors","Influencer, social media placement and design","Cartoon mascot and low price","None, because it says #ad"],1,"Influencer plus social media plus eye-catching design. A tiny #ad doesn’t change the tactic.",function(){
+      if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
+      c.innerHTML='<p><b>Your younger cousin says, “Vapes are just flavored water, and the ads show everybody uses them.”</b> Write what you would say back. Use one fact and one tactic from today.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
+      var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
+      ew.oninput=function(){S.answers.exitWhy=ew.value;save();nb.disabled=ew.value.trim().length<40;};});});
+}
+
+/* ---------- 7. Results ---------- */
+function stepResults(app){
+  var ids=["math","nic1","nic2","agency","reg0","reg1","reg2","reg3","reg4","regQ","flipFact","exit1","exit2"];
+  var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|u4d2|"+pct+"|"+S.finished);
+  var regPct=Math.round([0,1,2,3,4].reduce(function(a,i){return a+(S.scores["reg"+i]||0)},0)/5*100);
+  var f=S.answers.flip||{};
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 2</div><h2>Vape Ad Lab Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid"><div>Regulator inspections: <b>'+regPct+'%</b></div><div>Tactics used as the agency: <b>'+((S.answers.agencyTactics||[]).length)+' of 11</b></div><div>Counter-ad fact: <b>'+(S.scores.flipFact===1?"first try":S.scores.flipFact===.5?"second try":"3+ tries")+'</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  '<div class="counter" style="text-align:left;margin:10px 0"><div class="h">'+esc(f.head||"")+'</div><p>'+esc(f.msg||"")+'</p></div>'+
+  '<p>Completion code <span class="code">'+code+'</span></p></div>'+
+  '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above (with your counter-ad) and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
+  $("cp").onclick=function(){var t="Vape Ad Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nCounter-ad headline: "+(f.head||"")+"\nCounter-ad message: "+(f.msg||"")+"\nTactic exposed: "+(f.tactic?TACTICS[f.tactic][0]:"")+"\n\nReply to my cousin: "+(S.answers.exitWhy||"");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
+}
+render();
+</script>
+</body>
+</html>

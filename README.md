@@ -14,6 +14,12 @@ A self-paced simulation (about 40 minutes, works on Chromebooks, so absent stude
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day1-synapse-lab/`
 
+## Hooked on Purpose: The Vape Ad Lab. Unit 4, Day 2 (`unit4-day2-vape-ad-lab/`)
+
+A self-paced simulation (about 40 minutes, works on Chromebooks) on nicotine marketing. Students work out what a teen customer is worth over a lifetime (with the 1981 Philip Morris "today's teenager" memo), learn how nicotine hooks the brain and what is really in vape aerosol (National Youth Tobacco Survey 2024 data), then build an ad for a made-up vape aimed at 15-year-olds and get a report on the 11 industry tactics they used. Next they switch sides as regulators and catch the tactics in five made-up ads, then build an accurate counter-ad (false "facts" are rejected). It ends with exit questions and a results card (score, regulator accuracy, their counter-ad, completion code) to screenshot, plus a copy-answers button. The help box shows Text DITCHVAPE to 88709 and 988.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day2-vape-ad-lab/`
+
 ## Claim Challenge: fact, myth, or half-truth? Unit 4 (`unit4-claim-challenge/`)
 
 A survival-style game with 36 claims about nicotine, alcohol, cannabis, prescription drugs, opioids, inhalants and addiction. Students judge each claim Supported, Partially supported / misleading, or Not supported across six levels that get harder, with three strikes to a run. Every answer is explained with a CDC, NIDA, FDA or SAMHSA source. Each run ends with a results card (name, how far they got, rank, score, completion code) students screenshot and submit. See `unit4-claim-challenge/README.md`.
