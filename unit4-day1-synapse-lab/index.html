@@ -75,7 +75,8 @@ canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:bloc
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
 .grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
-.help{position:fixed;right:12px;bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:260px}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
 </style>
 </head>
 <body>

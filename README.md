@@ -8,6 +8,12 @@ A guided 90-minute walk-through (one block, 7 timed steps) where students pick a
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
+## One Night, Five Decisions. Unit 4, Day 3 (`unit4-day3-one-night/`)
+
+A self-paced alcohol simulation (about 40 minutes, works on Chromebooks). Students pour what they think is one standard drink of wine, beer and vodka and see how far off they were, then run a blood alcohol (BAC) model with weight, body type, drinks and hours (Widmark estimate, with Delaware's 0.02 under-21 limit). Next they follow Alex through a party night: at each of five moments (the ride, the dare, a friend with alcohol poisoning, a bystander moment, the drive home) they estimate Alex's BAC and then choose what to do, with consequences explained. A graph of Alex's whole night shows BAC doesn't reach zero until the next morning. It ends with exit questions (PUBS signs, the under-21 limit), a written ride-home plan, and a results card with a completion code to screenshot. It pairs with the Prohibition read-through (`unit4-alcohol-prohibition/`) or replaces it on Day 3.
+
+Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day3-one-night/`
+
 ## Hijacked: The Synapse Lab. Unit 4, Day 1 (`unit4-day1-synapse-lab/`)
 
 A self-paced simulation (about 40 minutes, works on Chromebooks, so absent students can do it alone) on how drugs hijack the brain's reward system. Students guess and then see how many teens actually don't use (Monitoring the Future 2025), run five rounds of an animated synapse (natural reward, a drug flood, tolerance as receptors disappear, withdrawal, and recovery over weeks), sort 9 of the 11 DSM-5-TR substance use disorder criteria into four groups and apply them to two cases, sort risk and protective factors for two teens, and answer exit questions. Scores count first tries fully and second tries at half. The last section is a results card (name, score by section, time, completion code) students screenshot and submit, plus a button that copies their answers. Work saves in the browser; add `?reset` to the link to start over. A help box with 988 and the SAMHSA helpline stays on screen.
