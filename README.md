@@ -316,3 +316,7 @@ Self-paced pages with locked steps, auto-checked questions (full credit first tr
 - Day 3, Jordan's Case File (`unit5-day3-near-miss/`): near-miss lab, chasing losses, tolerance, variable reward, teen risk data. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day3-near-miss/`
 - Day 4, Ad Teardown (`unit5-day4-ad-teardown/`): the vig, five fictional ads, "risk-free" fine print, build a counter-PSA. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day4-ad-teardown/`
 - Day 5, Help Desk (`unit5-day5-help-desk/`): warning signs, consequences, decision steps, refusal, where to get help. Then the unit summative (`unit5-gambling/`). `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day5-help-desk/`
+
+## Spanish reader (`i18n/`)
+
+Every Unit 4 sim and slide deck has an **Español** button. Sims show it at the bottom left. Decks show it in the top controls. Pressing it reloads the page in Spanish, and pressing **English** switches back. The choice is remembered on that Chromebook, and student progress is kept. Translations are hand-written dictionaries (`i18n/es-*.js`) applied by `i18n/i18n.js`, so nothing is sent to an outside translation service. Speaker notes stay in English. Unit 5 is coming next.
