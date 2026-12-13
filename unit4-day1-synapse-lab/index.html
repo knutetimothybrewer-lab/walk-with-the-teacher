@@ -79,7 +79,7 @@ canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:bloc
 @media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
 .wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
 </style>
-</head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day1-synapse-lab.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Synapse Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -157,7 +157,7 @@ function stepNorms(app){
     '<p>This matters: teens who think "everyone does it" are more likely to start. Correcting that belief is one of the better-supported ways to prevent substance use.</p></div>';
     var h=document.createElement("div");$("rev").appendChild(h);
     mcq(h,"norms","Why might believing “everyone uses” make a teen more likely to try a substance?",
-      ["People tend to move toward what they think is normal among their peers","Believing it makes drugs easier to buy","It changes how the drug affects the brain","It doesn't matter what people believe"],0,
+      ["Believing it makes drugs cheaper and easier to buy at school","It changes how strongly the drug affects the brain’s receptors","People tend to copy what they think is normal for their peers","It doesn’t matter, because beliefs don’t change what people do"],2,
       "People drift toward what they think is normal. That's why an accurate picture of peers is protective.",function(){nb.disabled=false});
     var nb=nextBtn($("rev"),"Next: the synapse",S.scores.norms!==undefined);
   }
@@ -174,7 +174,7 @@ function stepLabIntro(app){
   '<p>Healthy rewards like a good meal, a win or time with friends give a small, short dopamine signal. Many drugs cause a much bigger flood, or block the pumps so dopamine piles up.</p>'+
   '<p>The part of the brain that puts on the brakes, the <b>prefrontal cortex</b>, is one of the last areas to finish developing, into the mid-to-late 20s. The reward system is already fully active in the teen years.</p></div><div id="q"></div>';
   var nb;
-  mcq($("q"),"intro","What do the reuptake pumps do?",["Make more dopamine","Pull dopamine back out of the gap so the signal ends","Create new receptors","Send dopamine to the prefrontal cortex"],1,
+  mcq($("q"),"intro","What do the reuptake pumps do?",["Pull dopamine back out of the gap so the signal ends","Make extra dopamine so the reward signal lasts longer","Build new receptors so the next neuron gets the message","Carry dopamine forward to the prefrontal cortex to store it"],0,
     "Reuptake pumps recycle dopamine and end the signal. Some drugs, like cocaine, block them, so dopamine piles up.",function(){if(nb)nb.disabled=false});
   nb=nextBtn(app,"Open the Synapse Lab",S.scores.intro!==undefined);
 }
@@ -301,11 +301,11 @@ function stepDSM(app){
     $("dfb").innerHTML='<div class="fb '+(right>=7?"good":"bad")+'">You placed '+right+' of '+DSM_ITEMS.length+' correctly. Green is right; red shows where the item really belongs: '+DSM_ITEMS.map(function(it){return it[0]+" → "+DSM_GROUPS[it[1]]}).filter(function(x,i){return placed[i]!==DSM_ITEMS[i][1]}).join("; ")+'</div>';draw();cases();}
   function cases(){var h=$("dq");h.innerHTML="";
     mcq(h,"dsmMarcus","Marcus took prescribed pain medicine exactly as directed for three weeks after surgery. When he stopped, he felt achy and restless for a few days. He never craved it or took extra. How many DSM criteria count?",
-      ["Zero: tolerance and withdrawal from a medicine taken as prescribed don't count","Two: tolerance and withdrawal, so a mild disorder","Six: a severe disorder","It depends on his age"],0,
+      ["Two: tolerance and withdrawal, so a mild substance use disorder","Six: tolerance, withdrawal and four more, so a severe disorder","It depends on his age, since teens are scored differently","Zero: withdrawal from a prescribed medicine doesn’t count"],3,
       "None count. The DSM-5-TR leaves out tolerance and withdrawal when a medicine is taken as prescribed. Marcus had physical dependence, not addiction.",function(){
       if(h.querySelector("#q2"))return;var d=document.createElement("div");d.id="q2";h.appendChild(d);
       mcq(d,"dsmTaylor","Over the past year, Taylor vaped more than planned, tried to quit twice and failed, has strong cravings in class, and quit the swim team because practice got in the way of vaping. How severe would this be?",
-        ["Not a disorder: Taylor never used in a dangerous situation","Mild (2–3 criteria)","Moderate (4–5 criteria)","Severe (6 or more)"],2,
+        ["Not a disorder: Taylor never used in a dangerous situation","Moderate (4–5 criteria)","Mild (2–3 criteria)","Severe (6 or more)"],1,
         "Four criteria: more than planned, can't cut down, cravings, giving up activities. That's moderate. Notice that nicotine counts too.",function(){if(!h.querySelector(".btn"))nextBtn(h,"Next: two teens",true)});});
   }
   draw();if(S.scores.dsmSort!==undefined)check();
@@ -342,7 +342,7 @@ function stepTeens(app){
   if(S.scores.teens!==undefined){
     $("tfb").innerHTML='<div class="fb good">You sorted '+Math.round(S.scores.teens*CARDS.length)+' of 12 correctly. Jordan has 4 protective and 2 risk factors. Riley has 4 risk and 2 protective factors, including a family history of alcohol use disorder, which raises risk through genes and environment.</div>';
     var h=$("tq");
-    mcq(h,"teensQ","Riley is at higher risk. Which is the most accurate conclusion?",["Riley will definitely develop an addiction","Riley's risk is higher, but it isn't destiny: protective factors like the grandmother and mural club can grow, and delaying use protects a developing brain","Risk factors don't matter if you're smart","Jordan is completely safe"],1,
+    mcq(h,"teensQ","Riley is at higher risk. Which is the most accurate conclusion?",["Riley will definitely develop an addiction because of those risk factors","Risk factors don’t matter much if Riley is smart and gets good grades","Jordan is completely safe, since Jordan has no risk factors at all","Riley’s risk is higher, but it isn’t destiny; protective factors help"],3,
       "Risk is a balance, not a verdict. And starting to drink before 15 raises the risk of alcohol use disorder later (NIAAA), so delay is one of the most protective choices.",function(){
       if(h.querySelector("textarea"))return;
       var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>In your own words:</b> pick one of Riley’s risk factors. What could a friend, family member or school do to tip it back toward protection?</p><textarea id="tw" maxlength="600"></textarea>';h.appendChild(c);
@@ -355,9 +355,9 @@ function stepTeens(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","In the lab, why did the same drug dose give a smaller signal by the fourth use?",["The drug got weaker","The brain removed receptors to protect itself (tolerance)","The pumps stopped working","The person was less stressed"],1,"Tolerance: fewer receptors means the same dose does less.",function(){
+  mcq(h,"exit1","In the lab, why did the same drug dose give a smaller signal by the fourth use?",["The brain removed receptors to protect itself (tolerance)","The drug in the dose got weaker each time it was used","The reuptake pumps stopped working, so less dopamine was left","The person was less stressed, so the drug had less to do"],0,"Tolerance: fewer receptors means the same dose does less.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","Why are teenagers at special risk from substance use?",["Teen brains have no reward system yet","The reward system is fully active, but the prefrontal cortex (the brakes) is still developing into the mid-to-late 20s","Teens break down drugs faster","Only adults can become addicted"],1,"Strong gas pedal, brakes still being built. That's why delaying use matters.",function(){
+    mcq(d,"exit2","Why are teenagers at special risk from substance use?",["Teen brains don’t have a working reward system yet, so they seek more","Teens break down drugs faster, so they need to take bigger doses","The reward system is strong, but the brakes are still developing","Only adults can become addicted, but teens can still get hurt"],2,"Strong gas pedal, brakes still being built. That's why delaying use matters.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>A friend says, “My uncle could quit drinking if he really wanted to.”</b> Write what you would say back, using at least one idea from the Synapse Lab.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
@@ -412,6 +412,17 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Bonus challenge round: does not count toward the score */
+var CH=[["Sam built tolerance to a drug, then stopped for two weeks. Now Sam takes the old usual dose. Why is that extra dangerous?", ["The drug gets stronger the longer it sits unused in a drawer at home", "Tolerance fades during a break, so the old dose can now be too much", "All of Sam’s receptors are still gone, so the dose will do nothing", "Two weeks is too short for the brain to change in any way at all"], 1, "During a break the brain adds receptors back. The old dose now hits harder, which is why overdoses often happen after time away."], ["Taylor shows 4 criteria: cravings, using more than planned, quitting soccer to use, and withdrawal. What is the severity?", ["Mild, because only 2 of the 4 are about the body", "None, because quitting soccer is a choice, not a sign", "Moderate, because 4 criteria is in the 4–5 range", "Severe, because withdrawal always means a severe case"], 2, "2–3 criteria is mild, 4–5 is moderate, 6 or more is severe. Every criterion counts the same."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>

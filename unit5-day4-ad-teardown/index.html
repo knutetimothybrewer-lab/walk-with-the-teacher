@@ -88,7 +88,7 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .fine{font-size:14px;background:#fffbe6;border:1px dashed #b45309;border-radius:8px;padding:10px 12px}
 .psa{background:#111827;color:#fff;border-radius:14px;padding:18px;margin:14px 0;text-align:left}.psa .ph{font-family:var(--font-display);font-size:24px;margin:6px 0;color:#fbbf24}
 </style>
-</head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day4-ad-teardown.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Ad Teardown</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -106,7 +106,7 @@ function stepBook(app){
   '<div class="vig"><div class="pl">🧢 Alex bets <b>$110</b> on the Hawks</div><div class="pl">🎧 Sam bets <b>$110</b> on the Bears</div><button class="btn" id="play">Play the game</button><div id="vo"></div></div></div><div id="q"></div>';
   $("play").onclick=function(){var h=Math.random()<.5,w=h?"Alex":"Sam";
     $("vo").innerHTML='<p>Final: the '+(h?"Hawks":"Bears")+' win. '+w+' gets back <b>$210</b> ($110 + $100 winnings).</p><div class="stat"><div><b>$220</b>the book took in</div><div><b>$210</b>the book paid out</div><div><b>+$10</b>the book kept, no matter who won</div></div><p class="muted">That cut (the “vig” or “juice”) is about 4.5%. In 2024, U.S. sportsbooks kept $13.71 billion (American Gaming Association).</p>';
-    if(!$("q").children.length)mcq($("q"),"vig","Why does the sportsbook make money even though it doesn’t know who will win?",["It secretly picks the winners","It pays winners a little less than fair odds, so it keeps a cut from both sides","It only takes bets on favorites","It doesn’t; sportsbooks usually lose"],1,"The book builds its edge into the price. That’s the house edge for sports.",function(){nextBtn($("q"),"Tear down the ads",true)});};
+    if(!$("q").children.length)mcq($("q"),"vig","Why does the sportsbook make money even though it doesn’t know who will win?",["It pays winners a bit less than fair odds and keeps the cut","It secretly decides who wins by working with the players","It only takes bets on favorites, which win most of the time anyway","It doesn’t; sportsbooks usually lose money on big games"],0,"The book builds its edge into the price. That’s the house edge for sports.",function(){nextBtn($("q"),"Tear down the ads",true)});};
   if(S.scores.vig!==undefined)$("play").click();
 }
 var ADS=[
@@ -121,24 +121,24 @@ function stepAds(app){
   ADS.map(function(a,i){return '<div class="ad" style="background:'+a.bg+'"><div class="ab">'+a.b+'</div><div class="ah">'+esc(a.h)+'</div><div class="as">'+esc(a.s)+'</div><div class="an">AD '+(i+1)+' · 21+ only</div></div>'}).join("")+'</div></div><div id="q"></div>';
   sortQ($("q"),"ads","Which main technique does each ad use?",ADS.map(function(a,i){return ["Ad "+(i+1)+" ("+a.b+")",a.t,""]}),TECH,"",function(){
     if($("t2"))return;var d=document.createElement("div");d.id="t2";$("q").appendChild(d);
-    mcq(d,"tech","Which of these is NOT a persuasion technique?",["A big sign-up bonus","A celebrity saying they bet","A clear statement of the odds and how much people usually lose","“Risk-free” first bet"],2,"Ads almost never show the real odds or average losses. That’s the information that would change your mind.",function(){nextBtn(d,"Next",true)});});
+    mcq(d,"tech","Which of these is NOT a persuasion technique?",["A big sign-up bonus for your first deposit","Clear odds and the average amount people lose","A celebrity saying they bet on every single game","A “risk-free” first bet if you sign up today"],1,"Ads almost never show the real odds or average losses. That’s the information that would change your mind.",function(){nextBtn(d,"Next",true)});});
 }
 function stepAud(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Who is this for?</div><h2>Read the audience</h2>'+
   '<div class="ad" style="background:#111827;max-width:460px"><div class="ab">SPINZONE 🎮</div><div class="ah">Level up your game day! 💥 Pick ’em, earn XP, flex your wins on the leaderboard</div><div class="as">Cartoon mascot · neon colors · featuring a popular gaming streamer</div><div class="an">21+ only</div></div></div><div id="q"></div>';
-  mcq($("q"),"aud","Who does this fictional ad seem designed to attract?",["Retired adults","Young people who play video games","Professional gamblers","Parents of young children"],1,"Game words (XP, level up), cartoons and a streamer appeal to teens and young adults. The industry’s own marketing code says betting ads should not be aimed at people under 21 (American Gaming Association).",function(){nextBtn($("q"),"Read the fine print",true)});
+  mcq($("q"),"aud","Who does this fictional ad seem designed to attract?",["Retired adults who watch a lot of TV","Professional gamblers who bet for a living","Parents of young children at home","Young people who play video games"],3,"Game words (XP, level up), cartoons and a streamer appeal to teens and young adults. The industry’s own marketing code says betting ads should not be aimed at people under 21 (American Gaming Association).",function(){nextBtn($("q"),"Read the fine print",true)});
 }
 function stepRF(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · The fine print</div><h2>“Risk-free” first bet</h2>'+
   '<p class="fine">“Bet up to $50. If your first bet loses, we’ll refund your stake as <b>bonus bets</b>. Bonus bets must be wagered within 7 days. Bonus bet stakes are not included in winnings.”</p>'+
   '<p>Translation: you lose your real $50. You get $50 you can only use to bet again. If that bonus bet wins at even odds, you get the $50 winnings, not the $50 stake back. If it loses, you have nothing.</p>'+
   '<p class="muted">Some states now limit this wording. In 2023, Ohio fined several sportsbooks for advertising problems, including promos called “free” or “risk-free” that weren’t.</p></div><div id="q"></div>';
-  mcq($("q"),"rf","Why is a “risk-free” bet not really risk-free?",["It is truly free; you can’t lose anything","Your real money is gone if you lose, and you only get bonus credit that has to be bet again","It’s only for people over 65","The sportsbook pays double if you lose"],1,"The goal is to get you placing a second bet, and a third.",function(){nextBtn($("q"),"Next",true)});
+  mcq($("q"),"rf","Why is a “risk-free” bet not really risk-free?",["It is truly free, so there’s no way to lose anything at all","The sportsbook pays you double if your first bet loses","If you lose, you get bonus credit, not your money back","It’s only offered to people over 65 who bet a lot"],2,"The goal is to get you placing a second bet, and a third.",function(){nextBtn($("q"),"Next",true)});
 }
 function stepNorm(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Why it matters</div><h2>“Normal” isn’t an accident</h2>'+
   '<p>Odds on the score bug. A betting segment at halftime. A sportsbook logo on the stadium wall. When betting shows up every time you watch a game, it starts to feel like part of being a fan.</p></div><div id="q"></div>';
-  mcq($("q"),"norm","How can constant betting ads during games normalize gambling for young people?",["They teach people the real odds","They make betting seem like a normal, harmless part of watching sports","They reduce how many people bet","They only reach people who already gamble"],1,"Seeing something everywhere makes it feel normal and safe. That’s the same strategy you saw in vape ads in Unit 4.",function(){nextBtn($("q"),"Make a counter-ad",true)});
+  mcq($("q"),"norm","How can constant betting ads during games normalize gambling for young people?",["They teach people the real odds of winning a bet","They reduce how many people bet by showing the risks","They only reach adults who already gamble a lot","They make betting seem like a normal part of sports"],3,"Seeing something everywhere makes it feel normal and safe. That’s the same strategy you saw in vape ads in Unit 4.",function(){nextBtn($("q"),"Make a counter-ad",true)});
 }
 function stepPSA(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Fight back</div><h2>Make a counter-ad</h2><p>Pick one tactic from today and expose it. Your ad should be honest: use a real fact, no scare tactics.</p>'+
@@ -283,6 +283,17 @@ function saveCardPNG(el,name,tag){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
 
+/* Bonus challenge round: does not count toward the score */
+var CH=[["Both sides of a game are at −110 (bet $110 to win $100). If $110,000 is bet on each side, how much does the book keep?", ["$0, since it all evens out", "$20,000 from both sides", "$10,000 no matter who wins", "$110,000 from the losers"], 2, "$220,000 comes in. The winners get $110,000 back plus $100,000, so $210,000 goes out. The book keeps $10,000."], ["Which PSA line best counters a “risk-free bet” ad?", ["Gambling is bad, so don’t ever do it, okay?", "“Risk-free” means site credit, not your cash back", "Sportsbooks are greedy companies, and that’s all there is to it", "Only bet what you can afford, and good luck!"], 1, "The best counter-message names the trick with a fact. The others are opinions or repeat the ad."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>

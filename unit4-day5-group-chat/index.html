@@ -85,7 +85,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .mycard .small{font-size:12px;letter-spacing:.1em;opacity:.7}
 .wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
 </style>
-</head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day5-group-chat.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">The Group Chat</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -166,7 +166,7 @@ function stepInfluence(app){
     if(Object.keys(A).length===INF.length&&!done&&!$("ic")){var b=document.createElement("button");b.className="btn";b.id="ic";b.textContent="Check my sort";b.onclick=function(){done=true;S.scores.inf=INF.filter(function(it,i){return A[i]===it[1]}).length/INF.length;save();draw();after()};$("ifb").appendChild(b);}
   }
   function after(){$("ifb").innerHTML='<div class="fb good">You placed '+Math.round(S.scores.inf*INF.length)+' of '+INF.length+' correctly. Red items show where they really belong. Two of these were <b>protective</b>: the team rule and the grandparent. Peers and family can protect as strongly as they can push.</div>';
-    mcq($("iq"),"infQ","On Day 1 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do","When you know most people don’t use, “everyone’s doing it” loses its power, and saying no feels normal","It means drugs are safe","It means you will never be offered anything"],1,
+    mcq($("iq"),"infQ","On Day 1 you saw that 66 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do, only what you do","It means the drugs people do use must be fairly safe","If most don’t use, “everyone’s doing it” loses its power","It means you’ll probably never be offered anything at all"],2,
       "Teens tend to overestimate how many peers use. The real norm is on your side.",function(){if(!$("in"))nextBtn($("iq"),"Next: the moves",true).id="in";});}
   draw();if(done)after();
 }
@@ -186,7 +186,7 @@ function stepSkills(app){
   var seen=S.answers.seen=S.answers.seen||{};
   MOVES.forEach(function(m,i){var b=document.createElement("button");b.className="move"+(seen[i]?" open":"");b.innerHTML="<b>"+esc(m[0])+"</b>"+(seen[i]?"<span>"+esc(m[1])+"</span>":"<span class='muted'>Tap to see</span>");b.onclick=function(){seen[i]=1;save();stepSkills(app)};$("mv").appendChild(b);});
   if(Object.keys(seen).length===MOVES.length){
-    mcq($("sq"),"skillQ","Someone offers you a vape. You say “No thanks.” They say “Come on, why not?” Which move is the broken record?",["“Okay, maybe one hit.”","“No thanks.” (calmly, again)","“Because vaping gives you popcorn lung and it’s super gross and…”","“Why are you even asking me?”"],1,
+    mcq($("sq"),"skillQ","Someone offers you a vape. You say “No thanks.” They say “Come on, why not?” Which move is the broken record?",["“Okay, maybe one hit.”","“Because vaping gives you popcorn lung and it’s super gross and…”","“No thanks.” (calmly, again)","“Why are you even asking me?”"],2,
       "Same words, same calm tone. Explaining more gives them something to argue with.",function(){if(!$("sn"))nextBtn($("sq"),"Next: the group chats",true).id="sn";});}
 }
 
@@ -232,7 +232,7 @@ function chatScore(){var t=0,n=0;CHATS.forEach(function(ch,i){ch.rounds.forEach(
 function chatsDone(app){
   var pct=Math.round(chatScore()*100);
   app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Debrief</div><h2>You handled the chats at '+pct+'%</h2><p>In real life you don’t get a menu, so the moves need to be ready before the moment. Notice that the best replies were short and often came with a new plan.</p></div><div id="dq"></div>';
-  mcq($("dq"),"chatQ","Which reply combines two refusal moves?",["“No.”","“Nah, I’ve got a game tomorrow. Let’s go get food instead.”","“Maybe later.”","“Ugh fine.”"],1,"A reason plus a different plan. Stacking moves makes the no stick.",function(){if(!$("dn"))nextBtn($("dq"),"Next: your script",true).id="dn";});
+  mcq($("dq"),"chatQ","Which reply combines two refusal moves?",["“Maybe later, I’m kind of busy right now, we’ll see.”","“Ugh, fine, but only one, and don’t tell anyone.”","“No, no, no, no. I said no, okay? No.”","“Nah, I’ve got a game tomorrow. Let’s get food.”"],3,"A reason plus a different plan. Stacking moves makes the no stick.",function(){if(!$("dn"))nextBtn($("dq"),"Next: your script",true).id="dn";});
 }
 
 /* ---------- 4. Personal script ---------- */
@@ -255,9 +255,9 @@ function stepScript(app){
 function stepExit(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Which is a protective influence?",["A friend who keeps saying “just once”","A coach and team with a no-use rule you care about","Ads near school","Feeling bored"],1,"Protective influences make not using easier: people, rules and goals you care about.",function(){
+  mcq(h,"exit1","Which is a protective influence?",["A coach and team with a no-use rule you care about","A friend who keeps saying “just once won’t hurt you”","Vape and beer ads on the walk to and from school","Feeling bored with nothing to do after school"],0,"Protective influences make not using easier: people, rules and goals you care about.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","Your ride has been drinking. What’s the best move?",["Ride, but make them drive slowly","Don’t get in; call or text a parent or trusted adult for a ride","Drive yourself even though you’ve had one drink too","Wait 10 minutes, then ride"],1,"Don’t get in, and use your backup plan.",function(){
+    mcq(d,"exit2","Your ride has been drinking. What’s the best move?",["Ride, but make them promise to drive slowly","Drive yourself, even though you had one drink too","Don’t get in; text a parent or trusted adult","Wait 10 minutes for them to sober up, then ride"],2,"Don’t get in, and use your backup plan.",function(){
       if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
       c.innerHTML='<p><b>Think of a younger student, like a 7th grader, who is about to start high school.</b> What one piece of advice from today would you give them about handling pressure? Explain why it works.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
       var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
@@ -313,6 +313,17 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Bonus challenge round: does not count toward the score */
+var CH=[["You’ve said no twice and Mia keeps pushing. What’s the best next move?", ["Give in just once so that she’ll finally stop asking", "Argue with her until you win the debate in front of everyone", "Leave the situation; you’ve already been clear twice", "Make up a big lie about an allergy so she backs off"], 2, "After two clear no’s, walking away is a strong refusal move. You don’t owe more reasons."], ["66 of 100 seniors didn’t use any substance last month. A friend says “only nerds don’t drink.” What does the data show?", ["Most seniors don’t use, so the friend’s claim is a false norm", "The friend is right, since parties are where most seniors go on weekends", "The data proves that no high school seniors drink at all", "Surveys can’t tell us anything true about what teens do"], 0, "Two out of three seniors didn’t use. “Everyone does it” is a myth the data busts."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
 render();
 </script>
 </body>
