@@ -2,7 +2,7 @@ window.ES=Object.assign(window.ES||{},{
 "Vape Ad Lab": "Laboratorio de anuncios de vapeo",
 "Health · Unit 4 · Day 3": "Salud · Unidad 4 · Día 3",
 "Hooked on Purpose: The Vape Ad Lab": "Enganchados a propósito: el laboratorio de anuncios de vapeo",
-"Nicotine companies need new customers to replace the ones who quit or die. In this lab you will do the math they do, work for a (fake) vape company, then switch sides and become the regulator who catches them. About 40 minutes.": "Las compañías de nicotina necesitan clientes nuevos para reemplazar a los que dejan de fumar o mueren. En este laboratorio harás las cuentas que ellas hacen, trabajarás para una compañía de vapeo (falsa) y luego cambiarás de lado para ser el regulador que las atrapa. Unos 40 minutos.",
+"Nicotine companies need new customers to replace the ones who quit or die. In this lab you will do the math they do, work for a (fake) vape company, then switch sides and become the regulator who catches them.": "Las compañías de nicotina necesitan clientes nuevos para reemplazar a los que dejan de fumar o mueren. En este laboratorio harás las cuentas que ellas hacen, trabajarás para una compañía de vapeo (falsa) y luego cambiarás de lado para ser el regulador que las atrapa.",
 "Start the lab": "Empezar el laboratorio",
 "Want to quit vaping? Text <b>DITCHVAPE</b> to <b>88709</b> (free). Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>.": "¿Quieres dejar de vapear? Envía <b>DITCHVAPE</b> al <b>88709</b> (gratis). ¿Te preocupas por ti o por otra persona? Habla con tu consejero escolar, o llama o envía un mensaje de texto al <b>988</b>.",
 "Part 1 · Think like the company": "Parte 1 · Piensa como la compañía",

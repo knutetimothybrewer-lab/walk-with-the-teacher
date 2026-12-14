@@ -2,7 +2,7 @@ window.ES=Object.assign(window.ES||{},{
 "Data Detective": "Detective de datos",
 "Health · Unit 5 · Day 1": "Salud · Unidad 5 · Día 1",
 "Data Detective: Follow the Money": "Detective de datos: sigue el dinero",
-"You just saw the house edge in action. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet. About 15–20 minutes.": "Acabas de ver la ventaja de la casa en acción. Ahora compárala con los <b>números reales</b>: un premio mayor real, un año real de apuestas deportivas en EE. UU. y las matemáticas detrás de cada apuesta. Unos 15–20 minutos.",
+"You just saw the house edge in action. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet.": "Acabas de ver la ventaja de la casa en acción. Ahora compárala con los <b>números reales</b>: un premio mayor real, un año real de apuestas deportivas en EE. UU. y las matemáticas detrás de cada apuesta.",
 "Case 1 · The jackpot": "Caso 1 · El premio mayor",
 "1 in 292,201,338": "1 en 292,201,338",
 "Those are the odds of winning the <b>Powerball</b> jackpot with one ticket (Powerball.com). Powerball is drawn <b>3 times a week</b>.": "Esas son las probabilidades de ganar el premio mayor del <b>Powerball</b> con un boleto (Powerball.com). El Powerball se sortea <b>3 veces por semana</b>.",

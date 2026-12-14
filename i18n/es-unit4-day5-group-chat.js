@@ -1,7 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
 "The Group Chat": "El chat de grupo",
 "Health · Unit 4 · Day 6": "Salud · Unidad 4 · Día 6",
-"Most teens don’t use, but almost everyone gets offered something at some point. In this simulation you will sort what pushes people toward using, learn the moves that work, and then handle three real-feeling group chats. About 40 minutes.": "La mayoría de los adolescentes no consume, pero casi a todos les ofrecen algo en algún momento. En esta simulación clasificarás lo que empuja a la gente hacia el consumo, aprenderás las estrategias que funcionan y luego manejarás tres chats de grupo que se sienten reales. Unos 40 minutos.",
+"Most teens don’t use, but almost everyone gets offered something at some point. In this simulation you will sort what pushes people toward using, learn the moves that work, and then handle three real-feeling group chats.": "La mayoría de los adolescentes no consume, pero casi a todos les ofrecen algo en algún momento. En esta simulación clasificarás lo que empuja a la gente hacia el consumo, aprenderás las estrategias que funcionan y luego manejarás tres chats de grupo que se sienten reales.",
 "Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b>. Want to quit vaping? Text <b>DITCHVAPE</b> to <b>88709</b>.": "¿Te preocupas por ti o por otra persona? Habla con tu consejero escolar, o llama o envía un mensaje de texto al <b>988</b>. Línea de ayuda de SAMHSA: <b>1-800-662-4357</b>. ¿Quieres dejar de vapear? Envía <b>DITCHVAPE</b> al <b>88709</b>.",
 "Part 1 · Influences": "Parte 1 · Influencias",
 "Where does the push come from?": "¿De dónde viene la presión?",

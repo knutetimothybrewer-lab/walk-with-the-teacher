@@ -141,7 +141,7 @@ function render(){
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){
   app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 7</div><h1>Unit 4 Case Files</h1>'+
-  '<p class="muted" style="font-size:19px;max-width:60ch">Five cases, one from each day of the unit. Each case has three questions. Keep trying until you get each question right (first try counts most), with an explanation every time. Use it to review before the unit test. About 25 minutes.</p></section>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Five cases, one from each day of the unit. Each case has three questions. Keep trying until you get each question right (first try counts most), with an explanation every time. Use it to review before the unit test.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Open the first case</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will screenshot your results card, which shows which days to review.</p></div>';
   $("nm").value=S.name||"";
