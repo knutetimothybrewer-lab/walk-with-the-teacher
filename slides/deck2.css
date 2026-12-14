@@ -97,6 +97,47 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .cbxi{font-size:14px;line-height:1.3}.cbxi b{display:block;font-size:15px}
 .cbtn{background:var(--gold);color:#111;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .cbtn+.cbtn{background:rgba(255,255,255,.15);color:#fff}
+/* bodybac: animated body size + tolerance BAC sim */
+.bbw{display:grid;grid-template-columns:270px 200px 1fr;gap:20px;align-items:start;margin-top:-6px}
+.bbc label{display:block;font-size:17px;font-weight:700;margin:8px 0 2px}.bbc label b{color:var(--gold)}.bbc input{width:100%;accent-color:var(--gold)}
+.bbrow{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
+.bbrow button{flex:1;font:700 14px var(--fb);padding:7px 8px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.bbrow button.sel{background:var(--gold);border-color:var(--gold);color:#111}
+.bbrow .bbplay{background:var(--amber);border-color:var(--amber);font-size:16px;padding:10px}.bbrow .bbclr{flex:0 0 auto}
+.bbfig{text-align:center}.bbsvg{width:190px;height:300px;display:block;margin:0 auto}
+.bbscale,.bbshape{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.bbfill{transition:fill .4s}
+.bbclock{font-weight:800;font-size:22px;color:var(--gold)}
+.bbcups{display:flex;gap:4px;justify-content:center;min-height:22px;margin-top:4px}
+.bbcup{width:14px;height:20px;border:2px solid rgba(255,255,255,.5);border-top:0;border-radius:0 0 4px 4px}.bbcup.on{background:#f59e0b;border-color:#f59e0b}
+.bbwater{font-size:14px;opacity:.8;margin-top:4px}
+.bbch svg{width:100%;display:block}
+.bbread{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:center;margin-top:2px}
+.bbread small{display:block;font-size:13px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.bbread b.bbreal,.bbread b.bbfelt2{font-size:38px;font-weight:800;line-height:1}.bbfelt2{color:#c4b5fd}
+.bbeff{font-size:15px;line-height:1.3}
+.slide .bbmsg{color:#fff;font-size:17px;font-weight:600;min-height:44px;margin-top:4px}
+/* bodymap: tap an organ */
+.bmw{display:grid;grid-template-columns:240px 300px 1fr;gap:26px;align-items:center}
+.bmsvg{width:240px;height:400px}
+.bmo{cursor:pointer}.bmp{animation:bmp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.bmo.on .bmp{stroke-width:5}
+@keyframes bmp{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.5);opacity:.3}}
+.bml{display:flex;flex-direction:column;gap:8px}
+.bmb{display:flex;align-items:center;gap:12px;font:700 20px var(--fb);color:#fff;background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left}
+.bmb i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:0 0 auto}.bmb.on,.bmb:hover{border-color:var(--c);background:rgba(255,255,255,.12)}
+.bmd{min-height:300px;font-size:18px}.bmd .hbdn{font-size:34px}
+/* alcmap: choropleth with year slider */
+.amw{display:grid;grid-template-columns:1fr 310px;gap:22px;align-items:start;margin-top:-8px}
+.amm{position:relative}.amsvg{width:100%;display:block;max-height:400px}
+.amsvg path{stroke:#08122a;stroke-width:.6;cursor:pointer;transition:fill .25s}.amsvg path:hover{stroke:#fff;stroke-width:1.2}.amsvg path.on{stroke:#fff;stroke-width:2.2}
+.amtip{position:absolute;display:none;pointer-events:none;background:#fff;color:#111;border-radius:8px;padding:6px 10px;font-size:15px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:3}
+.amctl{display:flex;gap:14px;align-items:center;margin-top:6px}.amctl .wbtn{font-size:17px;padding:9px 14px;white-space:nowrap}.amctl input{flex:1;accent-color:var(--gold)}.amyr{font-size:30px;font-weight:800;color:var(--gold);min-width:70px;text-align:right}
+.amleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;margin-top:6px}.amleg b{font-weight:700;margin-right:4px}.amleg span{display:inline-flex;align-items:center;gap:5px}.amleg i{width:18px;height:12px;border-radius:3px;display:inline-block}
+.amd{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;min-height:330px;font-size:16px;line-height:1.35}
+.amn{font-size:26px;font-weight:800;line-height:1.1}.amy{opacity:.7;font-weight:700}.amv{font-size:42px;font-weight:800;color:var(--gold);line-height:1.1;margin-top:6px}.amv small{font-size:15px;color:#fff;font-weight:600}
+.amw2{font-weight:700;font-size:18px}.amnote{font-size:13px;opacity:.7;margin-bottom:6px}.amsp{width:100%;display:block;margin-top:4px}
+.amk{font-size:13px;opacity:.8;display:flex;align-items:center;gap:6px}.amk i{width:20px;border-top:2px dashed rgba(255,255,255,.7)}
+.amx{font-size:14px;margin:8px 0 0;opacity:.9}
+.amw+.cap{color:rgba(255,255,255,.75)}.amleg b{font-size:13px}
 /* cookies: the chocolate chip cookie problem */
 .ckw{position:relative;display:grid;grid-template-columns:330px 1fr;gap:30px;flex:1;min-height:0}
 .ckside{display:flex;flex-direction:column;gap:12px}

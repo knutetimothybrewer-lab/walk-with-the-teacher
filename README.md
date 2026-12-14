@@ -10,7 +10,7 @@ Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wi
 
 ## Lesson slide decks (`slides/`)
 
-Interactive HTML presentations for the 15-minute lecture block of each day, shown on the projector and posted in Schoology for absent students. Each day has its own color theme with the same layout and controls. Slides include one-click reveals, guess-then-reveal sliders, class polls, flip cards, animated charts and count-up stats, an interactive synapse model (Unit 4, Day 2) and blood-alcohol calculator (Unit 4, Day 4), an opener video (Unit 4, Day 1), think-pair-share timers, and speaker notes (press N). Index: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/`
+Interactive HTML presentations for the 15-minute lecture block of each day, shown on the projector and posted in Schoology for absent students. Each day has its own color theme with the same layout and controls. Slides include one-click reveals, guess-then-reveal sliders, class polls, flip cards, animated charts and count-up stats, an interactive synapse model (Unit 4, Day 2), an animated body-size and tolerance BAC sim, a tap-an-organ long-term damage map, and world and U.S. alcohol consumption maps with a year slider (Unit 4, Day 4; map data in `slides/data/alcohol-maps.js` from WHO/World Bank 2000–2020 and NIAAA Surveillance Report #121, 1977–2022), an opener video (Unit 4, Day 1), think-pair-share timers, and speaker notes (press N). Index: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/`
 
 - Unit 4 · Day 1: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-phone.html`
 - Unit 4 · Day 2: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/slides/unit4-day1.html`
