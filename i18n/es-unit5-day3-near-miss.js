@@ -2,7 +2,7 @@ window.ES=Object.assign(window.ES||{},{
 "Jordan’s Case File": "El expediente de Jordan",
 "Health · Unit 5 · Day 2": "Salud · Unidad 5 · Día 2",
 "So Close: Jordan’s Case File": "Tan cerca: el expediente de Jordan",
-"Jordan is a fictional 17-year-old. Over one football season, a free game turns into real bets. Follow the case, try the same slot machine Jordan played, and figure out what the brain was doing at each step. About 35 minutes. No real money is used.": "Jordan es un chico ficticio de 17 años. Durante una temporada de fútbol americano, un juego gratis se convierte en apuestas reales. Sigue el caso, prueba la misma máquina tragamonedas que jugó Jordan y descubre qué estaba haciendo el cerebro en cada paso. Unos 35 minutos. No se usa dinero real.",
+"Jordan is a fictional 17-year-old. Over one football season, a free game turns into real bets. Follow the case, try the same slot machine Jordan played, and figure out what the brain was doing at each step. No real money is used.": "Jordan es un chico ficticio de 17 años. Durante una temporada de fútbol americano, un juego gratis se convierte en apuestas reales. Sigue el caso, prueba la misma máquina tragamonedas que jugó Jordan y descubre qué estaba haciendo el cerebro en cada paso. No se usa dinero real.",
 "Chapter 1 · September": "Capítulo 1 · Septiembre",
 "Just a game": "Solo un juego",
 "Jordan, 17: “Downloaded a free slots game. Got 10,000 free coins 😂”": "Jordan, 17: “Me bajé un juego de tragamonedas gratis. Me dieron 10,000 monedas gratis 😂”",
