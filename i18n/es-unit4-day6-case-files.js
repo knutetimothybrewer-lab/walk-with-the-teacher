@@ -166,5 +166,8 @@ window.ES=Object.assign(window.ES||{},{
 "The brain has adapted, so use tends to grow": "El cerebro se adaptó, así que el consumo tiende a crecer",
 "It shows the person can safely use more now": "Muestra que la persona puede consumir más sin peligro",
 "It only happens with illegal drugs, not alcohol": "Solo pasa con drogas ilegales, no con el alcohol",
-"Tolerance means the brain has adjusted. People take more for the same effect, which raises the risk of harm and dependence.": "La tolerancia significa que el cerebro se ajustó. La gente consume más para sentir el mismo efecto, lo que aumenta el riesgo de daño y dependencia."
+"Tolerance means the brain has adjusted. People take more for the same effect, which raises the risk of harm and dependence.": "La tolerancia significa que el cerebro se ajustó. La gente consume más para sentir el mismo efecto, lo que aumenta el riesgo de daño y dependencia.",
+"What share of high schoolers vaped in 2025 (NYTS)?": "¿Qué parte de los estudiantes de preparatoria vapeaba en 2025 (NYTS)?",
+"About 7 in 100 high schoolers": "Unos 7 de cada 100 estudiantes de preparatoria",
+"7.1% in 2025, down about 74% from 27.5% in 2019.": "7.1% en 2025, cerca de 74% menos que el 27.5% de 2019."
 });

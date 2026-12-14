@@ -102,7 +102,7 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     box.appendChild(b);
   });
   box.appendChild(fb);host.appendChild(box);
-  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
 }
 function nextBtn(host,label,enabled){
   var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
@@ -117,7 +117,7 @@ var CASES=[
  {day:"Day 3 · Nicotine marketing",title:"The sponsored post",story:"A gamer with 3 million followers posts a stream holding a glowing purple vape that looks like a highlighter. The caption says “stay chill during ranked 😮‍💨 #partner.” The required nicotine warning isn’t visible.",
   qs:[["Which tactics are in this post?",["Only flavors, since the vape is bright and colorful","Low price and cartoon characters aimed at kids","Influencer, placement, design and a stress claim","None, because it’s just a regular video game stream online"],2,"Five tactics in one post. That’s why sponsored content works on teens."],
       ["Why does “stay chill” mislead?",["Withdrawal causes the stress that the next hit relieves","Nicotine really does cure anxiety for most people who vape","Vapes have no nicotine, so they can’t cause any stress","It’s true for adults, just not for teens who vape"],0,"Nicotine creates the stress it seems to fix."],
-      ["What share of high schoolers vaped in 2024 (NYTS)?",["About 1 in 2 of all high schoolers","About 8 in 100 high schoolers","About 1 in 4 high schoolers","Almost nobody in high school"],1,"7.8%, the lowest in a decade, down from 27.5% in 2019."]]},
+      ["What share of high schoolers vaped in 2025 (NYTS)?",["About 1 in 2 of all high schoolers","About 7 in 100 high schoolers","About 1 in 4 high schoolers","Almost nobody in high school"],1,"7.1% in 2025, down about 74% from 27.5% in 2019."]]},
  {day:"Day 4 · Alcohol",title:"The kitchen at midnight",story:"Taylor, about 130 lb, had 4 drinks between 9 and 11 PM. At midnight Taylor says, “I feel fine, I’ll drive.” Meanwhile Jess is on the couch, threw up, and won’t wake up when you shake her.",
   qs:[["Who needs help first, and how?",["Taylor first; take the car keys and drive everyone home safely","Neither one; let them both sleep it off on the couch","Jess first; give her strong coffee and some cold water","Jess first: call 911, roll her on her side, stay with her"],3,"Unresponsive and vomiting are PUBS signs. 911 first, then deal with the keys."],
       ["Is Taylor safe to drive?",["Yes, because Taylor says they feel totally fine right now","No. Taylor is likely over the limit; feeling fine isn’t proof","Yes, as long as Taylor drinks a lot of water before they leave","Only if Taylor sticks to quiet back roads on the way home"],1,"Four drinks in a lighter body, three hours later, is still well above 0.02. Only time lowers BAC."],

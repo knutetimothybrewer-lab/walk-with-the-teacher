@@ -71,5 +71,7 @@ window.ES=Object.assign(window.ES||{},{
 "Which chat felt most real?": "¿Qué chat se sintió más real?",
 "Which move feels most like you?": "¿Qué estrategia va más contigo?",
 "Why do short answers work better than long explanations?": "¿Por qué las respuestas cortas funcionan mejor que las explicaciones largas?",
-"How could you ask a parent for a pickup deal?": "¿Cómo le podrías pedir a tu papá o mamá un trato para recogerte?"
+"How could you ask a parent for a pickup deal?": "¿Cómo le podrías pedir a tu papá o mamá un trato para recogerte?",
+"About 3 in 10": "Más o menos 3 de cada 10",
+"<b>About 3 in 10.</b> 70 of 100 seniors didn’t use (MTF 2026). “Everyone’s doing it” isn’t true.": "<b>Más o menos 3 de cada 10.</b> 70 de 100 estudiantes de último año no consumieron (MTF 2026). “Todos lo hacen” no es cierto."
 });

@@ -210,5 +210,7 @@ window.ES=Object.assign(window.ES||{},{
 "“You’re no fun. Why did you even come?”": "“Qué aburrido. ¿Para qué viniste?”",
 "“Cool. Want to grab a soda?”": "“Bien. ¿Vamos por un refresco?”",
 "“Fine, but don’t tell anyone else here.”": "“Está bien, pero no le digas a nadie más.”",
-"Backing up someone’s choice makes it easier for others to say no too. Peer pressure works both ways, and so does peer support.": "Apoyar la decisión de alguien hace que otros también puedan decir que no. La presión de grupo funciona en ambas direcciones, y el apoyo también."
+"Backing up someone’s choice makes it easier for others to say no too. Peer pressure works both ways, and so does peer support.": "Apoyar la decisión de alguien hace que otros también puedan decir que no. La presión de grupo funciona en ambas direcciones, y el apoyo también.",
+"70 of 100 seniors didn’t use any substance last month. A friend says “only nerds don’t drink.” What does the data show?": "70 de cada 100 estudiantes de último año no consumieron ninguna sustancia el mes pasado. Un amigo dice: “solo los nerds no toman”. ¿Qué muestran los datos?",
+"On Day 2 you saw that 70 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?": "En el Día 2 viste que 70 de cada 100 estudiantes de último año no habían consumido ninguna sustancia en el último mes. ¿Por qué saber el número real te ayuda a decir que no?"
 });

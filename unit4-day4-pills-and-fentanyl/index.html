@@ -107,7 +107,7 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     box.appendChild(b);
   });
   box.appendChild(fb);host.appendChild(box);
-  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
 }
 function nextBtn(host,label,enabled){
   var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
