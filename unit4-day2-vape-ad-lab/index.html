@@ -123,11 +123,9 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     var b=document.createElement("button");b.className="opt";b.textContent=o;
     b.onclick=function(){
       if(done)return;tries++;
-      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
-        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
-      else{b.className="opt wrong";
-        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
-        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.75:tries===3?0.5:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 75% credit. ":tries===3?"Correct on the third try: 50% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
     };
     box.appendChild(b);
   });
@@ -385,6 +383,8 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 75% on the second, 50% on the third and 0% after that.</p>')};})();
 /* Bonus challenge round: does not count toward the score */
 var CH=[["A vape company says its ads are “for adults only,” but it pays streamers teens watch and uses candy flavors. What is the best evidence of who the ads target?", ["The company’s own statement that the ads are only for adults", "The price, since most teens can’t afford to buy vapes anyway", "Where the ads run and how they look, not what they say", "Nothing, because you can never really tell who an ad is for"], 2, "Judge an ad by its actions: who sees it, the flavors, the colors and the people in it."], ["One pod can have about as much nicotine as a pack of 20 cigarettes. Jay uses one pod every 2 days. About how many cigarettes’ worth of nicotine is that each week?", ["About 20 cigarettes", "About 35 cigarettes", "About 140 cigarettes", "About 70 cigarettes"], 3, "7 days ÷ 2 = 3.5 pods a week. 3.5 × 20 = 70 cigarettes’ worth."]];
 function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}

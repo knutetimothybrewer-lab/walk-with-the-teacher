@@ -95,11 +95,9 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     var b=document.createElement("button");b.className="opt";b.textContent=o;
     b.onclick=function(){
       if(done)return;tries++;
-      if(i===correct){b.className="opt right";done=true;var pts=tries===1?1:tries===2?0.5:0;S.scores[id]=pts;save();
-        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":tries===2?"Correct on the second try. ":"")+esc(explain);onDone&&onDone();}
-      else{b.className="opt wrong";
-        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
-        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.75:tries===3?0.5:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 75% credit. ":tries===3?"Correct on the third try: 50% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
     };
     box.appendChild(b);
   });
@@ -143,7 +141,7 @@ function render(){
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){
   app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 7</div><h1>Unit 4 Case Files</h1>'+
-  '<p class="muted" style="font-size:19px;max-width:60ch">Five cases, one from each day of the unit. Each case has three questions. You get two tries per question and an explanation every time. Use it to review before the unit test. About 25 minutes.</p></section>'+
+  '<p class="muted" style="font-size:19px;max-width:60ch">Five cases, one from each day of the unit. Each case has three questions. Keep trying until you get each question right (first try counts most), with an explanation every time. Use it to review before the unit test. About 25 minutes.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Open the first case</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will screenshot your results card, which shows which days to review.</p></div>';
   $("nm").value=S.name||"";
@@ -211,6 +209,8 @@ function saveCardPNG(el,name,tag){
     a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 75% on the second, 50% on the third and 0% after that.</p>')};})();
 /* Bonus challenge round: does not count toward the score */
 var CH=[["Which pair is matched correctly?", ["Naloxone: reverses an alcohol poisoning", "0.08: the BAC limit for drivers under 21", "Tolerance: needing more for the same effect", "Withdrawal: feeling much better right after you stop"], 2, "Naloxone is for opioids, the under-21 limit is 0.02, and withdrawal makes you feel worse."], ["A teen vapes every day, feels stressed between hits, and says vaping “calms” them. Which two ideas explain this?", ["Withdrawal, and the myth that nicotine relieves stress", "Tolerance, and the danger of alcohol poisoning at parties", "Fentanyl clumping, and counterfeit pills", "Peer norms, and the BAC limit for teen drivers"], 0, "The stress is withdrawal. The next hit ends the withdrawal it caused, so it only feels calming."]];
 function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}

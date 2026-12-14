@@ -119,5 +119,12 @@ window.ES=Object.assign(window.ES||{},{
 "PASSIVE": "PASIVO",
 "AGGRESSIVE": "AGRESIVO",
 "ASSERTIVE": "ASERTIVO",
-"↺ Reset votes": "↺ Reiniciar votos"
+"↺ Reset votes": "↺ Reiniciar votos",
+"Correct on the first try: full credit.": "Correcto en el primer intento: crédito completo.",
+"Correct on the second try: 75% credit.": "Correcto en el segundo intento: 75% del crédito.",
+"Correct on the third try: 50% credit.": "Correcto en el tercer intento: 50% del crédito.",
+"Correct, with no credit this time.": "Correcto, pero esta vez sin crédito.",
+"Not quite. Keep trying: you need the right answer to move on.": "No exactamente. Sigue intentando: necesitas la respuesta correcta para avanzar.",
+"Right on the first try:": "Correctas al primer intento:",
+"Scoring: questions count 100% on the first try, 75% on the second, 50% on the third and 0% after that.": "Puntaje: las preguntas valen 100% en el primer intento, 75% en el segundo, 50% en el tercero y 0% después."
 });
