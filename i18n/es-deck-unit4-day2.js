@@ -59,5 +59,8 @@ window.ES=Object.assign(window.ES||{},{
 "Which ad was hardest to inspect?": "¿Qué anuncio fue el más difícil de inspeccionar?",
 "Share two counter-ads. Which would work on your friends?": "Compartan dos contraanuncios. ¿Cuál funcionaría con tus amigos?",
 "Youth vaping fell 70% from its peak. What might explain it?": "El vapeo en jóvenes bajó 70% desde su punto más alto. ¿Qué podría explicarlo?",
-"Want to quit? Text <b>DITCHVAPE</b> to <b>88709</b> (free).": "¿Quieres dejarlo? Envía <b>DITCHVAPE</b> al <b>88709</b> (gratis)."
+"Want to quit? Text <b>DITCHVAPE</b> to <b>88709</b> (free).": "¿Quieres dejarlo? Envía <b>DITCHVAPE</b> al <b>88709</b> (gratis).",
+"History · they said it under oath": "Historia · lo dijeron bajo juramento",
+"1994: Tobacco CEOs testify to Congress": "1994: los directores de las tabacaleras declaran ante el Congreso",
+"On April 14, 1994, the heads of the seven largest U.S. tobacco companies each told Congress they believed nicotine is not addictive.": "El 14 de abril de 1994, los directores de las siete tabacaleras más grandes de EE. UU. le dijeron al Congreso, uno por uno, que creían que la nicotina no es adictiva."
 });
