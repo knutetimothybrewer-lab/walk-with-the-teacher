@@ -83,7 +83,7 @@ canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:bloc
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Synapse Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
-<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b> (free, confidential, 24/7).</div>
+<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b> (free, confidential, 24/7). Delaware: <b>HelpIsHereDE.com</b>. If someone won’t wake up or is barely breathing, call <b>911</b> and give <b>naloxone</b> (Narcan) if you have it.</div>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -113,7 +113,7 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     box.appendChild(b);
   });
   box.appendChild(fb);host.appendChild(box);
-  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;onDone&&onDone();}
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
 }
 function nextBtn(host,label,enabled){
   var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
@@ -149,14 +149,14 @@ function stepNorms(app){
   var sl=$("sl"),gv=$("gv");function upd(){gv.textContent=sl.value}upd();sl.oninput=upd;
   function reveal(){
     sl.disabled=true;$("lock").hidden=true;
-    var diff=66-S.answers.normGuess;
-    $("rev").innerHTML='<div class="fb good"><p class="big" style="margin:0">66 out of 100</p><p>That is from <b>Monitoring the Future</b>, a national survey of 23,726 students in 2025. For 10th graders it was <b>82</b>, and for 8th graders <b>91</b>.</p>'+
+    var diff=70-S.answers.normGuess;
+    $("rev").innerHTML='<div class="fb good"><p class="big" style="margin:0">70 out of 100</p><p>That is from <b>Monitoring the Future</b>, a national survey of 21,368 students in 2026. For 10th graders it was <b>83</b>, and for 8th graders <b>91</b>.</p>'+
     '<p>You guessed <b>'+S.answers.normGuess+'</b>, '+(diff>0?(diff+' lower than the real number.'):diff<0?(-diff+' higher than the real number.'):'exactly right.')+' Most people guess far too low.</p>'+
-    '<p>This matters: teens who think "everyone does it" are more likely to start. Correcting that belief is one of the better-supported ways to prevent substance use.</p></div>';
+    '</div>';
     var h=document.createElement("div");$("rev").appendChild(h);
     mcq(h,"norms","Why might believing “everyone uses” make a teen more likely to try a substance?",
       ["Believing it makes drugs cheaper and easier to buy at school","It changes how strongly the drug affects the brain’s receptors","People tend to copy what they think is normal for their peers","It doesn’t matter, because beliefs don’t change what people do"],2,
-      "People drift toward what they think is normal. That's why an accurate picture of peers is protective.",function(){nb.disabled=false});
+      "People drift toward what they think is normal, so teens who think “everyone does it” are more likely to start. Correcting that belief is one of the better-supported ways to prevent substance use.",function(){if(nb)nb.disabled=false});
     var nb=nextBtn($("rev"),"Next: the synapse",S.scores.norms!==undefined);
   }
   $("lock").onclick=function(){S.answers.normGuess=+sl.value;save();reveal();};
@@ -172,17 +172,17 @@ function stepLabIntro(app){
   '<p>Healthy rewards like a good meal, a win or time with friends give a small, short dopamine signal. Many drugs cause a much bigger flood, or block the pumps so dopamine piles up.</p>'+
   '<p>The part of the brain that puts on the brakes, the <b>prefrontal cortex</b>, is one of the last areas to finish developing, into the mid-to-late 20s. The reward system is already fully active in the teen years.</p></div><div id="q"></div>';
   var nb;
-  mcq($("q"),"intro","What do the reuptake pumps do?",["Pull dopamine back out of the gap so the signal ends","Make extra dopamine so the reward signal lasts longer","Build new receptors so the next neuron gets the message","Carry dopamine forward to the prefrontal cortex to store it"],0,
-    "Reuptake pumps recycle dopamine and end the signal. Some drugs, like cocaine, block them, so dopamine piles up.",function(){if(nb)nb.disabled=false});
+  mcq($("q"),"intro","Cocaine jams the reuptake pumps so they stop working. What happens to the reward signal?",["It shuts off right away, since no new dopamine is being made","It moves to the prefrontal cortex and gets stored for later","Dopamine piles up, so it gets stronger and lasts longer","Nothing changes, because the pumps only matter during sleep"],2,
+    "With the pumps jammed, dopamine can’t be cleared from the gap, so it keeps hitting receptors. That is why the signal gets so big.",function(){if(nb)nb.disabled=false});
   nb=nextBtn(app,"Open the Synapse Lab",S.scores.intro!==undefined);
 }
 
 /* ---------- 3. Synapse Lab ---------- */
 var LAB_STAGES=[
  {key:"natural",title:"Round 1 · A natural reward",text:"Press the button to give the brain a natural reward, like a great meal. Watch how many dopamine dots lock into receptors.",btn:"Give a natural reward",release:3,block:false},
- {key:"drug",title:"Round 2 · A drug",text:"Now give a drug dose. It releases a flood of dopamine and blocks the reuptake pumps. Watch the reward signal.",btn:"Give a drug dose",release:15,block:true},
- {key:"tolerance",title:"Round 3 · Repeated use",text:"The drug is used again and again. Press the button four times. Watch what the brain does to its receptors to protect itself, and watch the signal from the same dose.",btn:"Use the drug again",release:15,block:true,repeat:4},
- {key:"withdrawal",title:"Round 4 · The drug is gone",text:"The person stops. Give the same natural reward as Round 1. The brain has fewer receptors now and releases less dopamine on its own.",btn:"Give a natural reward",release:2,block:false},
+ {key:"drug",title:"Round 2 · A drug",text:"Now give a drug dose. Compare the reward signal with the dashed Round 1 line.",btn:"Give a drug dose",release:15,block:true},
+ {key:"tolerance",title:"Round 3 · Repeated use",text:"The drug is used again and again. Press the button four times. Keep an eye on the receptor count and the signal.",btn:"Use the drug again",release:15,block:true,repeat:4},
+ {key:"withdrawal",title:"Round 4 · The drug is gone",text:"The person stops. Give the same natural reward as Round 1 and compare the signal with the dashed line.",btn:"Give a natural reward",release:2,block:false},
  {key:"recovery",title:"Round 5 · Weeks without the drug",text:"Drag the slider forward through weeks without the drug, then give a natural reward.",btn:"Give a natural reward",release:3,block:false}
 ];
 function stepLab(app){
@@ -236,7 +236,7 @@ function stepLab(app){
   function setup(){
     var st=LAB_STAGES[L.stage];$("st").textContent=st.title;$("stt").textContent=st.text;$("act").textContent=st.btn;$("act").disabled=false;
     $("rc").textContent="Receptors: "+L.receptors+" of 8";$("wk").hidden=st.key!=="recovery";showBase();drawScene();
-    if(st.key==="recovery"){var w=$("wks");w.value=L.weeks;$("wkv").textContent=L.weeks;w.oninput=function(){L.weeks=+w.value;$("wkv").textContent=L.weeks;L.receptors=Math.min(8,4+Math.floor(L.weeks/2));$("rc").textContent="Receptors: "+L.receptors+" of 8";save();drawScene();};}
+    if(st.key==="recovery"){var w=$("wks");w.value=L.weeks;$("wkv").textContent=L.weeks;w.oninput=function(){L.weeks=+w.value;$("wkv").textContent=L.weeks;var r0=(L.runs.withdrawal&&L.runs.withdrawal.rec)||5;L.receptors=Math.min(8,r0+Math.floor(L.weeks*(8-r0)/8));$("rc").textContent="Receptors: "+L.receptors+" of 8";save();drawScene();};}
     if(L.runs[st.key]&&!(st.repeat&&L.uses<st.repeat))askQ();
   }
   $("act").onclick=function(){
@@ -258,7 +258,7 @@ function stepLab(app){
     drug:["Compared with Round 1, what happened with the drug?",["The signal stayed about the same as the natural reward","The receptors disappeared and the signal dropped to zero","Receptors filled and blocked pumps kept dopamine there","Less dopamine was released than in Round 1"],2,"The drug maxed out the signal and kept it there. The brain learns, “This matters more than anything.”"],
     tolerance:["After repeated use, the same dose gave a smaller signal. What is this called, and why did it happen?",["Withdrawal: the drug left the body, so the signal dropped","Recovery: the brain healed and needs less of the drug now","Addiction: the person chose to use more each time","Tolerance: fewer receptors, so the same dose does less"],3,"That's tolerance. To get the old feeling back, a person would need more of the drug, which raises the risk of harm."],
     withdrawal:["The natural reward now gives a signal below the dashed Round 1 line. What does this model?",["Tolerance: the drug now needs a bigger dose to work","Recovery: the brain is resetting back to a healthy normal","Withdrawal: without the drug, normal life feels flat","An allergic reaction to the drug wearing off"],2,"This is withdrawal. When a person needs the drug just to feel normal, that's physical dependence."],
-    recovery:["After weeks without the drug, the signal from a natural reward came back. What does this show?",["The brain can't change once a drug has rewired it","Drugs have no lasting effect on the reward system","Only medicine can bring the missing receptors back","Recovery is possible: receptors return over weeks"],3,"The brain can recover. Recovery takes time and support, and treatment works. This model is simplified: real recovery involves many brain systems, not just dopamine."]
+    recovery:["Look at the receptor count and the signal after 8 weeks. What does this round show?",["The brain can't change once a drug has rewired it","Drugs have no lasting effect on the reward system","Only medicine can bring the missing receptors back","Recovery is possible: receptors return over weeks"],3,"The brain can recover, and treatment works. This lab uses one model for every drug and shows recovery in 8 weeks. Real recovery is different for every drug and person, involves many brain systems, and often takes months or longer, with support."]
   };
   function askQ(){
     var st=LAB_STAGES[L.stage];var q=QS[st.key];var h=$("lq");h.innerHTML="";
@@ -266,7 +266,7 @@ function stepLab(app){
     mcq(h,"lab_"+st.key,q[0],q[1],q[2],q[3],function(){
       if(h.querySelector(".btn"))return;
       if(L.stage<LAB_STAGES.length-1){var b=document.createElement("button");b.className="btn";b.textContent="Next round";b.onclick=function(){L.stage++;save();stepLab($("app"))};h.appendChild(b);}
-      else{nextBtn(h,"Next: how doctors diagnose it",true);}
+      else{var mc=document.createElement("div");mc.className="card";mc.innerHTML='<p><b>Model check:</b> every model leaves things out. Name one thing this lab makes simpler than real life.</p><textarea id="mw" maxlength="400"></textarea>';h.appendChild(mc);var mw=$("mw");mw.value=S.answers.modelCheck||"";var mb=nextBtn(h,"Next: how doctors diagnose it",mw.value.trim().length>=20);mw.oninput=function(){S.answers.modelCheck=mw.value;save();mb.disabled=mw.value.trim().length<20;};}
     });
   }
   setup();
@@ -316,7 +316,7 @@ var CARDS=[
  ["J","Jordan has felt stressed and anxious since starting high school and hasn't told anyone.","R"],
  ["J","Jordan's best friend doesn't vape and usually leaves parties early.","P"],
  ["J","Jordan thinks “basically everyone” at school vapes.","R"],
- ["J","Jordan has a weekend job and is saving for a car.","P"],
+ ["J","Jordan has a big goal, making the varsity team, and knows vaping would get in the way.","P"],
  ["R","Riley's older cousin drinks heavily and often offers Riley alcohol.","R"],
  ["R","Riley's father has struggled with alcohol use disorder.","R"],
  ["R","Most of Riley's friends vape and share devices at lunch.","R"],
@@ -372,16 +372,16 @@ function stepResults(app){
   var labPct=Math.round(["lab_natural","lab_drug","lab_tolerance","lab_withdrawal","lab_recovery"].reduce(function(a,k){return a+(S.scores[k]||0)},0)/5*100);
   app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 2</div><h2>Synapse Lab Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
-  '<div class="grid"><div>Synapse Lab: <b>'+labPct+'%</b></div><div>DSM sort: <b>'+Math.round((S.scores.dsmSort||0)*100)+'%</b></div><div>Two Teens sort: <b>'+Math.round((S.scores.teens||0)*100)+'%</b></div><div>Norms guess: <b>'+S.answers.normGuess+'</b> (real: 66)</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  '<div class="grid"><div>Synapse Lab: <b>'+labPct+'%</b></div><div>DSM sort: <b>'+Math.round((S.scores.dsmSort||0)*100)+'%</b></div><div>Two Teens sort: <b>'+Math.round((S.scores.teens||0)*100)+'%</b></div><div>Norms guess: <b>'+S.answers.normGuess+'</b> (real: 70)</div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
-  var T_="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nModel check: "+(S.answers.modelCheck||"")+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d1")};
-  $("cp").onclick=function(){var t="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="Synapse Lab (U4 D2) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nModel check: "+(S.answers.modelCheck||"")+"\n\nTip it back (Riley): "+(S.answers.teensWhy||"")+"\n\nReply about the uncle: "+(S.answers.exitWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){
