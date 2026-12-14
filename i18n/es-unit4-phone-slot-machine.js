@@ -190,5 +190,7 @@ window.ES=Object.assign(window.ES||{},{
 "HOW I’LL MEASURE IT": "CÓMO LO VOY A MEDIR",
 "MY 7-DAY IF-THEN PLANS": "MIS PLANES SI-ENTONCES DE 7 DÍAS",
 "Both give you exactly the same reward every time you try": "Las dos te dan exactamente la misma recompensa cada vez que lo intentas",
-"Variable rewards keep us pulling. Drugs hit the same reward system even harder, and that’s the rest of this unit.": "Las recompensas variables nos hacen seguir jalando. Las drogas golpean el mismo sistema de recompensa con aún más fuerza, y de eso trata el resto de esta unidad."
+"Variable rewards keep us pulling. Drugs hit the same reward system even harder, and that’s the rest of this unit.": "Las recompensas variables nos hacen seguir jalando. Las drogas golpean el mismo sistema de recompensa con aún más fuerza, y de eso trata el resto de esta unidad.",
+"← Back": "← Atrás",
+"Forward →": "Adelante →"
 });

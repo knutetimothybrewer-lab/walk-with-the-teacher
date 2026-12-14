@@ -128,9 +128,18 @@ function nextBtn(host,label,enabled){
 var STEPS=[stepStart,stepMap,stepSlot,stepDesign,stepData,stepAudit,stepPlan,stepExit,stepResults];
 function render(){
   var app=$("app");app.innerHTML="";
+  S.maxStep=Math.max(S.maxStep||0,S.step);
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name?S.name:"";
   STEPS[S.step](app);
+  var last=STEPS.length-1;
+  if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
+    var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:0 0 12px";
+    var bk=document.createElement("button");bk.className="btn alt";bk.textContent="← Back";bk.style.visibility=S.step>=2&&S.step<last?"visible":"hidden";
+    bk.onclick=function(){S.step--;save();render();window.scrollTo(0,0)};
+    var fw=document.createElement("button");fw.className="btn alt";fw.textContent="Forward →";fw.style.visibility=S.step<S.maxStep?"visible":"hidden";
+    fw.onclick=function(){if(S.step<S.maxStep){S.step++;save();render();window.scrollTo(0,0)}};
+    nv.appendChild(bk);nv.appendChild(fw);app.insertBefore(nv,app.firstChild);}
 }
 function alertBox(msg){var o=document.getElementById("alertMsg");if(o)o.remove();var d=document.createElement("div");d.id="alertMsg";d.className="fb bad";d.setAttribute("role","alert");d.textContent=msg;$("app").appendChild(d);}
 
