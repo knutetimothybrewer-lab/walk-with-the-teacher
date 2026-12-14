@@ -1,4 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
+"Using cannabis every night is a good long-term fix for sleep.": "Usar cannabis todas las noches es una buena solución a largo plazo para dormir.",
+"It can help someone fall asleep at first, but it cuts dream (REM) sleep, tolerance builds, and stopping brings weeks of bad sleep and strange dreams. Less REM sleep also means weaker memory.": "Al principio puede ayudar a dormirse, pero reduce el sueño REM (con sueños), aumenta la tolerancia, y al dejarlo vienen semanas de mal sueño y sueños extraños. Menos sueño REM también significa una memoria más débil.",
 "The FDA has approved smoking or vaping cannabis as a treatment for anxiety.": "La FDA aprobó fumar o vapear cannabis como tratamiento para la ansiedad.",
 "No. The FDA has approved only a few specific cannabis-based medicines, for some seizure disorders, nausea and appetite loss. A 2019 review of 83 studies found little evidence that cannabis treats anxiety.": "No. La FDA solo aprobó algunos medicamentos específicos a base de cannabis, para ciertos trastornos convulsivos, náuseas y falta de apetito. Una revisión de 83 estudios en 2019 encontró poca evidencia de que el cannabis trate la ansiedad.",
 "Right.": "Correcto.",
