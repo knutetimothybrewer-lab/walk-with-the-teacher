@@ -118,5 +118,6 @@ window.ES=Object.assign(window.ES||{},{
 "TRUST": "CONFIAR",
 "PASSIVE": "PASIVO",
 "AGGRESSIVE": "AGRESIVO",
-"ASSERTIVE": "ASERTIVO"
+"ASSERTIVE": "ASERTIVO",
+"↺ Reset votes": "↺ Reiniciar votos"
 });
