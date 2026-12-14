@@ -1,4 +1,12 @@
 window.ES=Object.assign(window.ES||{},{
+"Right.": "Correcto.",
+"Not quite: it’s a myth.": "No exactamente: es un mito.",
+"Not quite: it’s a fact.": "No exactamente: es una realidad.",
+"1 of 9": "1 de 9",
+"Cannabis is natural, so it can’t hurt your mental health.": "El cannabis es natural, así que no puede dañar tu salud mental.",
+"Natural doesn’t mean safe. Cannabis use, especially high-THC products used often, is linked to psychosis (losing touch with reality), and the risk is higher for teens and people with a family history (CDC).": "Natural no significa seguro. El consumo de cannabis, sobre todo de productos con mucho THC y con frecuencia, está relacionado con la psicosis (perder el contacto con la realidad), y el riesgo es mayor en adolescentes y en personas con antecedentes familiares (CDC).",
+"Using cannabis to calm anxiety can end up making anxiety worse.": "Usar cannabis para calmar la ansiedad puede terminar empeorándola.",
+"Anxiety and irritability are common withdrawal symptoms, so people use again to feel calm, and the cycle keeps going. Proven help for anxiety: therapy, exercise, sleep and talking to a doctor.": "La ansiedad y la irritabilidad son síntomas comunes de abstinencia, así que la persona vuelve a consumir para calmarse y el ciclo continúa. Ayuda comprobada para la ansiedad: terapia, ejercicio, dormir bien y hablar con un médico.",
 "Pill Lab": "Laboratorio de pastillas",
 "Health · Unit 4 · Day 5": "Salud · Unidad 4 · Día 5",
 "Not What It Says: Cannabis, Pills and Fentanyl": "No es lo que dice: cannabis, pastillas y fentanilo",
