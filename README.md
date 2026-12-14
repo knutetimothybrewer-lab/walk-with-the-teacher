@@ -290,6 +290,8 @@ On every summative, type the teacher code **`WALK-TEACHER`** in the sign-in **Cl
 | `wildcats-wellness-quest/` | The passcode you set from the Sheet menu **Wildcats Quest > Set teacher view passcode** | Paste the newest `Code.gs` and deploy a new version first. Without a Sheet backend the teacher code opens the preview as before |
 | `community-health-mission/` | The teacher passcode you set in the Sheet (server-checked) | The page is the web app link itself. The **Teacher sign-in** link also works |
 
+**Teacher reset on the GitHub Pages (static) summatives:** every summative accepts `WALK-TEACHER` (not case-sensitive) as the teacher reset code, which wipes the current attempt on that Chromebook so the student starts over. Units 1, 2, 3, 4 and 7: *Settings > Teacher reset*. Units 5, 6 and 8: the small **Teacher reset** button at the bottom left (`teacher-reset.js`). Only hashes are stored, and the reset code opens no answers, preview or teacher panel. In Unit 1 the teacher-mode passcode is unchanged.
+
 `WALK-TEACHER` only reveals the passcode box. The passcode is what protects the data, and it is checked by your Google Apps Script, so changing it never needs a page update. Each app's click-through preview code is unchanged.
 
 ## Wildcats Wellness Quest (`wildcats-wellness-quest/`)

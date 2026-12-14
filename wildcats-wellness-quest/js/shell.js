@@ -115,7 +115,8 @@
       var rpw = h('input.txt', { type: 'password', id: 'set-reset-code', autocomplete: 'off', 'aria-label': 'Teacher reset code', placeholder: 'Teacher code', 'data-fk': 'set-reset-code' });
       var rmsg = h('p.small', { id: 'set-reset-msg', role: 'status' }, 'Teacher only: enter the teacher code to wipe the current attempt and return to the start screen.');
       var rgo = UI.btn('Reset this attempt', { cls: 'danger', icon: 'undo', id: 'set-reset-go', onclick: function () {
-        var r = St.attemptPasscode(rpw.value); rpw.value = '';
+        var rv = String(rpw.value || '').trim().toUpperCase(), rh = W.CONFIG.resetCodeHash;
+        var r = (rh && rv && U.constEq(U.sha256hex('wwq-v1|reset|' + rv), rh)) ? { ok: true } : St.attemptPasscode(rpw.value); rpw.value = '';
         if (r.locked) { rmsg.textContent = 'Too many wrong entries. Try again in ' + r.wait + ' seconds.'; UI.announce(rmsg.textContent); return; }
         if (!r.ok) { rmsg.textContent = 'That teacher code is not correct.'; UI.announce(rmsg.textContent); return; }
         var ns = St.teacherReset(App().state); App().state = ns; Views.sel = null; W.Vis.openTab = {}; W.Vis.seenTabs = {}; IU.reconsider = {}; Sh.pdraft = {}; Sh.pchecked = {};
