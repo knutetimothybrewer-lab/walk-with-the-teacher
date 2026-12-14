@@ -156,5 +156,6 @@ window.ES=Object.assign(window.ES||{},{
 "oz, which is": "oz, que es",
 "take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answer into the same Schoology assignment.": "toma una captura de la tarjeta de resultados de arriba y súbela a Schoology. Luego presiona el botón de abajo y pega tu respuesta escrita en la misma tarea de Schoology.",
 "the most fine.": "lo más bien.",
-"the next morning for Alex to reach 0.00. The riskiest decision, the drive home, came when Alex": "de la mañana siguiente para llegar a 0.00. La decisión más arriesgada, el regreso a casa, llegó cuando Alex"
+"the next morning for Alex to reach 0.00. The riskiest decision, the drive home, came when Alex": "de la mañana siguiente para llegar a 0.00. La decisión más arriesgada, el regreso a casa, llegó cuando Alex",
+"Around 1:00 AM": "Alrededor de la 1:00 AM"
 });

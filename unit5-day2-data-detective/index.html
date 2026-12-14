@@ -103,7 +103,7 @@ function stepJackpot(app){
   '<p>Those are the odds of winning the <b>Powerball</b> jackpot with one ticket (Powerball.com). Powerball is drawn <b>3 times a week</b>.</p>'+
   '<div class="stat"><div><b>292 million</b>possible number combinations</div><div><b>3</b>drawings a week</div><div><b>156</b>drawings a year</div></div>'+
   '<p class="muted">Picture it: 292 million is more people than 6 out of every 7 Americans, standing in one line. You get one guess.</p></div><div id="q"></div>';
-  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","About 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
+  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","Around 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepHold(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>A record year for sportsbooks</h2>'+
@@ -123,7 +123,7 @@ function stepEV(app){
   $("run").onclick=run;
   mcq($("q"),"ev1","For the $2 game with a 1-in-10 chance to win $10, what is the expected result per play?",["Win $8","Break even ($0)","Lose $1","Lose $2"],2,"0.1 × $10 = $1 back on average, minus the $2 cost = −$1 per play.",function(){
     if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
-    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0","About −$5","About −$0.53"],3,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
+    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0.00","About −$5","About −$0.53"],3,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
 }
 function stepFallacy(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 4 · The streak</div><h2>“It’s due!”</h2>'+

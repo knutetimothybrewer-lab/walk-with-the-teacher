@@ -219,5 +219,6 @@ window.ES=Object.assign(window.ES||{},{
 "that weren’t there": "que no estaban",
 "“No one knows” is a hideability pitch. Pouches are small and easy to conceal, and 2.4% of high schoolers used them in 2024.": "“Nadie se entera” es un argumento de que se puede esconder. Las bolsitas son pequeñas y fáciles de ocultar, y el 2.4% de los estudiantes de secundaria las usaron en 2024.",
 "That big drop happened while companies kept advertising.": "Esa gran baja ocurrió mientras las compañías seguían haciendo publicidad.",
-"The norm is not vaping.": "Lo normal es no vapear."
+"The norm is not vaping.": "Lo normal es no vapear.",
+"Where the ads run and how they look, not what they say": "Dónde salen los anuncios y cómo se ven, no lo que dicen"
 });

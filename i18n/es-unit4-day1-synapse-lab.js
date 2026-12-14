@@ -187,5 +187,21 @@ window.ES=Object.assign(window.ES||{},{
 "“That was good. Remember it and do it again.”": "“Eso estuvo bien. Recuérdalo y hazlo otra vez”.",
 "“You are in danger.”": "“Estás en peligro”.",
 "✓ correct": "✓ correcto",
-"✗ This is": "✗ Esto es"
+"✗ This is": "✗ Esto es",
+"The signal stayed about the same as the natural reward": "La señal fue casi igual que con la recompensa natural",
+"The receptors disappeared and the signal dropped to zero": "Los receptores desaparecieron y la señal bajó a cero",
+"Receptors filled and blocked pumps kept dopamine there": "Los receptores se llenaron y las bombas bloqueadas dejaron ahí la dopamina",
+"Less dopamine was released than in Round 1": "Se liberó menos dopamina que en la Ronda 1",
+"Withdrawal: the drug left the body, so the signal dropped": "Abstinencia: la droga salió del cuerpo, así que la señal bajó",
+"Recovery: the brain healed and needs less of the drug now": "Recuperación: el cerebro sanó y ahora necesita menos droga",
+"Addiction: the person chose to use more each time": "Adicción: la persona eligió consumir más cada vez",
+"Tolerance: fewer receptors, so the same dose does less": "Tolerancia: menos receptores, así que la misma dosis hace menos",
+"Tolerance: the drug now needs a bigger dose to work": "Tolerancia: ahora la droga necesita una dosis mayor para funcionar",
+"Recovery: the brain is resetting back to a healthy normal": "Recuperación: el cerebro está volviendo a un estado normal y sano",
+"Withdrawal: without the drug, normal life feels flat": "Abstinencia: sin la droga, la vida normal se siente sin gracia",
+"An allergic reaction to the drug wearing off": "Una reacción alérgica cuando se pasa el efecto de la droga",
+"The brain can't change once a drug has rewired it": "El cerebro no puede cambiar después de que una droga lo reconfigura",
+"Drugs have no lasting effect on the reward system": "Las drogas no tienen efecto duradero en el sistema de recompensa",
+"Only medicine can bring the missing receptors back": "Solo los medicamentos pueden recuperar los receptores perdidos",
+"Recovery is possible: receptors return over weeks": "La recuperación es posible: los receptores regresan en semanas"
 });

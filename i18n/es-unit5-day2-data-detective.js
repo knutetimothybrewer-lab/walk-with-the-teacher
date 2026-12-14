@@ -110,5 +110,7 @@ window.ES=Object.assign(window.ES||{},{
 "The Delaware kiosks": "Las máquinas de Delaware",
 "Usually negative for the player.": "Normalmente negativo para el jugador.",
 "Why the house wins": "Por qué gana la casa",
-"times. Net result:": "veces. Resultado neto:"
+"times. Net result:": "veces. Resultado neto:",
+"Around 190 million years": "Alrededor de 190 millones de años",
+"Exactly $0.00": "Exactamente $0.00"
 });

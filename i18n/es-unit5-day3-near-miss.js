@@ -119,5 +119,6 @@ window.ES=Object.assign(window.ES||{},{
 "how close near misses felt (": "qué tan cerca se sintieron las casi-victorias (",
 "is a loss that looks almost like a win. In a brain-scan study, near misses lit up the same reward areas as real wins and made people want to keep playing (Clark and others,": "es una pérdida que parece casi una victoria. En un estudio con escáneres cerebrales, casi ganar activó las mismas áreas de recompensa que las victorias reales e hizo que la gente quisiera seguir jugando (Clark y otros,",
 "paid by both": "pagada por ambos",
-"spins)": "tiradas)"
+"spins)": "tiradas)",
+"Needing bigger bets to feel the same thrill": "Necesitar apuestas más grandes para sentir la misma emoción"
 });

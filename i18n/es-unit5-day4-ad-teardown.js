@@ -125,5 +125,6 @@ window.ES=Object.assign(window.ES||{},{
 "the book kept, no matter who won": "se quedó la casa, sin importar quién ganó",
 "the book paid out": "pagó la casa",
 "the book took in": "recibió la casa",
-"“I bet every Sunday. Join me.” — your favorite football legend": "“Apuesto todos los domingos. Únete a mí”. — tu leyenda favorita del fútbol americano"
+"“I bet every Sunday. Join me.” — your favorite football legend": "“Apuesto todos los domingos. Únete a mí”. — tu leyenda favorita del fútbol americano",
+"$0, since it all evens out in the end": "$0, porque al final todo se empareja"
 });
