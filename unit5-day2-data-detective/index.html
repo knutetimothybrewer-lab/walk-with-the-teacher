@@ -103,7 +103,7 @@ function stepJackpot(app){
   '<p>Those are the odds of winning the <b>Powerball</b> jackpot with one ticket (Powerball.com). Powerball is drawn <b>3 times a week</b>.</p>'+
   '<div class="stat"><div><b>292 million</b>possible number combinations</div><div><b>3</b>drawings a week</div><div><b>156</b>drawings a year</div></div>'+
   '<p class="muted">Picture it: 292 million is more people than 6 out of every 7 Americans, standing in one line. You get one guess.</p></div><div id="q"></div>';
-  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","About 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
+  mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","Around 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepHold(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>A record year for sportsbooks</h2>'+
@@ -123,7 +123,7 @@ function stepEV(app){
   $("run").onclick=run;
   mcq($("q"),"ev1","For the $2 game with a 1-in-10 chance to win $10, what is the expected result per play?",["Win $8","Break even ($0)","Lose $1","Lose $2"],2,"0.1 × $10 = $1 back on average, minus the $2 cost = −$1 per play.",function(){
     if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
-    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0","About −$5","About −$0.53"],3,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
+    mcq(d,"ev2","Roulette: a $10 bet on red wins $10 if the ball lands on one of 18 red pockets out of 38 (the 2 green pockets lose). What is the expected result per bet?",["About +$0.53","Exactly $0.00","About −$5","About −$0.53"],3,"(18/38 × $10) − (20/38 × $10) ≈ −$0.53. That 5.26% is the house edge on this bet.",function(){nextBtn(d,"Next case",true)});});
 }
 function stepFallacy(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 4 · The streak</div><h2>“It’s due!”</h2>'+
@@ -176,11 +176,9 @@ function mcq(host,id,q,opts,correct,explain,onDone){
     var b=document.createElement("button");b.className="opt";b.textContent=o;
     b.onclick=function(){
       if(done)return;tries++;
-      if(i===correct){b.className="opt right";done=true;S.scores[id]=tries===1?1:tries===2?0.5:0;save();
-        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try. ":"Correct on the second try. ")+esc(explain);onDone&&onDone();}
-      else{b.className="opt wrong";
-        if(tries>=2){done=true;S.scores[id]=0;save();box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb bad";fb.innerHTML="Not quite. "+esc(explain);onDone&&onDone();}
-        else{fb.className="fb bad";fb.textContent="Not quite. Look again and try once more.";}}
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.75:tries===3?0.5:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 75% credit. ":tries===3?"Correct on the third try: 50% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
     };
     box.appendChild(b);
   });
@@ -285,9 +283,11 @@ function saveCardPNG(el,name,tag){
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
 }
 
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 75% on the second, 50% on the third and 0% after that.</p>')};})();
 /* Bonus challenge round: does not count toward the score */
-var CH=[["A raffle sells 500 tickets for $5 each. The only prize is $1,000. What is the expected value of one ticket?", ["About +$2 per ticket", "About −$5 per ticket", "About −$3 per ticket", "Exactly $0 per ticket"], 2, "$1,000 ÷ 500 = $2 back on average, minus the $5 cost = −$3."], ["A slot machine pays back 92% over time. Someone puts in $50 an hour for 4 hours. About how much should they expect to lose?", ["About $4 total", "About $46 total", "About $184 total", "About $16 total"], 3, "4 × $50 = $200 played. The house keeps 8%: 0.08 × $200 = $16."]];
-function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card.</p></div><div id="chq"></div><div id="chn"></div>';var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length)nextBtn($("chn"),"See my results",true)})});}
+var CH=[["A raffle sells 500 tickets for $5 each. The only prize is $1,000. What is the expected value of one ticket?", ["About +$2 per ticket", "About −$5 per ticket", "About −$3 per ticket", "Exactly $0 per ticket"], 2, "$1,000 ÷ 500 = $2 back on average, minus the $5 cost = −$3."], ["A slot machine pays back 92% over time. Someone puts in $50 an hour for 4 hours. About how much should they expect to lose?", ["About $4 total", "About $46 total", "About $184 total", "About $16 total"], 3, "4 × $50 = $200 played. The house keeps 8%: 0.08 × $200 = $16."], ["A roulette wheel has 38 slots. You bet $1 on one number, and a win pays $35. What is your expected value per bet?", ["About +92 cents", "About −5 cents", "Exactly $0.00", "About −$1 every time"], 1, "EV = (1/38 × $35) − (37/38 × $1) = −$2/38, about −5 cents per $1 bet. That 5.26% is the house edge."], ["You flip a fair coin and get heads 5 times in a row. What is the chance the next flip is heads?", ["Lower, about 10%", "Still 50%", "Higher, about 90%: it’s hot", "0%, since tails is due"], 1, "Each flip is independent. Believing tails is “due” is called the gambler’s fallacy."], ["Why does the house win over time, even though some players win big?", ["Casinos secretly control each spin by hand", "Every bet has a small edge for the house", "Players who win are banned from coming back", "The machines take only bills, never coins"], 1, "The edge is small on each bet but certain across millions of bets. That is the law of large numbers."], ["A 5-leg parlay needs every pick to win. If each pick is a 50/50 coin flip, what is the chance all 5 hit?", ["1 in 2, like each leg", "1 in 5, one per leg", "1 in 32", "1 in 10 or so"], 2, "Multiply: ½ × ½ × ½ × ½ × ½ = 1/32, about 3%. Each extra leg cuts the chance in half, and real picks pay less than fair odds."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
 (function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
 /* Try again: restart for a better score */
 (function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
