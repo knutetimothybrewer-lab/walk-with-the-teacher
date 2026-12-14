@@ -143,5 +143,9 @@ window.ES=Object.assign(window.ES||{},{
 "After the video · write, then share": "Después del video · escribe y luego comparte",
 "When did the video make <b>you</b> want to check your phone? Name <b>one design trick</b> that pulls you back.": "¿En qué momento el video hizo que <b>tú</b> quisieras revisar tu teléfono? Nombra <b>un truco de diseño</b> que te hace volver.",
 "One minute of silent writing, then tell a partner": "Un minuto de escritura en silencio y luego cuéntale a un compañero",
-"▶ One minute of silent writing, then tell a partner · 1 min": "▶ Un minuto de escritura en silencio y luego cuéntale a un compañero · 1 min"
+"▶ One minute of silent writing, then tell a partner · 1 min": "▶ Un minuto de escritura en silencio y luego cuéntale a un compañero · 1 min",
+"After the video · class discussion": "Después del video · discusión en clase",
+"Talk about the video": "Hablemos del video",
+"When did the video make <b>you</b> want to check your phone?": "¿En qué momento el video hizo que <b>tú</b> quisieras revisar tu teléfono?",
+"Name <b>one design trick</b> that pulls you back to an app.": "Nombra <b>un truco de diseño</b> que te hace volver a una app."
 });
