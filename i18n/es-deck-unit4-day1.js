@@ -177,5 +177,10 @@ window.ES=Object.assign(window.ES||{},{
 "Partly": "En parte",
 "Not convinced": "No convencido",
 "With a partner: the video’s <b>main claim</b>, one piece of <b>evidence</b> it used, and what a <b>critic</b> would say back.": "Con un compañero: la <b>idea principal</b> del video, una <b>prueba</b> que usó y lo que respondería un <b>crítico</b>.",
-"▶ One minute of silent writing before anyone talks · 1 min": "▶ Un minuto de escritura en silencio antes de que alguien hable · 1 min"
+"▶ One minute of silent writing before anyone talks · 1 min": "▶ Un minuto de escritura en silencio antes de que alguien hable · 1 min",
+"After the video · class discussion": "Después del video · discusión en clase",
+"Talk about the video": "Hablemos del video",
+"What is the video’s <b>main claim</b>?": "¿Cuál es la <b>idea principal</b> del video?",
+"What <b>evidence</b> did it use to back that up?": "¿Qué <b>pruebas</b> usó para respaldarla?",
+"What would a <b>critic</b> say back?": "¿Qué respondería un <b>crítico</b>?"
 });

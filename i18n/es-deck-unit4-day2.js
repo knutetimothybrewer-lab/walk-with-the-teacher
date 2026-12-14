@@ -115,5 +115,10 @@ window.ES=Object.assign(window.ES||{},{
 "All seven CEOs said nicotine is <b>not addictive</b>. Why would they say that under oath? What does it teach you about trusting a company’s health claims?": "Los siete directores dijeron que la nicotina <b>no es adictiva</b>. ¿Por qué dirían eso bajo juramento? ¿Qué te enseña sobre confiar en lo que una compañía dice sobre la salud?",
 "One minute of silent writing, then share": "Un minuto de escritura en silencio y luego comparte",
 "▶ One minute of silent writing, then share · 1 min": "▶ Un minuto de escritura en silencio y luego comparte · 1 min",
-"▶ Read and star two · 3 min": "▶ Lee y marca dos · 3 min"
+"▶ Read and star two · 3 min": "▶ Lee y marca dos · 3 min",
+"After the video · class discussion": "Después del video · discusión en clase",
+"Talk about the video": "Hablemos del video",
+"All seven CEOs said nicotine is <b>not addictive</b>. Why would they say that under oath?": "Los siete directores dijeron que la nicotina <b>no es adictiva</b>. ¿Por qué dirían eso bajo juramento?",
+"What does that teach you about trusting a company’s <b>health claims</b>?": "¿Qué te enseña eso sobre confiar en lo que una compañía dice sobre la <b>salud</b>?",
+"Where do companies make claims like this <b>today</b>?": "¿Dónde hacen las compañías afirmaciones así <b>hoy</b>?"
 });
