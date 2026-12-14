@@ -224,6 +224,56 @@ R.alcmap=function(s,o){s.className+=" dark";var M=(window.ALC_MAPS||{})[o.map];i
   s.querySelector(".amplay").onclick=function(e){e.stopPropagation();if(raf){stop();return}yr=M.y0;paint();this.textContent="❚❚ "+T("Pause");raf=setInterval(function(){if(yr>=M.y1){stop();return}yr++;paint()},Math.max(180,7000/ny))};
   rng.oninput=function(){stop();yr=+rng.value;paint()};rng.onclick=function(e){e.stopPropagation()};
   paint();s._leave=stop;};
+/* Tap-through timeline: o.events [{y,t,d,c}] */
+R.timeline=function(s,o){if(o.dark)s.className+=" dark";var ev=o.events;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Timeline")+'</div><h2>'+md(o.h)+'</h2><div class="tlw"><div class="tlline"></div><div class="tlrow" style="grid-template-columns:repeat('+ev.length+',1fr)">'+ev.map(function(e,i){return '<button class="tlb" data-i="'+i+'" style="--c:'+(e.c||COLORS[i%COLORS.length])+'"><span class="tly">'+esc(e.y)+'</span><span class="tld"></span><span class="tlt">'+md(e.t)+'</span></button>'}).join("")+'</div><div class="tlbox"></div><div class="tlnav"><button class="cbtn tlp">◀ Back</button><button class="cbtn tln">Next ▶</button></div></div>'+(o.src?'<div class="cap">'+md(o.src)+'</div>':'');
+  var cur=0,bs=[].slice.call(s.querySelectorAll(".tlb")),box=s.querySelector(".tlbox");
+  function sel(i){cur=Math.max(0,Math.min(ev.length-1,i));bs.forEach(function(b,k){b.classList.toggle("on",k===cur);b.classList.toggle("seen",k<=cur)});box.style.setProperty("--c",ev[cur].c||COLORS[cur%COLORS.length]);box.innerHTML='<div class="tlh"><span>'+esc(ev[cur].y)+'</span> · <span>'+md(ev[cur].t)+'</span></div><div>'+md(ev[cur].d)+'</div>';}
+  bs.forEach(function(b){b.onclick=function(e){e.stopPropagation();sel(+b.dataset.i)}});
+  s.querySelector(".tlp").onclick=function(e){e.stopPropagation();sel(cur-1)};s.querySelector(".tln").onclick=function(e){e.stopPropagation();sel(cur+1)};
+  s._enter=function(){sel(0)};sel(0);};
+/* Lethal-dose size comparison on a penny, drawn to scale. o.items [{l,mg,t,d,c}], pile size from mass (powder cone) */
+R.doses=function(s,o){s.className+=" dark";var PX=13;/* px per mm: penny 19.05 mm */
+  function pile(mg){var V=mg/0.5,r=Math.cbrt(V/(0.2*Math.PI));return r}/* mm, bulk density ~0.5 mg/mm3, cone h=0.6r */
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="dsw" style="grid-template-columns:repeat('+o.items.length+',1fr)">'+o.items.map(function(it){var R_=19.05/2*PX,r=Math.max(.35,pile(it.mg))*PX,cx=R_+10,cy=R_+10,W=2*R_+20;
+    return '<div class="ds frag"><svg viewBox="0 0 '+W+' '+W+'" class="pen"><defs><radialGradient id="cu" cx="40%" cy="35%"><stop offset="0" stop-color="#f0b27a"/><stop offset=".7" stop-color="#c77a3c"/><stop offset="1" stop-color="#8e4f22"/></radialGradient></defs><circle cx="'+cx+'" cy="'+cy+'" r="'+R_+'" fill="url(#cu)" stroke="#6e3b16" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R_-14)+'" fill="none" stroke="rgba(110,59,22,.45)" stroke-width="2"/><text x="'+cx+'" y="'+(cy+R_*.62)+'" text-anchor="middle" font-size="20" font-weight="800" fill="rgba(90,45,15,.55)">LIBERTY · 1¢</text>'+
+      '<ellipse cx="'+cx+'" cy="'+(cy+r*.25)+'" rx="'+r+'" ry="'+(r*.55)+'" fill="'+(it.c||"#fff")+'" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M'+(cx-r)+','+(cy+r*.25)+' Q'+cx+','+(cy-r*.9)+' '+(cx+r)+','+(cy+r*.25)+'" fill="'+(it.c||"#fff")+'"/>'+(r<12?'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+16)+'" fill="none" stroke="#ff5b4d" stroke-width="3" stroke-dasharray="6 5"/>':'')+'</svg><div class="dsn">'+md(it.l)+'</div><div class="dsm">'+md(it.t)+'</div><div class="dsd">'+md(it.d||"")+'</div></div>'}).join("")+'</div>'+(o.src?'<div class="cap" style="color:rgba(255,255,255,.75)">'+md(o.src)+'</div>':'');};
+/* Chocolate chip cookie problem: o.n cookies, o.chips total, o.per chips per mg step, o.deadly threshold (chips) */
+R.cookies=function(s,o){s.className+=" dark";var N=o.n||12,T=o.chips||60,DL=o.deadly||8,MG=o.mg||0.25;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="ckw"><div class="ckside"><div class="bowl"><div class="dough"></div><div class="bchips"></div></div><div class="ckmsg"></div><div class="ckctl"><button class="cbtn ck1">1 · Mix the dough</button><button class="cbtn ck2" disabled>2 · Scoop '+N+' cookies</button><button class="cbtn ck3" disabled>3 · Now make it pills</button><button class="cbtn ck4" disabled>↺ New batch</button></div></div><div class="ckgrid">'+Array.apply(null,Array(N)).map(function(_,i){return '<div class="ckc"><div class="ck"><span class="imp">M<br>30</span></div><div class="ckl"></div></div>'}).join("")+'</div><div class="cklayer"></div></div><div class="ckres"></div>';
+  var W=s.querySelector(".ckw"),L=s.querySelector(".cklayer"),bowl=s.querySelector(".bowl"),msg=s.querySelector(".ckmsg"),res=s.querySelector(".ckres"),cks=[].slice.call(s.querySelectorAll(".ckc")),
+      b1=s.querySelector(".ck1"),b2=s.querySelector(".ck2"),b3=s.querySelector(".ck3"),b4=s.querySelector(".ck4"),chips=[],counts=[],pills=false,timers=[];
+  function T_(x){return window.I18N?I18N.tr(x):x}
+  function say(x){msg.innerHTML=md(T_(x))}
+  function later(f,ms){timers.push(setTimeout(f,ms))}
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function rel(el){var a=W.getBoundingClientRect(),b=el.getBoundingClientRect(),k=a.width/W.offsetWidth;return {x:(b.left-a.left)/k,y:(b.top-a.top)/k,w:b.width/k,h:b.height/k}}
+  function place(c,x,y,ms){c.el.style.transition=ms?"transform "+ms+"ms cubic-bezier(.5,0,.3,1)":"none";c.el.style.transform="translate("+x+"px,"+y+"px)"}
+  function bowlPt(cx,cy,r){var B=rel(bowl),a=Math.random()*6.283,d=Math.sqrt(Math.random())*r;return [B.x+B.w*cx+Math.cos(a)*d*B.w*.5,B.y+B.h*cy+Math.sin(a)*d*B.h*.36]}
+  function reset(){clear();L.innerHTML="";chips=[];pills=false;W.classList.remove("pills","scooped");res.innerHTML="";
+    cks.forEach(function(c){c.classList.remove("in","bad");c.querySelector(".ckl").textContent=""});
+    /* clumps: most chips mix in alone or in pairs, some stay stuck in clumps of 3-5 */
+    var SZ=[1,1,1,2,2,3,4,5],left=T,cl=0;while(left>0){var n=Math.min(left,SZ[Math.floor(Math.random()*SZ.length)]);for(var j=0;j<n;j++){var e=document.createElement("i");e.className="chip";L.appendChild(e);chips.push({el:e,cl:cl})}cl++;left-=n}
+    var nC=cl;chips.forEach(function(c){var p=bowlPt(.5,.18,.35);c.p=p;place(c,p[0],p[1],0)});
+    counts=[];var home=[];for(var q=0;q<nC;q++)home.push(Math.floor(Math.random()*N));
+    chips.forEach(function(c){c.to=home[c.cl]});for(var i=0;i<N;i++)counts[i]=chips.filter(function(c){return c.to===i}).length;
+    b1.disabled=false;b2.disabled=b3.disabled=true;b4.disabled=true;say(o.s0||"The baker pours "+T+" chips on top of the dough. Goal: **5 chips in every cookie.**");}
+  b1.onclick=function(e){e.stopPropagation();b1.disabled=true;bowl.classList.add("mixing");
+    var cen={};chips.forEach(function(c){if(!cen[c.cl])cen[c.cl]=bowlPt(.5,.55,.8);var p=cen[c.cl];place(c,p[0]+(Math.random()-.5)*16,p[1]+(Math.random()-.5)*12,900)});
+    later(function(){bowl.classList.remove("mixing");b2.disabled=false;say(o.s1||"Mixed! It **looks** even… but look closely: some chips are still stuck together in clumps.")},950);};
+  b2.onclick=function(e){e.stopPropagation();b2.disabled=true;W.classList.add("scooped");
+    cks.forEach(function(c,i){later(function(){c.classList.add("in");var R_=rel(c.querySelector(".ck")),mine=chips.filter(function(x){return x.to===i});
+      mine.forEach(function(x){var a=Math.random()*6.283,d=Math.sqrt(Math.random())*R_.w*.36;place(x,R_.x+R_.w/2+Math.cos(a)*d-6,R_.y+R_.h/2+Math.sin(a)*d-6,700)});
+      later(function(){lab(i)},700)},i*180)});
+    later(function(){var hi=Math.max.apply(null,counts),lo=Math.min.apply(null,counts);say((o.s2||"Same bowl, same baker, same recipe, but the cookies came out different.")+" "+T_("Fewest chips: "+lo+". Most: "+hi+"."));b3.disabled=false;b4.disabled=false},N*180+800);};
+  function lab(i){var n=counts[i],l=cks[i].querySelector(".ckl"),bad=pills&&n>=DL;cks[i].classList.toggle("bad",bad);
+    l.textContent=pills?T_((n*MG).toFixed(2)+" mg")+(bad?" · "+T_("DEADLY"):""):T_(n+(n===1?" chip":" chips"));}
+  b3.onclick=function(e){e.stopPropagation();pills=!pills;W.classList.toggle("pills",pills);b3.textContent=T_(pills?"Back to cookies":"3 · Now make it pills");cks.forEach(function(c,i){if(c.classList.contains("in"))lab(i)});
+    var bad=counts.filter(function(n){return n>=DL}).length;
+    if(pills){say(o.s3||"Now the dough is filler powder and the chips are **fentanyl**. Each speck = "+MG+" mg. About **2 mg can kill**.");res.innerHTML=md(T_("This batch: **"+bad+" of "+N+"** pills have a deadly dose, and they all look exactly the same."))}
+    else{say(o.s2||"");res.innerHTML=""}};
+  b4.onclick=function(e){e.stopPropagation();var wasP=pills;reset();if(wasP){b1.onclick(e);later(function(){b2.onclick(e)},1000);later(function(){b3.onclick(e)},1000+N*180+900)}};
+  s._enter=function(){setTimeout(reset,60)};s._leave=clear;};
 /* helpers */
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}

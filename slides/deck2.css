@@ -138,3 +138,49 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .amk{font-size:13px;opacity:.8;display:flex;align-items:center;gap:6px}.amk i{width:20px;border-top:2px dashed rgba(255,255,255,.7)}
 .amx{font-size:14px;margin:8px 0 0;opacity:.9}
 .amw+.cap{color:rgba(255,255,255,.75)}.amleg b{font-size:13px}
+/* cookies: the chocolate chip cookie problem */
+.ckw{position:relative;display:grid;grid-template-columns:330px 1fr;gap:30px;flex:1;min-height:0}
+.ckside{display:flex;flex-direction:column;gap:12px}
+.bowl{position:relative;height:170px;border-radius:0 0 160px 160px/0 0 130px 130px;background:linear-gradient(#dfe6ee,#9fb0c2);border-top:14px solid #c9d4df;overflow:visible}
+.bowl .dough{position:absolute;left:8%;right:8%;top:8px;height:58%;border-radius:0 0 140px 140px/0 0 90px 90px;background:#e8c48e}
+.bowl.mixing{animation:ckshake .18s linear 5}
+@keyframes ckshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.ckmsg{font-size:20px;line-height:1.35;min-height:110px}
+.ckctl{display:flex;flex-wrap:wrap;gap:8px}.ckctl .cbtn{font-size:16px}.ckctl .cbtn:disabled{opacity:.35;cursor:default}
+.ckgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 14px;align-content:center}
+.ckc{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:scale(.4);transition:opacity .35s,transform .35s}
+.ckc.in{opacity:1;transform:none}
+.ck{position:relative;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f2cf92,#d9a05b 70%,#b97a3a);box-shadow:0 6px 16px rgba(0,0,0,.35);transition:all .6s}
+.ck .imp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 26px/1 var(--fb);color:rgba(20,60,100,.35);opacity:0;transition:opacity .6s}
+.ckl{font-weight:800;font-size:18px;min-height:24px;text-align:center}
+.cklayer{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:40% 50% 45% 55%;background:#3b2314;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35);transition:background .6s,width .6s,height .6s}
+.ckw.pills .ck{border-radius:50%;background:radial-gradient(circle at 40% 35%,#cfe8fa,#8fc3e6 75%,#6aa6d0)}
+.ckw.pills .ck .imp{opacity:1}
+.ckw.pills .chip{background:#ff5b4d;width:9px;height:9px;box-shadow:0 0 6px rgba(255,91,77,.8)}
+.ckc.bad .ck{box-shadow:0 0 0 6px #ff5b4d,0 0 26px rgba(255,91,77,.9)}
+.ckc.bad .ckl{color:#ff8a7f}
+.ckres{font-size:24px;margin-top:8px;min-height:34px}
+/* doses: lethal amounts on a penny */
+.dsw{display:grid;gap:26px;margin-top:4px;flex:1;min-height:0}
+.ds{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.ds .pen{width:100%;max-width:290px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.dsn{font-family:var(--fd);font-size:30px;color:var(--gold)}
+.dsm{font-weight:800;font-size:24px}
+.dsd{font-size:18px;opacity:.85;max-width:300px;line-height:1.3}
+/* timeline: tap-through */
+.tlw{position:relative;display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.tlline{position:absolute;left:4%;right:4%;top:47px;height:6px;border-radius:3px;background:rgba(127,140,160,.35)}
+.tlrow{display:grid;gap:8px;position:relative}
+.tlb{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:inherit;padding:0;opacity:.55;transition:opacity .25s}
+.tlb.seen{opacity:1}
+.tly{font-weight:800;font-size:20px}
+.tld{width:26px;height:26px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .25s}
+.tlb.on .tld{transform:scale(1.45)}
+.tlt{font-size:16px;line-height:1.2;text-align:center;max-width:150px}
+.tlb.on .tlt{font-weight:800}
+.tlbox{border-left:10px solid var(--c);background:rgba(127,140,160,.14);border-radius:12px;padding:16px 22px;font-size:23px;line-height:1.38;min-height:150px}
+.tlbox .tlh{font-weight:800;font-size:26px;margin-bottom:6px}
+.tlnav .cbtn{background:var(--navy);color:#fff}.dark .tlnav .cbtn{background:var(--gold);color:#111}
+.tlnav{display:flex;gap:10px}
+.slide.dark .cards+.cap,.slide.dark .dsw+.cap{color:rgba(255,255,255,.8)}
