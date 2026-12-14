@@ -181,5 +181,7 @@ window.ES=Object.assign(window.ES||{},{
 "0.02 (zero tolerance)": "0.02 (tolerancia cero)",
 "0.10, a bit above the adult limit": "0.10, un poco más que el límite adulto",
 "0.15, the high-BAC level": "0.15, el nivel de BAC alta",
-"Delaware, like every state, has a zero-tolerance law: drivers under 21 face penalties at 0.02 or above. For adults the limit is 0.08.": "Delaware, como todos los estados, tiene una ley de tolerancia cero: los conductores menores de 21 reciben sanciones con 0.02 o más. Para los adultos el límite es 0.08."
+"Delaware, like every state, has a zero-tolerance law: drivers under 21 face penalties at 0.02 or above. For adults the limit is 0.08.": "Delaware, como todos los estados, tiene una ley de tolerancia cero: los conductores menores de 21 reciben sanciones con 0.02 o más. Para los adultos el límite es 0.08.",
+"Calculator": "Calculadora",
+"Close calculator": "Cerrar calculadora"
 });
