@@ -170,5 +170,12 @@ window.ES=Object.assign(window.ES||{},{
 "Call or text 988 any time for a crisis or to talk.": "Llama o envía un mensaje de texto al 988 en cualquier momento, para una crisis o para hablar.",
 "SAMHSA Helpline": "Línea de ayuda de SAMHSA",
 "1-800-662-4357: free, confidential treatment referrals, 24/7.": "1-800-662-4357: referencias a tratamiento gratis y confidenciales, 24/7.",
-"HelpIsHereDE.com: local treatment and support, plus your school counselor.": "HelpIsHereDE.com: tratamiento y apoyo locales, además de tu consejero escolar."
+"HelpIsHereDE.com: local treatment and support, plus your school counselor.": "HelpIsHereDE.com: tratamiento y apoyo locales, además de tu consejero escolar.",
+"After the video · quick poll": "Después del video · encuesta rápida",
+"The video says the war on drugs <b>failed</b>. How convinced are you?": "El video dice que la guerra contra las drogas <b>fracasó</b>. ¿Qué tan convencido estás?",
+"Convinced": "Convencido",
+"Partly": "En parte",
+"Not convinced": "No convencido",
+"With a partner: the video’s <b>main claim</b>, one piece of <b>evidence</b> it used, and what a <b>critic</b> would say back.": "Con un compañero: la <b>idea principal</b> del video, una <b>prueba</b> que usó y lo que respondería un <b>crítico</b>.",
+"▶ One minute of silent writing before anyone talks · 1 min": "▶ Un minuto de escritura en silencio antes de que alguien hable · 1 min"
 });

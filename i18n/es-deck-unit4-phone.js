@@ -139,5 +139,9 @@ window.ES=Object.assign(window.ES||{},{
 "<b>One fact:</b> Delaware’s SB 106 (signed March 2026) requires every district to adopt a policy limiting phones during class. But the 2025 SMART Schools study found <b>bans alone didn’t improve wellbeing</b>. More phone time did go with worse sleep and grades.": "<b>Un dato:</b> la ley SB 106 de Delaware (firmada en marzo de 2026) exige que cada distrito adopte una política que limite los teléfonos durante la clase. Pero el estudio SMART Schools de 2025 encontró que <b>las prohibiciones por sí solas no mejoraron el bienestar</b>. Más tiempo con el teléfono sí se relacionó con peor sueño y peores calificaciones.",
 "Next class": "Próxima clase",
 "Drugs hit this same reward system, <b>only harder</b>.": "Las drogas golpean este mismo sistema de recompensa, <b>pero con más fuerza</b>.",
-"▶ Write on your index card. No names. · 2 min": "▶ Escribe en tu tarjeta. Sin nombres. · 2 min"
+"▶ Write on your index card. No names. · 2 min": "▶ Escribe en tu tarjeta. Sin nombres. · 2 min",
+"After the video · write, then share": "Después del video · escribe y luego comparte",
+"When did the video make <b>you</b> want to check your phone? Name <b>one design trick</b> that pulls you back.": "¿En qué momento el video hizo que <b>tú</b> quisieras revisar tu teléfono? Nombra <b>un truco de diseño</b> que te hace volver.",
+"One minute of silent writing, then tell a partner": "Un minuto de escritura en silencio y luego cuéntale a un compañero",
+"▶ One minute of silent writing, then tell a partner · 1 min": "▶ Un minuto de escritura en silencio y luego cuéntale a un compañero · 1 min"
 });

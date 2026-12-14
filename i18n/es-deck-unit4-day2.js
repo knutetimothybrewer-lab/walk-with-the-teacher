@@ -110,5 +110,10 @@ window.ES=Object.assign(window.ES||{},{
 "teen.smokefree.gov: quit tips, apps and text support.": "teen.smokefree.gov: consejos para dejarlo, apps y apoyo por mensajes.",
 "Help Is Here DE": "Help Is Here DE",
 "HelpIsHereDE.com, plus your school counselor or nurse.": "HelpIsHereDE.com, además de tu consejero o enfermera escolar.",
-"Fingers up, 1 to 5: which of the five regulator ads was <b>hardest to regulate</b>? Defend your pick.": "Con los dedos, del 1 al 5: ¿cuál de los cinco anuncios del regulador fue <b>el más difícil de regular</b>? Defiende tu elección."
+"Fingers up, 1 to 5: which of the five regulator ads was <b>hardest to regulate</b>? Defend your pick.": "Con los dedos, del 1 al 5: ¿cuál de los cinco anuncios del regulador fue <b>el más difícil de regular</b>? Defiende tu elección.",
+"After the video · write, then share": "Después del video · escribe y luego comparte",
+"All seven CEOs said nicotine is <b>not addictive</b>. Why would they say that under oath? What does it teach you about trusting a company’s health claims?": "Los siete directores dijeron que la nicotina <b>no es adictiva</b>. ¿Por qué dirían eso bajo juramento? ¿Qué te enseña sobre confiar en lo que una compañía dice sobre la salud?",
+"One minute of silent writing, then share": "Un minuto de escritura en silencio y luego comparte",
+"▶ One minute of silent writing, then share · 1 min": "▶ Un minuto de escritura en silencio y luego comparte · 1 min",
+"▶ Read and star two · 3 min": "▶ Lee y marca dos · 3 min"
 });
