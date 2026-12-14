@@ -13,5 +13,8 @@ module.exports = {
   classCodes: codes(),
   blocks: ['Block 1/2', 'Block 3/4', 'Block 5/6', 'Block 8/9'],
   className: 'Community Health',
-  section: 'Community Health'
+  section: 'Community Health',
+  // Teacher reset code for the Settings > Teacher reset box (Knute chose WALK-TEACHER, Dec 2026). Only a salted SHA-256 hash is
+  // stored here. It resets the attempt on that device; it does not unlock answers.
+  teacherReset: {"salt": "2cd205c6a8b78ec4abd6968d50b11bed", "hash": "7a5641fa06a157a78e5ae50f9346b33ffcdbbd924886cd73889598bf0a6396dc"}
 };
