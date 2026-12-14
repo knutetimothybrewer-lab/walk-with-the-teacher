@@ -1,4 +1,6 @@
 window.ES=Object.assign(window.ES||{},{
+"The FDA has approved smoking or vaping cannabis as a treatment for anxiety.": "La FDA aprobó fumar o vapear cannabis como tratamiento para la ansiedad.",
+"No. The FDA has approved only a few specific cannabis-based medicines, for some seizure disorders, nausea and appetite loss. A 2019 review of 83 studies found little evidence that cannabis treats anxiety.": "No. La FDA solo aprobó algunos medicamentos específicos a base de cannabis, para ciertos trastornos convulsivos, náuseas y falta de apetito. Una revisión de 83 estudios en 2019 encontró poca evidencia de que el cannabis trate la ansiedad.",
 "Right.": "Correcto.",
 "Not quite: it’s a myth.": "No exactamente: es un mito.",
 "Not quite: it’s a fact.": "No exactamente: es una realidad.",
