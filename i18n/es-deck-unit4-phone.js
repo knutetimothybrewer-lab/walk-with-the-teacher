@@ -147,5 +147,11 @@ window.ES=Object.assign(window.ES||{},{
 "After the video · class discussion": "Después del video · discusión en clase",
 "Talk about the video": "Hablemos del video",
 "When did the video make <b>you</b> want to check your phone?": "¿En qué momento el video hizo que <b>tú</b> quisieras revisar tu teléfono?",
-"Name <b>one design trick</b> that pulls you back to an app.": "Nombra <b>un truco de diseño</b> que te hace volver a una app."
+"Name <b>one design trick</b> that pulls you back to an app.": "Nombra <b>un truco de diseño</b> que te hace volver a una app.",
+"First, a key word": "Primero, una palabra clave",
+"What is the DSM?": "¿Qué es el DSM?",
+"The <b>DSM</b> (Diagnostic and Statistical Manual of Mental Disorders) is the official handbook U.S. doctors and therapists use to <b>diagnose</b> mental health conditions.": "El <b>DSM</b> (Manual diagnóstico y estadístico de los trastornos mentales) es el manual oficial que usan los médicos y terapeutas de EE. UU. para <b>diagnosticar</b> problemas de salud mental.",
+"It’s written by the American Psychiatric Association. The current edition is the <b>DSM-5-TR</b> (2022).": "Lo escribe la Asociación Estadounidense de Psiquiatría. La edición actual es el <b>DSM-5-TR</b> (2022).",
+"For each condition it lists the <b>criteria</b>: the signs a person has to show to get that diagnosis.": "Para cada trastorno enumera los <b>criterios</b>: las señales que una persona debe mostrar para recibir ese diagnóstico.",
+"<b>Gambling disorder</b> is in it. <b>Phone or social media addiction is not.</b>": "El <b>trastorno por juego de apuestas</b> está incluido. <b>La adicción al teléfono o a las redes sociales no lo está.</b>"
 });
