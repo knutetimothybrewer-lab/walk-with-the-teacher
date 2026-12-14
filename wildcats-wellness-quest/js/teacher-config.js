@@ -26,6 +26,10 @@ WWQ.applyConfig({
   classCodeHashes: ['152e15ab95d2fea56a31b5b8c09af734f01dbac06da48e4693ba6b0eceec6637'],
   identifierLabel: 'Your first and last name',
 
+  // Settings > Teacher reset ALSO accepts this shared reset code (WALK-TEACHER, not case-sensitive; Dec 2026). Only its hash is
+  // stored: sha256('wwq-v1|reset|' + CODE). It only resets an attempt; it does not open teacher mode.
+  resetCodeHash: 'a89d6ab04467e8942ed2f2146c09967dbaadcf7f6dd84204a3b3df7097f8b811',
+
   // Teacher reset passcode (salted, iterated SHA-256 verifier; the passcode itself is not stored here):
   teacher: { configured: true, salt: 'c6b312096c7de60ddf23e94804e3e944', iterations: 30000, verifier: 'c946ad45af22bde2850297a1acc02442f3c61da6d1cf28a1a869c04496bae525', freeTries: 3, cooldownSeconds: 30 }
 });
