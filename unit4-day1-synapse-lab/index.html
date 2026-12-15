@@ -66,7 +66,8 @@ canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:bloc
 .chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
 .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
-.bin h3{font-size:15px}
+.bin h3{font-size:15px;margin-bottom:2px}
+.bin .hint{font-size:13px;color:#555;margin:0 0 6px;font-style:italic}
 .bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
 .bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
 .res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
@@ -274,19 +275,20 @@ function stepLab(app){
 
 /* ---------- 4. DSM-5-TR ---------- */
 var DSM_GROUPS=["Loss of control","Social problems","Risky use","Physical signs"];
+var DSM_HINTS=["Can’t stop or cut back, even when they try","Hurts school, family, friends or activities","Puts their safety or health in danger","Tolerance or withdrawal: the body has adapted"];
 var DSM_ITEMS=[
- ["Uses more, or for longer, than planned",0],["Wants to cut down but can't",0],["Strong cravings or urges",0],
- ["Keeps missing school, work or family duties because of use",1],["Gives up sports, hobbies or friends to use",1],
- ["Uses in dangerous situations, like before driving",2],["Keeps using even though it is clearly causing health problems",2],
- ["Needs more to get the same effect (tolerance)",3],["Feels sick or shaky when stopping (withdrawal)",3]
+ ["Planned to have “just one,” but used all night",0],["Has tried to cut back three times but can’t",0],["Gets urges so strong it’s hard to think about anything else (cravings)",0],
+ ["Grades are dropping because they skip class to use",1],["Quit the basketball team to have more time to use",1],
+ ["Drives a car right after using",2],["Keeps using even after a doctor warns it is damaging their lungs",2],
+ ["The usual amount doesn’t work anymore, so they need more (tolerance)",3],["Gets shaky, sweaty and sick when they stop (withdrawal)",3]
 ];
 function stepDSM(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · How doctors decide</div><h2>The DSM-5-TR</h2>'+
   '<p>Doctors use the <b>DSM-5-TR</b>, the American Psychiatric Association’s diagnostic manual, to diagnose a <b>substance use disorder</b>. It lists <b>11 criteria</b> in four groups. Having <b>2–3</b> in the same year is <b>mild</b>, <b>4–5</b> is <b>moderate</b>, and <b>6 or more</b> is <b>severe</b>.</p>'+
   '<p>The same chapter of the DSM also includes one behavior that isn’t a drug at all: <b>gambling disorder</b>, because it changes the same reward system. You saw that on Day 1 with phones, and you will dig into gambling in Unit 5.</p>'+
-  '<p><b>Sort it:</b> here are 9 of the 11. Tap a criterion, then tap the group it belongs to.</p><div class="chips" id="pool"></div><div class="bins" id="bins"></div><div id="dfb"></div></div><div id="dq"></div>';
+  '<p><b>Sort it:</b> here are 9 of the 11. Tap a criterion, then tap the group it belongs to. <b>Use the clue under each group name.</b></p><div class="chips" id="pool"></div><div class="bins" id="bins"></div><div id="dfb"></div></div><div id="dq"></div>';
   var placed=S.answers.dsm||{};var sel=null;
-  var bins=$("bins");DSM_GROUPS.forEach(function(g,gi){var d=document.createElement("div");d.className="bin";d.innerHTML="<h3>"+g+"</h3>";d.onclick=function(){if(sel==null)return;placed[sel]=gi;sel=null;draw();};bins.appendChild(d);});
+  var bins=$("bins");DSM_GROUPS.forEach(function(g,gi){var d=document.createElement("div");d.className="bin";d.innerHTML="<h3>"+g+"</h3><p class=\"hint\">"+DSM_HINTS[gi]+"</p>";d.onclick=function(){if(sel==null)return;placed[sel]=gi;sel=null;draw();};bins.appendChild(d);});
   function draw(){
     var pool=$("pool");pool.innerHTML="";
     DSM_ITEMS.forEach(function(it,i){if(placed[i]!=null)return;var b=document.createElement("button");b.className="chipbtn"+(sel===i?" sel":"");b.textContent=it[0];b.onclick=function(e){e.stopPropagation();sel=i;draw();};pool.appendChild(b);});
