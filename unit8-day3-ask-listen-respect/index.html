@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask, Listen, Respect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit8-shared/sim8.css">
+<style>
+/* Day 3 look: personal-space bubbles (off-white, bold shapes, dashed rings) */
+:root{--bg:#f7f3ec;--surface:#fff;--ink:#2b2d42;--muted:#5c5f73;--line:#e3dccf;--brand:#ef476f;--brand-soft:#fde3ea;--accent:#118ab2;--ok:#06a77d;--ok-soft:#dcf5ec;--warn:#b7791f;--warn-soft:#fff3d6;--hero:linear-gradient(135deg,#2b2d42 0%,#3a2f5b 60%,#ef476f 140%)}
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260'%3E%3Cg fill='none' stroke='%232b2d42' stroke-opacity='.08' stroke-width='3' stroke-dasharray='9 9'%3E%3Ccircle cx='70' cy='70' r='46'/%3E%3Ccircle cx='230' cy='190' r='56'/%3E%3C/g%3E%3C/svg%3E"),#f7f3ec}
+.bar::after{content:"";display:block;height:6px;background:repeating-linear-gradient(90deg,#ef476f 0 60px,#ffd166 60px 120px,#06d6a0 120px 180px,#118ab2 180px 240px)}
+.card{border-radius:20px;outline:2px dashed rgba(43,45,66,.25);outline-offset:5px}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:170px;height:170px;border-radius:50%;border:4px dashed rgba(255,255,255,.45);background:radial-gradient(circle,#ef476f 0 26%,transparent 27%)}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.lights div{border-radius:14px;padding:10px 12px;font-size:14px;color:#fff}
+.lights b{display:block;font-family:var(--fd);font-size:17px}
+.fries{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.fries div{background:#2b2d42;color:#fff;border-radius:12px;padding:8px 10px;font-size:13px}
+.fries b{display:block;font-family:var(--fd);font-size:20px;color:#ffd166}
+.ds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.ds div{background:#fff;border:2px dashed #118ab2;border-radius:12px;padding:8px 10px;font-size:13px}
+.ds b{display:block;font-family:var(--fd);color:#118ab2}
+@media (max-width:640px){.lights,.ds{grid-template-columns:1fr 1fr}.fries{grid-template-columns:1fr 1fr}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit8-sim.js"></script><script src="../i18n/es-unit8-day3-ask-listen-respect.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Ask, Listen, Respect</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">If a boundary of yours was crossed, it is never your fault. Talk to a trusted adult or the school counselor. Delaware 24/7: 1-800-773-8570. National Sexual Assault Hotline: 1-800-656-4673. In danger right now: call 911.</div>
+<script>
+var L=["Green: clear yes","Yellow: unclear, stop and ask","Red: no"];
+window.SIM={key:"askListen.u8d3.v1",tag:"u8d3",unitLine:"Health · Unit 8 · Day 3",title:"Ask, Listen, Respect",
+intro:"Five short parts: what consent means, green, yellow or red, online boundaries, when a yes doesn’t count, and being an upstander. Everyone in these stories is fictional. Keep trying until each answer is right; your first try counts most.",
+parts:[
+{name:"What consent means",h:"Only a clear yes",
+ lead:'<p>Delaware law says consent is <b>unambiguous, voluntary and freely given</b> agreement by everyone, for <b>each</b> act. Silence, not fighting back, or giving in to pressure is <b>not</b> consent, and neither is being in a relationship.</p><div class="fries"><div><b>F</b>Freely given</div><div><b>R</b>Reversible</div><div><b>I</b>Informed</div><div><b>E</b>Enthusiastic</div><div><b>S</b>Specific</div></div>',
+ qs:[["Which one is consent?",["A clear “Yes, I want to”","Not saying anything at all","A shrug and “I guess so”","Not pushing the person away"],0,"Consent is a clear, freely given yes. Silence, a shrug or not resisting is not a yes."],
+     ["Two people have been dating for months. What does that mean for consent?",["They still need to ask each time","They never need to ask each other again","Only one of them needs to ask","They can skip asking on weekends"],0,"Being in a relationship is never a yes. Delaware’s law says so directly. Ask each time."],
+     ["What does the S in F.R.I.E.S. (Specific) mean?",["Yes to one thing isn’t yes to everything","You should say yes quickly and clearly","Only some special people are able to give consent","Consent has to be signed on paper"],0,"Specific: agreeing to one thing doesn’t mean agreeing to anything else."]]},
+{name:"Green, yellow, red",h:"What does the light say?",
+ lead:'<p>For each moment, pick a light.</p><div class="lights"><div style="background:#06a77d"><b>Green</b>A clear, freely given yes.</div><div style="background:#d69e00"><b>Yellow</b>Unclear. Stop and ask.</div><div style="background:#ef476f"><b>Red</b>A no, or someone who can’t say yes.</div></div>',
+ qs:[["Jordan asks, “Can I borrow your hoodie?” Sam says, “Sure, take it!”",L,0,"Green. A clear yes to a specific thing.",1],
+     ["Alex asks for a hug. Riley shrugs and looks at the floor.",L,1,"Yellow. A shrug isn’t a yes. Stop and ask: “No hug? That’s fine.”",1],
+     ["Casey agreed to hold hands earlier. Now Casey pulls away and says, “Stop.”",L,2,"Red. Consent can be taken back at any time. Stop right away.",1],
+     ["Taylor is drunk and can barely stand. A guy says, “She said it’s fine.”",L,2,"Red. Someone that drunk can’t give consent. Get Taylor somewhere safe and get help.",1],
+     ["Ben asks, “Can I post our group pic?” Everyone in it says, “Yes, post it!”",L,0,"Green. Everyone in the photo agreed.",1],
+     ["Morgan asks to come over. Jess texts back, “idk… maybe?”",L,1,"Yellow. “Maybe” isn’t yes. Ask what Jess wants, and be fine with no.",1],
+     ["After Kai says no, Drew keeps texting “come on, please, just this once.”",L,2,"Red. Pushing after a no is pressure, not consent.",1],
+     ["Your friend falls asleep at a sleepover. Someone wants to draw on their face.",L,2,"Red. A person who is asleep can’t say yes to anything.",1]]},
+{name:"Online boundaries",h:"Consent counts on your phone too",
+ lead:'<p>Ask before you <b>post, tag or forward</b>. Private chats stay private. Location sharing is a choice. <b>Never share a private or sexual image</b> of anyone. Sharing a sexual image of anyone under 18 can be a crime, even between teens.</p>',
+ qs:[["A classmate sends you a private, embarrassing photo of someone else. What’s the best move?",["Don’t share it, and tell a trusted adult","Forward it to one close friend, but only that one friend","Post it but blur the face a little","Save it in case you need it later"],0,"Stop it with you. Don’t share it, and tell a trusted adult. Forwarding can hurt the person and can be against the law."],
+     ["Your friend asks you to take down a photo you posted of them. What do you do?",["Take it down and say “got it”","Leave it up because it’s your account","Ask them to explain why first","Take it down only if it gets few likes"],0,"Respect the no. “Got it” is all you need to say."],
+     ["A partner says, “If you loved me, you’d share your location 24/7.” What is this?",["Pressure, not a fair request","A normal sign that a partner really cares","Consent, since they asked","Something only adults face"],0,"Guilt and “if you loved me” are pressure. Sharing your location is your choice."]]},
+{name:"When a yes doesn’t count",h:"When a yes doesn’t count",
+ lead:'<p>A yes doesn’t count when someone is <b>drunk or high</b>, <b>asleep or passed out</b>, <b>pressured, threatened or scared</b>, or <b>too young</b> under the law. And anyone can <b>change their mind</b>, any time.</p>',
+ qs:[["Jamie said yes earlier, then says, “Actually, can we stop?” What happens next?",["Stop right away and check in","Keep going since Jamie said yes","Ask again until Jamie agrees","Act hurt so Jamie feels bad"],0,"Consent is reversible. Stop right away and make sure Jamie is okay."],
+     ["Why can’t someone who is very drunk give consent?",["Alcohol affects judgment and memory","They are having too much fun","They might change their answer later on instead","It only matters if they’re under 21"],0,"Remember Unit 4: alcohol affects judgment, memory and the ability to say yes or no clearly."],
+     ["Someone says yes only after being told, “I’ll break up with you if you don’t.” Is that consent?",["No, a yes from a threat isn’t free","Yes, because they did say yes","Yes, if the two of them are already dating","It depends how long they dated"],0,"Consent must be freely given. A yes forced by threats or fear doesn’t count."]]},
+{name:"Be an upstander",h:"Be an upstander",
+ lead:'<p>A bystander sees it. An <b>upstander</b> does something, in a way that is safe.</p><div class="ds"><div><b>Direct</b>“Hey, she said no.”</div><div><b>Distract</b>“We’re leaving, come on!”</div><div><b>Delegate</b>Get a teacher, coach or 911.</div><div><b>Delay</b>“Are you okay? I saw that.”</div></div>',
+ qs:[["At a party, a friend is very drunk and someone keeps trying to get them alone. Which is a Distract move?",["“Hey, we need you in the kitchen, come on!”","Post a video of it to the group chat","Do nothing because it’s not your business","Laugh along so things don’t get awkward for anyone there"],0,"Distract interrupts the moment without a confrontation. Then get your friend somewhere safe."],
+     ["You feel unsafe stepping in yourself. Which move still helps?",["Delegate: get a trusted adult or call 911","Walk away and try to forget you saw anything","Wait to see what happens next","Tell everyone about it the next day"],0,"Delegate means getting help from someone who can step in. It’s a real way to help."]],
+ write:{id:"w1",label:"What I would say",prompt:"Your friend keeps posting photos of you after you asked them to stop. Write what you would say to set the boundary, using a clear, respectful sentence.",hint:"Name the boundary and what you want: “Please don’t post… without asking me first.”",min:50}}
+],
+challenge:[
+ ["Which Delaware law defines consent for health class?",["14 Del. C. § 4161","The state driving code","A school dress code","There is no definition"],0,"14 Del. C. § 4161 defines consent; § 4167 requires consent education in grades 7 to 12."],
+ ["Which phrase is a good way to check in?",["“Still good? Want to stop?”","“You’re fine, right? Come on.”","“Don’t make this weird.”","“Everyone else is doing it.”"],0,"Checking in gives the other person an easy way to say no."],
+ ["Which upstander move is Delay?",["Checking in with the person afterward","Interrupting the moment with a distraction","Calling a coach or teacher over","Telling the person to stop it"],0,"Delay: check in later. “Are you okay? I saw what happened.”"],
+ ["If someone discloses that a boundary was crossed, what is the best first response?",["“I believe you. It’s not your fault.”","“Why didn’t you just leave?”","“Are you really sure that it happened that way?”","“Don’t tell anyone else.”"],0,"Believe them, tell them it’s not their fault, and help them reach a trusted adult."]
+]};
+</script>
+<script src="../unit8-shared/sim8.js"></script>
+</body>
+</html>

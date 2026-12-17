@@ -71,3 +71,25 @@ body.th-spectrum .slide.dark ul.pts li{color:#e8edf3}
 .u8s3 div>b{display:block;font:700 26px var(--fd);color:var(--zc);margin-bottom:8px}
 .u8s3 q{display:block;font-size:23px;line-height:1.35;color:#fff;quotes:"“" "”"}
 .u8s3 span{display:block;margin-top:10px;font-size:18px;color:rgba(255,255,255,.75)}
+
+/* Day 3: personal space (off-white, bold shapes, each in a dashed bubble) */
+body.th-space{--bg:#1d1b2c;--glow:#3a2f5b;--navy:#2b2d42;--teal:#ef476f;--teal2:#ffc2d1;--amber:#ffd166;--gold:#ffd166;--s1:#2b2d42;--s2:#118ab2;--s3:#06d6a0;--c4:#ef476f;--c5:#118ab2;--c6:#06a77d;--soft:#efe9df;--fd:"Space Grotesk","Libre Franklin",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='3' stroke-dasharray='9 9'%3E%3Ccircle cx='60' cy='60' r='42'/%3E%3Ccircle cx='190' cy='150' r='52'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='16' fill='%23ef476f' fill-opacity='.22'/%3E%3Crect x='174' y='134' width='32' height='32' rx='6' fill='%23ffd166' fill-opacity='.2'/%3E%3C/svg%3E")}
+body.th-space .slide:not(.dark):not(.teal){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260'%3E%3Cg fill='none' stroke='%232b2d42' stroke-opacity='.09' stroke-width='3' stroke-dasharray='9 9'%3E%3Ccircle cx='70' cy='70' r='46'/%3E%3Ccircle cx='230' cy='190' r='56'/%3E%3C/g%3E%3C/svg%3E"),#f7f3ec}
+body.th-space .slide:not(.dark):not(.teal)::before{height:12px;background:repeating-linear-gradient(90deg,#ef476f 0 60px,#ffd166 60px 120px,#06d6a0 120px 180px,#118ab2 180px 240px)}
+body.th-space .slide h2,body.th-space .title h1{font-weight:700;letter-spacing:-.01em}
+body.th-space .card{border-radius:24px;outline:3px dashed rgba(43,45,66,.35);outline-offset:6px}
+body.th-space .title::after{content:"";position:absolute;right:90px;top:120px;width:260px;height:260px;border-radius:50%;border:5px dashed rgba(255,255,255,.45);background:radial-gradient(circle,#ef476f 0 28%,transparent 29%)}
+/* signal: scenario + green / yellow / red buttons, one scenario at a time */
+.u8sg{display:grid;grid-template-columns:1fr 330px;gap:30px;flex:1;min-height:0;align-items:center;margin-top:10px}
+.u8sc{background:#fff;color:#2b2d42;border-radius:26px;padding:30px 34px;font-size:30px;line-height:1.35;outline:4px dashed rgba(255,255,255,.5);outline-offset:8px;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.u8sc small{display:block;font-size:18px;color:#6b6b80;margin-bottom:10px;font-weight:700;letter-spacing:.06em}
+.u8lights{display:flex;flex-direction:column;gap:14px}
+.u8lt{border:0;border-radius:999px;padding:18px 24px;font:800 24px var(--fb);color:#111;text-align:left;cursor:pointer;opacity:.9}
+.u8lt.g{background:#22c55e}.u8lt.y{background:#facc15}.u8lt.r{background:#ef4444;color:#fff}
+.u8lt.dim{opacity:.25}.u8lt.on{opacity:1;box-shadow:0 0 0 5px #fff}
+.u8why{margin-top:14px;font-size:22px;line-height:1.4;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 18px;color:#fff;min-height:60px}
+.u8nav{display:flex;gap:12px;align-items:center;margin-top:10px;color:rgba(255,255,255,.8);font-size:18px}
+.u8nav button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 18px var(--fb);cursor:pointer}
+body.th-space .card,body.th-space .card b{color:#fff}
+body.th-space .slide:not(.dark):not(.teal) .kicker{color:#c9184a}
