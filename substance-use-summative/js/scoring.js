@@ -19,7 +19,7 @@ export const DOMAINS = [
   ['alcohol', 'Alcohol'],
   ['cannabisRx', 'Cannabis & Prescription Drugs'],
   ['opioid', 'Opioids, Fentanyl & Emergency Response'],
-  ['decision', 'Decision-Making & Refusal'],
+  ['decision', 'Decision-Making & Influence'],
   ['literacy', 'Health Literacy']
 ];
 export const DOMAIN_NAME = Object.fromEntries(DOMAINS);
