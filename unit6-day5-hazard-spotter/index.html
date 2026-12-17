@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazard Spotter: Safe at Work and in the Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<style>
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.signs div{border:4px solid #141414;border-radius:6px;background:#fff;overflow:hidden;font-size:14px}
+.signs div b{display:block;color:#fff;font-family:var(--font-display);font-weight:400;font-size:20px;padding:6px 10px;letter-spacing:.04em}
+.signs div span{display:block;padding:8px 10px}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-unit6-day5-hazard-spotter.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="osha">
+<div class="bar"><div class="bar-in"><span class="brand">Hazard Spotter</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom simulation. Facts from NIOSH, OSHA, the U.S. Department of Labor and Delaware Code Title 19, Chapter 5. Questions about a job: OSHA 1-800-321-6742.</div>
+<script src="../u6-sim/engine.js"></script>
+<script>
+window.CFG={key:"hazardSpotter.u6d5.v1",tag:"u6d5",eyebrow:"Health · Unit 6 · Day 5",title:"Hazard Spotter: Safe at Work and in the Shop",short:"Hazard Spotter",
+ intro:"Young workers get hurt on the job more than older workers, mostly in their first months. Spot hazards in a shop and a job site, read safety signs, decide what’s legal for workers under 18, and practice speaking up.",
+ scored:["spot","sign1","sign2","law1","r1","exit1"],
+ parts:[["Spot the hazards",["spot"]],["Read the signs",["sign1","sign2"]],["Legal or not?",["law1"]],["Your rights",["r1"]],["Exit question",["exit1"]]],
+ written:[["Speak up","speak"]]};
+
+/* 1. Spot the hazards */
+function stepSpot(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Spot the hazards</div><h2>Shop walk-through</h2>'+
+  '<div class="data"><div style="border-left:6px solid #141414"><b>2.3</b>ER-treated work injuries per 100 full-time workers ages 18–24</div><div style="border-left:6px solid #ff7f00"><b>1.5</b>for workers ages 25–34</div><div style="border-left:6px solid #d62828"><b>26,900</b>teens 15–17 treated in ERs for work injuries (2022)</div></div>'+
+  '<p class="muted" style="font-size:14px">Source: NIOSH (CDC).</p><p>You’re walking through a school shop and a summer job site. Decide whether each thing you see is <b>safe</b> or a <b>hazard</b>.</p></div><div id="q"></div>';
+  sortQ($("q"),"spot","Safe or hazard?",[
+   ["A student runs the table saw with the blade guard taken off.",1,"Guards stay on. They keep hands away from the blade."],
+   ["Safety glasses are on under the welding helmet.",0,"Good: eye protection under the face shield."],
+   ["A long hoodie string hangs down next to a spinning drill press.",1,"Loose clothing, hair or jewelry can get caught in spinning parts."],
+   ["The machine is unplugged and locked out before someone clears a jam.",0,"Lockout/tagout: power off and locked before you reach in."],
+   ["An oil spill by the lift has been there since morning.",1,"Slips and trips are a top cause of injuries. Clean spills right away."],
+   ["The eyewash station is blocked by a stack of boxes.",1,"Emergency equipment must stay clear so you can reach it in seconds."],
+   ["A worker on a ladder keeps three points of contact.",0,"Two feet and a hand (or two hands and a foot) on the ladder at all times."],
+   ["Two students joke around and shove each other near the lathe.",1,"Horseplay near machines causes real injuries."]],
+   ["Safe","Hazard"],"Most shop injuries come from a few hazards that are easy to spot once you look.",function(){if(!$("sn"))nextBtn($("q"),"Next: read the signs",true).id="sn"});
+}
+/* 2. Signs */
+function stepSigns(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Read the signs</div><h2>What the colors mean</h2>'+
+  '<div class="signs"><div><b style="background:#d62828">DANGER</b><span>WILL cause death or serious injury.</span></div><div><b style="background:#ff7f00">WARNING</b><span>Could cause death or serious injury.</span></div><div><b style="background:#c9a400">CAUTION</b><span>Could cause minor or moderate injury.</span></div><div><b style="background:#1d4ed8">NOTICE</b><span>Information, not about injury.</span></div><div><b style="background:#0b6e4f">SAFETY</b><span>Safety steps and locations, like the eyewash.</span></div></div>'+
+  '<p class="muted" style="font-size:14px">These follow the ANSI Z535 sign standard.</p></div><div id="q"></div>';
+  mcq($("q"),"sign1","A sign on an electrical panel says touching it will kill you. Which sign should it be?",["Yellow CAUTION","Blue NOTICE","Red DANGER","Orange WARNING"],2,"DANGER (red) is for hazards that WILL cause death or serious injury if you don’t avoid them.",function(){
+    if($("g2"))return;var d=document.createElement("div");d.id="g2";$("q").appendChild(d);
+    mcq(d,"sign2","The floor was just mopped and someone could slip. Which sign fits best?",["Red DANGER sign","Yellow CAUTION","Green SAFETY sign","Blue NOTICE sign"],1,"CAUTION (yellow) is for minor or moderate injuries, like a slip on a wet floor.",function(){nextBtn(d,"Next: legal or not?",true)});});
+}
+/* 3. Legal or not (vote not graded, then one scored question) */
+function stepLaw(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Legal or not?</div><h2>Rules for workers under 18</h2><p>In class, students stand on the LEGAL or NOT LEGAL side of the room. Here, tap your vote, then see the answer. Votes are not graded.</p></div><div id="v"></div><div id="q"></div>';
+  var ok=voteQ($("v"),"legal",[
+   ["A 14-year-old works 5 hours after school on a Tuesday.","Not legal","Ages 14–15 can work at most 4 hours on a school day (and 18 hours in a school week)."],
+   ["A 15-year-old works until 8:30 p.m. in July.","Legal","In summer (June 1 to Labor Day), 14- and 15-year-olds may work until 9 p.m. During the school year it’s 7 p.m."],
+   ["A 17-year-old runs the meat slicer at a deli.","Not legal","Power-driven meat slicers are a hazardous job banned for everyone under 18 (federal law)."],
+   ["A 16-year-old works an 8-hour Saturday shift with a 30-minute break.","Legal","Workers under 18 in Delaware must get a 30-minute break after 5 hours in a row."],
+   ["A 16-year-old works 7 hours after a 6-hour school day.","Not legal","In Delaware, school hours plus work hours can’t go over 12 in one day for workers under 18."],
+   ["A 17-year-old drives a forklift at a warehouse.","Not legal","Forklifts are on the federal list of hazardous jobs banned under 18."]],
+   ["Legal","Not legal","Not sure"]);
+  var g=document.createElement("div");$("q").appendChild(g);
+  function more(){if($("l1"))return;var d=document.createElement("div");d.id="l1";$("q").appendChild(d);
+    mcq(d,"law1","Why does the law ban workers under 18 from jobs like slicers, forklifts and power saws?",["Teens are not strong enough to lift the heavy parts","These jobs cause many serious injuries and deaths","Older workers want to keep those jobs for themselves","The machines are too expensive to replace if broken"],1,"The hazardous-jobs list covers work with high rates of serious injury, where new workers are most at risk.",function(){nextBtn(d,"Next: your rights",true)});}
+  var b=gateNext(g,ok,"Continue");b.onclick=function(){g.remove();more()};
+  if(ok())more();
+}
+/* 4. Rights */
+function stepRights(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Your rights</div><h2>OSHA says you have the right to</h2>'+
+  '<div class="data"><div style="border-left:6px solid #141414"><b>Safe work</b>A workplace free of known, serious hazards</div><div style="border-left:6px solid #d62828"><b>Training</b>In a language you understand</div><div style="border-left:6px solid #ff7f00"><b>Gear</b>Required safety equipment provided</div><div style="border-left:6px solid #0b6e4f"><b>Speak up</b>Report hazards without being punished</div></div>'+
+  '<p>OSHA: <b>1-800-321-6742</b>. You can also talk to a parent, teacher or your shop instructor.</p></div><div id="q"></div>';
+  mcq($("q"),"r1","On day one at a summer job, your boss says: “Skip the safety video. You’ll figure out the fryer.” What’s true?",["New workers have to learn it on their own as they go","You have a right to training before using it","Training is only required for adult workers","Safety videos are optional if you’re careful"],1,"Employers must train you on hazards in a language you understand. Asking for training is your right.",function(){nextBtn($("q"),"Next: speak up",true)});
+}
+/* 5. Speak up + exit */
+function stepSpeak(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Speak up</div><h2>What would you say?</h2><p><b>Scene:</b> At your co-op job, the guard on a grinder is broken, and your supervisor says, “Just be careful, we’re busy.”</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"speak","Write what you would say to your supervisor. Name the hazard, what could happen, and what you need (a fix, training or a different task). Then name one other person you could go to if nothing changes.",90);
+  var g=document.createElement("div");h.appendChild(g);
+  gateNext(g,function(){return (S.answers.speak||"").trim().length>=90},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Why are workers ages 15–24 more likely to get hurt on the job?",["They are less careful than adults are","They’re new, untrained or afraid to speak up","Young people heal faster, so they take more risks","Most work injuries are caused by the equipment alone"],1,"Being new is the big risk factor: less training, unknown hazards, and pressure not to complain.",function(){nextBtn($("q"),"Bonus round",true)});
+}
+startSim([stepSpot,stepSigns,stepLaw,stepRights,stepSpeak,stepExit],[
+ ["In Delaware, a 15-year-old in a school week can work at most how many hours?",["10 hours a week","18 hours","25 hours a week","40 hours a week"],1,"Ages 14–15: up to 4 hours on a school day and 18 hours in a school week."],
+ ["What does lockout/tagout mean?",["Locking the shop door at night so that no one can get in","Locking off a machine’s power before working on it","Tagging a broken tool so it can be thrown out later","Keeping a log of who used each machine that day"],1,"Lockout/tagout keeps a machine from starting while someone’s hands are inside it."]]);
+</script>
+</body>
+</html>

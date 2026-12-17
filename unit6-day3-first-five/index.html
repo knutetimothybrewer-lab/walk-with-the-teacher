@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911: The First Five Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<style>
+.call{background:#0d2b6b;border-radius:16px;padding:14px;color:#fff}
+.call .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}
+.call .top .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ee06b;margin-right:6px}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.bub{max-width:80%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.35}
+.bub.d{background:#fff;color:#111;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.me{background:#c8102e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.tip{background:#ffd000;color:#111;align-self:center;max-width:92%;font-size:15px}
+.reps{display:grid;gap:8px;margin-top:12px}
+.reps button{text-align:left;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 12px;font-size:15px;cursor:pointer}
+.reps button:hover{border-color:#ffd000}
+.scene{background:#fff;border-left:10px solid #c8102e;border-radius:12px;padding:12px 16px;margin:10px 0}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-unit6-day3-first-five.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="ems">
+<div class="bar"><div class="bar-in"><span class="brand">911: First Five</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom simulation for practice only. In a real emergency, call 911. CPR/AED certification is done hands-on with a certified instructor. Facts from the American Heart Association, Stop the Bleed, organdonor.gov and Delaware law (16 Del. C. §§ 4769, 6801).</div>
+<script src="../u6-sim/engine.js"></script>
+<script>
+window.CFG={key:"firstFive.u6d3.v1",tag:"u6d3",eyebrow:"Health · Unit 6 · Day 3",title:"911: The First Five Minutes",short:"First Five",
+ intro:"Someone collapses in the hallway, and you’re the first one there. Check the scene, make a practice 911 call with a dispatcher, decide what to do about CPR and bleeding, learn how Delaware protects people who help, and sort out myths about organ donation.",
+ scored:["s1","call1","cpr1","bleed1","gs1","od1","exit1"],
+ parts:[["Check the scene",["s1"]],["The 911 call",["call1"]],["CPR and bleeding",["cpr1","bleed1"]],["Good Samaritan",["gs1"]],["Organ donation",["od1"]],["Exit question",["exit1"]]],
+ written:[["My 911 call","script"]],
+ extra:function(){var c=S.answers.chat;if(!c||!c.done)return "";return '<div class="grid" style="text-align:left"><div>911 practice call: <b>complete</b></div><div>Replies that needed a redo: <b>'+(c.miss||0)+'</b></div></div>'}};
+
+/* 1. Check the scene */
+function stepScene(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Check the scene</div><h2>Hallway, 10:42 a.m.</h2>'+
+  '<div class="scene"><b>You turn the corner by the gym.</b> A student is lying on the floor next to a puddle from a leaking water fountain. She isn’t moving. Two kids are filming on their phones.</div>'+
+  '<p>Every emergency starts the same way: <b>Check</b> (is it safe? is the person responding?), <b>Call</b> (911), <b>Care</b> (help until EMS arrives).</p></div><div id="q"></div>';
+  mcq($("q"),"s1","What should you do first?",["Run over and roll her onto her back right away","Start filming too so the nurse can see what happened","Check for danger, then tap her and shout","Go find her friends and ask them what she ate today"],2,"Check first: make sure you won’t slip or get hurt too, then tap her shoulder and shout “Are you OK?”",function(){
+    if($("s2"))return;var d=document.createElement("div");d.id="s2";$("q").appendChild(d);
+    var c=document.createElement("div");c.className="card";c.innerHTML='<p>You tap her and shout. <b>No answer.</b> She is making slow gasping sounds. You point at one of the kids filming: <b>“You! Call 911 and get the AED from the gym!”</b> He freezes. You make the call yourself on speaker.</p>';d.appendChild(c);
+    nextBtn(d,"Next: make the call",true);});
+}
+/* 2. The 911 call (practice chat, not scored) */
+var CALL=[
+ ["911, what is the address of your emergency?",[["Please hurry, somebody is hurt really bad and I don’t know what to do!",0,"Take a breath. The dispatcher can’t send help until they know WHERE."],["Howard High School, 401 East 12th Street, the hallway by the gym.",1,""],["At school.",0,"Which school, and where in it? Be exact: phones don’t always give your location."]]],
+ ["Tell me exactly what happened.",[["A girl collapsed. She won’t answer me and she’s gasping.",1,""],["I don’t know, I just got here, it wasn’t me.",0,"You’re not in trouble. Say what you see: she collapsed, won’t answer, is gasping."],["Somebody should have fixed that water fountain a long time ago.",0,"Stick to the patient: what you see right now."]]],
+ ["Is she breathing normally?",[["Yes, she’s breathing, I can hear her.",0,"Gasping is NOT normal breathing. It is a sign of cardiac arrest."],["No. Just slow gasps every few seconds.",1,""],["I’m scared to get close to her.",0,"It’s OK to be scared. The dispatcher will coach you. Look at her chest and listen."]]],
+ ["OK. I’m going to help you do CPR. Put the phone on speaker. Can you do that?",[["Yes, it’s on speaker. I’m next to her.",1,""],["I’m not certified, so I shouldn’t touch her.",0,"You don’t need a card to do hands-only CPR. Delaware law protects people who help in good faith."],["I’ll hang up and try to find a teacher.",0,"Never hang up first. Send someone else for a teacher and the AED."]]],
+ ["Put the heel of your hand on the center of her chest, other hand on top. Push hard and fast, about 2 inches deep. Count with me.",[["Pushing now, hard and fast. A kid just ran up with the AED.",1,""],["Should I give her some water first?",0,"Never give water to someone who isn’t awake. Start compressions."],["I’ll wait for the ambulance in case I hurt her.",0,"Waiting is the biggest danger. Without CPR, her chance drops every minute."]]],
+ ["Great. Turn the AED on and do what it says. Keep going until EMS takes over.",[["Doing it. I can hear the sirens now.",1,""]]]];
+function stepCall(app){
+  var C=S.answers.chat=S.answers.chat||{i:0,miss:0,log:[]};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The 911 call</div><h2>Practice call</h2><p>Pick what you would say. If a reply would slow down help, the dispatcher will tell you why and you can pick again. This practice call is not graded.</p>'+
+  '<div class="call"><div class="top"><span><span class="dot"></span>911 Dispatch</span><span id="tm">0:00</span></div><div class="msgs" id="ms"></div><div class="reps" id="rp"></div></div></div><div id="q"></div>';
+  function bub(cls,t){var b=document.createElement("div");b.className="bub "+cls;b.textContent=t;$("ms").appendChild(b);}
+  function draw(){$("ms").innerHTML="";C.log.forEach(function(l){bub(l[0],l[1])});$("tm").textContent="0:"+("0"+Math.min(59,C.log.length*6)).slice(-2);
+    $("rp").innerHTML="";if(C.i>=CALL.length){C.done=1;save();qs();return}
+    var st=CALL[C.i];if(!C.log.length||C.log[C.log.length-1][1]!==st[0]&&C.log[C.log.length-1][0]!=="tip"){C.log.push(["d",st[0]]);save();bub("d",st[0]);}
+    shuffle(st[1]).forEach(function(r){var b=document.createElement("button");b.textContent=r[0];b.onclick=function(){
+      C.log.push(["me",r[0]]);if(r[1]){C.i++;}else{C.miss++;C.log.push(["tip",r[2]]);}save();draw();};$("rp").appendChild(b);});}
+  draw();
+  function qs(){if($("c1"))return;var d=document.createElement("div");d.id="c1";$("q").appendChild(d);
+    mcq(d,"call1","Why should you stay on the line with the 911 dispatcher?",["So the call is recorded in case you get blamed","They can coach you through CPR until help comes","Hanging up first makes the ambulance come slower","So the school can find out who called for help"],1,"Dispatchers are trained to walk you through CPR, bleeding control and what to tell EMS.",function(){nextBtn(d,"Next: CPR and bleeding",true)});}
+}
+/* 3. CPR and bleeding */
+function stepCare(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · CPR and bleeding</div><h2>Chain of survival</h2>'+
+  '<div class="data"><div style="border-left:6px solid #c8102e"><b>350,000</b>cardiac arrests outside a hospital each year in the U.S.</div><div style="border-left:6px solid #0d2b6b"><b>41%</b>get CPR from a bystander before EMS arrives</div><div style="border-left:6px solid #1458c8"><b>2–3×</b>CPR can double or triple the chance of survival</div></div>'+
+  '<p>The 2025 American Heart Association guidelines use one chain: <b>recognize and call 911</b>, <b>CPR</b>, <b>AED</b>, advanced care, recovery. For teens and adults, bystanders can do <b>hands-only CPR</b>: push hard and fast in the center of the chest, 100 to 120 times a minute.</p></div><div id="q"></div>';
+  mcq($("q"),"cpr1","An AED arrives while you are doing CPR. What is true about using it?",["Only nurses and EMTs are allowed to turn one on at school","It talks you through it and only shocks if needed","Wait until the ambulance gets there to use it","Use it only if the person is awake and talking"],1,"AEDs are made for bystanders. They give voice directions and check the heart rhythm before any shock.",function(){
+    if($("b1"))return;var d=document.createElement("div");d.id="b1";$("q").appendChild(d);
+    var c=document.createElement("div");c.className="card";c.innerHTML='<div class="eyebrow">Stop the Bleed</div><div class="scene"><b>Shop class.</b> A classmate cut his forearm on a saw. Blood is soaking through a paper towel. Someone is calling 911.</div>';d.appendChild(c);
+    mcq(d,"bleed1","What should you do while waiting for EMS?",["Keep lifting the towel to check if it stopped","Press firmly with a clean cloth for 5+ minutes","Rinse the cut with cold water for a few minutes","Put ice on it and have him walk to the nurse"],1,"Firm, steady pressure for at least 5 minutes without peeking. If arm or leg bleeding won’t stop, a tourniquet goes 2–3 inches above the wound.",function(){nextBtn(d,"Next: Good Samaritan laws",true)});});
+}
+/* 4. Good Samaritan */
+function stepGS(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Good Samaritan laws</div><h2>Help without fear</h2>'+
+  '<p><b>16 Del. C. § 6801:</b> people who give emergency care in good faith, and expect no pay, are protected from being sued unless they act recklessly or with gross negligence.</p>'+
+  '<p><b>16 Del. C. § 4769:</b> if you call 911 in good faith for an overdose (including alcohol), you and the person are protected from minor drug possession and underage drinking charges. You need to stay and tell responders what the person took.</p></div><div id="q"></div>';
+  mcq($("q"),"gs1","Maya, 16, is at a party where she drank. Her friend took pills and won’t wake up. What does Delaware law mean for Maya?",["She will be charged with underage drinking if she calls","She can call 911, and the law protects her and her friend","The law only protects people who are over 21, not teens like her","She should drive her friend to the hospital herself"],1,"The overdose Good Samaritan law protects the caller and the person from minor drug and underage drinking charges. A life matters more.",function(){nextBtn($("q"),"Next: organ donation",true)});
+}
+/* 5. Organ donation */
+function stepOrgan(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Organ donation</div><h2>The gift of life</h2>'+
+  '<div class="data"><div style="border-left:6px solid #c8102e"><b>109,817</b>people in the U.S. waiting for an organ</div><div style="border-left:6px solid #0d2b6b"><b>12</b>die each day waiting</div><div style="border-left:6px solid #1458c8"><b>8</b>lives one donor can save</div></div>'+
+  '<p>In Delaware you can say yes to donation when you get your permit, license or ID at the DMV, or online through the Delaware Organ Donor Program. Vote on each statement. Votes are not graded.</p></div><div id="v"></div><div id="q"></div>';
+  var ok=voteQ($("v"),"myths",[
+   ["Doctors won’t try as hard to save someone who is a registered donor.","Myth","The team trying to save you is separate from the transplant team. Donation is only considered after death."],
+   ["Rich or famous people can pay to get moved up the waiting list.","Myth","Matching uses medical need, blood and tissue type, time waiting and distance, not money or fame."],
+   ["One donor can save up to 8 lives.","Fact","Heart, 2 lungs, liver, 2 kidneys, pancreas and intestines. Tissue donation can help 75 or more people."],
+   ["A living person can donate a kidney.","Fact","Living donors can give a kidney or part of a liver, often to a family member."]],
+   ["Myth","Fact","Not sure"]);
+  var g=document.createElement("div");$("q").appendChild(g);
+  function more(){if($("o1"))return;var d=document.createElement("div");d.id="o1";$("q").appendChild(d);
+    mcq(d,"od1","Your cousin says: “I won’t be a donor because the hospital won’t try to save me.” What’s the best reply?",["You’re right, so it’s safer to just say no to it","The team saving you isn’t the transplant team","Being a donor only matters for older people","Donation can happen while you are still in a coma"],1,"Doctors work to save every patient. Donation is only discussed after death is declared.",function(){nextBtn(d,"Next: write your call",true)});}
+  var b=gateNext(g,ok,"Continue");b.onclick=function(){g.remove();more()};
+  if(ok())more();
+}
+/* 6. Write + exit */
+function stepWrite(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Your turn</div><h2>Write your 911 call</h2><div class="scene"><b>Bike crash.</b> On Lancaster Avenue near the corner store, a rider is on the ground, bleeding from the leg and not answering clearly. Cars are slowing down.</div></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"script","Write what you would say to the 911 dispatcher. Include where you are, what happened, how the person is doing, and one thing you would do to help while you wait.",90);
+  var g=document.createElement("div");h.appendChild(g);
+  gateNext(g,function(){return (S.answers.script||"").trim().length>=90},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","A crowd forms around a man who collapsed. Everyone yells “Someone call 911!” but no one does. What works best?",["Wait, since someone in a big crowd will call","Point at one person: “You, call 911 and get the AED”","Leave so you don’t get blamed for whatever happens next to him","Post a video so more people know about the emergency"],1,"In a crowd, everyone thinks someone else will act. Giving one person a clear job breaks that.",function(){nextBtn($("q"),"Bonus round",true)});
+}
+startSim([stepScene,stepCall,stepCare,stepGS,stepOrgan,stepWrite,stepExit],[
+ ["About what share of people who have a cardiac arrest outside a hospital get CPR from a bystander?",["About 1 in 10 people","About 4 in 10 people","About 8 in 10 people","Nearly all of them get it"],1,"About 41%, so more than half get no help before EMS arrives. That’s why everyone should know hands-only CPR."],
+ ["Why is gasping NOT normal breathing?",["It’s a reflex that can happen after the heart stops","It means the person is sleeping and is very relaxed","It only happens when someone has asthma","It shows that the person’s heart is beating too fast"],0,"Agonal gasps are a reflex during cardiac arrest. Treat gasping like no breathing: call 911 and start CPR."]]);
+</script>
+</body>
+</html>
