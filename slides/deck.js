@@ -361,6 +361,38 @@ R.churn=function(s,o){s.className+=" dark";var E=o.edge||0.0526,S0=o.start||100,
   q(".chr").oninput=function(){clearInterval(tm);r=+this.value;draw()};q(".chr").onclick=function(e){e.stopPropagation()};
   q(".chplay").onclick=function(e){e.stopPropagation();clearInterval(tm);r=0;draw();tm=setInterval(function(){if(r>=MX){clearInterval(tm);return}r++;q(".chr").value=r;draw()},450)};
   draw();s._leave=function(){clearInterval(tm)};};
+/* Reels: a demo slot machine with near misses and losses disguised as wins */
+R.reels=function(s,o){s.className+=" dark";var BET=o.bet||5,C0=o.credits||200,cr,n,cel,ahead,nm,net,busy=false,truth=false;
+  var SY=["🍒","🍋","🔔","⭐","💎","7️⃣"];
+  /* outcome table: [type, chance, pays] -- about a 7% house edge, like Nevada slots in 2025 */
+  var OUT=o.table||[["jack",0.0005,300],["big",0.03,50],["win",0.21,10],["ldw",0.30,3],["near",0.25,0]];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live demo")+'</div><h2>'+md(o.h)+'</h2><div class="rlw"><div class="rlm"><div class="rlbulbs"></div><div class="rlr"><span>7️⃣</span><span>7️⃣</span><span>7️⃣</span></div><div class="rlmsg">'+esc(T("Press Spin. Each spin bets 5 credits."))+'</div>'+
+   '<div class="rlb"><button class="rl1">'+esc(T("Spin"))+'</button><button class="rl10">'+esc(T("Spin 10 times"))+'</button><button class="rl100">'+esc(T("Spin 1,000 times"))+'</button><button class="rlre">↺</button></div>'+
+   '<label class="rlt noadv"><input type="checkbox" class="rltc"> '+esc(T("Show the truth (net result of each spin)"))+'</label></div>'+
+   '<div class="rls"><div><small>'+esc(T("Spins"))+'</small><b class="rln"></b></div><div><small>'+esc(T("Times the machine celebrated"))+'</small><b class="rlcel g"></b></div><div><small>'+esc(T("Spins that actually made money"))+'</small><b class="rlah"></b></div><div><small>'+esc(T("Near misses (paid 0)"))+'</small><b class="rlnm r"></b></div><div><small>'+esc(T("Credits"))+'</small><b class="rlcr"></b></div><p class="rlnote">'+md(o.note||"")+'</p></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function pick(){var x=Math.random(),a=0;for(var i=0;i<OUT.length;i++){a+=OUT[i][1];if(x<a)return OUT[i]}return ["loss",1,0]}
+  function face(t){var r=function(){return SY[Math.floor(Math.random()*5)]};
+    if(t==="jack")return ["7️⃣","7️⃣","7️⃣"];if(t==="big")return ["💎","💎","💎"];
+    if(t==="win"){var a=SY[Math.floor(Math.random()*4)];return [a,a,a]}
+    if(t==="ldw"){var u=function(){return SY[1+Math.floor(Math.random()*4)]};return ["🍒",u(),u()]}
+    if(t==="near")return ["7️⃣","7️⃣",SY[Math.floor(Math.random()*5)]];
+    var f;do{f=[r(),r(),r()]}while(f[0]===f[1]&&f[1]===f[2]||f[0]==="🍒");return f}
+  function upd(){q(".rln").textContent=n;q(".rlcel").textContent=cel;q(".rlah").textContent=ahead;q(".rlnm").textContent=nm;q(".rlcr").textContent=cr}
+  function one(){var t=pick(),p=t[2];n++;cr+=p-BET;if(p>0)cel++;if(p>BET)ahead++;if(t[0]==="near")nm++;return [t[0],p]}
+  function msg(t,p){var d=p-BET,tr=truth?' <span class="'+(d>0?"g":"r")+'">('+esc(T("you bet"))+' '+BET+': '+(d>0?"+":d<0?"−":"")+Math.abs(d)+')</span>':'';
+    if(t==="near")return '<b class="rlso">'+esc(T("SO CLOSE!"))+'</b>'+(truth?' <span class="r">('+esc(T("a full loss"))+': −'+BET+')</span>':'');
+    if(p>0)return '<b class="rlwin">'+esc(T("WIN"))+' '+p+'!</b>'+tr;return esc(T("No win."))+(truth?' <span class="r">(−'+BET+')</span>':'')}
+  function flash(on){q(".rlm").classList.toggle("rlon",on)}
+  function spin(k){if(busy)return;if(k===1){busy=true;var res=one(),f=face(res[0]),c=0,sp=s.querySelectorAll(".rlr span");flash(false);
+      var iv=setInterval(function(){c++;for(var i=0;i<3;i++){if(c<8+i*5)sp[i].textContent=SY[Math.floor(Math.random()*6)];else sp[i].textContent=f[i]}
+        if(c>=18){clearInterval(iv);q(".rlmsg").innerHTML=msg(res[0],res[1]);if(res[1]>0)flash(true);busy=false;upd()}},60);return}
+    var st=cr,c0=cel,a0=ahead,last;for(var i=0;i<k;i++)last=one();var f2=face(last[0]),sp2=s.querySelectorAll(".rlr span");for(var j=0;j<3;j++)sp2[j].textContent=f2[j];
+    var d=cr-st;q(".rlmsg").innerHTML=k+' '+esc(T("spins"))+': '+esc(T("the machine celebrated"))+' <b class="g">'+(cel-c0)+'</b> '+esc(T("times"))+', '+esc(T("you made money on"))+' <b>'+(ahead-a0)+'</b>. '+esc(T("Net"))+': <b class="'+(d>=0?"g":"r")+'">'+(d>=0?"+":"−")+Math.abs(d)+'</b>';flash(false);upd()}
+  function reset(){cr=C0;n=0;cel=0;ahead=0;nm=0;flash(false);q(".rlmsg").textContent=T("Press Spin. Each spin bets 5 credits.");upd()}
+  q(".rl1").onclick=function(e){e.stopPropagation();spin(1)};q(".rl10").onclick=function(e){e.stopPropagation();spin(10)};q(".rl100").onclick=function(e){e.stopPropagation();spin(1000)};q(".rlre").onclick=function(e){e.stopPropagation();reset()};
+  q(".rlt").onclick=function(e){e.stopPropagation()};q(".rltc").onchange=function(){truth=this.checked};
+  q(".rlbulbs").innerHTML=new Array(15).join("<i></i>");reset();};
 /* helpers */
 /* ===== Unit 4 Day 6 (social media influence) renderers: hero, trend, payladder, algofeed, dopa, decode ===== */
 R.hero=function(s,o){s.className+=" hero";

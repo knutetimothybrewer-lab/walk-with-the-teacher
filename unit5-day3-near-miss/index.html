@@ -6,7 +6,7 @@
 <title>So Close: Jordan’s Case File</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&family=Monoton&family=Tilt+Neon&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -84,6 +84,19 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 :root{--navy:#5b21b6;--navy-soft:#ede9fe;--bg:#f3f0fa}
 .slot{display:flex;justify-content:center;gap:12px;margin:14px 0}.slot span{font-size:56px;width:96px;height:96px;display:grid;place-items:center;background:#1e1036;border-radius:16px;box-shadow:inset 0 0 0 4px #f5c542}
 .gas,.brake{border-radius:12px;padding:14px;color:#fff}.gas{background:#be123c}.brake{background:#1d4ed8}
+
+/* neon look (matches the Day 2 deck): dark glowing page, white cards kept */
+body{background:radial-gradient(circle at 50% -10%,#5b21b6,#12051f 55%) fixed,#12051f}
+.bar{background:#12051f;border-bottom:3px solid #f472b6;box-shadow:0 0 18px rgba(244,114,182,.45)}
+.brand{font-family:"Tilt Neon",sans-serif;color:#fff;text-shadow:0 0 8px #f0abfc,0 0 18px #c026d3}.who{color:#f5d0fe}
+.prog{background:rgba(255,255,255,.15)}.prog i{background:linear-gradient(90deg,#f472b6,#fde047)}
+.hero h1{font-family:"Monoton","Tilt Neon",sans-serif;color:#fdf4ff;text-shadow:0 0 6px #fff,0 0 18px #f472b6,0 0 38px #c026d3;letter-spacing:.03em}
+.hero p,.hero .muted{color:#ede9fe}.hero .eyebrow{color:#f9a8d4;border:2px solid #f472b6;border-radius:999px;padding:1px 10px;display:inline-block}
+.card h2,.res h2{font-family:"Tilt Neon","Libre Franklin",sans-serif;font-weight:400;color:#4c1d95}
+.wrap>.eyebrow{color:#f9a8d4}
+.card{box-shadow:0 0 0 2px rgba(244,114,182,.35),0 0 26px rgba(192,38,211,.35)}
+.btn{background:#c026d3;box-shadow:0 0 12px rgba(192,38,211,.5)}.btn.alt{background:#fff;color:#86198f;border-color:#c026d3}
+.slot span{box-shadow:inset 0 0 0 4px #f5c542,0 0 18px rgba(253,224,71,.45)}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day3-near-miss.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
@@ -99,7 +112,7 @@ var CFG={key:"jordanCase.u5d3.v1",tag:"u5d3",eyebrow:"Health · Unit 5 · Day 2"
  extra:function(){var r=S.answers.nm;if(!r)return "";return '<div class="mycard" style="text-align:left"><div class="small">MY NEAR-MISS LAB</div>Near misses felt <b>'+r.near.toFixed(1)+'</b> / 5 close to winning. Clear losses felt <b>'+r.lose.toFixed(1)+'</b> / 5. Both paid $0.</div>'}};
 var SYM=["🍒","🍋","🔔","⭐","7️⃣"];
 /* fixed sequence: N = near miss, L = clear loss, W = small win */
-var SEQ=["L","N","L","W","N","L","N","L","N","L","N","L"];
+var SEQ=["L","N","W","N","L","N","L","N"];
 function spinFor(t){var a=SYM[Math.floor(Math.random()*5)];
   if(t==="W")return [a,a,a];
   if(t==="N"){return ["7️⃣","7️⃣",SYM[Math.floor(Math.random()*4)]];}
@@ -107,16 +120,16 @@ function spinFor(t){var a=SYM[Math.floor(Math.random()*5)];
 function stepMeet(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Chapter 1 · September</div><h2>Just a game</h2>'+
   '<div class="txt"><p class="t">Jordan, 17: “Downloaded a free slots game. Got 10,000 free coins 😂”</p><p class="t">Jordan: “bro I was ONE seven away from the jackpot like 6 times”</p><p class="t">Jordan: “ok one more spin then I’m done for real”</p></div>'+
-  '<p>Jordan’s game used fake coins. It still kept Jordan playing for hours. Why? Try the same kind of machine. You get <b>12 spins</b>. After each one, rate how close you felt to winning.</p></div>';
+  '<p>Jordan’s game used fake coins. It still kept Jordan playing for hours. Why? Try the same kind of machine. You get <b>8 spins</b>. After each one, rate how close you felt to winning.</p></div>';
   nextBtn(app,"Open the slot machine",true);
 }
 function stepSlot(app){
   var R=S.answers.rate=S.answers.rate||[];
-  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 2 · The near-miss lab</div><h2>Spin '+Math.min(R.length+1,12)+' of 12</h2>'+
+  app.innerHTML='<div class="card"><div class="eyebrow">Chapter 2 · The near-miss lab</div><h2>Spin '+Math.min(R.length+1,8)+' of 8</h2>'+
   '<div class="slot"><span id="r0">❔</span><span id="r1">❔</span><span id="r2">❔</span></div><div id="msg" class="muted" style="text-align:center;min-height:24px"></div>'+
   '<div style="text-align:center;margin:10px 0"><button class="btn" id="spin">Spin</button></div>'+
   '<div id="rate" hidden><p><b>How close to winning did that feel?</b></p><div class="row" id="rb"></div></div></div><div id="nx"></div>';
-  if(R.length>=12){showSum();return;}
+  if(R.length>=8){showSum();return;}
   $("spin").onclick=function(){
     $("spin").disabled=true;var t=SEQ[R.length],res=spinFor(t),k=0;
     var iv=setInterval(function(){for(var i=0;i<3;i++)$("r"+i).textContent=SYM[Math.floor(Math.random()*5)];if(++k>10){clearInterval(iv);for(var j=0;j<3;j++)$("r"+j).textContent=res[j];

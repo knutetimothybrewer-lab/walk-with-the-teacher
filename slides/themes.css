@@ -46,3 +46,19 @@ body.th-blueprint .slide.teal{background:var(--pat),linear-gradient(135deg,#0a23
 body.th-blueprint .simcard .go{background:var(--amber)}
 body.th-blueprint table.dt th{background:#0b3a6e}
 body.th-blueprint .slide.title h1{font-size:76px}
+
+/* neon upgrade (Unit 5 Day 2): glowing tube headings, marquee-bulb stripe */
+body.th-neon .slide.dark{background:var(--pat),radial-gradient(circle at 50% -10%,#5b21b6,#12051f 62%)}
+body.th-neon .slide.teal{background:var(--pat),linear-gradient(135deg,#12051f,#4c1d95 55%,#a21caf)}
+body.th-neon .slide:not(.dark):not(.teal){background:radial-gradient(circle at 100% 0%,#fae8ff,transparent 45%),#fdfaff}
+body.th-neon .slide:not(.dark):not(.teal)::before{background:radial-gradient(circle,#fde047 0 4px,transparent 5px) 0 50%/24px 100% repeat-x,#2e1065}
+body.th-neon .slide h1,body.th-neon .slide h2{font-family:"Tilt Neon","Libre Franklin",sans-serif;font-weight:400;letter-spacing:.01em}
+body.th-neon .slide.dark h1,body.th-neon .slide.dark h2,body.th-neon .slide.teal h1,body.th-neon .slide.teal h2{color:#fff;text-shadow:0 0 4px #fff,0 0 12px #f0abfc,0 0 28px #c026d3,0 0 48px #a21caf}
+body.th-neon .slide:not(.dark):not(.teal) h2{color:#4c1d95;text-shadow:0 0 14px rgba(192,38,211,.25)}
+body.th-neon .slide.title h1{font-family:"Monoton","Tilt Neon",sans-serif;font-size:96px;letter-spacing:.04em;color:#fdf4ff;text-shadow:0 0 6px #fff,0 0 18px #f472b6,0 0 40px #db2777,0 0 70px #a21caf}
+body.th-neon .slide .kicker{display:inline-block;align-self:flex-start;border:2px solid #f472b6;color:#f9a8d4;border-radius:999px;padding:3px 12px;box-shadow:0 0 10px rgba(244,114,182,.5),inset 0 0 8px rgba(244,114,182,.35)}
+body.th-neon .slide:not(.dark):not(.teal) .kicker{color:#a21caf;border-color:#c026d3}
+body.th-neon .simcard .go{background:#e11d48;box-shadow:0 0 16px rgba(225,29,72,.6)}
+body.th-neon table.dt th{background:#4c1d95}
+body.th-neon{--fd:"Tilt Neon","Libre Franklin",sans-serif}
+body.th-neon .slide.dark .q,body.th-neon .slide.dark .quote{text-shadow:0 0 10px rgba(240,171,252,.55),0 0 26px rgba(192,38,211,.45)}
