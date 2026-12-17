@@ -533,6 +533,24 @@ R.decode=function(s,o){s.className+=" dark";var P=o.post,H=o.spots;
   s.querySelectorAll(".dcs").forEach(function(e){e.onclick=function(ev){ev.stopPropagation();reveal(+e.dataset.i)}});
   s.querySelector(".dcall").onclick=function(e){e.stopPropagation();H.forEach(function(h,i){reveal(i,true)});s.querySelector(".dcd").innerHTML='<p>'+md(o.all||"")+'</p>'};
   s._enter=function(){};};
+/* Blood pressure checker: two sliders, live category (AAP 2017 categories for ages 13+) */
+R.bpcheck=function(s,o){s.className+=" dark";
+  var C=o.cats;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="bpw"><div class="bpc"><label>'+esc(o.sl||"Top number (systolic)")+' <b class="bps">118</b></label><input type="range" class="bpa" min="90" max="160" value="118"><label>'+esc(o.dl||"Bottom number (diastolic)")+' <b class="bpd">76</b></label><input type="range" class="bpb" min="50" max="105" value="76"><div class="bpq">'+(o.quick||[]).map(function(q){return '<button data-s="'+q[0]+'" data-d="'+q[1]+'">'+q[0]+'/'+q[1]+'</button>'}).join("")+'</div></div><div class="bpr"><div class="bpread"><span class="x1">118</span>/<span class="x2">76</span></div><div class="bpcat"></div><div class="bpwhy"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var a=s.querySelector(".bpa"),b=s.querySelector(".bpb");
+  function cat(sy,di){if(sy>=140||di>=90)return 3;if(sy>=130||di>=80)return 2;if(sy>=120)return 1;return 0}
+  function upd(){var sy=+a.value,di=+b.value,k=cat(sy,di),c=C[k];s.querySelector(".bps").textContent=sy;s.querySelector(".bpd").textContent=di;s.querySelector(".x1").textContent=sy;s.querySelector(".x2").textContent=di;
+    var e=s.querySelector(".bpcat");e.textContent=c.l;e.style.background=c.c;s.querySelector(".bpwhy").innerHTML=md(c.d);}
+  [a,b].forEach(function(r){r.oninput=upd;r.onclick=function(e){e.stopPropagation()}});
+  s.querySelectorAll(".bpq button").forEach(function(q){q.onclick=function(e){e.stopPropagation();a.value=q.dataset.s;b.value=q.dataset.d;upd()}});
+  upd();};
+/* Range bar: colored bands on a scale; tap a reading to drop a marker on it */
+R.rangebar=function(s,o){if(o.dark)s.className+=" dark";var lo=o.min,hi=o.max;function P(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))}
+  var prev=lo,bands=o.bands.map(function(b){var w=P(b.to)-P(prev),h='<div class="rbb" style="width:'+w+'%;background:'+b.c+'"><span>'+esc(b.l)+'</span></div>';prev=b.to;return h}).join("");
+  var ticks=o.bands.slice(0,-1).map(function(b){return '<i style="left:'+P(b.to)+'%">'+b.to+'</i>'}).join("");
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="rbw"><div class="rbbar">'+bands+'<div class="rbm" style="display:none"><b></b></div></div><div class="rbt">'+ticks+'</div><div class="rbr">'+o.readings.map(function(r,i){return '<button data-i="'+i+'">'+md(r.l)+'</button>'}).join("")+'</div><div class="rbmsg">'+esc(o.tap||"Tap a reading to place it on the bar")+'</div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var m=s.querySelector(".rbm");
+  s.querySelectorAll(".rbr button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var r=o.readings[+b.dataset.i];s.querySelectorAll(".rbr button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");m.style.display="block";m.style.left=P(r.v)+"%";m.querySelector("b").textContent=r.v+(o.unit||"");s.querySelector(".rbmsg").innerHTML=md(r.d||"")}});};
 /* Transit line: stations on a colored line; tap a station for its card (Unit 3 Day 1) */
 R.metro=function(s,o){if(o.dark)s.className+=" dark";var n=o.stops.length;
   s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="mtw"><div class="mtl"><span class="mtr" style="--c:'+(o.c||"var(--amber)")+'"></span>'+o.stops.map(function(st,i){return '<button class="mts" data-i="'+i+'" style="left:'+(n>1?(4+i*92/(n-1)):50)+'%;--sc:'+(st.c||o.c||"var(--amber)")+'"><i></i><span>'+md(st.t)+'</span></button>'}).join("")+'</div><div class="mtd"><div class="mtk">'+esc(o.tap||"Tap a stop")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
@@ -574,7 +592,7 @@ R.herd=function(s,o){s.className+=" dark";var N=200,COLS=20,DIS=o.dis||[{l:"Flu-
   s.querySelectorAll(".hd").forEach(function(b){b.onclick=function(e){e.stopPropagation();r0=+b.dataset.r;s.querySelectorAll(".hd").forEach(function(x){x.classList.toggle("on",x===b)});setup()}});
   s.querySelector(".hgo").onclick=function(e){e.stopPropagation();run()};
   s._enter=function(){setup()};s._leave=function(){clearInterval(tm);tm=null};setup();};
-function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
+function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+(sec<60?sec+' sec':Math.round(sec/60*10)/10+' min')+'</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 /* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
 (window.DECK_EXT||[]).forEach(function(f){f({R:R,md:md,esc:esc,el:el,timer:timer,COLORS:COLORS,T:T})});

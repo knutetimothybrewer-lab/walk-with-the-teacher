@@ -1,0 +1,63 @@
+/* Unit 1 (Personal Health) v2: day themes + Unit 1 renderers (loaded after themes.css) */
+/* Day 2: anatomy sketchbook */
+body.th-u1sketch{--bg:#2a1d14;--glow:#5a3a24;--navy:#3b2a1a;--teal:#a8322d;--teal2:#f0c9a8;--amber:#a8322d;--gold:#e9b872;--s1:#6b3a24;--s2:#8a4b2c;--s3:#a8322d;--c4:#a8322d;--c5:#2b4a7a;--c6:#5c7a3a;--muted:#5c4a3a;--fd:"IM Fell English","Georgia",serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='200'%3E%3Cg fill='none' stroke='%23f3e6cf' stroke-opacity='.08' stroke-width='2'%3E%3Cpath d='M70 60c-18-22-50-8-44 18 5 22 44 46 44 46s39-24 44-46c6-26-26-40-44-18z'/%3E%3Cpath d='M70 60v-30M58 34c4-10 20-10 24 0M150 150c20-10 40 10 70 0M150 170c20-10 40 10 70 0'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-u1sketch .slide h2,body.th-u1sketch .title h1,body.th-u1sketch .q,body.th-u1sketch .quote{font-family:var(--fd);font-weight:400;letter-spacing:0}
+body.th-u1sketch .slide:not(.dark):not(.teal){background:radial-gradient(ellipse at 50% 40%,#fbf5e8 0,#f3e8d2 70%,#e9dbbf 100%);color:#3b2a1a}
+body.th-u1sketch .slide:not(.dark):not(.teal) h2{color:#3b2a1a}
+body.th-u1sketch .slide:not(.dark):not(.teal)::before{background:repeating-linear-gradient(90deg,#a8322d 0 18px,transparent 18px 26px)}
+body.th-u1sketch .slide .kicker{color:#a8322d;font-family:"Caveat",cursive;font-size:32px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:2px}
+body.th-u1sketch .slide.dark .kicker,body.th-u1sketch .slide.teal .kicker{color:#f0c9a8}
+body.th-u1sketch .slide.teal{background:radial-gradient(circle at 80% 10%,#8a4b2c,#4a2a18 65%)}
+body.th-u1sketch .title .bar{background:#a8322d}
+body.th-u1sketch .dt th{background:#3b2a1a}
+body.th-u1sketch .dt td{border-color:#d9c7a5}
+body.th-u1sketch .card,body.th-u1sketch .fs{border:2px solid rgba(59,42,26,.35);box-shadow:3px 4px 0 rgba(59,42,26,.25)}
+body.th-u1sketch .stat .n{font-family:var(--fd)}
+
+/* Artery model (Unit 1 Day 2) */
+.artw{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:center}
+.artw canvas{width:100%;height:auto;background:#fbf5e8;border:2px solid rgba(59,42,26,.4);border-radius:14px}
+.artc label{display:block;font-weight:700;font-size:21px;margin:12px 0 4px}
+.artc input[type=range]{width:100%;accent-color:#a8322d}
+.artc .arow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.artc .arow button{font:inherit;font-size:17px;padding:8px 14px;border-radius:999px;border:2px solid #3b2a1a;background:#fff;color:#3b2a1a;cursor:pointer}
+.artc .arow button.on{background:#3b2a1a;color:#fff}
+.artread{margin-top:16px;background:#fff;border:2px solid #3b2a1a;border-radius:14px;padding:12px 16px;box-shadow:3px 4px 0 rgba(59,42,26,.25)}
+.artread .big{font-family:var(--fd);font-size:46px;line-height:1;color:#a8322d}
+.artread .lbl{font-size:16px;color:#5c4a3a}
+.artread .msg{font-size:19px;line-height:1.35;margin-top:8px;color:#3b2a1a}
+@media(max-width:800px){.artw{grid-template-columns:1fr}}
+body.th-u1sketch .stat .n,body.th-u1sketch .artread .big,body.th-u1sketch .flow .k{font-family:"Libre Franklin",Arial,sans-serif;font-weight:800}
+body.th-u1sketch .dt td{font-size:clamp(15px,1.5vw,20px)}
+body.th-u1sketch .stat .n{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.02em}
+
+/* Day 3: step tracker (watch face) */
+body.th-u1steps{--bg:#06090d;--glow:#17324a;--navy:#0b1118;--teal:#2ad38b;--teal2:#9ff5c9;--amber:#ff9f1c;--gold:#c6ff4f;--s1:#0f1a24;--s2:#16324a;--s3:#2ad38b;--c4:#ff4d6d;--c5:#2ad38b;--c6:#35b8ff;--fd:"Barlow Condensed","Barlow",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23ffffff' stroke-opacity='.04' stroke-width='10'/%3E%3C/svg%3E")}
+body.th-u1steps .slide h2,body.th-u1steps .title h1,body.th-u1steps .q{font-family:var(--fd);font-weight:700;letter-spacing:.01em}
+body.th-u1steps .title h1{font-size:clamp(56px,8vw,120px);text-transform:uppercase}
+body.th-u1steps .slide:not(.dark):not(.teal){background:#eef2f5;color:#0b1118}
+body.th-u1steps .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#2ad38b,#35b8ff,#c6ff4f)}
+body.th-u1steps .slide .kicker{color:#16a06a;font-family:"Barlow",Arial,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:16px}
+body.th-u1steps .slide.dark .kicker,body.th-u1steps .slide.teal .kicker{color:#c6ff4f}
+body.th-u1steps .slide.teal{background:radial-gradient(circle at 80% 10%,#16324a,#06090d 65%)}
+body.th-u1steps .title .bar{background:linear-gradient(90deg,#2ad38b,#c6ff4f)}
+body.th-u1steps .title::after{content:"";position:absolute;right:80px;top:110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#06090d 0 56%,transparent 57%),conic-gradient(#2ad38b 0 70%,rgba(255,255,255,.08) 0)}
+body.th-u1steps .stat .n{font-family:var(--fd);font-weight:700}
+body.th-u1steps .dt th{background:#0b1118}
+
+/* Step ring (Day 3) */
+.srw{flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+.srw svg{width:100%;max-width:420px;display:block;margin:auto}
+.srw .num{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700}
+.srb{display:grid;gap:10px}
+.srb button{font:inherit;font-size:clamp(18px,2.2vw,28px);font-weight:700;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.srb button.on{border-color:#2ad38b;background:rgba(42,211,139,.18)}
+.srb button small{display:block;opacity:.75;font-size:.7em;font-weight:500}
+.srmsg{font-size:clamp(17px,1.9vw,24px);line-height:1.35;margin-top:10px;color:#cfe;min-height:52px}
+/* Step curve (Day 3) */
+.scw{flex:1;display:flex;flex-direction:column;justify-content:center}
+.scw svg{width:100%;height:auto;max-height:50vh}
+.scw input[type=range]{width:100%;accent-color:#2ad38b}
+.scread{font-size:21px;margin-top:8px;min-height:56px}

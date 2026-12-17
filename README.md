@@ -329,3 +329,11 @@ Self-paced pages with locked steps, auto-checked questions (full credit first tr
 ## Spanish reader (`i18n/`)
 
 Every Unit 4 and Unit 5 sim and slide deck has an **Español** button. Sims show it at the bottom left. Decks show it in the top controls. Pressing it reloads the page in Spanish, and pressing **English** switches back. The choice is remembered on that Chromebook, and student progress is kept. Translations are hand-written dictionaries (`i18n/es-*.js`) applied by `i18n/i18n.js`, so nothing is sent to an outside translation service. Speaker notes stay in English. The older House Edge lab (`house-edge/`) does not have it yet.
+
+## Unit 1 v2: Personal Health (health numbers, daily movement, why exercise works)
+
+Rebuilt Dec 2026. Each day has a deck in `slides/` (one look per day, Español button) and a self-paced sim with the v2 scoring (retry until right: 100/50/25/0), six bonus challenge questions, a try-again button and a download-screenshot results card.
+
+- Day 1, Know Your Numbers: deck `slides/unit1-day1.html` (theme `chart`; new deck.js renderers `bpcheck` and `rangebar`). Sim: Check-Up Clinic (`unit1-day1-checkup-clinic/`): Pulse Lab, reading the ranges, three patients, doctor talk, where to go for care. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit1-day1-checkup-clinic/`
+- Day 2, Inside the Numbers: deck `slides/unit1-day2.html` (theme `u1sketch`, anatomy sketchbook; Unit 1 renderers now live in `slides/u1.css` + `slides/u1.js` through the `DECK_EXT` hook, starting with `artery`). Sim: Body Lab: Inside the Numbers (`unit1-day2-body-lab/`): pipe model + straw-arteries ratings, what each number measures, Habit Lab mission (teaching model), can you change it. Links to the full 3D `body-lab.html` as an optional extra.
+- Day 3, Move More: deck `slides/unit1-day3.html` (theme `u1steps`, step tracker; renderers `stepring` and `stepcurve` in `slides/u1.js`). Sim: Step Lab (`unit1-day3-step-lab/`): 1-minute step count (hallway or at home), 10,000 myth or fact, redesign Maya's day (+3,000 steps, no workouts), break up the sitting sort + written step plan. Save key `stepLab.u1d3.v1`.
