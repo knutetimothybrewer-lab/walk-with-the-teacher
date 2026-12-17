@@ -106,3 +106,24 @@ R.tracker=function(s,o){
   s.querySelectorAll(".tkd button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.i;st[i]=(st[i]+1)%3;draw()}});
   draw();};
 });
+
+/* Unit 1 Day 6: campus-map review board. One column per day (category), 100/200/300 tiles, question card with A-D and Reveal, team scores.
+   qs:[{c,p,q,o:[4],a,w}] (shared with the online self-check, unit1-day6-review/qs.js). Class names use the u1b- prefix. */
+window.DECK_EXT.push(function(H){var R=H.R,md=H.md,esc=H.esc,T=H.T||function(x){return x};
+R.campusboard=function(s,o){var Q=o.qs||[],C=[],TM=o.teams||["Team 1","Team 2","Team 3","Team 4"],sc=TM.map(function(){return 0}),L="ABCD",cur=-1,P=[100,200,300];
+  Q.forEach(function(x){if(C.indexOf(x.c)<0)C.push(x.c)});
+  var cells=C.map(function(c,i){return '<div class="u1b-ch"><i>'+esc((o.day||"Day")+" "+(i+1))+'</i><span>'+esc(c)+'</span></div>'}).join("");
+  P.forEach(function(p){C.forEach(function(c){var k=-1;Q.forEach(function(x,j){if(x.c===c&&x.p===p)k=j});cells+='<button class="u1b-t" data-k="'+k+'">'+p+'</button>'})});
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Board review")+'</div><h2>'+md(o.h)+'</h2><div class="u1b-gb" style="grid-template-columns:repeat('+C.length+',1fr)">'+cells+'</div>'+
+   '<div class="u1b-teams">'+TM.map(function(t,k){return '<div data-k="'+k+'"><span>'+esc(t)+'</span><span><b>0</b><button class="m" aria-label="minus">−</button><button class="p" aria-label="plus">+</button></span></div>'}).join("")+'</div>'+
+   '<div class="u1b-q"><div class="pts"></div><div class="qq"></div><div class="oo"></div><div class="aa"></div><div class="row"><button class="wbtn rv">'+esc(o.reveal||"Reveal the answer")+'</button><button class="wbtn alt bk">'+esc(o.back||"Back to the map")+'</button>'+H.timer(o.timer||45,o.tlabel||"Whiteboards up")+'</div></div>';
+  var ov=s.querySelector(".u1b-q");
+  function tally(){s.querySelectorAll(".u1b-teams > div").forEach(function(d){d.querySelector("b").textContent=sc[+d.dataset.k]})}
+  s.querySelectorAll(".u1b-t").forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=+b.dataset.k;if(k<0)return;cur=k;var x=Q[k];b.classList.add("used");
+    ov.querySelector(".pts").textContent=T(x.c)+" · "+x.p;ov.querySelector(".qq").textContent=T(x.q);
+    ov.querySelector(".oo").innerHTML=x.o.map(function(t,j){return '<div><i>'+L[j]+'</i><span>'+esc(T(t))+'</span></div>'}).join("");
+    ov.querySelector(".aa").style.display="none";ov.classList.add("on");}});
+  ov.querySelector(".rv").onclick=function(e){e.stopPropagation();var x=Q[cur];ov.querySelectorAll(".oo div").forEach(function(d,j){d.className=j===x.a?"ok":"dim"});var a=ov.querySelector(".aa");a.innerHTML='<span class="al">'+L[x.a]+'</span> <span>'+esc(T(x.w))+'</span>';a.style.display="block"};
+  ov.querySelector(".bk").onclick=function(e){e.stopPropagation();ov.classList.remove("on")};
+  s.querySelectorAll(".u1b-teams > div").forEach(function(d){var k=+d.dataset.k;d.querySelector(".p").onclick=function(e){e.stopPropagation();sc[k]+=Q[cur]?Q[cur].p:100;tally()};d.querySelector(".m").onclick=function(e){e.stopPropagation();sc[k]=Math.max(0,sc[k]-(Q[cur]?Q[cur].p:100));tally()}});};
+});
