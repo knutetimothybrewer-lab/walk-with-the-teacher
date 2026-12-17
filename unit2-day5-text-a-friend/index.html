@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text a Friend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 5 look: lighthouse */
+:root{--bg:#eef4f8;--deep:#0b2442;--accent:#1f6f9f;--accent2:#c0392b;--soft:#e3f0f8;--line:#c9d6e2;--font-display:"Fraunces",Georgia,serif}
+html,body{background:#eef4f8 linear-gradient(180deg,#0b2442 0,#12355b 260px,#eef4f8 260px) no-repeat top/100% 600px}
+.bar{background:#071a31;border-bottom:6px solid #ffd166}
+.hero{color:#fff}.hero h1{color:#fff}.hero .lead{color:#dce8f2}.hero .eyebrow{color:#ffd166}
+.card{border-radius:14px;border:1px solid #c9d6e2}
+.eyebrow{color:#1f6f9f}
+.phone{max-width:420px;margin:12px auto;background:#fff;border:10px solid #111;border-radius:34px;overflow:hidden}
+.phone .top{background:#f1f3f5;padding:10px;text-align:center;font-weight:800;border-bottom:1px solid #ddd}
+.phone .th{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.tb2{max-width:85%;padding:9px 13px;border-radius:18px;font-size:16px;line-height:1.35}.tb2.them{background:#e9ecef;align-self:flex-start;border-bottom-left-radius:4px}.tb2.me{background:#1f6f9f;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:640px;margin:14px auto;border:2px dashed #0b2442;border-radius:10px;overflow:hidden}
+.wallet>div{padding:14px 16px;font-size:15px;line-height:1.45}.wallet .wf{background:#0b2442;color:#fff}.wallet .wf b{color:#ffd166}.wallet .wb{background:#fff}
+.wallet h4{margin:0 0 6px;font:700 20px "Fraunces",Georgia,serif}
+@media print{body *{visibility:hidden}.wallet,.wallet *{visibility:visible}.wallet{position:absolute;left:0;top:0}.help{display:none}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day5-text-a-friend.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Text a Friend</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+function A(){return U2.S().answers}
+var HH=[["“I'm really glad you told me.”",0],["“That sounds really hard.”",0],["“I'm here. Take your time.”",0],["“Are you thinking about hurting yourself?”",0],["“Who's an adult we could talk to?”",0],["“At least it's not as bad as last year.”",1],["“Just think positive.”",1],["“You're overreacting.”",1],["“OMG same, let me tell you about MY day.”",1],["“I promise I won't tell anyone.”",1]];
+function stepHH(app){
+  U2.head(app,"Part 1 · Helpful or hurtful?","Same good intention, very different message",'<p>When a friend opens up, what you say next matters. <b>Helpful</b> replies listen, take feelings seriously, ask and connect. <b>Hurtful</b> replies shrink the feeling, argue, change the subject or promise secrecy. Tap a reply, then tap its group.</p>');
+  U2.sorter(app,"sortH",HH.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Helpful",h:"Listen, validate, ask, connect"},{t:"Hurtful",h:"Shrinks, argues, makes it about you"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"h2","Why is “I promise I won't tell anyone” on the hurtful side?",["Promises are always a bad idea, no matter what the topic is","If it's a safety issue, you can't keep it, so don't promise","Because friends should never share anything private, ever","It's only hurtful if you say it to an adult instead of a teen"],1,"Never promise to keep a safety secret. Say instead: “I care about you too much to keep this to myself.”",function(){U2.nextBtn(app,U2.T("Next: text a friend"),true)});});
+}
+function chat(app,id,who,lines){
+  var ph=document.createElement("div");ph.className="phone";ph.innerHTML='<div class="top">'+U2.esc(who)+'</div><div class="th"></div>';app.appendChild(ph);var th=ph.querySelector(".th");
+  function bub(t,me){var b=document.createElement("div");b.className="tb2 "+(me?"me":"them");b.textContent=U2.T(t);th.appendChild(b)}
+  var h=document.createElement("div");app.appendChild(h);var i=0;
+  return new Promise(function(res){function nx(){if(i>=lines.length){res();return}var L=lines[i],k=i++;bub(L[0],false);var d=document.createElement("div");h.appendChild(d);
+    U2.mcq(d,id+k,U2.T("Which reply is best?"),L[1],L[2],L[3],function(){bub(L[1][L[2]],true);nx()})}nx()});
+}
+function stepChat1(app){
+  U2.head(app,"Part 2 · Text a friend","Maya (fictional) texts you after school",'<p>Use <b>L.V.A.C.</b>: <b>L</b>isten, <b>V</b>alidate, <b>A</b>sk, <b>C</b>onnect. Pick the best reply each time.</p>');
+  chat(app,"m","Maya (fictional)",[
+   ["hey. can I vent for a sec",["sure but make it quick, I'm kind of busy","Of course. I'm listening, take your time","ugh not again, you always vent about stuff"],1,"Listen: make room and don't rush."],
+   ["my parents are splitting up and I found out from my little brother. I feel so stupid for not seeing it",["That sounds really painful. It makes sense you're upset","At least they're not fighting every single day anymore now","lots of people's parents split up, it's fine"],0,"Validate: name the feeling. “At least” and “it's fine” shrink it."],
+   ["I just can't focus on anything and I'm not sleeping",["just take melatonin and you'll be totally fine by tomorrow","Have you been able to talk to anyone about this?","me neither lol, I stayed up till 3 last night"],1,"Ask: learn more, and find out who else knows."],
+   ["no. I don't want to bother anyone",["You're not a bother. Want me to walk with you to the counselor tomorrow?","ok well let me know if you change your mind about it later on, I guess, whenever","you should probably just deal with it yourself then honestly"],0,"Connect: offer to go with them. This isn't a safety crisis, so a counselor visit fits."]]).then(function(){U2.nextBtn(app,U2.T("Next: a harder text"),true)});
+}
+function stepChat2(app){
+  U2.head(app,"Part 3 · Ask directly","Sam (fictional) texts you late at night",'<p>Some texts include <b>warning signs</b>. When you\'re worried about safety, the bravest and most helpful move is to <b>ask directly</b>. It does not put the idea in their head.</p>');
+  chat(app,"s","Sam (fictional)",[
+   ["can't sleep again. honestly whats even the point anymore",["Go to bed, you'll feel better in the morning","I'm here. Are you thinking about killing yourself?","Don't talk like that, it honestly freaks me out a lot"],1,"“What's the point” is a warning sign. Ask directly and calmly."],
+   ["...maybe. I've thought about it. please don't tell anyone",["I care about you too much to keep this secret","OK. I promise I won't tell a single person","You'd never really do something like that though, right?"],0,"Never keep a safety secret. Be honest that you'll get help."],
+   ["I don't want my mom to freak out",["Let's call or text 988 together right now","Then let's just wait until you feel ready","You should probably try sleeping on it first"],0,"Connect now: 988 is free, 24/7, and they help you figure out the next step. If Sam is in immediate danger, get an adult or call 911."]]).then(function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"s9","Sam says they have a plan and pills in their room. What now?",["Keep texting and hope they calm down by morning","Tell a teacher about it sometime at school next week","Get an adult right now or call 911; stay on the phone","Send them a funny video so they stop thinking about it"],2,"A plan and the means = immediate danger. Get an adult or call 911 right now, and stay with them (on the phone or in person).",function(){U2.nextBtn(app,U2.T("Next: connect to help"),true)});});
+}
+var RES=["Call or text 988","The school counselor","Call 911 right now","Text HOME to 741741"];
+function stepConnect(app){
+  U2.head(app,"Part 4 · Connect to help","Where help lives",'<table class="t" style="width:100%;border-collapse:collapse;font-size:15px"><tr><td><b>988</b></td><td>'+U2.esc(U2.T("Call or text, free, 24/7. Spanish: press 2."))+'</td></tr><tr><td><b>741741</b></td><td>'+U2.esc(U2.T("Text HOME to reach the Crisis Text Line."))+'</td></tr><tr><td><b>1-800-969-4357</b></td><td>'+U2.esc(U2.T("Delaware youth crisis line; can send a mobile team."))+'</td></tr><tr><td><b>'+U2.esc(U2.T("Counselor"))+'</b></td><td>'+U2.esc(U2.T("Free at school, for any worry, big or small."))+'</td></tr><tr><td><b>911</b></td><td>'+U2.esc(U2.T("Someone is hurt or in immediate danger."))+'</td></tr></table>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["r1","Your friend has been stressed about grades and family for a few weeks, but there's no safety concern. Best first stop?",RES,1,"The school counselor helps with ongoing stress, for free."],
+   ["r2","It's 1 a.m. and your friend says they feel hopeless and might hurt themselves.",RES,0,"988: call or text any time. If they're in immediate danger, call 911."],
+   ["r3","Your friend can't talk out loud because their family is in the next room, but they want to reach someone tonight.",RES,3,"Crisis Text Line: text HOME to 741741. (Texting 988 works too.)"],
+   ["r4","Your friend took a lot of pills and is hard to wake up.",RES,2,"Medical emergency: call 911 right now."],
+   ["r5","Your friend says, “It's not serious enough to call anyone.” What's true?",["You need a diagnosis before you're allowed to call","988 and counselors only help in emergencies","You don't need a crisis to call 988 or see a counselor","Calling costs a lot of money if you don't have insurance"],2,"You can reach out about stress, a breakup or feeling stuck. 988 and school counselors are free."]],
+   function(){U2.nextBtn(app,U2.T("Next: my help map"),true)});
+}
+function stepMap(app){
+  U2.head(app,"Part 5 · My help map","Build your wallet card",'<p>Fill in your card. Then print it or take a picture, and save the numbers in your phone.</p>');
+  var c=document.createElement("div");c.className="card";app.appendChild(c);
+  var a=U2.writeBox(c,"couns","My school counselor's name:",3,"Ms./Mr. …"),b=U2.writeBox(c,"adult","One trusted adult I could go to (a role is fine, like “my coach”):",3),w=U2.writeBox(c,"lvac","Write what you'd say to a friend who tells you they're struggling. Use at least two L.V.A.C. steps.",60);
+  var wc=document.createElement("div");wc.className="wallet";app.appendChild(wc);
+  function draw(){wc.innerHTML='<div class="wf"><h4>'+U2.esc(U2.T("Help is here"))+'</h4><div><b>988</b> '+U2.esc(U2.T("call or text, 24/7"))+'</div><div><b>741741</b> '+U2.esc(U2.T("text HOME"))+'</div><div><b>1-800-969-4357</b> '+U2.esc(U2.T("DE youth crisis line"))+'</div><div><b>911</b> '+U2.esc(U2.T("immediate danger"))+'</div><div>'+U2.esc(U2.T("Counselor:"))+' <b>'+U2.esc(a.value||"______")+'</b></div><div>'+U2.esc(U2.T("Trusted adult:"))+' <b>'+U2.esc(b.value||"______")+'</b></div></div><div class="wb"><h4>'+U2.esc(U2.T("Be the bridge"))+'</h4><div><b>L</b>isten · '+U2.esc(U2.T("put the phone down"))+'</div><div><b>V</b>alidate · '+U2.esc(U2.T("“That sounds really hard.”"))+'</div><div><b>A</b>sk · '+U2.esc(U2.T("“Are you thinking about suicide?”"))+'</div><div><b>C</b>onnect · '+U2.esc(U2.T("“Let's go together.”"))+'</div><div style="margin-top:6px"><i>'+U2.esc(U2.T("Never keep a safety secret."))+'</i></div></div>';
+    A().cardText=U2.T("Counselor:")+" "+a.value+" · "+U2.T("Trusted adult:")+" "+b.value;U2.save()}
+  c.addEventListener("wchange",draw);draw();
+  var pr=document.createElement("button");pr.className="btn alt";pr.textContent="🖨 "+U2.T("Print my card");pr.onclick=function(){window.print()};app.appendChild(pr);
+  var nb=U2.nextBtn(app,U2.T("Next: exit ticket"),false);U2.gate(c,nb,[[a,3],[b,3],[w,60]]);
+}
+function stepExit(app){
+  U2.head(app,"Part 6 · Exit ticket","Show what you know","<p>Answer on your own.</p>");
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["exit1","What does the V in L.V.A.C. mean?",["Validate: take their feelings seriously","Volunteer: offer to solve the problem for them","Vent: share your own problems so they feel less alone","Verify: check online whether their story is true"],0,"Validate: “That sounds really hard. It makes sense you feel that way.”"],
+   ["exit2","Why is it OK to break a promise to keep a friend's secret about suicide?",["It isn't; a promise is a promise no matter what","Because their safety matters more than the secret","Because adults always find out about everything anyway","Because it makes you look responsible to your teachers"],1,"Safety comes first. Being angry at you is better than being gone."]],function(){
+    var c=document.createElement("div");c.className="card";h.appendChild(c);
+    var a=U2.writeBox(c,"ex1","Name two places to get help and when you'd use each one.",40);
+    var nb=U2.nextBtn(h,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,40]]);});
+}
+window.SIM={key:"u2d5.textfriend.v1",title:"Text a Friend",unit:"Unit 2 · Day 5",tag:"u2d5",
+ intro:"When a friend is struggling, you don't have to fix it. You have to connect it. In this lab you'll sort helpful and hurtful replies, text two fictional friends using Listen, Validate, Ask, Connect, match situations to the right help, and build your own wallet card. About 20 minutes.",
+ steps:[stepHH,stepChat1,stepChat2,stepConnect,stepMap,stepExit],
+ scoreIds:["sortH","h2","m0","m1","m2","m3","s0","s1","s2","s9","r1","r2","r3","r4","r5","exit1","exit2"],
+ written:[["cardText","My help map:"],["lvac","What I'd say to a friend:"],["ex1","Where to get help:"]],
+ challenge:[
+  ["About how many calls, texts and chats has 988 received since it launched in 2022?",["About 23,000 total","About 230,000 total","More than 23 million","About 2 billion total"],2,"More than 23 million (SAMHSA data, as reported by Pew, 2026)."],
+  ["In a survey of 988 callers, about what percent said contacting 988 was helpful?",["About 25%","About 50%","About 75%","About 98%"],3,"About 98% (SAMHSA-funded survey of 437 adults)."],
+  ["How do you reach a Spanish-speaking counselor when you call 988?",["Press 2","Press 9","Say “español” twice","You can't"],0,"Press 2. You can also text AYUDA to 988."],
+  ["Research reviews find that asking someone directly about suicide…",["Makes them much more likely to act on it","Does not increase risk and can help","Is only allowed for adults","Should be done only by text"],1,"Asking does not plant the idea (Dazzi et al., 2014)."],
+  ["After 988 launched, suicide deaths among ages 15–34 were about how much lower than projected?",["About 1%","About 11%","About 50%","About 90%"],1,"About 11% lower, around 4,372 lives (JAMA study, July 2022–Dec 2024)."],
+  ["What do you text to 741741 to reach the Crisis Text Line?",["HOME","HELP ME","SOS","911"],0,"Text HOME to 741741."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>
