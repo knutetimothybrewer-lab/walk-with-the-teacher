@@ -19,7 +19,7 @@ body{background:linear-gradient(180deg,#1f2a5a 0,#7a3d78 220px,#fde2e4 520px,#ff
 .meth i{display:block;height:16px;border-radius:8px;background:#f1e4ea;position:relative;overflow:hidden}
 .meth i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);border-radius:8px}
 .meth b{text-align:right;font-family:var(--fd)}
-.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.steps5{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
 .steps5 div{background:#fde7ef;border-radius:12px;padding:8px;font-size:13px}
 .steps5 b{display:block;color:#be185d;font-family:var(--fd)}
 .goal{background:linear-gradient(120deg,#1f2a5a,#be185d);color:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
@@ -32,9 +32,9 @@ body{background:linear-gradient(180deg,#1f2a5a 0,#7a3d78 220px,#fde2e4 520px,#ff
 <main class="wrap" id="app"></main>
 <div class="help">Want to talk through a big decision? A parent or trusted adult, the school counselor or the school nurse can help. If someone is pressuring or hurting you, it’s never your fault: loveisrespect.org, text LOVEIS to 22522, or call 911 in an emergency.</div>
 <script>
-var PR=["Pregnancy and STIs, 100%","Pregnancy only","Lowers both, not 100%"],ST=["Identify","List options","Weigh consequences","Decide","Reflect"];
+var PR=["Pregnancy and STIs, 100%","Pregnancy only","Lowers both, not 100%"],ST=["S: State","T: Think of options","O: Observe consequences","P: Pick"];
 window.SIM={key:"crossroads.u8d5.v1",tag:"u8d5",unitLine:"Health · Unit 8 · Day 5",title:"Crossroads",
-intro:"Follow Jordan, a fictional junior with a big goal, through five short parts: the goal, how well methods work, the decision model, pressure lines, and a plan. Nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
+intro:"Follow Jordan, a fictional junior with a big goal, through five short parts: the goal, how well methods work, the STOP model, pressure lines, and a plan. Nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
 parts:[
 {name:"Jordan’s goal",h:"Meet Jordan",
  lead:'<div class="goal"><b>Jordan, 16, junior.</b> Wants to finish the nursing program, pass the CNA exam senior year, and work as a nurse while going to college.</div><p>Jordan has decided to wait to have sex. Let’s look at why that choice fits Jordan’s goals.</p>',
@@ -48,13 +48,12 @@ parts:[
      ["Condoms, used correctly every time",PR,2,"They lower the risk of pregnancy and many STIs, but don’t remove it.",1],
      ["Implant or IUD",PR,1,"Pregnancy only. No STI protection.",1],
      ["Out of 100 people relying on condoms for a year, about how many get pregnant?",["About 13","About 1","About 50","None of them at all"],0,"About 13 in 100 with typical use, because people make mistakes in real life."]]},
-{name:"The decision model",h:"Jordan’s crossroads",
- lead:'<p>At a party, Jordan’s partner Sam keeps pushing Jordan to go somewhere alone and “stop being so careful.” Jordan uses the five steps.</p><div class="steps5"><div><b>Identify</b>Situation and values</div><div><b>List options</b>At least three</div><div><b>Weigh</b>Consequences, now and later</div><div><b>Decide</b>Fits values and goals</div><div><b>Reflect</b>What worked?</div></div><p>Which step is each thought?</p>',
- qs:[["“Sam is pushing, and I want to wait. My goals matter to me.”",ST,0,"Identify: naming the situation and the value.",1],
-     ["“I could say no, suggest we get food, find my friend, or call my brother for a ride.”",ST,1,"List options: several choices.",1],
-     ["“If I give in, I’d feel bad and it could risk my plans. If I say no, Sam might be upset.”",ST,2,"Weigh consequences: thinking through what could happen.",1],
-     ["“I’m saying no and going to find my friend.”",ST,3,"Decide: picking one option.",1],
-     ["“Next time I’ll have a ride plan before the party.”",ST,4,"Reflect: looking back to learn.",1]]},
+{name:"The STOP model",h:"Jordan’s crossroads",
+ lead:'<p>At a party, Jordan’s partner Sam keeps pushing Jordan to go somewhere alone and “stop being so careful.” Jordan uses STOP.</p><div class="steps5"><div><b>S: State</b>The decision and your values</div><div><b>T: Think</b>Of at least three options</div><div><b>O: Observe</b>Consequences, now and later</div><div><b>P: Pick</b>A responsible choice, and why</div></div><p>Which STOP step is each thought?</p>',
+ qs:[["“Sam is pushing, and I want to wait. What should I do?”",ST,0,"State: naming the decision and what you value.",1],
+     ["“I could say no, suggest we get food, find my friend, or call my brother for a ride.”",ST,1,"Think of options: several choices.",1],
+     ["“If I give in, I’d feel bad and it could risk my plans. If I say no, Sam might be upset.”",ST,2,"Observe consequences: what could happen, now and later.",1],
+     ["“I’m saying no and going to find my friend, because waiting fits my goals.”",ST,3,"Pick: a responsible choice, with a reason.",1]]},
 {name:"Pressure lines",h:"Answer the pressure",
  lead:'<p>Refusal skills: <b>say no with a reason</b>, <b>suggest something else</b>, <b>repeat yourself</b>, <b>delay</b>, <b>walk away</b>, <b>bring backup</b>. Pick the strongest answer to each line.</p>',
  qs:[["Sam: “Everyone’s doing it.”",["“Not everyone. Most teens are waiting, and so am I.”","“Yeah, I guess you’re right, maybe I should.”","“You’re such a loser for even saying something like that to me.”","“Um… I don’t know… maybe? I mean, everyone else is, so I guess…”"],0,"Clear and true: about 2 in 3 high school students have never had sex (CDC, 2023)."],
@@ -70,7 +69,7 @@ challenge:[
  ["In 2023, what share of U.S. high school students had ever had sex?",["About 1 in 3","About 2 in 3","About 9 in 10","Almost all of them"],0,"32% (CDC YRBS 2023), down from 54% in 1991."],
  ["Which method protects against both pregnancy and STIs completely?",["Abstinence","The implant","The pill","The shot"],0,"Only abstinence, when kept, removes both risks."],
  ["What does “typical use” mean?",["How a method works in real life, mistakes included","Only how it works in a perfect lab","How often doctors prescribe it to people","How much the method costs each month at a pharmacy or clinic"],0,"Typical use counts real-life mistakes like missed pills."],
- ["What happens in the Reflect step?",["Look back at what worked and what to change","Pick the option that fits your values","Name the situation and what you value","List at least three different options you could choose"],0,"Reflect means looking back afterward to learn for next time."]
+ ["In STOP, what does the O step ask you to do?",["Observe the possible consequences, now and later","Only pick whatever your friends would choose","Open the decision up to a group vote","Overlook all of the risks and decide as quickly as you can"],0,"O = Observe the possible consequences, right away and later."]
 ]};
 </script>
 <script src="../unit8-shared/sim8.js"></script>
