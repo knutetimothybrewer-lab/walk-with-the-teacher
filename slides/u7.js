@@ -3,6 +3,7 @@
 "use strict";
 var R=window.DECK_R,H=window.DECK_H;if(!R||!H)return;var esc=H.esc,md=H.md;
 function stop(e){e.stopPropagation()}
+function T(x){return window.I18N?window.I18N.tr(x):x}
 
 /* Periodic table of food: o.tiles=[{sy,nm,n,cg,c,job,foods,fact}] */
 R.elements=function(s,o){if(o.dark)s.className+=" dark";
@@ -76,4 +77,15 @@ R.rpe=function(s,o){s.className+=" dark";
   var d=s.querySelector(".u7d");
   s.querySelectorAll(".u7rb button").forEach(function(b){b.onclick=function(e){stop(e);var n=+b.dataset.n,L=o.levels.filter(function(L){return n>=L.n[0]&&n<=L.n[1]})[0];s.querySelectorAll(".u7rb button").forEach(function(x){x.classList.toggle("on",x===b)});
     d.innerHTML='<h3 style="color:'+L.c+'">'+n+' · '+md(L.l)+'</h3><p><b>'+md(L.talk)+'</b></p><p>'+md(L.ex||"")+'</p>'}});};
+
+/* Influencer feed: o.posts=[{u,e,bg,cap,likes,tag,who,d}] tap a post to see behind it */
+R.feed=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7fd">'+o.posts.map(function(p,i){return '<button class="u7po" data-i="'+i+'"><div class="u7ph"><span class="u7av" style="background:'+(p.bg||"#dd2a7b")+'">'+esc((p.u||"?").charAt(0).toUpperCase())+'</span><b>'+esc(p.u)+'</b>'+(p.v?'<span class="u7vf">✓</span>':'')+'</div><div class="u7pi" style="background:'+(p.bg||"#dd2a7b")+'"><span>'+esc(p.e||"")+'</span></div><div class="u7pc"><span class="u7lk">♥ '+esc(p.likes||"")+'</span><span>'+md(p.cap)+'</span></div><div class="u7bk"><div class="u7bt">'+esc(T(o.behind||"BEHIND THE POST"))+'</div><h3>'+md(p.tag)+'</h3><p class="u7who">'+md(p.who)+'</p><p>'+md(p.d)+'</p></div></button>'}).join("")+'</div><div class="hint">'+esc(o.tap||"Tap a post to see what's behind it.")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  s.querySelectorAll(".u7po").forEach(function(b){b.onclick=function(e){stop(e);b.classList.toggle("rev")}});};
+
+/* Package front vs. back: o.box={name,e,bg,claims:[{t,d}]} tap a claim to see the back */
+R.pkg=function(s,o){var B=o.box;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7pk"><div class="u7bx" style="background:'+(B.bg||"#ff922b")+'"><div class="u7bn">'+md(B.name)+'</div><div class="u7be">'+esc(B.e||"")+'</div>'+B.claims.map(function(c,i){return '<button class="u7cl c'+(i%4)+'" data-i="'+i+'">'+md(c.t)+'</button>'}).join("")+'</div><div class="u7tr"><div class="u7bt">'+esc(T(o.backL||"THE BACK OF THE BOX"))+'</div><div class="u7td"><div class="hint">'+esc(o.tap||"Tap a claim on the front of the box.")+'</div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".u7td");
+  s.querySelectorAll(".u7cl").forEach(function(b){b.onclick=function(e){stop(e);var c=B.claims[+b.dataset.i];s.querySelectorAll(".u7cl").forEach(function(x){x.classList.toggle("on",x===b)});b.classList.add("seen");d.innerHTML='<h3>'+md(c.t)+'</h3><p>'+md(c.d)+'</p>'}});};
 })();
