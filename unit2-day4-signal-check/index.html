@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Crimson+Pro:wght@600;800&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 4 look: field guide */
+:root{--bg:#efe6cf;--deep:#2d2418;--accent:#3d6b47;--accent2:#a4452c;--soft:#e4eedb;--line:#cbbb94;--font-display:"Crimson Pro",Georgia,serif}
+body{background:radial-gradient(ellipse at 30% 0,#f8f1dc,#ece0c0 60%,#e2d2aa) fixed}
+.bar{background:#2d2418;border-bottom:6px solid #3d6b47}
+.card{background:#fdf9ee;border:2px solid #2d2418;border-radius:4px;box-shadow:3px 4px 0 rgba(45,36,24,.2)}
+.eyebrow{font:700 24px "Caveat",cursive;letter-spacing:0;text-transform:none;color:#a4452c}
+h2{font-weight:800}
+.hero h1{font-weight:800}
+.post{background:#fff;border:1px solid #cbbb94;border-left:6px solid #3d6b47;padding:12px 16px;margin:10px 0;font-size:17px;line-height:1.5}
+.post .ph{font-weight:800;color:#2d2418}.post .pd{color:#7a6a4a;font-size:14px}
+.teen{display:flex;gap:12px;align-items:center;font:800 26px "Crimson Pro",Georgia,serif}.teen i{font-style:normal;font-size:34px}
+.nextc{background:#fbefcf;border:2px dashed #a4452c;padding:12px 16px;margin:12px 0;font-size:18px;line-height:1.45;transform:rotate(-.5deg)}
+.nextc b{font:700 24px "Caveat",cursive;color:#a4452c;display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.fg div{background:#fff;border:2px solid #2d2418;padding:10px;text-align:center;font-size:14px;line-height:1.35}.fg div b{display:block;font:800 20px "Crimson Pro",Georgia,serif}.fg div i{font-style:normal;font-size:28px}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day4-signal-check.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Signal Check</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+function A(){return U2.S().answers}
+var PAT=["Stress","Anxiety","Depression","Panic","Grief","Normal ups and downs"];
+var NS=["Keep watching and stay close to them", "Check in and ask how they're really doing", "Tell a trusted adult, like the counselor", "Get help right now: an adult, 988 or 911"];
+var CASES=[{"n": "Tasha", "age": 16, "cards": [["She stayed up late twice this week practicing.", 2], ["It started 4 days ago, when the tryout list went up.", 0], ["She says it'll all be over after Saturday.", 0], ["She still goes to every class and her shift at work.", 2], ["She cried once after a bad practice, then felt better.", 1], ["She rates her stress a 6 out of 10.", 1], ["She says, “I just need this week to be over.”", 3], ["She hasn't said anything about hurting herself.", 3]], "pat": 0, "step": 0, "next": "Next week: tryouts are over. Tasha made JV, is sleeping normally again and is joking around at lunch.", "nstep": 0, "why": "Tied to one event, short, manageable, no safety concern. Stress that eases when the pressure ends."}, {"n": "Eli", "age": 17, "cards": [["He hasn't talked about hurting himself.", 3], ["He said he “doesn't care what happens.”", 3], ["He's failing two classes he used to pass.", 2], ["It's been going on for more than three weeks.", 0], ["He told a friend, “What's even the point?”", 1], ["It started before winter break and hasn't let up.", 0], ["He quit band, which he used to love.", 2], ["He says he's tired all the time, even after 12 hours of sleep.", 1]], "pat": 2, "step": 2, "next": "Next week: Eli gave his guitar to a friend and texted, “you won't have to deal with me much longer.”", "nstep": 3, "why": "Two weeks or more, strong, and getting in the way of school and friends: tell an adult. The next-week card adds suicide warning signs (giving things away, saying goodbye): get help now."}];
+var CAT=[{t:"Duration",h:"How long?"},{t:"Intensity",h:"How strong?"},{t:"Interference",h:"How much in the way?"},{t:"Safety",h:"Any risk of harm?"}];
+var FG=[["🌩️","Stress","Tied to a specific pressure; eases when it ends"],["🌀","Anxiety","Worry bigger than the situation, about many things, that keeps going"],["🌧️","Depression","Low mood or lost interest most days for 2+ weeks"],["⚡","Panic","A sudden rush of fear that peaks within minutes"],["🕊️","Grief","A reaction to a loss; comes in waves"]];
+function guide(){return '<div class="fg">'+FG.map(function(f){return '<div><i>'+f[0]+'</i><b>'+U2.esc(U2.T(f[1]))+'</b>'+U2.esc(U2.T(f[2]))+'</div>'}).join("")+'</div>'}
+function stepClues(app){
+  U2.head(app,"Part 1 · Field guide","Learn the key clues",'<p>A sign like “can\'t sleep” can show up in lots of patterns. The <b>key clue</b> tells them apart. These are patterns, not diagnoses: only a professional diagnoses. Study the field guide, then name each pattern.</p>'+guide());
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["c1","Worry that's bigger than the situation, about lots of different things, that keeps going for months.",PAT,1,"Anxiety: the worry is out of proportion and spreads to many things."],
+   ["c2","A sudden rush of fear: pounding heart, can't catch a breath, shaking. It peaks within minutes, then passes.",PAT,3,"Panic: sudden, intense and it peaks fast. Scary, but not dangerous."],
+   ["c3","Low mood and no interest in things they used to love, most of the day, nearly every day, for three weeks.",PAT,2,"Depression pattern: low mood or lost interest for two weeks or more."],
+   ["c4","Feelings come and go in waves since someone close to them died.",PAT,4,"Grief: a natural reaction to a loss. It comes in waves."],
+   ["c5","Tense and snappy all week before a big performance, then fine once it's over.",PAT,0,"Stress: tied to one pressure, and it eases when the pressure ends."]],
+   function(){U2.nextBtn(app,U2.T("Next: Pattern Sort"),true)});
+}
+function caseStep(ci){return function(app){var c=CASES[ci];
+  U2.head(app,"Part "+(2+ci)+" · Pattern Sort","D.I.I.S. check: "+c.n,'<div class="teen"><i>📓</i>'+U2.esc(c.n)+', '+c.age+' '+U2.esc(U2.T("(fictional)"))+'</div><p>'+U2.esc(U2.T("Here's what friends noticed this week. Put each card where it belongs: Duration (how long), Intensity (how strong), Interference (how much it gets in the way) or Safety (any risk of harm)."))+'</p>');
+  U2.sorter(app,"sort"+ci,c.cards.map(function(x){return {t:x[0],g:x[1]}}),CAT,function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.chain(d,[["p"+ci,U2.T("Which pattern fits ")+c.n+U2.T(" best?"),PAT,c.pat,c.why],
+      ["s"+ci,U2.T("What's the best next step?"),NS,c.step,U2.T("Use D.I.I.S.: how long, how strong, how much in the way, and any safety concern.")]],function(){
+      var n=document.createElement("div");n.className="nextc";n.innerHTML='<b>'+U2.esc(U2.T("Next week card"))+'</b>'+U2.esc(c.next);d.appendChild(n);
+      var e=document.createElement("div");d.appendChild(e);
+      U2.mcq(e,"n"+ci,U2.T("Now what's the best next step?"),NS,c.nstep,c.nstep===3?U2.T("Giving things away and saying goodbye are suicide warning signs. Don't wait: stay with them, get an adult, call or text 988, or 911 if they're in danger."):U2.T("Things got better, so keep watching and stay close. If it slips again, check in."),function(){U2.nextBtn(app,U2.T(ci===0?"Next: a second case":"Next: read the signals"),true)});});});
+}}
+var POSTS=[
+ {who:"@nina.k (fictional)",when:"Tuesday, 10:14 PM",t:"Out of nowhere in chem my heart started pounding, my hands were shaking and I couldn't get a breath. I honestly thought I was dying. Ten minutes later it was gone. Now I'm scared it'll happen again in class.",p:3,why:"Sudden, intense fear that peaked within minutes: a panic attack. Scary, but not dangerous. Worry about it happening again is common; a doctor or counselor can help."},
+ {who:"@marcus_t (fictional)",when:"Sunday, 9:02 PM",t:"Six weeks since my mom moved out. Some days I'm fine and play ball like normal. Then I'll hear her favorite song and it hits me all over again. I'm talking to my aunt about it.",p:4,why:"A loss, feelings that come in waves, still doing daily life and talking to someone: grief."},
+ {who:"@deshawn.r (fictional)",when:"Thursday, 11:40 PM",t:"Haven't really cared about anything for like a month. I skip practice, I sleep all the time and I'm still tired. Everything feels gray. My friends stopped asking me to hang out.",p:2,why:"Lost interest, low energy and pulling away for a month: a depression pattern. Time to tell a trusted adult."}];
+function stepPosts(app){
+  U2.head(app,"Part 4 · Read the signals","Three posts from fictional teens",'<p>Read each post. Which pattern fits best? Then pick a next step for the last one.</p>'+guide());
+  var h=document.createElement("div");app.appendChild(h);var i=0;
+  function nx(){if(i>=POSTS.length){var d=document.createElement("div");h.appendChild(d);U2.mcq(d,"post4",U2.T("What's the best next step for @deshawn.r?"),NS,2,U2.T("A month of lost interest that's getting in the way of practice and friends: tell a trusted adult. Checking in is great too, but an adult needs to know."),function(){U2.nextBtn(app,U2.T("Next: warning sign or red flag?"),true)});return}
+    var p=POSTS[i],k=i++;var c=document.createElement("div");c.className="post";c.innerHTML='<div class="ph">'+U2.esc(p.who)+'</div><div class="pd">'+U2.esc(U2.T(p.when))+'</div><p>'+U2.esc(U2.T(p.t))+'</p>';h.appendChild(c);var d=document.createElement("div");h.appendChild(d);
+    U2.mcq(d,"post"+(k+1),U2.T("Which pattern fits best?"),PAT,p.p,U2.T(p.why),nx);}
+  nx();
+}
+var FLAGS=[["Has a coach they trust and talks to every week",0],["Uses breathing and walks when stressed",0],["Has two close friends and a family that checks in",0],["Stopped hanging out with friends for weeks",1],["Grades dropped and sleeping much more or less",1],["Lost interest in things they used to love",1],["Says they want to die or kill themselves",2],["Gives away things they care about and says goodbye",2],["Says everyone would be better off without them",2]];
+function stepFlags(app){
+  U2.head(app,"Part 5 · Protective, warning sign or red flag?","Know what to do with what you notice",'<p><b>Protective factors</b> help people cope. <b>Warning signs</b> mean check in and tell a trusted adult soon. <b>Red flags</b> mean someone\'s safety is in danger now: get an adult or call 988 right away, and <b>never keep it a secret</b>.</p>');
+  U2.sorter(app,"sortF",FLAGS.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Protective",h:"Helps them cope"},{t:"Warning sign",h:"Check in, tell an adult soon"},{t:"Red flag",h:"Get help now"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.chain(d,[
+     ["m1","Your friend asks you to promise not to tell anyone that they've been thinking about killing themselves. What do you do?",["Keep the promise, since breaking it would ruin their trust in you","Tell a trusted adult right away, even though you promised","Wait a week or two and see if they bring it up again","Tell them they're overreacting and it'll pass"],1,"Never keep a safety secret. A friend who's alive and angry at you is better than the alternative. Telling is being a good friend."],
+     ["m2","Is asking someone directly, “Are you thinking about suicide?” a good idea?",["No, because asking puts the idea in their head","Only a doctor or a therapist is ever allowed to ask that question","Yes: asking directly doesn't raise risk and can bring relief","No, it's always better to drop hints about it instead"],2,"Research shows asking directly does not increase risk. Day 5 practices how to ask and what to say."]],
+     function(){U2.nextBtn(app,U2.T("Next: exit ticket"),true)});});
+}
+function stepExit(app){
+  U2.head(app,"Part 6 · Exit ticket","Show what you know","<p>Answer on your own.</p>");
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["exit1","What does the D in D.I.I.S. stand for, and what does it ask?",["Danger: is the person in a dangerous place right now?","Duration: how long has it been going on?","Diagnosis: what disorder does the person probably have?","Distance: how far away from you does the person live?"],1,"Duration: how long. Two weeks or more is a key line for a depression pattern."],
+   ["exit2","Which situation needs help right now, not later?",["A friend is nervous the whole week before their finals start","A friend is sad on and off since their dog died","A friend says they have a plan to hurt themselves","A friend had one really bad day after a breakup"],2,"Any plan to hurt themselves is a red flag: stay with them, get an adult, call or text 988, or 911."]],function(){
+    var c=document.createElement("div");c.className="card";h.appendChild(c);
+    var a=U2.writeBox(c,"ex1","Explain the difference between a normal hard week and a pattern worth acting on. Use at least two D.I.I.S. words.",50);
+    var b=U2.writeBox(c,"ex2","A friend posts something that worries you. What would you do, step by step?",40);
+    var nb=U2.nextBtn(h,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,50],[b,40]]);});
+}
+window.SIM={key:"u2d4.signal.v1",title:"Signal Check",unit:"Unit 2 · Day 4",tag:"u2d4",
+ intro:"You're building a field guide for noticing when someone might be struggling. You'll learn the key clues for five patterns, run D.I.I.S. checks on two fictional teens, read three posts, sort warning signs from red flags, and pick the right next step each time. Everyone here is fictional. About 20 minutes.",
+ steps:[stepClues,caseStep(0),caseStep(1),stepPosts,stepFlags,stepExit],
+ scoreIds:["c1","c2","c3","c4","c5","sort0","p0","s0","n0","sort1","p1","s1","n1","post1","post2","post3","post4","sortF","m1","m2","exit1","exit2"],
+ written:[["ex1","Hard week vs. a pattern:"],["ex2","What I would do:"]],
+ challenge:[
+  ["In 2025, about what share of U.S. high school students felt sad or hopeless almost every day for 2+ weeks?",["About 1 in 10","About 1 in 3","About 2 in 3","Almost all of them"],1,"33% (CDC Youth Risk Behavior Survey 2025), down from 42% in 2021."],
+  ["About half of all lifelong mental health conditions start by what age?",["Age 8","Age 14","Age 30","Age 45"],1,"About half start by 14 and three-quarters by 24 (Kessler et al., 2005)."],
+  ["About how long is the average gap between first symptoms and getting treatment?",["About 2 weeks","About 6 months","About 11 years","It never happens"],2,"About 11 years (Wang et al., 2005, as cited by NAMI). Noticing early shortens it."],
+  ["A panic attack usually peaks within about…",["10 minutes","3 to 4 hours","2 or 3 days","2 weeks"],0,"It peaks within minutes, often around 10, then passes."],
+  ["How long do low mood or lost interest have to last for a depression pattern?",["One bad afternoon","Two weeks or more","Exactly one month","Only during winter"],1,"Most of the day, nearly every day, for two weeks or more."],
+  ["Which number can you call or text 24/7 for a mental health crisis?",["311","411","988","611"],2,"988, the Suicide and Crisis Lifeline. Or text HOME to 741741."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>
