@@ -7,6 +7,8 @@ function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 var COLORS=["var(--navy)","var(--teal)","var(--amber)","var(--c4)","var(--c5)","var(--c6)","var(--navy)"];
 var R={};
+/* Extension hook: add-on files (e.g. u7.js) loaded after deck.js can add renderers to DECK_R. */
+window.DECK_R=R;window.DECK_H={esc:esc,md:md,el:el,countTo:countTo,timer:timer};
 R.title=function(s,o){s.className+=" dark title";s.innerHTML='<div class="kicker">Health · '+esc(D.unit)+'</div><h1>'+md(o.h)+'</h1><div class="bar"></div><div class="sub">'+md(o.sub||"")+'</div>';};
 R.question=function(s,o){s.className+=" dark";s.innerHTML='<div class="kicker">'+esc(o.k||"Big question")+'</div><div class="q">'+md(o.q)+'</div>'+(o.timer?timer(o.timer,o.tlabel||"Think, then tell a partner"):"");};
 R.points=function(s,o){var h='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2>';var ul='<ul class="pts">'+o.pts.map(function(p){return '<li class="frag">'+md(p)+'</li>'}).join("")+'</ul>';
@@ -575,5 +577,7 @@ function full(){if(!document.fullscreenElement)document.documentElement.requestF
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;var k=e.key;if(k==="ArrowRight"||k===" "||k==="PageDown"){e.preventDefault();next()}else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();prev()}else if(k==="n"||k==="N")toggleNotes();else if(k==="f"||k==="F")full();else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);});
 addEventListener("resize",function(){fit()});
 document.addEventListener("click",function(e){if(e.target.closest("button,a,input,.flip,.choice,canvas,.noadv"))return;if(e.clientX<innerWidth*.25)prev();else next();});
+/* Extension point: extra renderer files (e.g. deck-u2.js) add types to R before build runs */
+window.DECKX={R:R,D:D,md:md,esc:esc,el:el,T:T,timer:timer,countTo:countTo};
 document.addEventListener("DOMContentLoaded",build);
 })();
