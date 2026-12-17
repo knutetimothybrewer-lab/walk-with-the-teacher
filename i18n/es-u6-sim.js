@@ -28,5 +28,7 @@ window.ES=Object.assign(window.ES||{},{
 "Check my sort":"Revisar mi clasificación",
 "Sort every item first.":"Primero clasifica cada elemento.",
 "Allowed":"Permitido",
-"Not allowed":"No permitido"
+"Not allowed":"No permitido",
+"Safe":"Seguro",
+"Hazard":"Peligro"
 });

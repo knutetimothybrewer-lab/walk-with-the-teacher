@@ -32,5 +32,9 @@ window.ES=Object.assign(window.ES||{},{
 "Focused: <b>0.16 s</b> = <b>13 ft</b> at 55 mph.<br>Texting: <b>0.21 s</b> = <b>17 ft</b>.<br>Texting added <b>4 ft</b> before your foot even moves.":"Concentrados: <b>0.16 s</b> = <b>13 pies</b> a 55 mph.<br>Con mensajes: <b>0.21 s</b> = <b>17 pies</b>.<br>Los mensajes agregaron <b>4 pies</b> antes de que tu pie se mueva.",
 "Next scenario ▶":"Siguiente caso ▶",
 "0 of 6 covered":"0 de 6 cubiertos",
-"Call 911":"Llama al 911"
+"Call 911":"Llama al 911",
+"Reveal":"Revelar",
+"Next ▶":"Siguiente ▶",
+"LEGAL":"LEGAL",
+"NOT LEGAL":"NO ES LEGAL"
 });

@@ -87,4 +87,14 @@ R.hazards=function(s,o){s.className+=" dark";var H=window.U6House,P=H.SPOTS,foun
   s.querySelectorAll(".spot").forEach(function(g){g.onclick=function(e){e.stopPropagation();var i=+g.dataset.i,p=P[i];found[i]=1;g.querySelector(".ring").setAttribute("stroke","#7CFFB2");g.querySelector(".ring").setAttribute("fill","rgba(124,255,178,.18)");
     info.innerHTML='<b>'+esc(p.t)+'</b>'+esc(p.d);count();}});};
 
+
+/* Legal or Not? stand-up vote: one statement at a time, Reveal shows the verdict and the reason. items:[{s,v:true|false,d}] */
+R.verdict=function(s,o){var I=o.items,i=0;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Legal or not?")+'</div><h2>'+md(o.h)+'</h2><div class="vd"><div class="sc"></div><div class="row"><button class="wbtn rv">'+esc(o.reveal||"Reveal")+'</button><button class="wbtn alt pv">◀</button><button class="wbtn alt nx">'+esc(o.next||"Next ▶")+'</button>'+(o.timer?h.timer(o.timer,o.tlabel||"Vote"):'')+'<span class="pg"></span></div><div class="ans"><span class="vt"></span> <span class="vx"></span></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var sc=s.querySelector(".sc"),an=s.querySelector(".ans"),vt=s.querySelector(".vt"),vx=s.querySelector(".vx"),pg=s.querySelector(".pg");
+  function show(){var x=I[i];sc.textContent=x.s;an.style.display="none";pg.textContent=(i+1)+" / "+I.length;}
+  s.querySelector(".rv").onclick=function(e){e.stopPropagation();var x=I[i];vt.textContent=x.v?(o.yes||"LEGAL"):(o.no||"NOT LEGAL");vt.style.cssText="display:inline-block;color:#fff;font-weight:800;border-radius:6px;padding:0 10px;margin-right:6px;background:"+(x.v?"#0b6e4f":"#d62828");vx.textContent=x.d;an.style.display="block";};
+  s.querySelector(".nx").onclick=function(e){e.stopPropagation();i=(i+1)%I.length;show()};
+  s.querySelector(".pv").onclick=function(e){e.stopPropagation();i=(i+I.length-1)%I.length;show()};show();};
+
 });
