@@ -119,3 +119,11 @@ body.th-ops .kicker::before{content:"● ";color:#22c55e}
 body.th-ops .slide:not(.dark):not(.teal)::before{height:10px;background:repeating-linear-gradient(90deg,#22d3ee 0 60px,#0b1620 60px 66px)}
 body.th-ops .title .bar{background:linear-gradient(90deg,#22c55e,#fbbf24,#ef4444)}
 body.th-ops table.dt th{background:#0b1620;color:#67e8f9;font-family:"JetBrains Mono",monospace}
+/* forecast: TV weather forecast (Unit 3 Day 3) */
+body.th-forecast{--fd:"Oswald","Libre Franklin",Arial,sans-serif;--bg:#0b3d91;--glow:#1565c0;--navy:#0b3d91;--teal:#0288d1;--teal2:#b3e5fc;--amber:#ffc93c;--gold:#ffc93c;--s1:#0b3d91;--s2:#0288d1;--s3:#f57c00;--c4:#e53935;--c5:#7e57c2;--c6:#00897b;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Cellipse cx='60' cy='60' rx='46' ry='18'/%3E%3Cellipse cx='85' cy='48' rx='30' ry='20'/%3E%3Cellipse cx='220' cy='150' rx='52' ry='20'/%3E%3Cellipse cx='245' cy='136' rx='32' ry='22'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-forecast .slide.dark{background:linear-gradient(180deg,#0b3d91 0%,#1565c0 70%,#1e88e5 100%)}
+body.th-forecast .slide h1{text-transform:uppercase;letter-spacing:.02em}body.th-forecast .slide h2{letter-spacing:.01em}
+body.th-forecast .slide:not(.dark):not(.teal)::before{height:12px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7)}
+body.th-forecast .title .bar{background:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7)}
+body.th-forecast table.dt th{background:#0b3d91}

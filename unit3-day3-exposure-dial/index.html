@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exposure Dial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Oswald","Libre Franklin",Arial,sans-serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+:root{--navy:#0b3d91;--navy-soft:#e1efff;--bg:#eef5fc;--teal:#00796b;--teal-soft:#dff4f0}
+.bar{border-top:6px solid;border-image:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7) 1}
+.hz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hz button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.hz button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.hz button.seen:not(.on){border-color:#22c55e}
+.dl3{margin:10px 0}.dl3 .dlab{font-weight:700;margin:10px 0 4px}.dl3 .dop{display:flex;gap:6px;flex-wrap:wrap}.dl3 .dop button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer}.dl3 .dop button.on{background:#0b3d91;color:#fff;border-color:#0b3d91}
+.rm{margin-top:14px;border-radius:14px;padding:14px 16px;color:#111;transition:background .3s}.rm .rl{font-family:var(--font-display);font-size:30px;text-transform:uppercase}.rm .rb{height:14px;background:rgba(0,0,0,.12);border-radius:7px;overflow:hidden;margin:8px 0}.rm .rb i{display:block;height:100%;background:rgba(0,0,0,.55);transition:width .4s}
+.fc3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.fc3 div{border-radius:14px;padding:12px;text-align:center;background:#f4f8fd;border-top:8px solid var(--c,#94a3b8)}.fc3 b{display:block;font-family:var(--font-display);font-size:38px;color:#0b3d91}.fc3 small{display:block;font-weight:700}
+.nb{border-radius:12px;padding:14px;position:relative}.nb .small{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}.nb1{background:#e1ebf7}.nb2{background:#fde4e6}.nb .dl{font-family:var(--font-display);font-size:26px;margin-top:6px}.nb1 .dl{color:#1d4f91}.nb2 .dl{color:#b4232f}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day3-exposure-dial.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">The Exposure Dial</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">People and scenarios are made up. Facts: NIOSH (noise), EPA and AirNow (AQI, UV, lead, radon), National Weather Service (heat index), CDC (lead). Live data: Open-Meteo.</div>
+<script>
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+var CFG={key:"exposureDial.u3d3.v1",tag:"u3d3",eyebrow:"Health · Unit 3 · Day 3",title:"The Exposure Dial",short:"The Exposure Dial",
+ intro:"You can’t switch off the sun or stop every wildfire. But you can almost always turn the <b>risk</b> down. In this simulation you’ll turn the dials on four real hazards (noise, sun, air and heat), read today’s forecast for Wilmington, and write a plan to keep a team safe.",
+ scored:["hre","dial","aqi","uv","cats","lead","exit1"],
+ parts:[["Hazard, exposure, risk",["hre"]],["The Exposure Dial",["dial"]],["Read the forecast",["aqi","uv"]],["Lower or higher risk",["cats"]],["Lead in the water",["lead"]],["Exit question",["exit1"]]],
+ written:[["My protection plan","plan"],["Hazard vs. risk","exit"]],
+ extra:function(){return ""}};
+var LV=[["Low","#86efac"],["Moderate","#fde047"],["High","#fdba74"],["Very high","#fca5a5"]];
+var HZ={
+ noise:{n:"Noise",d:[["Volume",[["Talking (60 dB)",1/256],["Traffic (85 dB)",1],["Earbuds, loud (94 dB)",8],["Earbuds, max (100 dB)",32],["Concert, front row (110 dB)",320]]],["Time per day",[["15 minutes",1/32],["1 hour",1/8],["2 hours",1/4],["4 hours",1/2],["8 hours",1]]],["Protection",[["None",1],["Earplugs (about 12 dB less)",1/16]]]],
+   lv:[0.5,1,3],tell:function(r){return "That’s about "+Math.round(r*100)+"% of a safe daily noise dose (NIOSH: 85 dB for 8 hours, and every 3 dB louder halves the safe time)."}},
+ sun:{n:"Sun (UV)",d:[["UV index",[["2 (low)",0],["5 (moderate)",3],["7 (high)",5],["9 (very high)",7],["11 (extreme)",9]]],["Time outside at midday",[["10 minutes",1/6],["30 minutes",1/2],["1 hour",1],["2 hours",2],["4 hours",4]]],["Protection",[["None",1],["SPF 30, reapplied",0.35],["SPF 30 + hat + shade",0.15]]]],
+   lv:[2,6,12],tell:function(){return "UV is strongest from about 10 a.m. to 4 p.m. At UV 3 or higher, the EPA says protect your skin."}},
+ air:{n:"Air (AQI)",d:[["Air Quality Index",[["40 (good)",0],["90 (moderate)",1],["130 (orange)",2],["170 (red)",4],["250 (purple)",8]]],["Activity",[["Inside, windows closed",0.2],["Walk outside, 30 minutes",1],["Hard practice, 2 hours",3]]],["Who",[["No asthma or heart condition",1],["Has asthma",2]]]],
+   lv:[1,3,8],tell:function(){return "Harder breathing pulls more polluted air deep into the lungs. People with asthma, kids and older adults feel it first."}},
+ heat:{n:"Heat",d:[["Heat index",[["80°F",0.5],["90°F",1],["100°F",2],["105°F",3],["115°F",5]]],["Time in the heat",[["15 minutes",0.25],["1 hour",1],["3 hours",3]]],["Protection",[["None",1],["Water + shade + breaks",0.4]]]],
+   lv:[1,3,8],tell:function(){return "The National Weather Service calls a heat index of 103°F or more “danger.” Heat is the deadliest weather hazard in the U.S."}}};
+var HK=["noise","sun","air","heat"];
+function riskOf(k,sel){var h=HZ[k],r=1;h.d.forEach(function(d,i){r*=d[1][sel[i]][1]});var L=0;while(L<3&&r>=h.lv[L])L++;return [r,L];}
+function stepTriangle(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Three words</div><h2>Hazard, exposure, risk</h2><p>A <b>hazard</b> is something that can cause harm. <b>Exposure</b> is how much contact you have with it: how strong, how long, how often. <b>Risk</b> is the chance of harm and how bad it would be.</p><p class="muted">Example: lightning is a hazard. Standing on a soccer field in a storm is exposure. The chance of being struck is the risk.</p></div><div id="q"></div>';
+  sortQ($("q"),"hre","Sort each one.",[
+   ["Wildfire smoke drifting over Delaware",0,"Smoke itself can cause harm: a hazard."],
+   ["Running a 2-hour practice in that smoke",1,"Contact with the hazard: exposure."],
+   ["The chance a player has an asthma attack",2,"The likelihood of harm: risk."],
+   ["A speaker playing at 110 decibels",0,"Loud sound is the hazard."],
+   ["Standing right in front of it for the whole concert",1,"How close and how long: exposure."],
+   ["The chance of lasting ringing in your ears",2,"The chance of harm: risk."]],
+   ["Hazard","Exposure","Risk"],"Same hazard, different exposure, different risk.",function(){nextBtn($("q"),"Turn the dials",true)});
+}
+function stepDial(app){
+  var A=S.answers,cur=A.hz||"noise";A.seen=A.seen||[];A.sel=A.sel||{noise:[3,2,0],sun:[3,3,0],air:[3,2,1],heat:[3,1,0]};
+  if(A.seen.indexOf(cur)<0){A.seen.push(cur);save();}
+  var h=HZ[cur],sel=A.sel[cur],rr=riskOf(cur,sel),lv=LV[rr[1]];
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The Exposure Dial</div><h2>Turn the dials</h2><p>Pick a hazard, then change the dials. Find a setting that is <b>very high</b> risk, then turn it down to <b>low</b>. Try all four hazards.</p><div class="hz">'+HK.map(function(k){return '<button data-k="'+k+'" class="'+(k===cur?"on":"")+(A.seen.indexOf(k)>-1?" seen":"")+'">'+esc(HZ[k].n)+(A.seen.indexOf(k)>-1?" ✓":"")+'</button>'}).join("")+'</div>'+
+   '<div class="dl3">'+h.d.map(function(d,i){return '<div class="dlab">'+esc(d[0])+'</div><div class="dop">'+d[1].map(function(o,j){return '<button data-i="'+i+'" data-j="'+j+'" class="'+(sel[i]===j?"on":"")+'">'+esc(o[0])+'</button>'}).join("")+'</div>'}).join("")+'</div>'+
+   '<div class="rm" style="background:'+lv[1]+'"><div class="small">RISK LEVEL</div><div class="rl">'+esc(lv[0])+'</div><div class="rb"><i style="width:'+((rr[1]+1)*25)+'%"></i></div><div>'+esc(h.tell(rr[0]))+'</div></div></div><div id="q"></div>';
+  app.querySelectorAll(".hz button").forEach(function(b){b.onclick=function(){A.hz=b.dataset.k;save();render()}});
+  app.querySelectorAll(".dop button").forEach(function(b){b.onclick=function(){sel[+b.dataset.i]=+b.dataset.j;save();render()}});
+  if(A.seen.length<4){var p=document.createElement("p");p.className="muted";p.textContent="Try all four hazards to unlock the question ("+A.seen.length+" of 4 so far).";$("q").appendChild(p);return;}
+  mcq($("q"),"dial","Earbuds at about 100 dB are safe for only about 15 minutes a day. Which change cuts that risk the MOST?",["Switch to a new pair of earbuds from a different brand that play at the same loudness","Turn the volume down to about 85 dB and keep the same listening time","Listen to slower, calmer songs at the same 100 dB volume level for the same amount of time","Sit closer to a window while listening at the same volume"],1,"Dropping 15 dB turns 15 safe minutes into 8 safe hours. Turning down the hazard is the biggest dial.",function(){nextBtn($("q"),"Read today’s forecast",true)});
+}
+function aqiCat(v){return v<=50?["Good","#22c55e"]:v<=100?["Moderate","#facc15"]:v<=150?["Unhealthy for sensitive groups","#f97316"]:v<=200?["Unhealthy","#ef4444"]:v<=300?["Very unhealthy","#a855f7"]:["Hazardous","#7f1d1d"]}
+function uvCat(v){return v<3?["Low","#22c55e"]:v<6?["Moderate","#facc15"]:v<8?["High","#f97316"]:v<11?["Very high","#ef4444"]:["Extreme","#a855f7"]}
+function stepLive(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Read the forecast</div><h2>Right now in Wilmington, DE</h2><div class="fc3" id="fc"><div><small>Air Quality Index</small><b>--</b><span>Loading…</span></div><div><small>UV index</small><b>--</b><span>Loading…</span></div><div><small>Feels like (°F)</small><b>--</b><span>Loading…</span></div></div><p class="muted" id="fcs" style="font-size:14px">Live data from Open-Meteo. Official forecasts: AirNow.gov and weather.gov.</p></div><div id="q"></div>';
+  function put(i,v,c){var d=$("fc").children[i];d.style.setProperty("--c",c[1]);d.querySelector("b").textContent=v;d.querySelector("span").textContent=c[0];}
+  var q="latitude=39.74&longitude=-75.55&timezone=America%2FNew_York";
+  Promise.all([fetch("https://air-quality-api.open-meteo.com/v1/air-quality?"+q+"&current=us_aqi,uv_index").then(function(r){return r.json()}),fetch("https://api.open-meteo.com/v1/forecast?"+q+"&current=apparent_temperature&temperature_unit=fahrenheit").then(function(r){return r.json()})]).then(function(d){if(!$("fc"))return;var a=Math.round(d[0].current.us_aqi),u=Math.round(d[0].current.uv_index*10)/10,h=Math.round(d[1].current.apparent_temperature);if(isNaN(a))throw 0;put(0,a,aqiCat(a));put(1,u,uvCat(u));put(2,h,[h>=103?"Danger":h>=90?"Extreme caution":h>=80?"Caution":"No heat risk",h>=103?"#ef4444":h>=90?"#f97316":h>=80?"#facc15":"#22c55e"]);}).catch(function(){if(!$("fc"))return;put(0,165,aqiCat(165));put(1,9,uvCat(9));put(2,104,["Danger","#ef4444"]);$("fcs").textContent="Live data didn’t load (your network may block it). Showing a sample summer day instead.";});
+  mcq($("q"),"aqi","On a summer day the AQI is 165 (red: Unhealthy). Your soccer team has a 2-hour outdoor practice. What’s the best call?",["Practice as planned, since only people who smoke are affected","Move practice inside or make it shorter and lighter, and watch teammates with asthma","Cancel every class at school for the whole day, indoors and outdoors, until the air clears","Practice harder so it ends sooner and the players spend less total time breathing the air"],1,"At red, everyone should cut back on long or hard outdoor activity, and sensitive groups should move inside.",function(){
+    if($("u2"))return;var d=document.createElement("div");d.id="u2";$("q").appendChild(d);
+    mcq(d,"uv","The UV index is 9 (very high) at noon. You’re working an outdoor car wash until 2 p.m. Which plan fits?",["Wear SPF 30+ and reapply, wear a hat and take turns in the shade","Skip sunscreen, because a base tan from earlier in the summer protects you from burning","Wait until it’s cloudy, since UV rays can’t get through any kind of cloud cover at all","Do nothing, because UV only matters at the beach or the pool"],0,"Very high UV calls for sunscreen, cover-up and shade. Clouds block only part of UV, and a tan is skin damage, not protection.",function(){nextBtn(d,"Next",true)});});
+}
+function stepCats(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Lower or higher risk</div><h2>Read each situation</h2><p>Think about the <b>hazard</b>, the <b>exposure</b>, <b>who</b> it is and any <b>protection</b>. Is the risk lower or higher?</p></div><div id="q"></div>';
+  sortQ($("q"),"cats","Sort each situation.",[
+   ["Earbuds at about 60% volume for 45 minutes",0,"Moderate volume for less than an hour is within the safe range."],
+   ["Front row at a concert for 3 hours, no earplugs",1,"About 110 dB is unsafe after a minute or two."],
+   ["Soccer practice when the AQI is 40",0,"Green air is good for everyone."],
+   ["A player with asthma running sprints when the AQI is 160",1,"Red air plus hard breathing plus asthma: high risk."],
+   ["Beach from noon to 3 at UV 10, no sunscreen",1,"Very high UV for hours with no protection."],
+   ["A 10-minute walk to the bus at 8 a.m. in winter",0,"Low UV and short time."],
+   ["Football practice in full pads at a heat index of 106°F with no water breaks",1,"Danger-level heat, heavy gear and no water."],
+   ["Mowing the lawn for an hour wearing earplugs",0,"Earplugs bring the mower down to a safer level."]],
+   ["Lower risk","Higher risk"],"Each higher-risk case has one dial you could turn down.",function(){nextBtn($("q"),"Next",true)});
+}
+function stepLead(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · The hazard you can’t see</div><h2>Lead in the water</h2><p>Many older homes and schools still have lead pipes or lead solder. Lead can damage a child’s brain and slow learning, and the CDC says <b>no safe blood lead level in children</b> has been found. You can’t see, smell or taste it.</p></div><div id="q"></div>';
+  mcq($("q"),"lead","A family finds out their 1940s house has lead pipes. Which step protects the kids best right away?",["Boil all drinking and cooking water for one full minute before anyone in the family uses it","Use a filter certified for lead, use cold water, and get the water tested","Drink only hot tap water, because heat kills what’s in the pipes","Let the water sit in the pipes overnight so the lead settles to the bottom and stays there"],1,"Boiling doesn’t remove lead (it can concentrate it). Hot water and water that sat in pipes pick up MORE lead. A certified filter, cold water and a test are the right moves.",function(){nextBtn($("q"),"Next",true)});
+}
+function stepPlan(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Your protection plan</div><h2>Coach for a day</h2><p>It’s August. Your team has a 2-hour football practice at 3 p.m. The forecast: <b>heat index 105°F</b>, <b>UV index 8</b>, and <b>AQI 120</b> (orange). Two players have asthma.</p><p>Write a plan the coach could actually use. Name at least <b>three</b> steps, and say which hazard or which dial each one turns down.</p></div><div id="q"></div>';
+  writeQ($("q"),"plan","My protection plan:",80);
+  gateNext($("q"),function(){return (S.answers.plan||"").trim().length>=80},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Jaylen and Rosa both work outside at a summer job on the same very hot day. Jaylen works 30 minutes in the shade with water. Rosa works 4 hours in full sun with no breaks. What’s true?",["They have the same risk, because the hazard is the same heat on the same day in the same town","Rosa has more risk, because her exposure is longer and she has no protection","Jaylen has more risk, because shade traps the hot air around a person and keeps it from moving","Neither has any risk, because heat only harms older adults"],1,"Same hazard, very different exposure and protection, so very different risk.",function(){
+    if($("w2"))return;var d=document.createElement("div");d.id="w2";$("q").appendChild(d);
+    writeQ(d,"exit","Explain in your own words why “hazard” and “risk” are not the same thing. Use one example from today.",50);
+    gateNext(d,function(){return (S.answers.exit||"").trim().length>=50},"See my results");});
+}
+var STEPS=[stepStart,stepTriangle,stepDial,stepLive,stepCats,stepLead,stepPlan,stepExit,stepResults];
+
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, 3rd 25%, then 0 */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.5:tries===3?0.25:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 50% credit. ":tries===3?"Correct on the third try: 25% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;S.maxStep=Math.max(S.maxStep||0,S.step);save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+  var last=STEPS.length-1;S.maxStep=Math.max(S.maxStep||0,S.step);
+  if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
+    var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:12px 0";
+    var bk=document.createElement("button");bk.className="btn alt";bk.textContent="← Back";bk.style.visibility=S.step>=2&&S.step<last?"visible":"hidden";
+    bk.onclick=function(){S.step--;save();render();window.scrollTo(0,0)};
+    var fw=document.createElement("button");fw.className="btn alt";fw.textContent="Forward →";fw.style.visibility=S.step<S.maxStep?"visible":"hidden";
+    fw.onclick=function(){if(S.step<S.maxStep){S.step++;save();render();window.scrollTo(0,0)}};
+    nv.appendChild(bk);nv.appendChild(fw);app.insertBefore(nv,app.firstChild);}
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Oswald",Arial,sans-serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
+/* Bonus challenge round: does not count toward the score */
+var CH=[["A sound meter reads 91 dB at a basketball game. About how long is that safe per day, using the NIOSH rule?",["About 8 hours, the same as 85 dB","About 2 hours, since each 3 dB halves the time","It’s never safe for any amount of time, even for a few seconds of cheering","About 16 hours, since crowd noise fades and comes back over the course of a game"],1,"85 dB = 8 h, 88 = 4 h, 91 = 2 h."],
+["Which group is MOST sensitive to an orange AQI day?",["Healthy adults sitting inside an office building","Kids with asthma playing hard outside","Adults driving with the car windows closed","Students taking a test inside a school"],1,"Kids breathe more air per pound of body weight, and asthma makes airways react."],
+["Radon is a hazard in some Delaware basements. What’s the best way to know your risk?",["Notice whether the basement smells unusual or stale","Use a home radon test kit","Look for signs of mold growing on the basement walls","Check whether any neighbors have had a cough lately"],1,"Radon has no smell or color. Only a test tells you."],
+["Why does a heat index of 105°F feel worse than an air temperature of 105°F in a dry desert?",["Dry desert air holds a lot more heat than humid air does, so it feels hotter on the skin","High humidity makes sweat evaporate slowly, so you cool down less","Humid air has more UV rays in it","The heat index only counts the single hottest hour of the day, so it always reads higher"],1,"The heat index combines temperature and humidity, because sweat cools you only when it evaporates."],
+["Which choice lowers exposure, NOT the hazard itself?",["A factory installs filters that cut its smoke by half","You move your run indoors on a red AQI day","The city replaces lead pipes on your street","A concert lowers its speaker volume to 95 dB"],1,"Moving inside changes your contact with the hazard. The others shrink the hazard itself."],
+["Two people get the same 2-hour midday sun. One gets a bad burn, one doesn’t. What best explains it?",["The sun was a different hazard for each of them","Their skin type and protection were different","Sunburn depends only on how long a person stays out","One of them must have stood in a different spot"],1,"Risk depends on who you are (skin type) and protection, not just the hazard and time."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
+render();
+</script>
+</body>
+</html>

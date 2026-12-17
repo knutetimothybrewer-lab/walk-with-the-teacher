@@ -592,6 +592,20 @@ R.herd=function(s,o){s.className+=" dark";var N=200,COLS=20,DIS=o.dis||[{l:"Flu-
   s.querySelectorAll(".hd").forEach(function(b){b.onclick=function(e){e.stopPropagation();r0=+b.dataset.r;s.querySelectorAll(".hd").forEach(function(x){x.classList.toggle("on",x===b)});setup()}});
   s.querySelector(".hgo").onclick=function(e){e.stopPropagation();run()};
   s._enter=function(){setup()};s._leave=function(){clearInterval(tm);tm=null};setup();};
+/* Live forecast for one place (Open-Meteo, no key): US AQI, UV index, feels-like temperature. Falls back to a sample day. */
+R.forecast=function(s,o){s.className+=" dark";var LAT=o.lat||39.74,LON=o.lon||-75.55;
+  function aqiCat(v){return v<=50?["Good","#22c55e"]:v<=100?["Moderate","#facc15"]:v<=150?["Unhealthy for sensitive groups","#f97316"]:v<=200?["Unhealthy","#ef4444"]:v<=300?["Very unhealthy","#a855f7"]:["Hazardous","#7f1d1d"]}
+  function uvCat(v){return v<3?["Low","#22c55e"]:v<6?["Moderate","#facc15"]:v<8?["High","#f97316"]:v<11?["Very high","#ef4444"]:["Extreme","#a855f7"]}
+  function hiCat(v){return v<80?["No heat risk","#22c55e"]:v<90?["Caution","#facc15"]:v<103?["Extreme caution","#f97316"]:v<125?["Danger","#ef4444"]:["Extreme danger","#7f1d1d"]}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live right now")+'</div><h2>'+md(o.h)+'</h2><div class="fcw"><div class="fct" data-t="a"><div class="fcl">Air Quality Index</div><div class="fcn">--</div><div class="fcc"><span>Loading…</span></div></div><div class="fct" data-t="u"><div class="fcl">UV index</div><div class="fcn">--</div><div class="fcc"><span>Loading…</span></div></div><div class="fct" data-t="h"><div class="fcl">Feels like (°F)</div><div class="fcn">--</div><div class="fcc"><span>Loading…</span></div></div></div><div class="cap fcs"><span>Live data for Wilmington, DE from Open-Meteo. Check the official forecast at AirNow.gov.</span></div>';
+  function put(t,v,cat){var e=s.querySelector('.fct[data-t="'+t+'"]');e.querySelector(".fcn").textContent=v;e.querySelector(".fcc").innerHTML="<span>"+cat[0]+"</span>";e.style.setProperty("--fc",cat[1]);}
+  function sample(){put("a",o.sa||165,aqiCat(o.sa||165));put("u",o.su||9,uvCat(o.su||9));put("h",o.sh||104,hiCat(o.sh||104));s.querySelector(".fcs").innerHTML="<span>Live data didn’t load (the school network may block it). Showing a sample summer day instead.</span>";}
+  var done=false;function load(){if(done)return;done=true;
+    var q="latitude="+LAT+"&longitude="+LON+"&timezone=America%2FNew_York";
+    Promise.all([fetch("https://air-quality-api.open-meteo.com/v1/air-quality?"+q+"&current=us_aqi,uv_index").then(function(r){return r.json()}),fetch("https://api.open-meteo.com/v1/forecast?"+q+"&current=apparent_temperature&temperature_unit=fahrenheit").then(function(r){return r.json()})])
+    .then(function(d){var a=Math.round(d[0].current.us_aqi),u=Math.round(d[0].current.uv_index*10)/10,h=Math.round(d[1].current.apparent_temperature);if(isNaN(a)||isNaN(h))throw 0;put("a",a,aqiCat(a));put("u",u,uvCat(u));put("h",h,hiCat(h));})
+    .catch(sample);}
+  s._enter=load;};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+(sec<60?sec+' sec':Math.round(sec/60*10)/10+' min')+'</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 /* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
