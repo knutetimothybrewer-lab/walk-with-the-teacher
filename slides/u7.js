@@ -88,4 +88,10 @@ R.pkg=function(s,o){var B=o.box;
   s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7pk"><div class="u7bx" style="background:'+(B.bg||"#ff922b")+'"><div class="u7bn">'+md(B.name)+'</div><div class="u7be">'+esc(B.e||"")+'</div>'+B.claims.map(function(c,i){return '<button class="u7cl c'+(i%4)+'" data-i="'+i+'">'+md(c.t)+'</button>'}).join("")+'</div><div class="u7tr"><div class="u7bt">'+esc(T(o.backL||"THE BACK OF THE BOX"))+'</div><div class="u7td"><div class="hint">'+esc(o.tap||"Tap a claim on the front of the box.")+'</div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
   var d=s.querySelector(".u7td");
   s.querySelectorAll(".u7cl").forEach(function(b){b.onclick=function(e){stop(e);var c=B.claims[+b.dataset.i];s.querySelectorAll(".u7cl").forEach(function(x){x.classList.toggle("on",x===b)});b.classList.add("seen");d.innerHTML='<h3>'+md(c.t)+'</h3><p>'+md(c.d)+'</p>'}});};
+
+/* Transit map: o.lines=[{l,c,stops:[{n,d}]}] tap a station */
+R.transit=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7tm">'+o.lines.map(function(L,li){return '<div class="u7tl"><div class="u7tn" style="background:'+L.c+'">'+md(L.l)+'</div><div class="u7tt" style="--lc:'+L.c+'">'+L.stops.map(function(st,si){return '<button class="u7ts" data-l="'+li+'" data-s="'+si+'"><i></i><span>'+md(st.n)+'</span></button>'}).join("")+'</div></div>'}).join("")+'</div><div class="u7ti"><div class="hint">'+esc(o.tap||"Tap a station.")+'</div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var box=s.querySelector(".u7ti");
+  s.querySelectorAll(".u7ts").forEach(function(b){b.onclick=function(e){stop(e);var L=o.lines[+b.dataset.l],st=L.stops[+b.dataset.s];s.querySelectorAll(".u7ts").forEach(function(x){x.classList.toggle("on",x===b)});b.classList.add("seen");box.style.borderColor=L.c;box.innerHTML='<h3>'+md(st.n)+'</h3><p>'+md(st.d)+'</p>'}});};
 })();
