@@ -1,0 +1,28 @@
+/* Spanish for unit6-day6-review */
+window.ES=Object.assign(window.ES||{},{
+"Mission Safe Review": "Repaso de Misión Segura",
+"Mission Safe Review: Self-Check": "Repaso de Misión Segura: autoevaluación",
+"Mission Safe Review Results": "Resultados del Repaso de Misión Segura",
+"This is the online version of the Day 6 game show: 15 questions, three from each day of the unit. Get each one right to move on. Then take the Mission Safe test with the link from Schoology.": "Esta es la versión en línea del concurso del Día 6: 15 preguntas, tres de cada día de la unidad. Responde bien cada una para seguir. Luego haz el examen de Misión Segura con el enlace de Schoology.",
+"Online version of the Day 6 game show, for students who missed class or want more practice before the Mission Safe test.": "Versión en línea del concurso del Día 6, para estudiantes que faltaron o quieren practicar más antes del examen de Misión Segura.",
+"Round 1 of 5": "Ronda 1 de 5",
+"Three questions: 100, 200 and 300 points on the class game board.": "Tres preguntas: 100, 200 y 300 puntos en el tablero de la clase.",
+"Next round": "Siguiente ronda",
+"A friend says: “I’m a good driver, so I don’t need a belt for short trips.” Best reply?": "Un amigo dice: “Manejo bien, así que no necesito cinturón en viajes cortos.” ¿Mejor respuesta?",
+"Many crashes happen on short, everyday trips": "Muchos choques pasan en viajes cortos de todos los días",
+"He’s right, since short trips are always slow ones": "Tiene razón, porque los viajes cortos siempre son lentos",
+"Belts only matter on highways over 55 mph": "Los cinturones solo importan en autopistas a más de 55 mph",
+"Airbags are enough as long as the car is new": "Las bolsas de aire bastan si el auto es nuevo",
+"Crashes happen close to home at everyday speeds. Belts protect you from other drivers’ mistakes too.": "Los choques pasan cerca de casa a velocidades normales. Los cinturones también te protegen de los errores de otros conductores.",
+"Which pair is right?": "¿Qué par es correcto?",
+"CO alarm: kitchen fires. Smoke alarm: car exhaust": "Alarma de CO: incendios en la cocina. Alarma de humo: escape del auto",
+"Smoke alarm: fire. CO alarm: odorless fuel gas": "Alarma de humo: fuego. Alarma de CO: gas de combustible sin olor",
+"Both alarms only detect fires in the basement": "Las dos alarmas solo detectan incendios en el sótano",
+"Neither alarm needs to be tested once it’s installed": "Ninguna alarma necesita probarse una vez instalada",
+"Smoke alarms detect fire; CO alarms detect carbon monoxide. Test both monthly.": "Las alarmas de humo detectan fuego; las de CO detectan monóxido de carbono. Prueba las dos cada mes.",
+"Not an Accident: <b>42%</b>": "No es un accidente: <b>42%</b>",
+"Eyes Up: <b>25%</b>": "Ojos al frente: <b>25%</b>",
+"First Five: <b>50%</b>": "Primeros cinco: <b>50%</b>",
+"Home Base: <b>58%</b>": "Base en casa: <b>58%</b>",
+"Safe at Work: <b>42%</b>": "Seguridad en el trabajo: <b>42%</b>"
+});

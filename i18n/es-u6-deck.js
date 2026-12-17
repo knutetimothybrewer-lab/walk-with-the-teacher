@@ -36,5 +36,17 @@ window.ES=Object.assign(window.ES||{},{
 "Reveal":"Revelar",
 "Next ▶":"Siguiente ▶",
 "LEGAL":"LEGAL",
-"NOT LEGAL":"NO ES LEGAL"
+"NOT LEGAL":"NO ES LEGAL",
+"Reveal the answer":"Revelar la respuesta",
+"Back to the board":"Volver al tablero",
+"Team 1":"Equipo 1",
+"Team 2":"Equipo 2",
+"Team 3":"Equipo 3",
+"Team 4":"Equipo 4",
+"▶ Whiteboards up · 45 sec":"▶ Arriba las pizarras · 45 seg",
+"Not an Accident · 100":"No es un accidente · 100",
+"Eyes Up · 100":"Ojos al frente · 100",
+"First Five · 100":"Primeros cinco · 100",
+"Home Base · 100":"Base en casa · 100",
+"Safe at Work · 100":"Seguridad en el trabajo · 100"
 });

@@ -97,4 +97,23 @@ R.verdict=function(s,o){var I=o.items,i=0;
   s.querySelector(".nx").onclick=function(e){e.stopPropagation();i=(i+1)%I.length;show()};
   s.querySelector(".pv").onclick=function(e){e.stopPropagation();i=(i+I.length-1)%I.length;show()};show();};
 
+
+/* Game-show board: one category per column, 100/200/300 tiles, question overlay with A-D and Reveal, team scores (+/- 100). qs:[{c,p,q,o:[4],a,w}] */
+R.board=function(s,o){s.className+=" dark";var Q=o.qs,C=[],TM=o.teams||["Team 1","Team 2","Team 3","Team 4"],sc=TM.map(function(){return 0}),L="ABCD",cur=-1;
+  Q.forEach(function(x){if(C.indexOf(x.c)<0)C.push(x.c)});var P=[100,200,300];
+  var cells=C.map(function(c){return '<div class="ch">'+esc(c)+'</div>'}).join("");
+  P.forEach(function(p){C.forEach(function(c){var k=-1;Q.forEach(function(x,j){if(x.c===c&&x.p===p)k=j});cells+='<button class="t" data-k="'+k+'">'+p+'</button>'})});
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Game show")+'</div><h2>'+md(o.h)+'</h2><div class="gb" style="grid-template-columns:repeat('+C.length+',1fr);grid-template-rows:auto repeat(3,1fr)">'+cells+'</div>'+
+   '<div class="teams">'+TM.map(function(t,k){return '<div data-k="'+k+'"><span>'+esc(t)+'</span><span><b>0</b><button class="m">−</button><button class="p">+</button></span></div>'}).join("")+'</div>'+
+   '<div class="gbq"><div class="pts"></div><div class="qq"></div><div class="oo"></div><div class="aa"></div><div class="row"><button class="wbtn rv">'+esc(o.reveal||"Reveal the answer")+'</button><button class="wbtn alt bk">'+esc(o.back||"Back to the board")+'</button>'+h.timer(o.timer||45,o.tlabel||"Whiteboards up")+'</div></div>';
+  var ov=s.querySelector(".gbq");
+  function tally(){s.querySelectorAll(".teams > div").forEach(function(d){d.querySelector("b").textContent=sc[+d.dataset.k]})}
+  s.querySelectorAll(".gb .t").forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=+b.dataset.k;if(k<0)return;cur=k;var x=Q[k];b.classList.add("used");
+    ov.querySelector(".pts").textContent=x.c+" · "+x.p;ov.querySelector(".qq").textContent=x.q;
+    ov.querySelector(".oo").innerHTML=x.o.map(function(t,j){return '<div><i>'+L[j]+'</i><span>'+esc(t)+'</span></div>'}).join("");
+    ov.querySelector(".aa").style.display="none";ov.classList.add("on");}});
+  ov.querySelector(".rv").onclick=function(e){e.stopPropagation();var x=Q[cur];ov.querySelectorAll(".oo div").forEach(function(d,j){d.className=j===x.a?"ok":"dim"});var a=ov.querySelector(".aa");a.innerHTML='<span class="al">'+L[x.a]+'</span> <span>'+esc(x.w)+'</span>';a.style.display="block"};
+  ov.querySelector(".bk").onclick=function(e){e.stopPropagation();ov.classList.remove("on")};
+  s.querySelectorAll(".teams > div").forEach(function(d){var k=+d.dataset.k;d.querySelector(".p").onclick=function(e){e.stopPropagation();sc[k]+=Q[cur]?Q[cur].p:100;tally()};d.querySelector(".m").onclick=function(e){e.stopPropagation();sc[k]=Math.max(0,sc[k]-(Q[cur]?Q[cur].p:100));tally()}});};
+
 });
