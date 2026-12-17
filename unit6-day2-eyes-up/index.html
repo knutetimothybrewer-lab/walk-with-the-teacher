@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyes Up: Road and Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<style>
+.road{position:relative;height:230px;border-radius:12px;overflow:hidden;background:linear-gradient(#05070d,#10233f 60%,#1b2535)}
+.road .lane{position:absolute;left:50%;bottom:0;width:10px;height:100%;margin-left:-5px;background:repeating-linear-gradient(#fff 0 26px,transparent 26px 60px);opacity:.55;animation:lane .6s linear infinite}
+@keyframes lane{to{background-position:0 60px}}
+.road .car{position:absolute;left:50%;top:44px;width:150px;margin-left:-75px;height:70px;border-radius:14px 14px 8px 8px;background:#2a3346;border:3px solid #0b0f18}
+.road .car i{position:absolute;bottom:12px;width:34px;height:18px;border-radius:5px;background:#4a1010}
+.road .car i:first-child{left:10px}.road .car i:last-child{right:10px}
+.road.brake .car i{background:#ff2d2d;box-shadow:0 0 28px 10px rgba(255,45,45,.75)}
+.road .msg{position:absolute;left:12px;top:10px;font-weight:700;color:#fff;font-size:15px}
+.rxrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;margin-top:10px}
+.brakebtn{width:100%;padding:18px;border:0;border-radius:12px;background:#ff3b3b;color:#fff;font-family:var(--font-display);font-size:28px;letter-spacing:.04em;cursor:pointer}
+.brakebtn:disabled{opacity:.45;cursor:default}
+.phone{width:200px;border:3px solid #0b0f18;border-radius:22px;background:#0f172a;color:#fff;padding:12px 10px}
+.phone .bub{background:#1e293b;border-radius:12px;padding:8px 10px;font-size:14px;margin-bottom:8px}
+.phone input{width:100%;font-size:14px;padding:7px;border-radius:8px;border:0}
+.phone .pm{font-size:12px;opacity:.75;margin-top:6px}
+.eyes .meter{position:relative;height:26px;border-radius:6px;background:#22314d;margin:6px 0}
+.eyes .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.eyes label{display:block;margin-top:8px;font-weight:700}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-unit6-day2-eyes-up.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="drive">
+<div class="bar"><div class="bar-in"><span class="brand">Eyes Up</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom simulation. Reaction times on a Chromebook are estimates. Statistics are from NHTSA and NCMEC; permit rules are from Delaware law (21 Del. C. § 2710).</div>
+<script src="../u6-sim/engine.js"></script>
+<script>
+window.CFG={key:"eyesUp.u6d2.v1",tag:"u6d2",eyebrow:"Health · Unit 6 · Day 2",title:"Eyes Up: Road and Phone",short:"Eyes Up",
+ intro:"How much does a phone slow you down behind the wheel? Test your own reaction time with and without a text, see how far a car travels while you look away, sort Delaware’s rules for new drivers, and practice what to do when something goes wrong online.",
+ scored:["rx1","dist1","rules","on1","on2","exit1"],
+ parts:[["Reaction test",["rx1"]],["Eyes off the road",["dist1"]],["Delaware rules",["rules"]],["Phone safety",["on1","on2"]],["Exit question",["exit1"]]],
+ written:[["My Eyes Up plan","plan"]],
+ extra:function(){var a=avg("f"),b=avg("t");if(!a||!b)return "";return '<div class="grid" style="text-align:left"><div>Focused reaction: <b>'+a.toFixed(2)+' s</b></div><div>Texting reaction: <b>'+b.toFixed(2)+' s</b></div></div>'}};
+var FT=5280/3600;
+function avg(m){var r=(S.answers.rx||{})[m]||[];if(r.length<3)return 0;return r.reduce(function(a,b){return a+b},0)/r.length/1000;}
+
+/* 1. Reaction test */
+var TEXTS=["omw","see you at 6","k","what time is practice","lol yes","bring my charger"];
+function stepRx(app){
+  var R=S.answers.rx=S.answers.rx||{f:[],t:[]};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Reaction test</div><h2>Brake lights!</h2><p>Press <b>Start</b>. When the car ahead hits its brakes, press <b>BRAKE</b> as fast as you can. Do <b>3 focused</b> tests first. Then do <b>3 texting</b> tests: type the reply on the phone while you wait for the brake lights.</p>'+
+  '<div class="road" id="rd"><div class="lane"></div><div class="car"><i></i><i></i></div><div class="msg" id="rm">Ready</div></div>'+
+  '<div class="rxrow"><div><button class="brakebtn" id="bk" disabled>BRAKE</button><div class="row" style="margin-top:10px"><button class="btn" id="st">Start</button><span id="mode"></span></div></div><div class="phone" id="ph" hidden><div class="bub" id="pb"></div><input id="pi" autocomplete="off" aria-label="Type the reply"><div class="pm">Type a reply to your friend while you wait.</div></div></div>'+
+  '<table class="log" id="log"></table></div><div id="q"></div>';
+  var t0=0,tm=null,waiting=false,lit=false;
+  function mode(){return R.f.length<3?"f":"t"}
+  function table(){var rows='<tr><th>Test</th><th>Focused</th><th>Texting</th></tr>';for(var i=0;i<3;i++){rows+='<tr><td>'+(i+1)+'</td><td>'+(R.f[i]?(R.f[i]/1000).toFixed(2)+' s':'')+'</td><td>'+(R.t[i]?(R.t[i]/1000).toFixed(2)+' s':'')+'</td></tr>'}
+    var a=avg("f"),b=avg("t");if(a)rows+='<tr><td><b>Average</b></td><td><b>'+a.toFixed(2)+' s</b></td><td><b>'+(b?b.toFixed(2)+' s':'')+'</b></td></tr>';$("log").innerHTML=rows;
+    var done=R.t.length>=3;$("st").disabled=done;$("mode").textContent=done?"All 6 tests done.":(mode()==="f"?"Focused test "+(R.f.length+1)+" of 3":"Texting test "+(R.t.length+1)+" of 3");}
+  table();
+  $("st").onclick=function(){if(waiting||R.t.length>=3)return;waiting=true;lit=false;this.disabled=true;$("bk").disabled=false;$("rd").className="road";$("rm").textContent="Driving…";
+    if(mode()==="t"){$("ph").hidden=false;$("pb").textContent="Friend: "+TEXTS[(R.t.length*2+1)%TEXTS.length];$("pi").value="";$("pi").focus();}else $("ph").hidden=true;
+    tm=setTimeout(function(){lit=true;t0=performance.now();$("rd").className="road brake";$("rm").textContent="BRAKE!"},1800+Math.random()*2600);};
+  $("bk").onclick=function(){if(!waiting)return;
+    if(!lit){clearTimeout(tm);waiting=false;$("rm").textContent="Too early! Wait for the brake lights. Press Start again.";$("bk").disabled=true;$("st").disabled=false;return;}
+    var ms=Math.round(performance.now()-t0);waiting=false;$("bk").disabled=true;$("rd").className="road";R[mode()].push(Math.min(ms,4000));save();
+    $("rm").textContent=(ms/1000).toFixed(2)+" seconds";table();if(R.t.length>=3){$("ph").hidden=true;qs();}};
+  function qs(){if($("r1"))return;var a=avg("f"),b=avg("t"),d=document.createElement("div");d.id="r1";$("q").appendChild(d);
+    var c=document.createElement("div");c.className="card";c.innerHTML='<p>At <b>55 mph</b> a car moves about <b>81 feet every second</b>. Before your foot even touched the brake, the car traveled about <b>'+Math.round(a*55*FT)+' ft</b> focused and <b>'+Math.round(b*55*FT)+' ft</b> while texting.</p>';d.appendChild(c);
+    mcq(d,"rx1","Why does texting slow your reaction even if your eyes are near the road?",["Phones make the car’s brakes respond more slowly","Your brain is busy with the message, so you notice later","Texting only matters if you are going over the speed limit","Reaction time is the same for everyone no matter what"],1,"That’s cognitive distraction: your mind is off driving. Texting adds visual and manual distraction too.",function(){nextBtn(d,"Next: eyes off the road",true)});}
+  if(R.t.length>=3)qs();
+}
+/* 2. Eyes off the road */
+function stepEyes(app){
+  var E=S.answers.eyes=S.answers.eyes||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Eyes off the road</div><h2>How far do you drive blind?</h2><p>NHTSA says reading or sending a text takes your eyes off the road for about <b>5 seconds</b>. Move both sliders and watch the distance.</p>'+
+  '<div class="lab eyes"><label>Speed: <span id="sv">55</span> mph</label><input type="range" id="sp" min="15" max="75" step="5" value="55"><label>Eyes off the road: <span id="tv">5</span> seconds</label><input type="range" id="tt" min="1" max="8" step="1" value="5">'+
+  '<div class="out" id="eo"></div><div class="meter"><i id="m1" style="background:#ff3b3b"></i></div><div class="meter"><i id="m2" style="background:#2ea36b;width:0"></i></div><p style="font-size:13px;opacity:.8;margin:4px 0 0">Red: distance driven with your eyes off the road. Green: one football field with end zones (360 ft).</p></div></div><div id="q"></div>';
+  function upd(){var mph=+$("sp").value,s=+$("tt").value,ft=Math.round(mph*FT*s),mx=Math.max(ft,360);$("sv").textContent=mph;$("tv").textContent=s;
+    $("eo").innerHTML='<b>'+ft+' ft</b> driven with your eyes off the road.';$("m1").style.width=(ft/mx*100)+"%";$("m2").style.width=(360/mx*100)+"%";}
+  $("sp").oninput=function(){E.s=1;save();upd();chk()};$("tt").oninput=function(){E.t=1;save();upd();chk()};upd();
+  function chk(){if(!(E.s&&E.t)||$("e1"))return;var d=document.createElement("div");d.id="e1";$("q").appendChild(d);
+    mcq(d,"dist1","At 55 mph, a 5-second text means you drive about how far without looking?",["About 40 feet, roughly two car lengths","About 100 feet, about one basketball court","About 400 feet, past a football field","About one mile, the length of a long road"],2,"55 mph is about 81 feet per second. Times 5 seconds is about 403 feet, longer than a 360-foot football field.",function(){nextBtn(d,"Next: Delaware’s rules",true)});}
+  chk();
+}
+/* 3. Delaware rules */
+function stepRules(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Delaware rules</div><h2>Allowed or not?</h2><p>Delaware’s Level 1 learner’s permit starts at 16. For the <b>first 6 months</b> you drive only with a supervisor. After that you may drive alone from <b>6 a.m. to 10 p.m.</b> (later only for work, school or church). For the first 12 months, no more than <b>1 passenger</b> who is not family. Permit drivers may not use a phone <b>at all</b> while driving, even hands-free.</p></div><div id="q"></div>';
+  sortQ($("q"),"rules","Each driver has a Level 1 permit. Sort each one.",[
+   ["Month 2: driving to school at 7 a.m. with a parent in the front seat.",0,"With a supervisor, any time is fine."],
+   ["Month 3: driving alone to the store at noon.",1,"The first 6 months require a supervisor every time."],
+   ["Month 8: driving alone to a friend’s house at 11 p.m.",1,"After 10 p.m. a supervisor is needed, except for work, school or church."],
+   ["Month 8: driving alone home from a work shift that ended at 10:30 p.m.",0,"Work is one of the exceptions to the 10 p.m. rule."],
+   ["Month 9: driving two friends (not family) to the mall.",1,"No more than 1 non-family passenger in the first 12 months."],
+   ["Month 9: talking on the phone hands-free while driving.",1,"Permit drivers can’t use a phone at all while driving, even hands-free."],
+   ["Month 10: pulling into a parking lot, parking, then calling a parent.",0,"Parked and stopped is not driving. That’s the right move."]],
+   ["Allowed","Not allowed"],"These rules exist because crash risk is highest in the first months of driving.",function(){if(!$("rn"))nextBtn($("q"),"Next: phone safety",true).id="rn"});
+}
+/* 4. Phone safety off the road */
+function stepOnline(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Off the road</div><h2>The same phone, other risks</h2><p>Many apps can share your <b>live location</b>. And sextortion, where someone gets a private photo and then demands money or more photos, is a fast-growing crime against teens: NCMEC got more than <b>50,000</b> reports of money-based sextortion in 2025, about 137 a day.</p></div><div id="q"></div>';
+  mcq($("q"),"on1","Ava’s map app shows her live location to everyone on her friend list, including people she has never met. What is the safest fix?",["Leave it on, since only people on her list can see it","Post her location less often, maybe once a day","Share only with close friends or turn on ghost mode","Turn on location only when she is at home at night"],2,"Limit who sees your live location to people you know and trust, or turn it off.",function(){
+    if($("o2"))return;var d=document.createElement("div");d.id="o2";$("q").appendChild(d);
+    mcq(d,"on2","Sam sent a private photo to someone he met online. Now the account says: pay $300 or the photo goes to all his followers. What should Sam do first?",["Pay quickly so the person deletes the photo and leaves him alone","Delete all his accounts and never tell anyone about what happened","Threaten to report them so that they get scared and back off","Stop replying, save evidence, report, and tell an adult"],3,"Paying almost never stops it. It is a crime and it is never the victim’s fault. Report at CyberTipline.org, and TakeItDown.NCMEC.org can help remove images.",function(){nextBtn(d,"Next: my plan",true)});});
+}
+/* 5. Plan */
+function stepPlan(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · My Eyes Up plan</div><h2>Make it automatic</h2><p>Plans that work: <b>Do Not Disturb While Driving</b>, phone out of reach, a passenger handles the phone, pull over first.</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"plan","Write your Eyes Up plan. What will you do with your phone when you drive (or ride with a friend who drives)? Use one number from today, and say one thing you would do if a stranger online asked for a photo.",80);
+  var g=document.createElement("div");h.appendChild(g);
+  gateNext(g,function(){return (S.answers.plan||"").trim().length>=80},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Leo says: “I only text at red lights, so it’s safe.” What is the best response using today’s data?",["He is right, because a car at a red light is never in any danger","It is fine as long as he only reads messages and never types","Your mind stays on the text after the light turns green","Texting is only a problem on highways, not on city streets"],2,"Cognitive distraction lasts after you put the phone down, and red-light texting is still illegal hand-held use in Delaware.",function(){nextBtn($("q"),"Bonus round",true)});
+}
+startSim([stepRx,stepEyes,stepRules,stepOnline,stepPlan,stepExit],[
+ ["A driver going 70 mph looks at a phone for 3 seconds. About how far does the car travel?",["About 100 feet down the road","About 200 feet down the road","About 300 feet","About 500 feet down the road"],2,"70 mph is about 103 feet per second. Times 3 is about 308 feet."],
+ ["Why does Delaware limit new drivers to one non-family passenger?",["Passengers add distraction when crash risk is highest","Cars with more people use more gas and cost more","Passengers make the car too heavy for new drivers to steer","Insurance companies won’t cover any car with three riders"],0,"Each extra teen passenger raises a new driver’s crash risk, and the first months are the riskiest."]]);
+</script>
+</body>
+</html>

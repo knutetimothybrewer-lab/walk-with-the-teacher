@@ -24,5 +24,9 @@ window.ES=Object.assign(window.ES||{},{
 "Click again to confirm.":"Haz clic otra vez para confirmar.",
 "Vote":"Votar",
 "Myth":"Mito","Fact":"Hecho","Agree":"De acuerdo","Disagree":"En desacuerdo","Not sure":"No estoy seguro","It depends":"Depende",
-"Legal":"Legal","Not legal":"No es legal"
+"Legal":"Legal","Not legal":"No es legal",
+"Check my sort":"Revisar mi clasificación",
+"Sort every item first.":"Primero clasifica cada elemento.",
+"Allowed":"Permitido",
+"Not allowed":"No permitido"
 });

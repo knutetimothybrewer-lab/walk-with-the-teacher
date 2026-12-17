@@ -42,4 +42,29 @@ R.crashlab=function(s,o){s.className+=" dark";var dB=o.dBelt||0.7,dH=o.dHit||0.0
         runs.unshift(mph+' mph · '+(belt?'belted':'unbelted')+'|'+Math.round(g)+' g');log.innerHTML=runs.slice(0,8).map(function(r){var a=r.split("|");return '<div><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b></div>'}).join("");}}
     requestAnimationFrame(frame);};
 };
+/* Eyes off the road: speed x seconds -> distance traveled blind, compared to a football field (360 ft incl. end zones) */
+R.eyesoff=function(s,o){s.className+=" dark";var mph=o.mph||55,sec=o.sec||5;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Eyes off the road")+'</div><h2>'+md(o.h)+'</h2><div class="rx"><div><label style="font-size:22px;font-weight:800">Speed: <span class="v1">'+mph+'</span> mph</label><input type="range" class="r1" min="15" max="75" step="5" value="'+mph+'" style="width:100%;accent-color:var(--gold)">'+
+   '<label style="font-size:22px;font-weight:800;display:block;margin-top:14px">Eyes off the road: <span class="v2">'+sec+'</span> seconds</label><input type="range" class="r2" min="1" max="10" step="1" value="'+sec+'" style="width:100%;accent-color:var(--gold)">'+
+   '<div class="road" style="margin-top:22px"><div class="car"></div></div><div class="bar2 fb1" style="background:#ff3b3b;width:0"></div><div class="bar2" style="background:#1f7a4d;width:'+(360/1100*100)+'%;opacity:.8"></div><div style="font-size:16px;opacity:.75;margin-top:4px">Red: distance driven blind. Green: one football field with end zones (360 ft).</div></div>'+
+   '<div><div class="big"><span class="ft">0</span> ft</div><div class="txt" style="font-size:26px;line-height:1.3;margin-top:10px"></div></div></div>';
+  var r1=s.querySelector(".r1"),r2=s.querySelector(".r2");
+  function up(){mph=+r1.value;sec=+r2.value;s.querySelector(".v1").textContent=mph;s.querySelector(".v2").textContent=sec;var ft=Math.round(mph*5280/3600*sec);
+    s.querySelector(".ft").textContent=ft;s.querySelector(".fb1").style.width=Math.min(100,ft/1100*100)+"%";var f=(ft/360);
+    s.querySelector(".txt").innerHTML="That’s about <b>"+f.toFixed(1)+"</b> football fields with your eyes closed.";var c=s.querySelector(".car");c.style.transition="none";c.style.left="10px";setTimeout(function(){c.style.transition="left 1.4s linear";c.style.left=Math.min(92,ft/1100*100)+"%"},30);}
+  [r1,r2].forEach(function(r){r.onclick=stop;r.oninput=up});s._enter=function(){setTimeout(up,200)};};
+
+/* Ruler drop: distance the ruler fell (cm) -> reaction time t = sqrt(2d/g); distance a car at o.mph travels before you react */
+R.ruler=function(s,o){s.className+=" dark";var mph=o.mph||55;
+  var rows=[5,10,15,20,25,30,35].map(function(cm){var t=Math.sqrt(2*cm/100/9.81);return '<tr><td>'+cm+' cm</td><td>'+t.toFixed(2)+' s</td><td>'+Math.round(mph*5280/3600*t)+' ft</td></tr>'}).join("");
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Ruler drop: reaction time")+'</div><h2>'+md(o.h)+'</h2><div class="rx"><div><table><tr><td><b>Ruler fell</b></td><td><b>Reaction time</b></td><td><b>Car at '+mph+' mph goes</b></td></tr>'+rows+'</table></div>'+
+   '<div><label style="font-size:22px;font-weight:800">Class average, focused: <span class="a">12</span> cm</label><input type="range" class="ra" min="2" max="40" value="12" style="width:100%;accent-color:#44e0ff">'+
+   '<label style="font-size:22px;font-weight:800;display:block;margin-top:12px">Class average, texting: <span class="b">22</span> cm</label><input type="range" class="rb" min="2" max="40" value="22" style="width:100%;accent-color:#ff3b3b">'+
+   '<div class="res" style="font-size:24px;line-height:1.35;margin-top:16px"></div></div></div>'+(o.cap?'<div class="cap" style="color:rgba(255,255,255,.7)">'+md(o.cap)+'</div>':'');
+  var ra=s.querySelector(".ra"),rb=s.querySelector(".rb");
+  function t(cm){return Math.sqrt(2*cm/100/9.81)}
+  function up(){var a=+ra.value,b=+rb.value;s.querySelector(".a").textContent=a;s.querySelector(".b").textContent=b;var ta=t(a),tb=t(b),fa=Math.round(mph*5280/3600*ta),fbb=Math.round(mph*5280/3600*tb);
+    s.querySelector(".res").innerHTML="Focused: <b>"+ta.toFixed(2)+" s</b> = <b>"+fa+" ft</b> at "+mph+" mph.<br>Texting: <b>"+tb.toFixed(2)+" s</b> = <b>"+fbb+" ft</b>.<br>Texting added <b>"+Math.max(0,fbb-fa)+" ft</b> before your foot even moves.";}
+  [ra,rb].forEach(function(r){r.onclick=stop;r.oninput=up});up();};
+
 });
