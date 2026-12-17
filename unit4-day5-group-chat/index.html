@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Group Chat</title>
+<title>See Through the Influence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
-  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --bg:#efe6d6;--surface:#fffaf1;--ink:#1b1916;--muted:#5d5246;--line:#d9cbb2;
+  --navy:#1f2a44;--navy-soft:#e6e2da;--teal:#13675d;--teal-soft:#dcf1ec;
   --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
   --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+body{margin:0;background:radial-gradient(rgba(27,25,22,.07) 1px,transparent 1.4px) 0 0/9px 9px,var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.15;margin:0 0 10px}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
@@ -84,19 +84,55 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}
 .mycard .small{font-size:12px;letter-spacing:.1em;opacity:.7}
 .wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+
+/* Day 6: See Through the Influence (collage theme) */
+.bar{background:#1b1916;border-bottom:4px solid #d8432f}.bar .brand{color:#fff8ea}.bar .who{color:#e8dcc6}.prog{background:#3a332b}.prog i{background:#d8432f}
+.eyebrow{display:inline-block;background:#d8432f;color:#fff8ea;padding:3px 10px;transform:rotate(-1deg)}
+.hero h1{color:#1b1916}
+.card{box-shadow:3px 3px 0 rgba(27,25,22,.12)}
+.wbx{margin:12px 0}.wbx textarea{min-height:70px;margin-top:6px}.cnt{font-size:13px;color:var(--muted)}.cnt.ok{color:var(--teal);font-weight:700}
+.feedw{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:20px;align-items:start;margin-top:12px}
+@media(max-width:640px){.feedw,.decw{grid-template-columns:1fr!important}}
+.fphone{background:#0f0e0c;border:8px solid #2a2622;border-radius:28px;padding:10px;color:#fff}
+.fhead{text-align:center;font-weight:700;margin-bottom:6px}.fhead span{opacity:.6}
+.fpost{height:300px;border-radius:16px;position:relative;display:flex;align-items:flex-end;padding:10px;overflow:hidden}
+.femo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px}
+.fcap{position:relative;background:rgba(0,0,0,.5);border-radius:10px;padding:8px 10px;font-size:15px}
+.fphone .btn{flex:1;font-size:14px;padding:10px 6px}.fphone .btn.alt{background:#2a2622;color:#fff;border-color:#555}
+.fbar{display:grid;grid-template-columns:140px 1fr 44px;gap:8px;align-items:center;font-size:15px;font-weight:700;margin:6px 0}
+.ftr{height:18px;background:var(--navy-soft);border-radius:5px;overflow:hidden;display:block}.ftr i{display:block;height:100%;transition:width .4s}.fbar b{text-align:right}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.tier{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:left}.tier b{display:block;font-size:18px}.tier span{font-size:14px;color:var(--muted)}.tier.seen{border-color:#2f80ed;background:#e8f0fb}
+.tinfo{background:#1b1916;color:#fff8ea;border-radius:10px;padding:12px 14px;min-height:48px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 6px}.facts div{background:#fff;border:2px solid #1b1916;border-radius:10px;padding:10px;font-size:14px;box-shadow:3px 3px 0 #d8432f}.facts b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:#d8432f}
+.decw{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px;align-items:start;margin-top:10px}
+.post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.4;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.phd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.phd small{display:block;color:var(--muted);font-size:12px}
+.pav{width:36px;height:36px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pimg{height:190px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;text-align:center;padding:8px}
+.pbig{font-size:64px;line-height:1}.ptag{background:#fff;color:#1b1916;border-radius:8px;padding:2px 8px}
+.plk{font-weight:700;margin:6px 0 2px}.pcm{font-size:13px;color:var(--muted);margin-top:6px}
+.dcs{cursor:pointer;border-bottom:2px dashed #d8432f;border-radius:3px}.dcs:hover,.dcs.sel{background:rgba(216,67,47,.15)}
+.dcs em{font-style:normal;display:none}.dcs.on{background:rgba(244,201,93,.6);border-bottom-style:solid}.dcs.on em{display:inline-flex;background:#d8432f;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-left:3px}
+.dcount{font-size:18px;font-weight:700}.dcount b{color:#d8432f;font-size:24px}
+.pick{margin:8px 0;min-height:60px}.opt.sm{padding:7px 12px;margin:5px 0;font-size:15px}
+.dli{font-size:14px;margin:6px 0;padding:6px 8px;background:#f4ecdd;border-radius:8px}.dli em{font-style:normal;background:#d8432f;color:#fff;border-radius:50%;display:inline-flex;width:19px;height:19px;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-right:6px}
+ol.five{margin:6px 0 12px;padding-left:24px}ol.five li{margin:2px 0}
+.res{border-color:#1b1916;box-shadow:6px 6px 0 #d8432f}.res h2{color:#1b1916}.stamp{border-color:#d8432f;color:#d8432f}
+.mycard{background:#1b1916}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day5-group-chat.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
-<div class="bar"><div class="bar-in"><span class="brand">The Group Chat</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="bar"><div class="bar-in"><span class="brand">See Through the Influence</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
-<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b>. Want to quit vaping? Text <b>DITCHVAPE</b> to <b>88709</b>.</div>
+<div class="help">If anything online is bringing you down, talk to your school counselor, or call or text <b>988</b> any time. Want to quit vaping or pouches? Text <b>DITCHVAPE</b> to <b>88709</b>.</div>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
 function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-var KEY="groupChat.u4d5.v1";
+var KEY="seeThrough.u4d5.v1";
 var S=load()||{step:0,name:"",scores:{},answers:{}};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -125,8 +161,13 @@ function nextBtn(host,label,enabled){
   var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
   b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
 }
+function writeBox(host,key,prompt,min,ph){var c=document.createElement("div");c.className="wbx";c.innerHTML='<label><b>'+prompt+'</b></label><textarea maxlength="600"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></textarea><div class="cnt"></div>';host.appendChild(c);
+  var ta=c.querySelector("textarea"),cn=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function up(){var n=ta.value.trim().length;cn.textContent=n>=min?"✓":T("Write at least")+" "+min+" "+T("characters")+" ("+n+")";cn.className="cnt"+(n>=min?" ok":"")}
+  ta.addEventListener("input",function(){S.answers[key]=ta.value;save();up();host.dispatchEvent(new Event("wchange"))});up();return ta;}
+function T(x){return window.I18N?window.I18N.tr(x):x}
 
-var STEPS=[stepStart,stepInfluence,stepSkills,stepChats,stepScript,stepExit,stepResults];
+var STEPS=[stepStart,stepFeed,stepMoney,stepDecode,stepHook,stepFilter,stepExit,stepResults];
 function render(){
   var app=$("app");app.innerHTML="";
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
@@ -137,153 +178,162 @@ function alertBox(msg){var d=document.createElement("div");d.className="fb bad";
 
 /* ---------- 0. Start ---------- */
 function stepStart(app){
-  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 6</div><h1>The Group Chat</h1>'+
-  '<p class="muted" style="font-size:19px;max-width:60ch">Most teens don’t use, but almost everyone gets offered something at some point. In this simulation you will sort what pushes people toward using, learn the moves that work, and then handle three real-feeling group chats.</p></section>'+
+  app.innerHTML='<section class="hero"><div class="eyebrow">Health · Unit 4 · Day 6</div><h1>See Through the Influence</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">Your feed is not random. Algorithms pick what you see, influencers get paid to change what you want, and apps are built to keep you checking. In this simulation you will train a feed, follow the money, decode three real-looking posts and build your own filter.</p></section>'+
   '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
   '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. If you leave, open the same link on the same Chromebook to pick up where you left off. At the end you will screenshot your results card and turn it in.</p></div>';
   $("nm").value=S.name||"";
   $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
 }
 
-/* ---------- 1. Influences ---------- */
-var INF=[
- ["Wanting to fit in with a new friend group","peer"],["A parent who drinks to deal with stress","family"],["TikToks that make getting high look funny","media"],
- ["Feeling anxious and wanting to escape","self"],["An older sibling who says “I did it at your age”","family"],["Curiosity about what it feels like","self"],
- ["A friend who always says “come on, just once”","peer"],["Vape shops near school with bright window displays","media"],["Being on a team with a no-use rule you care about","peer"],["A grandparent who talks openly with you about risks","family"]
-];
-var INF_G={peer:"Friends and peers",family:"Family",media:"Media and community",self:"Inside you (feelings, curiosity)"};
-function stepInfluence(app){
-  var A=S.answers.inf=S.answers.inf||{},done=S.scores.inf!==undefined,sel=null;
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Influences</div><h2>Where does the push come from?</h2><p>Influences can push you toward using or away from it. Tap an influence, then tap where it comes from. Notice that the same source (like friends) can push either way.</p><div class="chips" id="pool"></div><div class="bins" id="bins"></div><div id="ifb"></div></div><div id="iq"></div>';
-  var keys=Object.keys(INF_G);
-  function draw(){var pool=$("pool");pool.innerHTML="";
-    INF.forEach(function(it,i){if(A[i])return;var b=document.createElement("button");b.className="chipbtn"+(sel===i?" sel":"");b.textContent=it[0];b.onclick=function(e){e.stopPropagation();sel=i;draw()};pool.appendChild(b);});
-    var bins=$("bins");bins.innerHTML="";
-    keys.forEach(function(k){var d=document.createElement("div");d.className="bin";d.innerHTML="<h3>"+INF_G[k]+"</h3>";d.onclick=function(){if(sel==null||done)return;A[sel]=k;sel=null;save();draw()};
-      INF.forEach(function(it,i){if(A[i]!==k)return;var p=document.createElement("div");p.className="placed"+(done?(it[1]===k?" ok":" no"):"");p.textContent=it[0];p.onclick=function(e){if(sel!=null||done)return;e.stopPropagation();delete A[i];save();draw()};d.appendChild(p);});bins.appendChild(d);});
-    if(Object.keys(A).length===INF.length&&!done&&!$("ic")){var b=document.createElement("button");b.className="btn";b.id="ic";b.textContent="Check my sort";b.onclick=function(){done=true;S.scores.inf=INF.filter(function(it,i){return A[i]===it[1]}).length/INF.length;save();draw();after()};$("ifb").appendChild(b);}
-  }
-  function after(){$("ifb").innerHTML='<div class="fb good">You placed '+Math.round(S.scores.inf*INF.length)+' of '+INF.length+' correctly. Red items show where they really belong. Two of these were <b>protective</b>: the team rule and the grandparent. Peers and family can protect as strongly as they can push.</div>';
-    mcq($("iq"),"infQ","On Day 2 you saw that 70 of 100 high school seniors hadn’t used any substance in the past month. Why does knowing the real number help you say no?",["It doesn’t matter what other people do, only what you do","It means the drugs people do use must be fairly safe","If most don’t use, “everyone’s doing it” loses its power","It means you’ll probably never be offered anything at all"],2,
-      "Teens tend to overestimate how many peers use. The real norm is on your side.",function(){if(!$("in"))nextBtn($("iq"),"Next: the moves",true).id="in";});}
-  draw();if(done)after();
+/* ---------- 1. Train a feed ---------- */
+var TOPICS=[
+ {l:"Sports",e:"🏀",c:"#2f80ed",u:"hoopsdaily",p:["Buzzer-beater from last night 😳","Rate this crossover 1–10","A pro’s pregame routine","Worst ref call ever?","Training day with varsity"]},
+ {l:"Gaming",e:"🎮",c:"#7c3aed",u:"clutchking",p:["Insane 1v4 clutch","The hidden level nobody found","Ranking every boss fight","This glitch is wild","New update tier list"]},
+ {l:"Food",e:"🍔",c:"#d97706",u:"5dollardinners",p:["$5 dinner hack","Trying the viral spicy noodles 🔥","Grandma’s secret recipe","Ranking every fast-food fry","3-ingredient dessert"]},
+ {l:"Perfect body",e:"💪",c:"#d6336c",u:"shredded.szn",p:["What I eat in a day to get shredded","Do this or you’ll never look like me","30-day before and after?!","Why you NEED this supplement","Skipping meals for summer"]},
+ {l:"Drama",e:"😱",c:"#d8432f",u:"teaspill",p:["She said WHAT about him?!","Exposing my ex","Storytime: worst friend ever","Reading my hate comments","This feud is getting crazy"]},
+ {l:"Party life",e:"🎉",c:"#0d9488",u:"nightout.tv",p:["POV: best night of the year 🥤","Rating vape flavors 👀","Pregame playlist","Party fails compilation","College party tour"]}];
+var FEEDN=12;
+function stepFeed(app){
+  var F=S.answers.feed=S.answers.feed||{w:TOPICS.map(function(){return 1}),n:0,ci:TOPICS.map(function(){return 0}),cur:null};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Train a feed</div><h2>You vs. the algorithm</h2><p>This is a brand-new account. Swipe through 12 posts. For each one, choose <b>Watch it all</b> or <b>Scroll past</b>, the way you really would. Watch the bars: they show what the app thinks you like.</p>'+
+  '<div class="feedw"><div class="fphone"><div class="fhead">For You <span id="fc"></span></div><div class="fpost" id="fp"></div><div class="row" style="margin-top:10px"><button class="btn" id="fw">👀 Watch it all</button><button class="btn alt" id="fs">⏭ Scroll past</button></div></div><div class="fbars" id="fb"></div></div><div id="fmsg"></div></div><div id="fq"></div>';
+  function share(){var t=F.w.reduce(function(a,b){return a+b},0);return F.w.map(function(x){return x/t})}
+  function pick(){var sh=share().map(function(x){return Math.pow(x,1.6)}),t=sh.reduce(function(a,b){return a+b},0),r=Math.random()*t;for(var i=0;i<sh.length;i++){r-=sh[i];if(r<=0)return i}return sh.length-1}
+  function bars(){var sh=share();$("fb").innerHTML='<div class="eyebrow" style="margin-bottom:6px">What the app thinks you like</div>'+TOPICS.map(function(t,i){return '<div class="fbar"><span>'+t.e+' '+esc(T(t.l))+'</span><span class="ftr"><i style="width:'+(sh[i]*100)+'%;background:'+t.c+'"></i></span><b>'+Math.round(sh[i]*100)+'%</b></div>'}).join("");$("fc").textContent=F.n+" / "+FEEDN;}
+  function show(){if(F.cur==null){F.cur=pick();save();}var t=TOPICS[F.cur],c=t.p[F.ci[F.cur]%t.p.length];$("fp").style.background="linear-gradient(160deg,"+t.c+",#111)";$("fp").innerHTML='<div class="femo">'+t.e+'</div><div class="fcap"><b>@'+esc(t.u)+'</b> '+esc(T(c))+'</div>';}
+  function act(watch){if(F.n>=FEEDN)return;F.w[F.cur]*=watch?2.1:0.7;F.ci[F.cur]++;F.n++;F.cur=null;save();bars();if(F.n>=FEEDN){finish();return}show();}
+  function finish(){var sh=share(),m=sh.indexOf(Math.max.apply(null,sh));F.top=m;F.pct=Math.round(sh[m]*100);save();
+    $("fp").innerHTML='<div class="femo">🔁</div><div class="fcap">'+esc(T("Feed locked in."))+'</div>';$("fw").disabled=$("fs").disabled=true;
+    $("fmsg").innerHTML='<div class="fb good">'+T("After 12 swipes, your feed is")+' <b>'+F.pct+'%</b> '+TOPICS[m].e+' '+esc(T(TOPICS[m].l))+'. '+T("You never typed what you like. The app learned it from")+' <b>'+T("what you watched and how long")+'</b>.</div>';
+    if($("fq").childNodes.length)return;
+    mcq($("fq"),"feedQ","What does a feed algorithm learn from the most?",["The topics you list in your profile settings","What you watch and how long you watch it","Only the accounts you choose to follow yourself","Which posts are the most true and most helpful"],1,
+      "Watch time is one of the strongest signals. Pausing, rewatching and sharing all count as interest, even when you didn’t mean it.",function(){
+      if($("fq2"))return;var d=document.createElement("div");d.id="fq2";$("fq").appendChild(d);
+      mcq(d,"feedQ2","A 13-year-old pauses on two sad videos late at night. What will the feed most likely do next?",["Stop showing sad videos to protect the teen","Ask the teen what kinds of videos they want","Show more sad videos, since pausing counts as interest","Show only random videos for the rest of the day"],2,
+        "Researchers found brand-new teen test accounts were shown harmful videos within minutes, just from pausing. You can push back: tap “Not interested,” search for what you want, and talk to someone if your feed is bringing you down.",function(){if(!$("fn"))nextBtn($("fq"),"Next: follow the money",true).id="fn";});});}
+  $("fw").onclick=function(){act(true)};$("fs").onclick=function(){act(false)};
+  bars();if(F.n>=FEEDN)finish();else show();
 }
 
-/* ---------- 2. Refusal skills ---------- */
-var MOVES=[
- ["Say no clearly","“No thanks, I’m good.” Short, firm, no apology. Look at them while you say it."],
- ["Give a reason","“I’ve got a game tomorrow.” “My mom drug tests me.” It can even be an excuse. You don’t owe anyone the truth about why."],
- ["Suggest something else","“Nah, let’s go get food.” Changing the plan takes the pressure off everybody."],
- ["Broken record","Say the same no again, calmly, as many times as you need. Don’t argue or explain more."],
- ["Use humor","“I’m already weird enough sober.” A laugh lets everyone move on without a fight."],
- ["Leave","Walk away or go home. Use a code word with a parent: text it and they call you with an “emergency.”"],
- ["Get backup","Stand next to the friend who won’t use either. Saying no is easier with one other person."]
-];
-function stepSkills(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The moves</div><h2>7 ways to say no</h2><p>These are refusal skills. You don’t need all of them, just two or three that feel like you. Tap each card to see how it sounds.</p><div class="moves" id="mv"></div></div><div id="sq"></div>';
-  var seen=S.answers.seen=S.answers.seen||{};
-  MOVES.forEach(function(m,i){var b=document.createElement("button");b.className="move"+(seen[i]?" open":"");b.innerHTML="<b>"+esc(m[0])+"</b>"+(seen[i]?"<span>"+esc(m[1])+"</span>":"<span class='muted'>Tap to see</span>");b.onclick=function(){seen[i]=1;save();stepSkills(app)};$("mv").appendChild(b);});
-  if(Object.keys(seen).length===MOVES.length){
-    mcq($("sq"),"skillQ","Someone offers you a vape. You say “No thanks.” They say “Come on, why not?” Which move is the broken record?",["“Okay, maybe one hit.”","“Because vaping gives you popcorn lung and it’s super gross and…”","“No thanks.” (calmly, again)","“Why are you even asking me?”"],2,
-      "Same words, same calm tone. Explaining more gives them something to argue with.",function(){if(!$("sn"))nextBtn($("sq"),"Next: the group chats",true).id="sn";});}
+/* ---------- 2. Follow the money ---------- */
+var TIERS=[["Nano","under 10K followers","$10–$100","$50–$200"],["Micro","10K–100K followers","$100–$500","$200–$800"],["Macro","100K–1M followers","$5,000–$10,000","$800–$5,000"],["Mega","1M+ followers","$10,000+","$5,000–$50,000+"]];
+function stepMoney(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Follow the money</div><h2>Who gets paid when you scroll?</h2><p>Brands pay creators to make ads that don’t look like ads. Tap each size of creator to see what one paid post typically costs a brand.</p><div class="tiers" id="tiers"></div><div id="tinfo" class="tinfo">Tap a creator size.</div>'+
+  '<div class="facts"><div><b>$300M</b>MrBeast, the #1 creator, in one year (Forbes 2026)</div><div><b>$1.02B</b>earned by Forbes’ top 50 creators combined</div><div><b>67%</b>of 5,095 creators surveyed earn <b>under $10,000</b> a year from content (2026)</div><div><b>$37B</b>U.S. brands’ estimated spending on creator ads in 2025</div></div><p class="muted" style="font-size:13px">Rates: Influencer Marketing Hub planning benchmarks, 2026. Real deals vary.</p></div><div id="mq"></div>';
+  var seen=S.answers.tiers=S.answers.tiers||{};
+  TIERS.forEach(function(t,i){var b=document.createElement("button");b.className="tier"+(seen[i]?" seen":"");b.innerHTML='<b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span>';b.onclick=function(){seen[i]=1;save();b.classList.add("seen");$("tinfo").innerHTML='<b>'+esc(T(t[0]+" creator"))+'</b> ('+esc(T(t[1]))+'): '+T("about")+' <b>'+esc(t[2])+'</b> '+T("per Instagram post")+', <b>'+esc(t[3])+'</b> '+T("per TikTok video")+'.';check()};$("tiers").appendChild(b);});
+  function check(){if(Object.keys(seen).length<TIERS.length||$("mq").childNodes.length)return;
+    mcq($("mq"),"moneyQ","In a 2026 survey of 5,095 creators, about how many earned less than $10,000 a year from their content?",["About 1 in 10","About 1 in 3","About 2 in 3","Nearly all of them"],2,
+      "67% earned under $10,000. A few creators earn millions; most earn little. The dream gets sold harder than the reality.",function(){
+      if($("mq2"))return;var d=document.createElement("div");d.id="mq2";$("mq").appendChild(d);
+      mcq(d,"moneyQ2","Why do brands pay influencers instead of only running regular ads?",["Influencer posts are cheaper than any other ad","The law doesn’t let brands run normal ads to teens","People trust creators they follow more than ads","Influencers promise that the products are healthy"],2,
+        "A post from someone you feel you know works like a recommendation from a friend. That trust is what brands are buying.",function(){if(!$("mn"))nextBtn($("mq"),"Next: decode the posts",true).id="mn";});});}
+  check();
 }
 
-/* ---------- 3. Group chats ---------- */
-var CHATS=[
- {title:"Friday night",who:"Squad 🔥",setup:"You’re at Dev’s house with four friends. Dev pulls out a vape.",rounds:[
-   {from:"Dev",msg:"yo pass it around 😮‍💨 you want a hit?",opts:[["no thanks, I’m good",1,"Say no clearly. Short and confident."],["uhh maybe later",0.5,"Vague answers invite more pressure. They’ll ask again."],["sure, one won’t hurt",0,"You just did what you didn’t want to. And nicotine hooks fast."]]},
-   {from:"Mia",msg:"cmon it’s literally just mango lol",opts:[["nah. I have a game tomorrow and coach would kill me",1,"Give a reason. Works even better when it’s true."],["I said no ok?? stop being so annoying",0.5,"Firm, but picking a fight can turn the room against you. Stay calm."],["fine give it",0,"The pressure worked. Next time, try a reason or a change of plan."]]},
-   {from:"Dev",msg:"you’re being so lame rn",opts:[["lol I’ll be lame. who wants to get wings instead?",1,"Humor plus a new plan. Everyone gets an out."],["…ok fine",0,"Caving to “lame” teaches them it works on you."],["*leaves without saying anything*",0.5,"Leaving is a valid move. Saying something first keeps the friendship."]]}],
-  end:"Two of your friends come to get wings with you. Dev shrugs. Nobody remembers it on Monday."},
- {title:"Finals week",who:"Chem study group 📚",setup:"It’s 11 PM the night before the chem final. The group chat is stressed.",rounds:[
-   {from:"Jay",msg:"I have my brother’s Adderall. want one? it’ll help you study all night",opts:[["no thanks, not taking something that isn’t mine",1,"Say no clearly, with a reason."],["how much does it cost?",0,"Taking someone else’s prescription is risky and illegal, and pills from friends can even be fake."],["idk is it safe?",0.5,"Good question, but they’ll just say yes. The real answer: it isn’t prescribed to you."]]},
-   {from:"Jay",msg:"everyone takes them during finals bro",opts:[["pretty sure that’s not true. I’m gonna sleep, it actually helps more",1,"You called out the false norm and gave a reason. Sleep helps memory more than cramming."],["really? everyone?",0.5,"Don’t let “everyone” convince you. Most students don’t."],["ok send it",0,"Stimulants not prescribed to you can cause a racing heart, panic and sleep loss before a test."]]},
-   {from:"Sam",msg:"anyone want to quiz each other on zoom for 30 min instead?",opts:[["yes I’m in 🙋",1,"Get backup. When someone offers a better plan, jump on it."],["nah",0.5,"You avoided the pill, but you skipped the help."],["only if Jay brings the pills",0,"That turns a good plan back into the risky one."]]}],
-  end:"You quiz for 30 minutes and go to bed. You feel sharp in the morning."},
- {title:"After the party",who:"Rides 🚗",setup:"It’s 12:30 AM. Your ride, Chris, has been drinking.",rounds:[
-   {from:"Chris",msg:"leaving in 5, meet me at the car",opts:[["you’ve been drinking, I’m not getting in. can we get someone to come get us?",1,"Say no clearly with the reason, and offer a plan."],["ok coming",0,"Car crashes are a leading cause of death for teens, and a driver who’s been drinking makes one far more likely."],["are you good to drive?",0.5,"Drunk people almost always say yes. Alcohol impairs the judgment they’d use to tell."]]},
-   {from:"Chris",msg:"bro I only had like 3 I’m fine",opts:[["not getting in. not getting in. let’s call my mom",1,"Broken record plus a plan."],["ok if you drive slow",0,"Slow doesn’t fix slowed reactions. Three drinks is well over the under-21 limit of 0.02."],["*texts parent the code word*",1,"Leave, with backup. Your code word means they call with an “emergency” and come get you."]]},
-   {from:"Chris",msg:"ugh fine. your mom won’t be mad?",opts:[["she said she’d rather pick me up than get a call from the hospital",1,"Many parents make this deal: one free ride home, no questions that night. Ask yours."],["idk probably, you’re right let’s just go",0,"Don’t let fear of being in trouble put you in the car."],["she’ll be mad but whatever",0.5,"You made the right call. Talk to your parent ahead of time so it’s not a surprise."]]}],
-  end:"Your mom picks you both up. Chris gets the car in the morning. Everyone gets home."}
-];
-function stepChats(app){
-  var C=S.answers.chats=S.answers.chats||{i:0,r:0,picks:{}};
-  if(C.i>=CHATS.length){chatsDone(app);return;}
-  var ch=CHATS[C.i];
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Group chat '+(C.i+1)+' of 3 · '+esc(ch.title)+'</div><p>'+esc(ch.setup)+' Pick what you send. Your first pick counts.</p></div>'+
-   '<div class="phone"><div class="phead">'+esc(ch.who)+'</div><div class="msgs" id="msgs"></div><div class="replies" id="rep"></div></div><div id="cfb"></div>';
-  var m=$("msgs");
-  for(var r=0;r<=Math.min(C.r,ch.rounds.length-1);r++){var rd=ch.rounds[r];
-    m.insertAdjacentHTML("beforeend",'<div class="bub them"><small>'+esc(rd.from)+'</small>'+esc(rd.msg)+'</div>');
-    var pk=C.picks[C.i+"-"+r];if(pk!=null){m.insertAdjacentHTML("beforeend",'<div class="bub me">'+esc(rd.opts[pk][0])+'</div><div class="note '+(rd.opts[pk][1]===1?"good":rd.opts[pk][1]>0?"mid":"bad")+'">'+esc(rd.opts[pk][2])+'</div>');}}
-  var cur=ch.rounds[C.r];
-  if(C.r<ch.rounds.length&&C.picks[C.i+"-"+C.r]==null){
-    cur.opts.forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=o[0];b.onclick=function(){C.picks[C.i+"-"+C.r]=j;S.scores["chat"+C.i+"_"+C.r]=o[1];save();stepChats(app)};$("rep").appendChild(b);});
-  } else {
-    var nb=document.createElement("button");nb.className="btn";
-    if(C.r+1<ch.rounds.length){nb.textContent="Next message";nb.onclick=function(){C.r++;save();stepChats(app)};}
-    else{m.insertAdjacentHTML("beforeend",'<div class="note good"><b>What happened:</b> '+esc(ch.end)+'</div>');nb.textContent=C.i+1<CHATS.length?"Next group chat":"See how you did";nb.onclick=function(){C.i++;C.r=0;save();render();window.scrollTo(0,0)};}
-    $("rep").appendChild(nb);}
-  m.scrollTop=m.scrollHeight;
+/* ---------- 3. Decode 3 posts ---------- */
+var TAC=["Paid connection (code or link)","Hidden or tiny #ad","Rush or scarcity","Social proof (big numbers)","Missing risks","Filters or staging","No real source","Emotional urgency","Selling a product"];
+var POSTS=[
+ {user:"mia.moves",ini:"MM",av:"#d6336c",sub:"Fitness creator · 1.4M followers",bg:"linear-gradient(160deg,#ffd29d,#f08a5d 60%,#b83b5e)",
+  img:'<div class="pbig">🏋️‍♀️</div>[0:Golden-hour gym pic, filter on ✨]<div class="ptag">FROST pouches · mint ❄️</div>',likes:"[5:❤️ 312K likes]",
+  cap:"<b>mia.moves</b> not sponsored, just obsessed 😍 these keep me locked in at the gym [1:and there’s no smoke so they’re basically healthy] 💯 [2:use code MIA20 for 20% off] 🔗 [3:only 200 tins left!!] #gymtok #focus #grind #mint [4:#ad]",
+  com:["<b>jordyn.k</b> wait is this nicotine??"],
+  spots:[5,4,0,2,1,3]},
+ {user:"thetruthdaily_",ini:"TD",av:"#1b1916",sub:"News & commentary · joined 2025 · 890K followers",bg:"linear-gradient(160deg,#1b1916,#4a3a2c)",
+  img:'<div class="pbig">🧠⚡</div><div style="color:#fff8ea">[0:BREAKING]</div><div style="color:#f4c95d">PHONES ARE FRYING TEEN BRAINS</div>',likes:"[3:👁 2.1M views]",
+  cap:"<b>thetruthdaily_</b> [1:Scientists confirm] phones cause permanent brain damage in every teen. Doctors don’t want you to know. [2:Link in bio for my brain detox drops 💧] Share before this gets deleted!!",
+  com:["<b>kay.lee</b> which scientists tho?"],
+  spots:[7,6,8,3]},
+ {user:"dj.kaylo",ini:"DK",av:"#2f80ed",sub:"Musician · 9.8M followers",bg:"linear-gradient(160deg,#0f2027,#2c5364)",
+  img:'<div class="pbig">🥂🎶</div>[0:Yacht party, perfect sunset]<div class="ptag">KAYLO Tequila</div>',likes:"[1:❤️ 1.2M likes · 40K comments]",
+  cap:"<b>dj.kaylo</b> my baby is finally here 🥂 the smoothest tequila ever made, nights like this are what life is about [2:drop goes live at 8, it WILL sell out] [3:link in bio] <span style=\"font-size:10px;opacity:.6\">[4:drink responsibly 21+]</span>",
+  com:["<b>teen_fan_09</b> can’t wait to try it 😍"],
+  spots:[5,3,2,0,1]}];
+var TAC_WHY={0:"A code or link that pays the creator for each sale is a paid connection. The FTC says it must be clearly disclosed.",1:"The disclosure is buried, tiny or missing. It should be clear and easy to see.",2:"“Only a few left” or “it will sell out” rushes you so you don’t stop and think.",3:"Big numbers make it look like everyone already agrees or wants it. Popular isn’t the same as true or healthy.",4:"The post leaves out the risks: nicotine is addictive and affects the teen brain, and alcohol is illegal under 21 for a reason.",5:"Perfect light, filters and staged scenes. Real life doesn’t look like this.",6:"“Scientists confirm” with no names, study or link. Real research is careful and specific.",7:"Scary, urgent words make you feel before you think, and emotional posts get shared fastest.",8:"The “news” ends in a sales pitch. Follow the money."};
+function postHTML(P,pi){function sp(_,i,t){return '<span class="dcs" data-p="'+pi+'" data-i="'+i+'">'+t+'<em>'+(+i+1)+'</em></span>'}var re=/\[(\d+):([^\]]+)\]/g;
+  return '<div class="post"><div class="phd"><span class="pav" style="background:'+P.av+'">'+P.ini+'</span><div><b>'+esc(P.user)+'</b><small>'+esc(P.sub)+'</small></div></div><div class="pimg" style="background:'+P.bg+'">'+P.img.replace(re,sp)+'</div><div class="plk">'+P.likes.replace(re,sp)+'</div><div class="pcap">'+P.cap.replace(re,sp)+'</div><div class="pcm">'+P.com.join("<br>")+'</div></div>';}
+function stepDecode(app){
+  var A=S.answers.dec=S.answers.dec||{},pi=S.answers.decP||0;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Decode the posts ('+(pi+1)+' of 3)</div><h2>Find every tactic</h2><p>Each underlined part of the post is a tactic. Tap it, then choose what kind of tactic it is. Every tactic counts like a question: full credit on the first try, then 50% and 25%.</p><div class="decw"><div id="pp"></div><div><div class="dcount">Found: <b id="dn">0</b> / <span id="dt"></span></div><div id="pick" class="pick"><span class="muted">Tap an underlined part of the post.</span></div><div id="dlist"></div></div></div></div><div id="dq"></div>';
+  var P=POSTS[pi],sel=null;$("pp").innerHTML=postHTML(P,pi);$("dt").textContent=P.spots.length;
+  function key(i){return "d"+pi+"_"+i}
+  function refresh(){var n=0;P.spots.forEach(function(t,i){var k=key(i);var el=$("pp").querySelectorAll('.dcs[data-i="'+i+'"]');if(S.scores[k]!==undefined){n++;el.forEach(function(e){e.classList.add("on")})}});$("dn").textContent=n;
+    $("dlist").innerHTML=P.spots.map(function(t,i){return S.scores[key(i)]!==undefined?'<div class="dli"><em>'+(i+1)+'</em><b>'+esc(T(TAC[t]))+'</b> '+esc(T(TAC_WHY[t]))+'</div>':''}).join("");
+    if(n===P.spots.length)done();}
+  function choose(i){sel=i;$("pp").querySelectorAll(".dcs").forEach(function(e){e.classList.toggle("sel",+e.dataset.i===i)});var k=key(i);
+    if(S.scores[k]!==undefined){$("pick").innerHTML='<div class="fb good">Already found: <b>'+esc(T(TAC[P.spots[i]]))+'</b></div>';return}
+    var tries=(A[k]||[]);$("pick").innerHTML='<p><b>What kind of tactic is this?</b></p>';
+    TAC.forEach(function(t,j){var b=document.createElement("button");b.className="opt sm";b.textContent=t;if(tries.indexOf(j)>-1){b.className="opt sm wrong";b.disabled=true}
+      b.onclick=function(){if(j===P.spots[i]){var n=tries.length+1;S.tries=S.tries||{};S.tries[k]=n;S.scores[k]=n===1?1:n===2?.5:n===3?.25:0;save();refresh();$("pick").innerHTML='<div class="fb good">'+(n===1?"Right on the first try. ":"Right. ")+esc(TAC_WHY[j])+'</div>';}
+        else{tries.push(j);A[k]=tries;save();b.className="opt sm wrong";b.disabled=true;}};$("pick").appendChild(b);});}
+  $("pp").querySelectorAll(".dcs").forEach(function(e){e.onclick=function(){choose(+e.dataset.i)}});
+  function done(){if($("dnx"))return;var c=document.createElement("div");c.id="dnx";$("dq").appendChild(c);
+    if(pi<POSTS.length-1){var b=document.createElement("button");b.className="btn";b.textContent="Next post";b.onclick=function(){S.answers.decP=pi+1;save();render();window.scrollTo(0,0)};c.appendChild(b);return;}
+    var w=document.createElement("div");w.className="card";c.appendChild(w);w.innerHTML='<p>Pick <b>one</b> of the three posts. Use the 5 questions.</p>';
+    var t1=writeBox(w,"decWho","Who paid or profits, and how can you tell?",25),t2=writeBox(w,"decLeft","What does the post leave out?",25);
+    var nb=nextBtn(c,"Next: fight the hook",false);function ok(){nb.disabled=!(t1.value.trim().length>=25&&t2.value.trim().length>=25)}w.addEventListener("wchange",ok);ok();}
+  refresh();
 }
-function chatScore(){var t=0,n=0;CHATS.forEach(function(ch,i){ch.rounds.forEach(function(r,j){t+=S.scores["chat"+i+"_"+j]||0;n++})});return t/n;}
-function chatsDone(app){
-  var pct=Math.round(chatScore()*100);
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Debrief</div><h2>You handled the chats at '+pct+'%</h2><p>In real life you don’t get a menu, so the moves need to be ready before the moment. Notice that the best replies were short and often came with a new plan.</p></div><div id="dq"></div>';
-  mcq($("dq"),"chatQ","Which reply combines two refusal moves?",["“Maybe later, I’m kind of busy right now, we’ll see.”","“Ugh, fine, but only one, and don’t tell anyone.”","“No, no, no, no. I said no, okay? No.”","“Nah, I’ve got a game tomorrow. Let’s get food.”"],3,"A reason plus a different plan. Stacking moves makes the no stick.",function(){if(!$("dn"))nextBtn($("dq"),"Next: your script",true).id="dn";});
+function decodeScore(){var t=0,n=0;POSTS.forEach(function(P,pi){P.spots.forEach(function(x,i){t+=S.scores["d"+pi+"_"+i]||0;n++})});return t/n;}
+
+/* ---------- 4. Fight the hook ---------- */
+var FIX=[["Turn off non-essential notifications","Removes the cue that pulls you back in."],["Phone charges outside the bedroom","Protects sleep, and no late-night scrolling."],["Tap “Not interested” and unfollow","Trains the feed toward what you want."],["Set an app limit or a timer","Adds the stopping point infinite scroll removed."],["Pause and check before sharing","Breaks the rush that spreads false posts."],["Follow creators who teach something real","Changes what the algorithm feeds you."]];
+function stepHook(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Fight the hook</div><h2>Why it’s hard to put down</h2><p>Dopamine is a <b>wanting and learning</b> signal. It fires hardest when something is <b>better than expected</b>. Apps use unpredictable rewards (likes, new posts, DMs) and remove stopping points so the signal keeps firing. Heavy social media use isn’t a formal diagnosis in the DSM, but the habit loop is real.</p></div><div id="hq"></div>';
+  mcq($("hq"),"hookQ1","Why do random likes pull you back more than getting the same 5 likes every time?",["Random rewards are bigger on average than steady ones","Surprise keeps the brain’s learning signal firing","Your brain stops making any dopamine at all","Steady rewards are against the app’s own rules"],1,
+    "When a reward is predictable, the brain learns it and the surprise fades. Random rewards stay surprising, like a slot machine.",function(){
+    if($("hq2"))return;var d=document.createElement("div");d.id="hq2";$("hq").appendChild(d);
+    mcq(d,"hookQ2","Infinite scroll keeps people on an app mainly because it…",["Loads posts faster than any other kind of design","Shows only the posts that your friends have liked","Removes the natural stopping point at the end","Uses less battery than tapping to a new page"],2,
+      "With no bottom of the page, your brain never gets a “done” signal. You have to add your own stopping point.",function(){
+      if($("fx"))return;var c=document.createElement("div");c.id="fx";c.className="card";$("hq").appendChild(c);
+      var P=S.answers.fix=S.answers.fix||[];c.innerHTML='<p><b>Pick the 2 moves you’d actually try this week.</b></p><div class="moves" id="mv"></div>';
+      FIX.forEach(function(m,i){var b=document.createElement("button");b.className="move"+(P.indexOf(i)>-1?" open":"");b.innerHTML='<b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span>';b.onclick=function(){var k=P.indexOf(i);if(k>-1)P.splice(k,1);else{P.push(i);if(P.length>2)P.shift()}save();c.querySelectorAll(".move").forEach(function(x,j){x.classList.toggle("open",P.indexOf(j)>-1)});ok()};$("mv").appendChild(b)});
+      var ta=writeBox(c,"ifthen","Write an if-then plan: “If I notice ___, then I will ___.”",30,"If I notice I’ve been scrolling past 10 pm, then I will…");
+      var nb=nextBtn($("hq"),"Next: make your filter",false);function ok(){nb.disabled=!(P.length===2&&ta.value.trim().length>=30)}c.addEventListener("wchange",ok);ok();});});
 }
 
-/* ---------- 4. Personal script ---------- */
-function stepScript(app){
-  var P=S.answers.script=S.answers.script||{};
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Your script</div><h2>Make it yours</h2><p>Pick your two go-to moves and write the exact words you’d use. Then set up a code word you could text a parent or trusted adult to get picked up, no questions asked that night.</p>'+
-   '<h3>My two go-to moves</h3><div class="chips" id="mm"></div>'+
-   '<h3>What I would actually say</h3><textarea id="w1" maxlength="400" placeholder="Example: Nah, I’m good. I have practice early. Anyone want to get food?"></textarea>'+
-   '<h3 style="margin-top:12px">My code word and who I’d text</h3><input type="text" id="w2" maxlength="120" placeholder="Example: “Did you feed the dog?” to my aunt"></div><div class="card"><h3>Your card</h3><div class="mycard" id="mc"></div></div><div id="sn"></div>';
-  P.moves=P.moves||[];
-  MOVES.forEach(function(m,i){var b=document.createElement("button");b.className="chipbtn"+(P.moves.indexOf(i)>-1?" sel":"");b.textContent=m[0];b.onclick=function(){var k=P.moves.indexOf(i);if(k>-1)P.moves.splice(k,1);else{if(P.moves.length>=2)P.moves.shift();P.moves.push(i);}save();stepScript(app)};$("mm").appendChild(b);});
-  var w1=$("w1"),w2=$("w2");w1.value=P.say||"";w2.value=P.code||"";
-  var nb=nextBtn($("sn"),"Next: exit ticket",false);
-  function prev(){$("mc").innerHTML='<div class="small">MY MOVES</div><b>'+(P.moves.map(function(i){return esc(MOVES[i][0])}).join(" + ")||"pick two")+'</b><div class="small" style="margin-top:10px">WHAT I’LL SAY</div><p>“'+esc(P.say||"")+'”</p><div class="small">MY CODE WORD</div><p>'+esc(P.code||"")+'</p>';
-    nb.disabled=!(P.moves.length===2&&(P.say||"").trim().length>=15&&(P.code||"").trim().length>=4);}
-  w1.oninput=function(){P.say=w1.value;save();prev()};w2.oninput=function(){P.code=w2.value;save();prev()};prev();
+/* ---------- 5. Your filter ---------- */
+function stepFilter(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Make your filter</div><h2>Run a real post through it</h2><p>Think of a real post, video or creator you saw this week (no names needed). Run it through three of the five questions.</p><ol class="five"><li><b>Who made it?</b></li><li><b>Who paid?</b></li><li><b>What do they want me to do, buy or feel?</b></li><li><b>What’s left out?</b></li><li><b>Who else says so?</b></li></ol><div id="fw"></div></div><div id="fn"></div>';
+  var w=$("fw"),a=writeBox(w,"fPost","What was the post about?",15),b=writeBox(w,"fWant","What did it want you to do, buy or feel?",25),c=writeBox(w,"fLeft","Who paid, what was left out, or who else says so? Answer one.",25);
+  var nb=nextBtn($("fn"),"Next: exit ticket",false);function ok(){nb.disabled=!(a.value.trim().length>=15&&b.value.trim().length>=25&&c.value.trim().length>=25)}w.addEventListener("wchange",ok);ok();
 }
 
-/* ---------- 5. Exit ---------- */
+/* ---------- 6. Exit ---------- */
 function stepExit(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
-  mcq(h,"exit1","Which is a protective influence?",["A coach and team with a no-use rule you care about","A friend who keeps saying “just once won’t hurt you”","Vape and beer ads on the walk to and from school","Feeling bored with nothing to do after school"],0,"Protective influences make not using easier: people, rules and goals you care about.",function(){
+  mcq(h,"exit1","Which is the clearest sign a creator is being paid to post?",["The post has a lot of likes and comments","The creator has a blue check next to the name","The creator gives a code that pays them per sale","The video is filmed with great light and music"],2,
+    "A code or link that earns the creator money is a paid connection, even if they say “not sponsored.”",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
-    mcq(d,"exit2","Your ride has been drinking. What’s the best move?",["Ride, but make them promise to drive slowly","Drive yourself, even though you had one drink too","Don’t get in; text a parent or trusted adult","Wait 10 minutes for them to sober up, then ride"],2,"Don’t get in, and use your backup plan.",function(){
-      if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";
-      c.innerHTML='<p><b>Think of a younger student, like a 7th grader, who is about to start high school.</b> What one piece of advice from today would you give them about handling pressure? Explain why it works.</p><textarea id="ew" maxlength="800"></textarea>';d.appendChild(c);
-      var ew=$("ew");ew.value=S.answers.exitWhy||"";var nb=nextBtn(d,"See my results",ew.value.trim().length>=40);
-      ew.oninput=function(){S.answers.exitWhy=ew.value;save();nb.disabled=ew.value.trim().length<40;};});});
+    mcq(d,"exit2","A post says “Scientists confirm…” but gives no names or link. What’s the best first move?",["Share it fast in case it’s true and gets deleted","Open a new tab and see what trusted sources say","Trust it if it has more than a million views","Ignore all science news from now on"],1,
+      "Check other sources first (lateral reading). Views and urgency don’t make something true.",function(){
+      if($("e3"))return;var c=document.createElement("div");c.id="e3";c.className="card";d.appendChild(c);
+      var ta=writeBox(c,"exitWhy","A 7th grader just got their first phone. Explain one way an influencer or algorithm tries to change what they think, and how they can see through it.",40);
+      var nb=nextBtn(d,"See my results",false);function ok(){nb.disabled=ta.value.trim().length<40}c.addEventListener("wchange",ok);ok();});});
 }
 
-/* ---------- 6. Results ---------- */
+/* ---------- 7. Results ---------- */
 function stepResults(app){
-  var ids=["inf","infQ","skillQ","chatQ","exit1","exit2"];
-  var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});tot+=chatScore()*3;var pct=Math.round(tot/(ids.length+3)*100);
+  var ids=["feedQ","feedQ2","moneyQ","moneyQ2","hookQ1","hookQ2","exit1","exit2"];
+  var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});tot+=decodeScore()*3;var pct=Math.round(tot/(ids.length+3)*100);
   S.finished=S.finished||Date.now();save();
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
-  var code=hashStr(S.name.toLowerCase()+"|u4d5|"+pct+"|"+S.finished);
-  var P=S.answers.script||{moves:[]};
-  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 6</div><h2>Group Chat Results</h2><div class="stamp">COMPLETE</div>'+
+  var code=hashStr(S.name.toLowerCase()+"|u4d6see|"+pct+"|"+S.finished);
+  var F=S.answers.feed||{},fx=(S.answers.fix||[]).map(function(i){return T(FIX[i][0])}).join(" + ");
+  app.innerHTML='<div class="res"><div class="eyebrow">Health · Unit 4 · Day 6</div><h2>See Through the Influence Results</h2><div class="stamp">COMPLETE</div>'+
   '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
-  '<div class="grid"><div>Group chats: <b>'+Math.round(chatScore()*100)+'%</b></div><div>Influence sort: <b>'+Math.round((S.scores.inf||0)*100)+'%</b></div><div>My moves: <b>'+P.moves.map(function(i){return esc(MOVES[i][0])}).join(" + ")+'</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
-  '<div class="mycard" style="text-align:left"><div class="small">WHAT I’LL SAY</div><p>“'+esc(P.say||"")+'”</p></div>'+
+  '<div class="grid"><div>Posts decoded: <b>'+Math.round(decodeScore()*100)+'%</b></div><div>'+T("My trained feed")+': <b>'+(F.top!=null?F.pct+"% "+esc(T(TOPICS[F.top].l)):"")+'</b></div><div>'+T("My 2 moves")+': <b>'+esc(fx)+'</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  '<div class="mycard" style="text-align:left"><div class="small">MY IF-THEN PLAN</div><p>“'+esc(S.answers.ifthen||"")+'”</p></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
-  '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answers into the same Schoology assignment. (Your code word isn’t on the card, so it stays private.)</p><button class="btn" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
-  var T_="The Group Chat (U4 D6) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
-  if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
-  var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
-  tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
-  var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
-  dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d5")};
-  $("cp").onclick=function(){var t="The Group Chat (U4 D6) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy moves: "+P.moves.map(function(i){return MOVES[i][0]}).join(" + ")+"\nWhat I'll say: "+(P.say||"")+"\n\nAdvice for a younger student: "+(S.answers.exitWhy||"");
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button> <button class="btn alt" id="cp">Copy my written answers</button> <span class="muted" id="cpd"></span></div>';
+  var t=T("See Through the Influence")+" (U4 D6) — "+S.name+"\n"+T("Score:")+" "+pct+"%  "+T("Code:")+" "+code+"\n\n"+T("Decoded post, who paid:")+" "+(S.answers.decWho||"")+"\n"+T("What it left out:")+" "+(S.answers.decLeft||"")+"\n\n"+T("My post:")+" "+(S.answers.fPost||"")+"\n"+T("What it wanted:")+" "+(S.answers.fWant||"")+"\n"+T("My filter:")+" "+(S.answers.fLeft||"")+"\n\n"+T("Advice for a 7th grader:")+" "+(S.answers.exitWhy||"");
+  var WA=t.split("\n").slice(3).join("\n").trim();
+  app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA)+'</div></div>');
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d6")};
+  $("cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){
   var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
@@ -314,7 +364,7 @@ function saveCardPNG(el,name,tag){
 /* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
 (function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
 /* Bonus challenge round: does not count toward the score */
-var CH=[["You’ve said no twice and Mia keeps pushing. What’s the best next move?", ["Give in just once so that she’ll finally stop asking", "Argue with her until you win the debate in front of everyone", "Leave the situation; you’ve already been clear twice", "Make up a big lie about an allergy so she backs off"], 2, "After two clear no’s, walking away is a strong refusal move. You don’t owe more reasons."], ["70 of 100 seniors didn’t use any substance last month. A friend says “only nerds don’t drink.” What does the data show?", ["Most seniors don’t use, so the friend’s claim is a false norm", "The friend is right, since parties are where most seniors go on weekends", "The data proves that no high school seniors drink at all", "Surveys can’t tell us anything true about what teens do"], 0, "Two out of three seniors didn’t use. “Everyone does it” is a myth the data busts."], ["Which is the strongest way to say no?", ["“Maybe later, I’m not really sure yet.”", "“No thanks, I’m good.” Then change the subject.", "“Ugh, fine, but only this one time, okay?”", "“I can’t, my mom would totally kill me if she knew.”"], 1, "A clear no plus a new topic ends the pressure. “Maybe later” invites another ask, and excuses can be argued with."], ["Why does believing “everyone does it” matter?", ["It doesn’t; beliefs about peers never change behavior", "Teens who overestimate use are more likely to use", "It only matters for adults, not for teenagers", "Believing it makes teens less likely to try anything"], 1, "Teens often guess peer use is much higher than it is, and those who overestimate are more likely to start. Real data on what most peers do is protective."], ["A friend has been drinking and offers to drive you home. What’s the best move?", ["Ride along, but ask them to drive really slowly", "Ride with them since it’s only a short trip", "Get another ride and help them not drive", "Ride along and keep the music off so they focus"], 2, "Never ride with an impaired driver. Call a parent, a sober friend or a ride service, and try to keep them from driving too."], ["Which reply supports a friend who chose not to drink at a party?", ["“Come on, one drink won’t even hurt you.”", "“You’re no fun. Why did you even come?”", "“Cool. Want to grab a soda?”", "“Fine, but don’t tell anyone else here.”"], 2, "Backing up someone’s choice makes it easier for others to say no too. Peer pressure works both ways, and so does peer support."]];
+var CH=[["An influencer posts a vape video with #ad at the very end, after 20 hashtags. Is that enough?", ["Yes, an #ad anywhere in the post counts", "No, the disclosure has to be clear and easy to see", "Yes, as long as the creator is over 18 years old", "No, because vape posts never need any disclosure"], 1, "The FTC says disclosures must be hard to miss: up front, not buried in hashtags."], ["In the MIT study, false news was 70% more likely to be reshared. Who did most of the spreading?", ["Automated bot accounts", "Ordinary people", "News companies", "The apps’ own staff"], 1, "People, not bots, spread most false news, because it was more surprising and emotional. That’s why your pause matters."], ["From 2020 to 2026, the share of U.S. adults who regularly get news on TikTok went from 3% to about…", ["5%", "10%", "20%", "60%"], 2, "About 1 in 5 adults (20%) in 2026, and 39% of adults under 30 (Pew)."], ["Which question best tests whether a creator is trustworthy on a health topic?", ["How many followers do they have right now?", "Do trusted sources say the same thing?", "Do they post new videos every single day?", "Are their videos funny and easy to watch?"], 1, "Lateral reading: check what trusted sources say. Followers and fun don’t equal accuracy."], ["Researchers set a test account to age 15. About how many celebrity alcohol-brand posts could it see?", ["About 10%", "About 25%", "About half", "About 98%"], 3, "98% of sampled posts were visible to the 15-year-old account, and only 1.7% of brand posts were clearly marked as ads (Pediatrics, 2026)."], ["Your feed keeps showing “perfect body” videos that make you feel worse. Which move trains it best?", ["Hate-watch them all the way to the end", "Comment on each one to argue with the creator", "Tap “Not interested” and scroll past fast", "Screenshot them to send to your friends"], 2, "Watching, commenting and sharing all count as interest. “Not interested” plus a fast scroll tells the algorithm to back off."]];
 function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
 (function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
 /* Try again: restart for a better score */
