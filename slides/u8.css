@@ -104,3 +104,20 @@ body.th-micro .card,body.th-micro .card b{color:#fff}
 body.th-micro .title::after{content:"";position:absolute;right:80px;top:100px;width:300px;height:300px;border-radius:50%;border:14px solid #1e293b;box-shadow:0 0 0 4px #14b8a6,0 0 60px rgba(20,184,166,.5),inset 0 0 60px rgba(0,0,0,.6);background:radial-gradient(circle at 40% 40%,#a3e635 0 7%,transparent 8%),radial-gradient(circle at 62% 58%,#14b8a6 0 11%,transparent 12%),radial-gradient(circle at 35% 68%,#99f6e4 0 5%,transparent 6%),radial-gradient(circle,#0d3b3a,#07131c)}
 body.th-micro .u8sc{outline:4px solid #14b8a6;box-shadow:0 0 40px rgba(20,184,166,.45)}
 .u8lt.b{background:#a3e635}.u8lt.v{background:#22d3ee}.u8lt.yes{background:#f43f5e;color:#fff}.u8lt.no{background:#a3e635}.u8lt.m{background:#f59e0b}.u8lt.f{background:#22d3ee}
+/* Unit 8 Day 5: future sunrise (night sky to dawn) */
+body.th-dawn{--bg:#1f2a5a;--glow:#e0627a;--navy:#1f2a5a;--teal:#e0627a;--teal2:#ffe7b0;--amber:#ffc371;--gold:#ffc371;--s1:#3b2f6b;--s2:#be185d;--s3:#c2410c;--c4:#0f766e;--c5:#be185d;--c6:#c2410c;--soft:#fff5ec;--fd:"Space Grotesk","Libre Franklin",Arial,sans-serif}
+body.th-dawn .slide.dark,body.th-dawn .slide.title{background:radial-gradient(circle at 82% 105%,#ffe7b0 0 7%,#ffc371 8%,rgba(255,195,113,.35) 16%,transparent 30%),linear-gradient(180deg,#141b3d 0%,#1f2a5a 35%,#7a3d78 65%,#e0627a 85%,#ffc371 100%)}
+body.th-dawn .slide.teal{background:linear-gradient(160deg,#3b2f6b,#be185d 60%,#ffc371)}
+body.th-dawn .slide:not(.dark):not(.teal):not(.title){background:radial-gradient(circle at 100% 0%,#ffe4e6,transparent 40%),radial-gradient(circle at 0% 100%,#fff1d6,transparent 42%),#fffaf5}
+body.th-dawn .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#1f2a5a,#e0627a 55%,#ffc371)}
+body.th-dawn .slide:not(.dark):not(.teal):not(.title) .kicker{color:#be185d}
+body.th-dawn .slide:not(.dark):not(.teal):not(.title) h2{color:#1f2a5a}
+body.th-dawn .slide h2,body.th-dawn .title h1{font-family:var(--fd);font-weight:700;letter-spacing:-.01em}
+body.th-dawn .slide.dark h2,body.th-dawn .title h1{color:#fff7ed;text-shadow:0 2px 18px rgba(31,42,90,.5)}
+body.th-dawn .card,body.th-dawn .card b{color:#fff}
+body.th-dawn .title::after{content:"";position:absolute;right:110px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#fff7d6 0 45%,#ffc371 60%,rgba(255,195,113,0) 72%);box-shadow:0 0 120px 40px rgba(255,195,113,.45)}
+body.th-dawn .title::before{content:"";position:absolute;inset:0 0 40% 0;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 28% 8%,#fff,transparent),radial-gradient(2px 2px at 44% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 63% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26%,#fff,transparent),radial-gradient(2px 2px at 90% 6%,#fff,transparent);opacity:.8;pointer-events:none}
+body.th-dawn .u8sc{outline:4px solid #ffc371;box-shadow:0 0 40px rgba(255,195,113,.45)}
+.u8lt.both{background:#22c55e}.u8lt.preg{background:#ffc371}.u8lt.some{background:#f472b6}
+.u8lt.s1{background:#a5b4fc}.u8lt.s2{background:#f9a8d4}.u8lt.s3{background:#fdba74}.u8lt.s4{background:#fde68a}.u8lt.s5{background:#99f6e4}
+body.th-dawn .slide.dark .cap,body.th-dawn .slide.dark .src{color:#fff7ed;text-shadow:0 1px 8px rgba(31,42,90,.6)}
