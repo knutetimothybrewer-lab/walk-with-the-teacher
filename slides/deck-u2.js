@@ -125,4 +125,22 @@ R.ground=function(s,o){s.className+=" dark";var G=o.steps;
 /* Help strip on every slide when DECK.help is set */
 document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("u2deck");if(!D.help)return;var h=document.createElement("div");h.id="u2help";h.innerHTML=md(D.help);
   var st=document.getElementById("stage");if(st)st.appendChild(h);});
+/* Field guide specimens: sketched cards; tap one to read its key clue, signs and timing (Unit 2 Day 4) */
+R.specimen=function(s,o){var C=o.items;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Field guide")+'</div><h2>'+md(o.h)+'</h2><div class="spw"><div class="spg">'+C.map(function(c,i){return '<button class="spc" data-i="'+i+'"><i>'+c.ic+'</i><b>'+esc(T(c.n))+'</b><em>'+esc(T("No. "))+(i+1)+'</em></button>'}).join("")+'</div><div class="spd"><p class="sph">'+md(o.hint||"Tap a specimen to open its page.")+'</p></div></div>';
+  var d=s.querySelector(".spd");
+  s.querySelectorAll(".spc").forEach(function(b){b.onclick=function(e){stop(e);var c=C[+b.dataset.i];s.querySelectorAll(".spc").forEach(function(x){x.classList.toggle("on",x===b)});
+    d.innerHTML='<div class="spn">'+c.ic+' '+esc(T(c.n))+'</div><div class="spk">'+esc(T("Key clue"))+'</div><p class="spclue">'+md(c.clue)+'</p><div class="spk">'+esc(T("Field marks"))+'</div><p>'+md(c.signs)+'</p><div class="spk">'+esc(T("How long"))+'</div><p>'+md(c.time)+'</p>'}});
+  s._leave=function(){s.querySelectorAll(".spc").forEach(function(x){x.classList.remove("on")});d.innerHTML='<p class="sph">'+md(o.hint||"Tap a specimen to open its page.")+'</p>'};};
+
+/* D.I.I.S. check: the class rates one fictional case on four dials; the next step appears */
+R.diis=function(s,o){var L=[["D","Duration","How long has it lasted?",["Hours or a few days","About a week","Two weeks or more"]],["I","Intensity","How strong is it?",["Mild","Moderate","Severe"]],["I","Interference","How much does it get in the way?",["Little","Some areas","School, friends and home"]],["S","Safety","Is anyone's safety at risk?",["No concern","Possible concern","Clear danger"]]];var v=[null,null,null,null];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"D.I.I.S. check")+'</div><h2>'+md(o.h)+'</h2><div class="dsw"><div class="dscase">'+md(o.case)+'</div><div class="dsl">'+L.map(function(l,i){return '<div class="dsr"><div class="dsL">'+l[0]+'</div><div><b>'+esc(T(l[1]))+'</b> <span>'+esc(T(l[2]))+'</span><div class="dsb">'+l[3].map(function(x,j){return '<button data-i="'+i+'" data-j="'+j+'">'+esc(T(x))+'</button>'}).join("")+'</div></div></div>'}).join("")+'<div class="dsv"><span>'+esc(T("Next step:"))+'</span> <b class="dsvb">'+esc(T("Rate all four"))+'</b></div></div></div>';
+  var out=s.querySelector(".dsvb"),box=s.querySelector(".dsv");
+  function verdict(){if(v.some(function(x){return x==null}))return [T("Rate all four"),""];
+    if(v[3]===2)return [T("Get help now: an adult, 988 or 911"),"r"];
+    if(v[3]===1||v[0]===2||v[2]===2||v[1]===2)return [T("Tell a trusted adult"),"o"];
+    if(v[1]===1||v[2]===1||v[0]===1)return [T("Check in with them"),"y"];return [T("Keep watching and stay close"),"g"]}
+  s.querySelectorAll(".dsb button").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i;v[i]=+b.dataset.j;b.parentNode.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});var r=verdict();out.textContent=r[0];box.className="dsv "+r[1]}});
+  s._leave=function(){v=[null,null,null,null];s.querySelectorAll(".dsb button").forEach(function(x){x.classList.remove("on")});out.textContent=T("Rate all four");box.className="dsv"};};
 })();
