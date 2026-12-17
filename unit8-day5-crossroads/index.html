@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossroads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit8-shared/sim8.css">
+<style>
+/* Day 5 look: future sunrise (night sky to dawn, white cards) */
+:root{--bg:#fff7f0;--brand:#be185d;--brand-soft:#fde7ef;--accent:#f59e0b;--hero:linear-gradient(180deg,#141b3d 0%,#1f2a5a 40%,#7a3d78 70%,#e0627a 88%,#ffc371 100%)}
+body{background:linear-gradient(180deg,#1f2a5a 0,#7a3d78 220px,#fde2e4 520px,#fff7f0 800px) no-repeat,#fff7f0}
+.bar::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#1f2a5a,#e0627a,#ffc371)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:30px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff7d6 0 45%,#ffc371 62%,rgba(255,195,113,0) 72%);box-shadow:0 0 70px 20px rgba(255,195,113,.45)}
+.meth{display:grid;gap:6px;margin:12px 0}
+.meth div{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:14px}
+.meth i{display:block;height:16px;border-radius:8px;background:#f1e4ea;position:relative;overflow:hidden}
+.meth i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);border-radius:8px}
+.meth b{text-align:right;font-family:var(--fd)}
+.steps5{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.steps5 div{background:#fde7ef;border-radius:12px;padding:8px;font-size:13px}
+.steps5 b{display:block;color:#be185d;font-family:var(--fd)}
+.goal{background:linear-gradient(120deg,#1f2a5a,#be185d);color:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+@media (max-width:600px){.steps5{grid-template-columns:1fr 1fr}.meth div{grid-template-columns:110px 1fr 56px}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit8-sim.js"></script><script src="../i18n/es-unit8-day5-crossroads.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Crossroads</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Want to talk through a big decision? A parent or trusted adult, the school counselor or the school nurse can help. If someone is pressuring or hurting you, it’s never your fault: loveisrespect.org, text LOVEIS to 22522, or call 911 in an emergency.</div>
+<script>
+var PR=["Pregnancy and STIs, 100%","Pregnancy only","Lowers both, not 100%"],ST=["S: State","T: Think of options","O: Observe consequences","P: Pick"];
+window.SIM={key:"crossroads.u8d5.v1",tag:"u8d5",unitLine:"Health · Unit 8 · Day 5",title:"Crossroads",
+intro:"Follow Jordan, a fictional junior with a big goal, through five short parts: the goal, how well methods work, the STOP model, pressure lines, and a plan. Nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
+parts:[
+{name:"Jordan’s goal",h:"Meet Jordan",
+ lead:'<div class="goal"><b>Jordan, 16, junior.</b> Wants to finish the nursing program, pass the CNA exam senior year, and work as a nurse while going to college.</div><p>Jordan has decided to wait to have sex. Let’s look at why that choice fits Jordan’s goals.</p>',
+ qs:[["Why is abstinence called the most effective way to prevent pregnancy and STIs?",["It removes the risk when it’s kept; other methods only lower it","It’s the method that doctors prescribe most often to teens in every state","It keeps working even if a person stops choosing it later on in life","It protects against STIs but not against pregnancy"],0,"Abstinence is the only method with no risk of pregnancy or sexually spread STIs, as long as it’s kept."],
+     ["Which benefit fits Jordan’s goal best?",["More time and energy for school and the nursing program","Being able to skip studying and practicing for the CNA exam next year","Making friends stop talking to Jordan","Never having to make any decisions again"],0,"Waiting removes the risk of an unplanned pregnancy or STI while Jordan works toward a career."],
+     ["Jordan dated someone before and was sexually active. Can Jordan choose abstinence now?",["Yes, anyone can choose it at any time","No, it only counts if you never had sex","Only with a parent’s written permission","Only after waiting at least five years"],0,"Anyone can choose abstinence at any time, for any reason."]]},
+{name:"How well methods work",h:"Compare the methods",
+ lead:'<p>Out of 100 people using each method for a year (typical use), about how many get pregnant? <small>(CDC; “no method” from Contraceptive Technology)</small></p><div class="meth"><div><span>Abstinence (kept)</span><i style="--w:0%;--c:#22c55e"></i><b>0</b></div><div><span>Implant</span><i style="--w:1%;--c:#f59e0b"></i><b>0.1</b></div><div><span>IUD</span><i style="--w:1%;--c:#f59e0b"></i><b>0.8</b></div><div><span>Shot</span><i style="--w:4%;--c:#fb923c"></i><b>4</b></div><div><span>Pill</span><i style="--w:7%;--c:#fb923c"></i><b>7</b></div><div><span>Male condom</span><i style="--w:13%;--c:#ec4899"></i><b>13</b></div><div><span>No method</span><i style="--w:85%;--c:#ef4444"></i><b>85</b></div></div>',
+ qs:[["Abstinence",PR,0,"Both, completely, as long as it’s kept.",1],
+     ["Birth control pill",PR,1,"Pregnancy only. The pill doesn’t protect against STIs.",1],
+     ["Condoms, used correctly every time",PR,2,"They lower the risk of pregnancy and many STIs, but don’t remove it.",1],
+     ["Implant or IUD",PR,1,"Pregnancy only. No STI protection.",1],
+     ["Out of 100 people relying on condoms for a year, about how many get pregnant?",["About 13","About 1","About 50","None of them at all"],0,"About 13 in 100 with typical use, because people make mistakes in real life."]]},
+{name:"The STOP model",h:"Jordan’s crossroads",
+ lead:'<p>At a party, Jordan’s partner Sam keeps pushing Jordan to go somewhere alone and “stop being so careful.” Jordan uses STOP.</p><div class="steps5"><div><b>S: State</b>The decision and your values</div><div><b>T: Think</b>Of at least three options</div><div><b>O: Observe</b>Consequences, now and later</div><div><b>P: Pick</b>A responsible choice, and why</div></div><p>Which STOP step is each thought?</p>',
+ qs:[["“Sam is pushing, and I want to wait. What should I do?”",ST,0,"State: naming the decision and what you value.",1],
+     ["“I could say no, suggest we get food, find my friend, or call my brother for a ride.”",ST,1,"Think of options: several choices.",1],
+     ["“If I give in, I’d feel bad and it could risk my plans. If I say no, Sam might be upset.”",ST,2,"Observe consequences: what could happen, now and later.",1],
+     ["“I’m saying no and going to find my friend, because waiting fits my goals.”",ST,3,"Pick: a responsible choice, with a reason.",1]]},
+{name:"Pressure lines",h:"Answer the pressure",
+ lead:'<p>Refusal skills: <b>say no with a reason</b>, <b>suggest something else</b>, <b>repeat yourself</b>, <b>delay</b>, <b>walk away</b>, <b>bring backup</b>. Pick the strongest answer to each line.</p>',
+ qs:[["Sam: “Everyone’s doing it.”",["“Not everyone. Most teens are waiting, and so am I.”","“Yeah, I guess you’re right, maybe I should.”","“You’re such a loser for even saying something like that to me.”","“Um… I don’t know… maybe? I mean, everyone else is, so I guess…”"],0,"Clear and true: about 2 in 3 high school students have never had sex (CDC, 2023)."],
+     ["Sam: “If you loved me, you would.”",["“If you loved me, you wouldn’t push.”","“Okay, I don’t want you to be mad at me.”","“Fine, but just this one time tonight only.”","Say nothing and hope Sam stops asking"],0,"Pressure isn’t love. A partner who respects you accepts no."],
+     ["Sam keeps asking after Jordan said no twice. What’s the best move?",["Walk away and find a friend or call for a ride","Keep explaining until Sam finally understands why","Give in so the night doesn’t get awkward","Stay and argue about it all night long"],0,"When pressure doesn’t stop, leave. Bring backup or call a ride."]]},
+{name:"Your plan",h:"Keep the choice",
+ lead:'<p>Choices are easier to keep when you plan <b>before</b> the pressure: decide ahead of time, avoid alcohol and drugs, and have a code word with someone who will come get you.</p>',
+ qs:[["Why does avoiding alcohol help Jordan keep the choice?",["Alcohol makes it harder to think clearly and stick to a plan","Alcohol makes people remember their long-term goals and plans much better","It doesn’t matter at all for decisions","Alcohol only affects adults, not teens"],0,"Alcohol affects judgment, which makes pressure harder to resist (Unit 4)."],
+     ["Who could Jordan talk to about a big decision?",["A parent, trusted adult, counselor or school nurse","Only strangers they meet on a random social media app late at night","Nobody; big decisions should stay secret","Only the person who is applying the pressure"],0,"Trusted adults and school staff can help you think it through."]],
+ write:{id:"w1",label:"Refusal line",prompt:"Write what Jordan could say to Sam using one refusal skill. Name the skill you used.",hint:"Example frame: “Skill: … Jordan says: …”",min:40}}
+],
+challenge:[
+ ["In 2023, what share of U.S. high school students had ever had sex?",["About 1 in 3","About 2 in 3","About 9 in 10","Almost all of them"],0,"32% (CDC YRBS 2023), down from 54% in 1991."],
+ ["Which method protects against both pregnancy and STIs completely?",["Abstinence","The implant","The pill","The shot"],0,"Only abstinence, when kept, removes both risks."],
+ ["What does “typical use” mean?",["How a method works in real life, mistakes included","Only how it works in a perfect lab","How often doctors prescribe it to people","How much the method costs each month at a pharmacy or clinic"],0,"Typical use counts real-life mistakes like missed pills."],
+ ["In STOP, what does the O step ask you to do?",["Observe the possible consequences, now and later","Only pick whatever your friends would choose","Open the decision up to a group vote","Overlook all of the risks and decide as quickly as you can"],0,"O = Observe the possible consequences, right away and later."]
+]};
+</script>
+<script src="../unit8-shared/sim8.js"></script>
+</body>
+</html>

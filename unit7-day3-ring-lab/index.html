@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 3 look: fitness tracker (black, three neon rings) */
+:root{--accent:#ff5a5f}
+body{background:#0b0d10;color:#f1f3f5}
+.bar{background:#000;border-bottom:0}.bar::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff5a5f 0 33%,#a3e635 33% 66%,#22d3ee 66%)}
+.card{background:#15181d;border-color:#2b3036;color:#f1f3f5}
+.card h2,.card h3{font-family:"Space Grotesk",sans-serif;color:#fff}
+.eyebrow{color:#a3e635}
+.muted{color:#adb5bd}
+.opt{background:#1d2127;color:#f1f3f5;border-color:#343a40}.opt:hover{border-color:#a3e635}
+.fb.good{background:#16210a;color:#d8f5a2}.fb.bad{background:#2a0f12;color:#ffc9c9}
+.chipbtn{background:#1d2127;color:#f1f3f5;border-color:#343a40}.chipbtn.sel{border-color:#a3e635;background:#16210a}
+.bin{background:#111418;color:#f1f3f5;border-color:#495057}.placed{background:#16210a;color:#d8f5a2}
+textarea,input[type=text]{background:#0b0d10;color:#f1f3f5;border-color:#495057}
+.help{background:#15181d;color:#ced4da;border-color:#2b3036}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.goal{display:flex;flex-direction:column;align-items:center;gap:4px;background:#000;border:2px solid #2b3036;border-radius:16px;padding:14px 8px;color:#f1f3f5;cursor:pointer}
+.goal .ring{width:64px;height:64px;border-radius:50%;border:9px solid #2b3036}
+.goal.g0 .ring{border-color:#ff5a5f55}.goal.g1 .ring{border-color:#a3e63555}.goal.g2 .ring{border-color:#22d3ee55}.goal.g3 .ring{border-color:#f59f0055}
+.goal.seen.g0 .ring{border-color:#ff5a5f}.goal.seen.g1 .ring{border-color:#a3e635}.goal.seen.g2 .ring{border-color:#22d3ee}.goal.seen.g3 .ring{border-color:#f59f00}
+.goal b{font:700 22px "Space Grotesk",sans-serif}.goal.on{outline:3px solid #fff}
+.tinfo{background:#000;border-left:6px solid #a3e635;border-radius:10px;padding:14px 16px;min-height:80px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.wk div{background:#000;border:1px solid #2b3036;border-radius:10px;padding:6px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.wk b{color:#a3e635;font-size:12px}
+@media(max-width:700px){.wk{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day3-ring-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+
+/* ---------- 1. The guidelines (rings) ---------- */
+var GO=[["move","60 minutes","Active every day","At least 60 minutes of moderate-to-vigorous activity every day. It can add up in pieces."],
+ ["vig","3 days","Vigorous","At least 3 days a week of vigorous activity: you can only say a few words."],
+ ["str","3 days","Muscle","At least 3 days a week of muscle-strengthening: push-ups, climbing, lifting, carrying."],
+ ["bone","3 days","Bone","At least 3 days a week of bone-strengthening: running, jumping, basketball, dance."]];
+function stepRings(app){var seen=S().answers.rg=S().answers.rg||{};
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · The guidelines</div><h2>Four goals for a teen week</h2><p>Tap all four goals on your tracker.</p><div class="goals" id="gl"></div><div class="tinfo" id="ti">Tap a goal.</div></div><div id="q"></div>';
+ GO.forEach(function(g,i){var b=document.createElement("button");b.className="goal g"+i+(seen[g[0]]?" seen":"");b.innerHTML='<span class="ring"></span><b>'+T(g[1])+'</b><span>'+T(g[2])+'</span>';
+  b.onclick=function(){seen[g[0]]=1;U7.save();document.querySelectorAll(".goal").forEach(function(x){x.classList.remove("on")});b.classList.add("on","seen");$("ti").innerHTML='<b>'+T(g[2])+': '+T(g[1])+'</b><br>'+T(g[3]);check()};$("gl").appendChild(b)});
+ function check(){if(Object.keys(seen).length<4||$("q").childNodes.length)return;
+  U7.chain($("q"),[
+   ["g1","How much activity do the guidelines recommend for teens?",["30 minutes on school days only","60 minutes or more every day","2 hours on weekends only","150 minutes a week total"],1,"60+ minutes every day for ages 6-17. 150 minutes a week is the adult goal."],
+   ["g2","Jordan plays basketball 3 days a week. Which goals can those days count toward?",["Only the daily 60 minutes, nothing else counts","Vigorous and bone, plus active days","Only muscle-strengthening","None, because it's a sport"],1,"Basketball is vigorous and the jumping builds bone. One activity can count for more than one goal."],
+   ["g3","Can 60 minutes come in pieces, like 20 + 20 + 20?",["No, it must be one session","Yes, the minutes add up","Only if each piece is vigorous","Only on weekends"],1,"Minutes add up: a walk to school, gym class and an evening bike ride all count."]],
+   function(){U7.nextBtn($("q"),"Next: FITT sort",true)});}
+ check();}
+
+/* ---------- 2. FITT sort ---------- */
+var FT=[
+ {t:"4 days a week",b:0,why:"How often: Frequency."},
+ {t:"Brisk enough that you can't sing",b:1,why:"How hard: Intensity (moderate)."},
+ {t:"45 minutes",b:2,why:"How long: Time."},
+ {t:"Swimming laps",b:3,why:"What kind: Type."},
+ {t:"Effort 7 out of 10",b:1,why:"Effort rating is Intensity."},
+ {t:"Every Monday, Wednesday and Friday",b:0,why:"How often: Frequency."},
+ {t:"Resistance bands",b:3,why:"What kind: Type."},
+ {t:"Two 15-minute walks",b:2,why:"How long: Time (30 minutes total)."},
+ {t:"Only able to say a few words",b:1,why:"The talk test measures Intensity (vigorous)."},
+ {t:"Pickup basketball",b:3,why:"What kind: Type."}];
+function stepFitt(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · FITT sort</div><h2>Frequency, Intensity, Time, Type</h2><p>Tap a plan detail, then tap the FITT dial it belongs to.</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"fitt",["F · Frequency","I · Intensity","T · Time","T · Type"],FT,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: how hard?",true).id="sn"});}
+
+/* ---------- 3. How hard? ---------- */
+function stepHard(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · How hard?</div><h2>The talk test and the 1-10 scale</h2><p>Sing easily: light (1-4). Talk but not sing: moderate (5-6). Only a few words: vigorous (7-8). Can\'t talk: max (9-10).</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["h1","Ana (fictional) is biking and can talk in full sentences but can't sing. Her intensity is…",["Light","Moderate","Vigorous","Max effort"],1,"Talk but not sing = moderate, about 5-6 out of 10."],
+  ["h2","During soccer, Leo (fictional) can only get out two or three words at a time. That is…",["Light","Moderate","Vigorous","Very light"],2,"A few words at a time = vigorous, about 7-8."],
+  ["h3","Which effort number fits a slow walk while chatting with a friend?",["2 or 3","5 or 6","7 or 8","9 or 10"],0,"Easy chatting and you could sing: light, 1-4."],
+  ["h4","Do you need max effort (9-10) to get health benefits?",["Yes, every single workout has to be all-out","No, moderate and vigorous both count","Only for adults","Only for athletes"],1,"Moderate and vigorous activity both count toward the 60 minutes. Max effort is only for short bursts."]],
+  function(){U7.nextBtn($("q"),"Next: fix the week",true)});}
+
+/* ---------- 4. Fix the week ---------- */
+function weekTable(rows){return '<div class="wk">'+rows.map(function(r){return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join("")+'</div>'}
+function stepWeek(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Fix the week</div><h2>Three teen weeks</h2><p>Each week is missing something. Find it.</p></div><div id="q"></div>';
+ var h=$("q");
+ var c1=document.createElement("div");c1.className="card";c1.innerHTML='<h3>Sam (fictional)</h3>'+weekTable([["Mon","Run 40 min, vigorous"],["Tue","Run 40 min"],["Wed","Run 40 min"],["Thu","Run 40 min"],["Fri","Run 40 min"],["Sat","Rest"],["Sun","Rest"]]);h.appendChild(c1);
+ U7.mcq(h,"w1","What is Sam's week missing most?",["More days of running","Muscle-strengthening and enough minutes","A more expensive pair of running shoes for speed","Nothing, it's perfect"],1,"Sam runs 40 minutes (under 60) and never does muscle work. Add 20 minutes of walking and push-ups or bands 3 days.",function(){
+  var c2=document.createElement("div");c2.className="card";c2.innerHTML='<h3>Riley (fictional)</h3>'+weekTable([["Mon","Lift weights 75 min"],["Tue","Lift weights 75 min"],["Wed","Lift weights 75 min"],["Thu","Lift weights 75 min"],["Fri","Lift weights 75 min"],["Sat","Lift weights 75 min"],["Sun","Lift weights 75 min"]]);h.appendChild(c2);
+  U7.mcq(h,"w2","What is Riley's week missing?",["Even more lifting days","Rest days and some cardio","A supplement","A heavier weight every day"],1,"Muscles grow during recovery, so rest days matter. Riley also has no cardio or vigorous running, swimming or biking.",function(){
+   var c3=document.createElement("div");c3.className="card";c3.innerHTML='<h3>Dev (fictional, works after school)</h3>'+weekTable([["Mon","Work shift, mostly standing"],["Tue","Gaming 4 hours"],["Wed","Work shift"],["Thu","Gaming 4 hours"],["Fri","Work shift"],["Sat","Sleep in, gaming"],["Sun","Family dinner"]]);h.appendChild(c3);
+   U7.mcq(h,"w3","What's the most realistic first step for Dev?",["Sign up and train for a full marathon this month, starting tomorrow","Walk or bike to work and move 5 min each gaming hour","Quit the job to exercise","Lift 2 hours every night"],1,"Start small and fit it into real life. Build up a little each week.",function(){U7.nextBtn(h,"Next: five parts of fitness",true)});});});}
+
+/* ---------- 5. Components sort ---------- */
+var CP=[
+ {t:"🏃 Jogging 30 minutes",b:0,why:"Keeps the heart and lungs working a long time: cardio endurance."},
+ {t:"🏊 Swimming laps",b:0,why:"Cardio endurance."},
+ {t:"🏋️ Lifting a heavy box once",b:1,why:"Maximum force in one effort: muscular strength."},
+ {t:"🧗 Climbing a rope",b:1,why:"Muscular strength."},
+ {t:"🔁 30 wall push-ups in a row",b:2,why:"Many repetitions: muscular endurance."},
+ {t:"🧱 Carrying lumber all shift",b:2,why:"Muscles working over and over: muscular endurance."},
+ {t:"🧘 Yoga",b:3,why:"Full range of motion: flexibility."},
+ {t:"🙆 Hamstring stretch",b:3,why:"Flexibility."}];
+function stepComp(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Parts of fitness</div><h2>What does it train most?</h2><p>Tap an activity, then tap the part of fitness it trains most. (Body composition is the fifth part: a health measure doctors use, not something to train in class.)</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"comp",["Cardio endurance","Muscular strength","Muscular endurance","Flexibility"],CP,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: exit check",true).id="sn"});}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["x1","Which plan names all four FITT parts?",["Jog sometimes when I have time","Jog 30 minutes, moderate, 4 days a week","Jog hard every day","Jog on 4 days a week, as long as time allows that day"],1,"How often (4 days), how hard (moderate), how long (30 min) and what kind (jog)."],
+  ["x2","Which change raises Time?",["Going from 3 days to 5 days","Going from 20 to 40 minutes","Adding hills","Switching to swimming"],1,"Time is minutes per session. Days are frequency, hills are intensity, swimming is type."]],
+  function(){var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+   var ta=U7.writeBox(c,"exitFitt","Write one FITT plan you could really do this week: the activity, how hard, how long and how many days. Say why it fits your life.",50);U7.gate($("q"),[[ta,50]],"Next");});}
+
+window.SIM={key:"ringLab.u7d3.v1",title:"Ring Lab",tag:"u7d3",unitDay:"Health · Unit 7 · Day 3",
+ intro:"Your tracker has four goals for the week. In this lab you'll learn the teen activity guidelines, sort FITT details, judge how hard an activity is, fix three teen weeks and write a plan you can stick to.",
+ steps:[stepRings,stepFitt,stepHard,stepWeek,stepComp,stepExit],
+ scored:["g1","g2","g3","fitt","h1","h2","h3","h4","w1","w2","w3","comp","x1","x2"],weights:{fitt:3,comp:3},scoreOf:{fitt:function(){return U7.sortScore("fitt",FT.length)},comp:function(){return U7.sortScore("comp",CP.length)}},
+ extra:function(){return [[T("FITT sort"),Math.round(U7.sortScore("fitt",FT.length)*100)+"%"],[T("Fitness sort"),Math.round(U7.sortScore("comp",CP.length)*100)+"%"]]},
+ written:[["My FITT plan:","exitFitt"]],
+ help:"Have an injury, asthma or a health condition? Ask your doctor or school nurse how to adapt activity; almost everyone can move safely. Chest pain, fainting or trouble breathing during exercise: stop and get help right away.",
+ challenge:[
+  ["How many minutes a week of moderate activity do the guidelines recommend for adults?",["60 to 90","150 to 300","500 to 600","1,000"],1,"Adults: 150-300 minutes a week of moderate activity, plus 2 days of strength. Teens need more: 60 every day."],
+  ["Why does jumping help build bone?",["It stretches the bones longer","The impact signals bone to get denser","It burns stored calories straight out of the bone","It doesn't help bone at all"],1,"Impact and weight-bearing tell bone to build more mineral, especially during the teen years."],
+  ["Which is the best sign you're overdoing it?",["Muscles burn a little during a hard set of squats","You feel sweaty after a run","Sharp joint pain that doesn't go away","You breathe harder when jogging"],2,"Burning muscles and sweat are normal. Sharp or lasting pain means stop and tell an adult."],
+  ["A plan adds 50% more minutes every week. What's the main risk?",["Getting bored of the same workout too quickly","Injury from building up too fast","Getting too strong","No risk at all"],1,"Build up gradually, a little each week. Big jumps lead to overuse injuries."],
+  ["Which counts as muscle-strengthening for a wheelchair user?",["Watching a wheelchair basketball game on TV","Resistance-band rows and arm presses","Resting the whole week","Only walking is allowed"],1,"Same goals, adapted type. Bands, arm cycling and wheelchair sports all count."],
+  ["Why are rest days part of a good plan?",["Muscles repair and get stronger during recovery","Rest days burn more calories than any workout day does","Exercise is unsafe most days","They are not part of a good plan"],0,"Training creates small stress; recovery and sleep are when the body adapts."]]};
+U7.start();
+</script>
+</body>
+</html>
