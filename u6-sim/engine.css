@@ -92,3 +92,6 @@ body.home .eyebrow{color:#b35c00}
 body.osha{--bg:#fffbe6;--hd:#141414;--hdink:#ffd000;--acc:#ff7f00;--accink:#141414;--navy:#141414;--navy-soft:#fff2b3}
 body.osha .band{height:14px;background:repeating-linear-gradient(45deg,#141414 0 16px,#ffd000 16px 32px)}
 body.osha .eyebrow{display:inline-block;background:#ff7f00;color:#141414;padding:2px 10px;border:2px solid #141414}
+body.show{--bg:#efeafd;--hd:#240a6b;--hdink:#ffd000;--acc:#ffd000;--accink:#240a6b;--navy:#3a0ca3;--navy-soft:#e4dcfb;--font-display:"Bungee","Arial Black",Arial,sans-serif}
+body.show .band{background:linear-gradient(90deg,#3a0ca3,#ffd000)}
+body.show .eyebrow{color:#5b2bd1}

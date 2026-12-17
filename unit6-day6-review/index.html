@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Safe Review: Self-Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-u6-review.js"></script><script src="../i18n/es-unit6-day6-review.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="show">
+<div class="bar"><div class="bar-in"><span class="brand">Mission Safe Review</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Online version of the Day 6 game show, for students who missed class or want more practice before the Mission Safe test.</div>
+<script src="../u6-sim/engine.js"></script>
+<script src="../u6-sim/review-qs.js"></script>
+<script>
+var Q=window.U6REVIEW,CATS=[];Q.forEach(function(x){if(CATS.indexOf(x.c)<0)CATS.push(x.c)});
+window.CFG={key:"missionReview.u6d6.v1",tag:"u6d6",eyebrow:"Health · Unit 6 · Day 6",title:"Mission Safe Review: Self-Check",short:"Mission Safe Review",
+ intro:"This is the online version of the Day 6 game show: 15 questions, three from each day of the unit. Get each one right to move on. Then take the Mission Safe test with the link from Schoology.",
+ scored:Q.map(function(x,i){return "r"+i}),
+ parts:CATS.map(function(c){return [c,Q.map(function(x,i){return x.c===c?"r"+i:null}).filter(Boolean)]}),
+ written:[]};
+function stepCat(ci){return function(app){var c=CATS[ci];
+  app.innerHTML='<div class="card"><div class="eyebrow">Round '+(ci+1)+' of '+CATS.length+'</div><h2>'+esc(c)+'</h2><p>Three questions: 100, 200 and 300 points on the class game board.</p></div><div id="q"></div>';
+  var ids=[];Q.forEach(function(x,i){if(x.c===c)ids.push(i)});var k=0;
+  function next(){if(k>=ids.length){nextBtn($("q"),ci<CATS.length-1?"Next round":"Bonus round",true);return}
+    var i=ids[k++],x=Q[i],d=document.createElement("div");$("q").appendChild(d);mcq(d,"r"+i,x.q,x.o,x.a,x.w,next);}
+  next();}}
+startSim(CATS.map(function(c,i){return stepCat(i)}),[
+ ["A friend says: “I’m a good driver, so I don’t need a belt for short trips.” Best reply?",["Many crashes happen on short, everyday trips","He’s right, since short trips are always slow ones","Belts only matter on highways over 55 mph","Airbags are enough as long as the car is new"],0,"Crashes happen close to home at everyday speeds. Belts protect you from other drivers’ mistakes too."],
+ ["Which pair is right?",["CO alarm: kitchen fires. Smoke alarm: car exhaust","Smoke alarm: fire. CO alarm: odorless fuel gas","Both alarms only detect fires in the basement","Neither alarm needs to be tested once it’s installed"],1,"Smoke alarms detect fire; CO alarms detect carbon monoxide. Test both monthly."]]);
+</script>
+</body>
+</html>
