@@ -2094,7 +2094,7 @@
    "key": "media",
    "title": "Media and Source Studio",
    "place": "Media and Source Studio",
-   "mission": "A sponsored post is going around the school. The advisory team decides how to read it and which sources to trust. Use Audience -> Emotion -> Message -> Action to see how it works, P.A.U.S.E. to question it, and STOP to pick useful information. A marketing technique does not automatically make a claim false; check the evidence.",
+   "mission": "A sponsored post and an \"everybody's doing it\" rumor are going around the school. The advisory team checks what's real: real norms vs. perceived norms, who is behind a post (follow the money), and SIFT (Stop, Investigate the source, Find better coverage, Trace claims to the original) to pick useful sources. A sponsorship does not automatically make a claim false; check the evidence.",
    "colors": {
     "a": "#6d28d9",
     "b": "#f1ebfd"
@@ -2306,6 +2306,42 @@
        "Proof",
        "Are methods, sample and citations traceable?"
       ]
+     ],
+     "sift": [
+      [
+       "S",
+       "Stop",
+       "Notice a strong reaction or a rush. Pause before you believe or share."
+      ],
+      [
+       "I",
+       "Investigate the source",
+       "Open a new tab. Who made it, and who pays them?"
+      ],
+      [
+       "F",
+       "Find better coverage",
+       "What do health agencies and other trusted sources say?"
+      ],
+      [
+       "T",
+       "Trace to the original",
+       "Find the study or quote the claim came from. What did it really say?"
+      ]
+     ],
+     "norms": [
+      [
+       "Real norm",
+       "What most people actually do, measured by a good survey (for example, 83% of 10th graders used no alcohol, cannabis or nicotine last month, Monitoring the Future 2026)."
+      ],
+      [
+       "Perceived norm",
+       "What people think most others do. It is usually too high for risky behavior, because loud stories and posts stick."
+      ],
+      [
+       "Why it matters",
+       "People act on the norm they believe. Sharing the real norm makes the healthy choice feel normal."
+      ]
      ]
     }
    },
@@ -2314,8 +2350,8 @@
      "id": "M5-U1",
      "points": 3,
      "minutes": 1.5,
-     "title": "Name the technique",
-     "prompt": "Match each excerpt from marketing messages to the technique it uses.",
+     "title": "Real or perceived?",
+     "prompt": "Sort each statement: is it a real norm (measured by a good survey) or a perceived norm (what someone thinks others do)?",
      "needsGraph": false,
      "fields": [
       {
@@ -2324,53 +2360,37 @@
        "rows": [
         {
          "id": "r1",
-         "t": "\"All-natural, plant-powered.\""
+         "t": "A CDC survey of more than 20,000 students: 22% of U.S. high schoolers drank alcohol in the past 30 days."
         },
         {
          "id": "r2",
-         "t": "\"50,000 cans sold this week.\""
+         "t": "\"Literally everyone at Eastbrook vapes,\" says a junior, based on what she sees in the bathroom."
         },
         {
          "id": "r3",
-         "t": "\"Only 2 hours left!\""
+         "t": "Monitoring the Future: 83% of 10th graders used no alcohol, cannabis or nicotine in the past month."
         },
         {
          "id": "r4",
-         "t": "\"Be the athlete you're meant to be.\""
+         "t": "A freshman guesses that 70% of his class drinks on weekends because of the party posts he sees."
         },
         {
          "id": "r5",
-         "t": "\"Without it you'll fall behind and let your whole team down.\""
+         "t": "The Eastbrook County Youth Survey (1,240 students in random classrooms): 9% vaped in the past month."
         },
         {
          "id": "r6",
-         "t": "\"Use my code. I swear by it.\""
+         "t": "\"All the athletes drink SparkUp,\" says a player, because the team group chat talks about it."
         }
        ],
        "cats": [
         {
-         "id": "halo",
-         "t": "Health halo"
+         "id": "real",
+         "t": "Real norm"
         },
         {
-         "id": "proof",
-         "t": "Social proof"
-        },
-        {
-         "id": "scarce",
-         "t": "Scarcity"
-        },
-        {
-         "id": "ident",
-         "t": "Aspirational identity"
-        },
-        {
-         "id": "fear",
-         "t": "Fear appeal"
-        },
-        {
-         "id": "endorse",
-         "t": "Influencer endorsement"
+         "id": "perc",
+         "t": "Perceived norm"
         }
        ]
       }
@@ -2439,8 +2459,8 @@
      "id": "M5-U3",
      "points": 3,
      "minutes": 1.5,
-     "title": "P.A.U.S.E. the post",
-     "prompt": "Match each observation about the post to the P.A.U.S.E. step it answers.",
+     "title": "Check it like a fact-checker",
+     "prompt": "Match each action to the SIFT move it uses. A move can be used more than once.",
      "needsGraph": false,
      "fields": [
       {
@@ -2449,45 +2469,41 @@
        "rows": [
         {
          "id": "r1",
-         "t": "The goal is to get viewers to buy SparkUp Boost."
+         "t": "You feel rushed by \"Only 2 hours left!\" and pause before sharing the post."
         },
         {
          "id": "r2",
-         "t": "The post is aimed at teen athletes."
+         "t": "You open a new tab and search who @maya.moves is and who pays her."
         },
         {
          "id": "r3",
-         "t": "It suggests you cannot be a real athlete without the drink."
+         "t": "You search \"caffeine teen focus\" to see what health agencies and other reports say."
         },
         {
          "id": "r4",
-         "t": "The speaker is a paid brand partner who earns from sales."
+         "t": "The post says \"a study proves it,\" so you find that study and read what it actually found."
         },
         {
          "id": "r5",
-         "t": "No study or ingredient amounts support \"boosts your focus\"."
+         "t": "Before trusting the 4.9-star rating, you look up who runs the website that shows it."
         }
        ],
        "cats": [
         {
-         "id": "P",
-         "t": "Purpose"
-        },
-        {
-         "id": "A",
-         "t": "Audience"
-        },
-        {
-         "id": "U",
-         "t": "Unspoken message"
-        },
-        {
          "id": "S",
-         "t": "Source"
+         "t": "Stop"
         },
         {
-         "id": "E",
-         "t": "Evidence"
+         "id": "I",
+         "t": "Investigate the source"
+        },
+        {
+         "id": "F",
+         "t": "Find better coverage"
+        },
+        {
+         "id": "T",
+         "t": "Trace to the original"
         }
        ]
       }
@@ -2553,7 +2569,7 @@
      "id": "M5-U5",
      "points": 4,
      "minutes": 2,
-     "title": "Apply STOP",
+     "title": "Pick the best source",
      "prompt": "Use the source cards. Choose the most useful source for each question and the cards with a direct financial interest in sales.",
      "needsGraph": false,
      "fields": [
