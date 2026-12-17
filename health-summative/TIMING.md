@@ -10,15 +10,15 @@ The app's gentle "about N min left" note uses the same estimates. It never locks
 | 1 | Mental Health Basics | 4 | 2.9 |
 | 2 | Risk, Protection & Resilience | 4 | 3.6 |
 | 3 | Connectedness & the Data | 5 | 3.8 |
-| 4 | Stress & the Brain | 8 | 6.0 |
+| 4 | Stress & the Brain | 9 | 5.9 |
 | 5 | Patterns, Not Labels | 7 | 5.5 |
-| 6 | Phones, Teens & Evidence | 5 | 3.9 |
+| 6 | Phones, Teens & Evidence | 6 | 3.8 |
 | 7 | Red Flags & Safety | 3 | 2.5 |
 | 8 | Be a Bridge | 10 | 5.7 |
 | 9 | Who Can Help? | 5 | 4.3 |
 | 10 | Capstone: Infographic Studio | 8 | 5.5 |
 | 11 | Final score + calm next-step card | — | 1.0 |
-| | **Total** | **59** | **46.7** |
+| | **Total** | **61** | **46.5** |
 
 Target: about 45 minutes (40 to 50) with the short form in `disabledItems`. ✅ Within range.
 
@@ -58,7 +58,8 @@ Target: about 45 minutes (40 to 50) with the short form in `disabledItems`. ✅ 
 |---|---|---|---|
 | s4-x1 | explore |  | 35 |
 | s4-01 | mc | recall | 24 |
-| s4-02 | order | recall | 54 |
+| s4-02 | mc | recall | 23 |
+| s4-02b | mc | recall | 23 |
 | s4-03 | sort | recall | 45 |
 | s4-04 | mc | analyze | 44 |
 | s4-06 | multi | apply | 47 |
@@ -82,7 +83,8 @@ Target: about 45 minutes (40 to 50) with the short form in `disabledItems`. ✅ 
 
 | Item | Type | Level | Seconds |
 |---|---|---|---|
-| s6-01 | order | recall | 46 |
+| s6-01 | mc | recall | 19 |
+| s6-01b | mc | recall | 21 |
 | s6-03 | mc | analyze | 52 |
 | s6-05 | mc | analyze | 39 |
 | s6-06 | multi | analyze | 37 |

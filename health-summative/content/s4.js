@@ -1,4 +1,4 @@
-import { mc, multi, sort, order, explore } from './dsl.js';
+import { mc, multi, sort, explore } from './dsl.js';
 
 const C = 'C · Stress and the Brain (slides)';
 
@@ -21,11 +21,28 @@ export default {
       hint: 'A stressor is whatever your brain reads as a demand.',
       explain: 'A stressor is anything the brain reads as a demand. It can be physical, social, academic, or internal, and it is not always bad.',
     }),
-    order('s4-02', {
-      src: `${C} › Stress pathway: amygdala → hypothalamus → adrenals`,
-      prompt: 'Put the stress response in order.',
-      steps: ['A stressor appears and the brain reads it as a demand', 'The amygdala sounds the alarm', 'The hypothalamus signals the body', 'The adrenal glands release adrenaline and cortisol', 'The body is ready: heart faster, breathing quicker'],
+    mc('s4-02', {
+      level: 'recall', src: `${C} › Stress pathway: amygdala → hypothalamus → adrenals`,
+      prompt: 'A stressor appears and the brain reads it as a demand. What happens next?',
+      right: 'The amygdala sounds the alarm',
+      wrong: [
+        ['The adrenal glands release adrenaline and cortisol', 'That comes later. Something in the brain has to sound the alarm first.'],
+        ['The body is ready: heart faster, breathing quicker', 'That is the last step, after the chemical messengers arrive.'],
+        ['The parasympathetic "brake pedal" calms the body', 'The brake is recovery. It comes after the stress response, not before.'],
+      ],
       hint: 'Alarm → command center → chemical messengers → body ready.',
+      explain: 'Stressor → brain interprets → amygdala (alarm) → hypothalamus (command center) → adrenal glands (adrenaline and cortisol) → body ready.',
+    }),
+    mc('s4-02b', {
+      level: 'recall', src: `${C} › Stress pathway: amygdala → hypothalamus → adrenals`,
+      prompt: 'The hypothalamus has just signaled the body. Which step comes next in the stress response?',
+      right: 'The adrenal glands release adrenaline and cortisol',
+      wrong: [
+        ['The amygdala sounds the alarm', 'The alarm already went off. That is how the hypothalamus got the message.'],
+        ['A stressor appears and the brain reads it as a demand', 'That is the very first step.'],
+        ['The body settles back to normal', 'Recovery comes after the stress response, not in the middle.'],
+      ],
+      hint: 'The hypothalamus is the command center. It sends orders to the glands that make stress chemicals.',
       explain: 'Stressor → brain interprets → amygdala (alarm) → hypothalamus (command center) → adrenal glands (adrenaline and cortisol) → body ready.',
     }),
     sort('s4-03', {
@@ -64,11 +81,16 @@ export default {
       hint: 'Pick actions that bring the gas down and the brake up. Some choices push the gas pedal harder.',
       explain: 'Good coping either reduces the demand or improves recovery. Slow breathing, movement, support, and sleep (teens need 8 to 10 hours) all help the brake. Scrolling can feel like a break, but it often does not give the body real recovery. Coping is not pretending everything is fine.',
     }),
-    order('s4-07', {
-      src: `${C} › Coping loop: Notice → Regulate → Choose → Recover`,
-      prompt: 'Put the coping loop in order.',
-      steps: ['Notice what your body and mind are telling you', 'Regulate: slow your body down', 'Choose: lower the demand or get support', 'Recover: sleep, rest, connection'],
-      hint: 'Start by noticing. Recovery is the last step of the loop.',
+    mc('s4-07', {
+      points: 2, level: 'recall', src: `${C} › Coping loop: Notice → Regulate → Choose → Recover`,
+      prompt: 'In the coping loop, you have noticed what your body and mind are telling you. What should you do next?',
+      right: 'Regulate: slow your body down',
+      wrong: [
+        ['Choose: lower the demand or get support', 'That comes after your body has calmed a bit.'],
+        ['Recover: sleep, rest, connection', 'Recovery is the last step of the loop.'],
+        ['Ignore the feeling until it goes away', 'Ignoring it is not part of the loop. Coping is not pretending everything is fine.'],
+      ],
+      hint: 'You cannot choose well until your body has calmed a bit.',
       explain: 'Notice → Regulate → Choose → Recover. You cannot choose well until your body has calmed a bit.',
     }),
     mc('s4-08', {

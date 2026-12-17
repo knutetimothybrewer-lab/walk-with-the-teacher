@@ -81,12 +81,11 @@ export default {
       explain: 'Balanced eating is judged across the whole pattern of meals over days and weeks. Variety from all food groups matters more than any single food, and supplements do not replace a varied pattern.'
     } },
     { kind: 'q', block: 'm1c', q: {
-      id: 'f-rank', domain: 'found', concept: 'food-group-count', skill: 'rank', difficulty: 2, qt: 'ranking', lvl: 'AP', pts: 1, sec: 70,
-      type: 'seq', prompt: 'Rank these breakfasts from the MOST MyPlate food groups (top) to the FEWEST (bottom). Count fruit, vegetables, grains, protein foods and dairy.',
-      steps: [['b1', 'Scrambled eggs with spinach, whole-wheat toast, orange slices and milk'], ['b2', 'Whole-grain cereal with berries and milk'], ['b3', 'Plain toast'], ['b4', 'Yogurt with sliced strawberries'], ['b5', 'Whole-wheat bagel with peanut butter, apple slices and milk']],
-      ans: ['b1', 'b5', 'b2', 'b4', 'b3'],
-      hints: ['List the MyPlate groups in each breakfast, then count them. Nut butters count as protein foods.', 'Two breakfasts have three groups and four groups; check where each one lands.'],
-      explain: 'Eggs-spinach-toast-orange-milk has five groups (protein, vegetable, grain, fruit, dairy). The bagel meal has four (grain, protein, fruit, dairy). Cereal with berries and milk has three. Yogurt with strawberries has two. Plain toast has one.'
+      id: 'f-rank', domain: 'found', concept: 'food-group-count', skill: 'compare', difficulty: 2, qt: 'multiple choice', lvl: 'AP', pts: 1, sec: 45,
+      type: 'mc', prompt: 'Which breakfast includes the MOST food groups? Count fruit, vegetables, grains, protein foods and dairy.',
+      opts: [['a', 'Scrambled eggs with spinach, whole-wheat toast, orange slices and milk'], ['b', 'Whole-grain cereal with berries and milk'], ['c', 'Whole-wheat bagel with peanut butter, apple slices and milk'], ['d', 'Yogurt with sliced strawberries and a handful of granola']],
+      ans: 'a', hints: ['List the food groups in each breakfast, then count them. Nut butters count as protein foods.'],
+      explain: 'Eggs-spinach-toast-orange-milk has five groups (protein, vegetable, grain, fruit, dairy). The bagel meal has four (grain, protein, fruit, dairy). Cereal with berries and milk has three, and so does yogurt with strawberries and granola.'
     } }
   ]
 };

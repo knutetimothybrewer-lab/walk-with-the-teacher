@@ -118,8 +118,8 @@ const groceryStage = (g) => ({
       ans: { prod: g.best, ev: 'e1' }, hints: ['Write down each requirement, then check every product against the label and ingredient list. Do not use the front of the package to decide.', 'The strongest evidence names label facts that match the stated requirements. Claims on the front are not evidence of a match.'],
       explain: `The best match depends on this specific need. ${g.evidence[0][1]} Front-of-package claims do not show whether a product meets the requirements.` },
     { id: 'gro-rank-' + g.id, slot: 'gro-rank', domain: 'labels', concept: 'added-sugar-names', skill: 'rank', difficulty: 2, qt: 'grocery comparison: ranking', lvl: 'AP', pts: 1, sec: 50, after: '@sim',
-      type: 'seq', prompt: 'Rank the three products from the LEAST added sugars per serving (top) to the MOST (bottom).',
-      steps: g.products.map((p) => [p.k, p.name]), ans: g.rank, hints: ['Use the "Includes Added Sugars" line for one serving of each product, not total sugars or the front claims.'],
+      type: 'mc', prompt: 'Which product has the LEAST added sugars per serving?',
+      opts: g.products.map((p) => [p.k, p.name]), ans: g.rank[0], hints: ['Use the "Includes Added Sugars" line for one serving of each product, not total sugars or the front claims.'],
       explain: g.rankNote }
   ]
 });

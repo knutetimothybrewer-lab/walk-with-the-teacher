@@ -8,7 +8,7 @@ const sasha = { name: 'Sasha', color: '#2a8c8f', moods: ['scared', 'worried', 'h
 export default {
   id: 's8', title: 'Be a Bridge', short: 'Be a bridge', topic: 'COMM',
   blurb: 'Listen → Validate → Ask → Connect. You are not the counselor. You are the bridge to one.',
-  what: ['Put Listen → Validate → Ask → Connect in order', 'Chat with two friends and watch the trust meter', 'Swap unhelpful lines for better ones'],
+  what: ['Spot the Listen, Validate, Ask and Connect moves', 'Chat with two friends and watch the trust meter', 'Swap unhelpful lines for better ones'],
   callout: 'Two conversations in this station are about a friend who is struggling. The second one includes a safety moment. You can skip any scene. The Need help? button is always at the top.',
   farewell: 'You are not responsible for solving someone\'s problem. You are responsible for not ignoring it.',
   entries: [

@@ -142,14 +142,27 @@
     {
       "id": "M2-02",
       "chapter": "m2",
-      "topic": "Chain of Survival links",
-      "type": "order",
-      "points": 5,
+      "topic": "Chain of Survival: first link",
+      "type": "single",
+      "points": 3,
       "cog": "remember",
       "obj": [
         "M2-CHAIN"
       ],
-      "secs": 60,
+      "secs": 40,
+      "basis": "standard"
+    },
+    {
+      "id": "M2-06",
+      "chapter": "m2",
+      "topic": "Chain of Survival: next link",
+      "type": "single",
+      "points": 2,
+      "cog": "remember",
+      "obj": [
+        "M2-CHAIN"
+      ],
+      "secs": 40,
       "basis": "standard"
     },
     {
@@ -181,14 +194,27 @@
     {
       "id": "M2-05",
       "chapter": "m2",
-      "topic": "Steps of AED use",
-      "type": "order",
-      "points": 5,
+      "topic": "Steps of AED use: first step",
+      "type": "single",
+      "points": 3,
       "cog": "apply",
       "obj": [
         "M2-AED"
       ],
-      "secs": 60,
+      "secs": 40,
+      "basis": "standard"
+    },
+    {
+      "id": "M2-07",
+      "chapter": "m2",
+      "topic": "Steps of AED use: after the shock",
+      "type": "single",
+      "points": 2,
+      "cog": "apply",
+      "obj": [
+        "M2-AED"
+      ],
+      "secs": 40,
       "basis": "standard"
     },
     {

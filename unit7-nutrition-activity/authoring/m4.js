@@ -40,10 +40,15 @@ const sceneFor = (v, i) => ({
       items: v.items, choices: [['ba', 'Before/after imagery'], ['te', 'Testimonial (a personal story, not evidence)'], ['un', 'Unrealistic claim'], ['wd', 'Weak sponsorship disclosure'], ['ex', 'Credible expert endorsement']],
       ans: { p: 'ba', t: 'te', c: 'un', d: 'wd' }, hints: ['Decide what each example is trying to do: show a change, tell a story, promise a result, or hide who is paying.'],
       explain: 'Photos at two points in time are before/after imagery. A personal quote is a testimonial. A promise of a huge change in days is an unrealistic claim. A sponsorship tag hidden at the end of many hashtags is a weak disclosure. No expert endorsement appears in this post.' },
-    { id: 'm-seq-' + v.id, slot: 'm-seq', domain: 'marketing', concept: 'pqvd', skill: 'sequence', difficulty: 2, qt: 'ranking: PAUSE-QUESTION-VERIFY-DECIDE', lvl: 'K', pts: 2, sec: 70, major: true, after: '@sim',
-      type: 'seq', prompt: 'Put these actions in the order of the PAUSE, QUESTION, VERIFY, DECIDE process for this post.',
-      steps: [['s1', 'Stop before clicking, buying or sharing, and notice how the post is trying to make you feel.'], ['s2', 'Ask who is paying for the post, what evidence it shows, and what is missing.'], ['s3', 'Check what the CDC, FDA, a registered dietitian or peer-reviewed research say about the claim.'], ['s4', 'Choose to skip it, share it, or look for more information, based on what the evidence shows.']],
-      ans: ['s1', 's2', 's3', 's4'], hints: ['Name each step: PAUSE, QUESTION, VERIFY, DECIDE. Decide which action matches each word.'],
+    { id: 'm-seq-' + v.id, slot: 'm-seq', domain: 'marketing', concept: 'pqvd', skill: 'sequence', difficulty: 2, qt: 'multiple choice: PAUSE-QUESTION-VERIFY-DECIDE', lvl: 'K', pts: 1, sec: 40, major: true, after: '@sim',
+      type: 'mc', prompt: 'You PAUSED before sharing this post and noticed how it makes you feel. What is the next step?',
+      opts: [['x', 'QUESTION: ask who is paying for the post, what evidence it shows, and what is missing.'], ['w', 'VERIFY: check what the CDC, FDA or a registered dietitian say about the claim.'], ['z', 'DECIDE: choose to skip it, share it, or look for more information.'], ['y', 'BUY: use the discount code before it expires, then read reviews later.']],
+      ans: 'x', hints: ['The steps are PAUSE, QUESTION, VERIFY, DECIDE. Which word comes right after PAUSE?'],
+      explain: 'PAUSE first (stop and notice your reaction), then QUESTION (who benefits, what evidence, what is missing), then VERIFY (credible sources), and finally DECIDE based on the evidence.' },
+    { id: 'm-seq2-' + v.id, slot: 'm-seq2', domain: 'marketing', concept: 'pqvd', skill: 'sequence', difficulty: 2, qt: 'multiple choice: PAUSE-QUESTION-VERIFY-DECIDE', lvl: 'K', pts: 1, sec: 40, major: true, after: '@sim',
+      type: 'mc', prompt: 'You asked who is paying for this post and what evidence it shows. What is the next step before you DECIDE?',
+      opts: [['z', 'VERIFY: check what the CDC, FDA, a registered dietitian or peer-reviewed research say.'], ['w', 'PAUSE: stop and notice how the post is trying to make you feel.'], ['x', 'DECIDE: choose to skip it, share it, or look for more information.'], ['y', 'ASK FRIENDS: count how many people liked or shared the post.']],
+      ans: 'z', hints: ['The steps are PAUSE, QUESTION, VERIFY, DECIDE. Which word comes right before DECIDE?'],
       explain: 'PAUSE first (stop and notice your reaction), then QUESTION (who benefits, what evidence, what is missing), then VERIFY (credible sources), and finally DECIDE based on the evidence.' }
   ]
 });

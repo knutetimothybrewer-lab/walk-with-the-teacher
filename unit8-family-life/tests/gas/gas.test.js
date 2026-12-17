@@ -279,10 +279,10 @@ test('the full real-size bank fits Sheets/Cache limits: wide block tabs grow the
   const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'private/itembank.json'), 'utf8'));
   const w = createWorld(); w.setSeed(bank); w.exec('setupWorkbook');
   w.ui.promptResponse = 'teacher-pass-1'; w.exec('setTeacherPasswordPrompt'); w.exec('seedItemBank');
-  assert.equal(w.table('ItemBank', 2).length, 40);
+  assert.equal(w.table('ItemBank', 2).length, 42);
   const codes = Object.fromEntries(w.table('Config', 2).filter((r) => String(r[0]).startsWith('code:')).map((r) => [String(r[0]).slice(5), String(r[1])]));
   const r = w.post({ action: 'login', firstName: 'Ada', lastName: 'Lovelace', studentId: 'S1001', block: 'Block 1/2', classCode: codes['Block 1/2'] });
-  const b = w.post({ action: 'begin', token: r.token }); assert.equal(b.itemIds.length, 40);
+  const b = w.post({ action: 'begin', token: r.token }); assert.equal(b.itemIds.length, 42);
   const ids = Object.keys(bank.items).sort((x, y) => bank.items[x].order - bank.items[y].order);
   ids.forEach((id) => { const it = bank.items[id]; const resp = it.type === 'single' ? { choice: it.key.correct } : it.type === 'multi' ? { choices: it.key.correct } : it.type === 'assign' ? { map: it.key.map } : it.type === 'order' ? { order: it.key.order } : { value: it.key.value }; const s = w.post({ action: 'submit', token: r.token, itemId: id, response: resp, reqId: id }); assert.equal(s.correct, true, id); });
   const fin = w.post({ action: 'finish', token: r.token, confirm: true });

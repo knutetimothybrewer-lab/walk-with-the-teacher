@@ -432,7 +432,7 @@ async function main() {
   /* ---------------------------------------------------------------------------------------- live bank (needs the unlocked private bank) */
   const livePath = path.join(__dirname, '..', '..', 'private', 'itembank.json');
   if (fs.existsSync(livePath) && (!filter || 'live'.includes(filter.toLowerCase()) || filter.toLowerCase().includes('live'))) {
-    console.log('\nLive item bank (all 40 questions, through the real UI)');
+    console.log('\nLive item bank (all 42 questions, through the real UI)');
     const live = await start({ bank: 'live' });
     const lctl = new L.Ctl(live);
     const pubLive = L.itemsOf(await L.getJson(live.url + 'content/items.json'));
@@ -451,13 +451,13 @@ async function main() {
         for (const id of ids) { await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted through the UI'); }
         await page.click('#next-btn'); await page.waitForTimeout(40);
       }
-      assert.equal(solved, 40, 'solved ' + solved + ' of 40');
+      assert.equal(solved, 42, 'solved ' + solved + ' of 42');
       await page.waitForSelector('main[data-page=review]'); assert.match(await page.locator('main').innerText(), /Every question is finished/);
       await page.click('text=Submit assessment'); await page.click('#confirm-submit'); await page.waitForSelector('text=Your assessment is submitted');
       assert.match(await page.locator('.big-card').innerText(), /100%/); assert.match(await page.locator('.big-card').innerText(), /100 \/ 100 points/);
-      const s = (await lctl.store()).sessions[0]; assert.equal(s.result.points, 100); assert.equal(s.result.answered, 40);
-      results.push({ name: 'live bank: all 40 items solved through the UI, final score 100/100', ok: true, ms: Date.now() - t0 });
-      console.log('  ok   live bank: all 40 items solved through the UI, final score 100/100 (' + (Date.now() - t0) + ' ms)');
+      const s = (await lctl.store()).sessions[0]; assert.equal(s.result.points, 100); assert.equal(s.result.answered, 42);
+      results.push({ name: 'live bank: all 42 items solved through the UI, final score 100/100', ok: true, ms: Date.now() - t0 });
+      console.log('  ok   live bank: all 42 items solved through the UI, final score 100/100 (' + (Date.now() - t0) + ' ms)');
     } catch (e) { results.push({ name: 'live bank: solve all 40 through the UI', ok: false, error: String(e.message).slice(0, 400) }); console.log('  FAIL live bank: ' + String(e.message).slice(0, 600)); }
     await ctxs.context.close(); await live.close();
 
@@ -491,7 +491,7 @@ async function main() {
           }
           await page.click('#next-btn'); await page.waitForTimeout(40);
         }
-        assert.ok(solved >= 40 - off.size, 'solved ' + solved);
+        assert.ok(solved >= 42 - off.size, 'solved ' + solved);
         for (const id of off) assert.equal(seen.has(id), false, 'short-form item ' + id + ' should be hidden');
         await page.click('text=Submit assessment'); await page.click('#confirm-submit'); await page.waitForSelector('.shot-card');
         const card = await page.locator('.shot-card').innerText();
