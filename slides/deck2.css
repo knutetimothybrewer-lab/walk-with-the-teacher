@@ -412,3 +412,8 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .hres{font-size:19px;line-height:1.35;min-height:60px}.hres .hn{font-size:40px;color:#ef4444;font-family:var(--fd);margin-right:6px}
 .hgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;padding:12px;background:rgba(255,255,255,.04);border-radius:14px}
 .hgrid i{display:block;aspect-ratio:1;border-radius:50%;transition:background .3s}
+/* forecast (Unit 3 Day 3) */
+.fcw{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.fct{--fc:#64748b;background:rgba(255,255,255,.08);border-radius:22px;padding:22px 24px;border-top:10px solid var(--fc);text-align:center}
+.fcl{font-size:22px;font-weight:700;opacity:.85}.fcn{font-family:var(--fd);font-size:96px;line-height:1.1;color:var(--fc)}
+.fcc{display:inline-block;background:var(--fc);color:#111;border-radius:999px;padding:6px 16px;font-weight:800;font-size:19px}
