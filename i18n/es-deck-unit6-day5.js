@@ -83,7 +83,7 @@ window.ES=Object.assign(window.ES||{},{
 "What’s the most dangerous thing in your shop program? What keeps people safe around it?": "¿Qué es lo más peligroso en tu programa de taller? ¿Qué mantiene segura a la gente cerca de eso?",
 "If you got hurt at work, who would you tell first? What should happen next?": "Si te lastimaras en el trabajo, ¿a quién le dirías primero? ¿Qué debería pasar después?",
 "A 14-year-old works 5 hours after school on a Tuesday.": "Un joven de 14 años trabaja 5 horas después de la escuela un martes.",
-"Ages 14–15 can work at most 4 hours on a school day (and 18 hours in a school week).": "A los 14–15 años se puede trabajar como máximo 4 horas en un día de escuela (y 18 horas en una semana de escuela).",
+"Ages 14–15 can work at most 3 hours on a school day under federal law (and 18 hours in a school week).": "A los 14–15 años se puede trabajar como máximo 3 horas en un día de escuela según la ley federal (y 18 horas en una semana de escuela).",
 "A 15-year-old works until 8:30 p.m. in July.": "Una joven de 15 años trabaja hasta las 8:30 p.m. en julio.",
 "In summer (June 1 to Labor Day), 14- and 15-year-olds may work until 9 p.m. During the school year it’s 7 p.m.": "En verano (del 1 de junio al Día del Trabajo), los de 14 y 15 años pueden trabajar hasta las 9 p.m. Durante el año escolar es hasta las 7 p.m.",
 "A 17-year-old runs the meat slicer at a deli.": "Un joven de 17 años usa la rebanadora de carne en una tienda de embutidos.",

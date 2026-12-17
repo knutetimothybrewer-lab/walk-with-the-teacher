@@ -57,7 +57,7 @@ function stepSigns(app){
 function stepLaw(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Legal or not?</div><h2>Rules for workers under 18</h2><p>In class, students stand on the LEGAL or NOT LEGAL side of the room. Here, tap your vote, then see the answer. Votes are not graded.</p></div><div id="v"></div><div id="q"></div>';
   var ok=voteQ($("v"),"legal",[
-   ["A 14-year-old works 5 hours after school on a Tuesday.","Not legal","Ages 14–15 can work at most 4 hours on a school day (and 18 hours in a school week)."],
+   ["A 14-year-old works 5 hours after school on a Tuesday.","Not legal","Ages 14–15 can work at most 3 hours on a school day under federal law (and 18 hours in a school week)."],
    ["A 15-year-old works until 8:30 p.m. in July.","Legal","In summer (June 1 to Labor Day), 14- and 15-year-olds may work until 9 p.m. During the school year it’s 7 p.m."],
    ["A 17-year-old runs the meat slicer at a deli.","Not legal","Power-driven meat slicers are a hazardous job banned for everyone under 18 (federal law)."],
    ["A 16-year-old works an 8-hour Saturday shift with a 30-minute break.","Legal","Workers under 18 in Delaware must get a 30-minute break after 5 hours in a row."],
@@ -89,7 +89,7 @@ function stepExit(app){
   mcq($("q"),"exit1","Why are workers ages 15–24 more likely to get hurt on the job?",["They are less careful than adults are","They’re new, untrained or afraid to speak up","Young people heal faster, so they take more risks","Most work injuries are caused by the equipment alone"],1,"Being new is the big risk factor: less training, unknown hazards, and pressure not to complain.",function(){nextBtn($("q"),"Bonus round",true)});
 }
 startSim([stepSpot,stepSigns,stepLaw,stepRights,stepSpeak,stepExit],[
- ["In Delaware, a 15-year-old in a school week can work at most how many hours?",["10 hours a week","18 hours","25 hours a week","40 hours a week"],1,"Ages 14–15: up to 4 hours on a school day and 18 hours in a school week."],
+ ["In Delaware, a 15-year-old in a school week can work at most how many hours?",["10 hours a week","18 hours","25 hours a week","40 hours a week"],1,"Ages 14–15: up to 3 hours on a school day (federal law) and 18 hours in a school week."],
  ["What does lockout/tagout mean?",["Locking the shop door at night so that no one can get in","Locking off a machine’s power before working on it","Tagging a broken tool so it can be thrown out later","Keeping a log of who used each machine that day"],1,"Lockout/tagout keeps a machine from starting while someone’s hands are inside it."]]);
 </script>
 </body>
