@@ -71,7 +71,7 @@ window.ES=Object.assign(window.ES||{},{
 "Pick the best help": "Elige la mejor ayuda",
 "My refusal line": "Mi frase para decir que no",
 "Review game · 10 minutes": "Juego de repaso · 10 minutos",
-"Beat the House": "Vence a la casa",
+"House vs. Class": "La casa contra la clase",
 "Roulette pays 35 to 1 on one number, but the wheel has 38 spaces. Over time, who wins?": "La ruleta paga 35 a 1 por un número, pero la rueda tiene 38 espacios. Con el tiempo, ¿quién gana?",
 "The player, if they stick to one lucky number": "El jugador, si siempre juega su número de la suerte",
 "The house, because the payout is less than fair": "La casa, porque el pago es menor de lo justo",
