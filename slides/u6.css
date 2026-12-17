@@ -1,0 +1,140 @@
+/* Unit 6 (Injury Prevention) day looks. Load after themes.css. Same layout and controls as other decks. */
+/* ---- crash: crash-test lab (Day 1). Test-track white, black-and-yellow targets ---- */
+body.th-crash{--bg:#111111;--glow:#3b3200;--navy:#151515;--teal:#1f7a4d;--teal2:#ffe066;--amber:#ffd000;--gold:#ffd000;--s1:#151515;--s2:#262626;--s3:#3a3a3a;--c4:#d62828;--c5:#2563eb;--c6:#6b7280;--soft:#ecebe4;
+ --fd:"Archivo Black","Arial Black",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg opacity='.08'%3E%3Ccircle cx='50' cy='50' r='26' fill='%23ffd000'/%3E%3Cpath d='M50 24a26 26 0 0 1 26 26H50zM50 76a26 26 0 0 1-26-26h26z' fill='%23000'/%3E%3Ccircle cx='160' cy='160' r='18' fill='%23ffd000'/%3E%3Cpath d='M160 142a18 18 0 0 1 18 18h-18zM160 178a18 18 0 0 1-18-18h18z' fill='%23000'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-crash .slide:not(.dark):not(.teal){background:#f4f3ee}
+body.th-crash .slide:not(.dark):not(.teal)::before{height:14px;background:repeating-linear-gradient(45deg,#151515 0 18px,#ffd000 18px 36px)}
+body.th-crash .slide:not(.dark):not(.teal) .kicker{color:#9a7400}
+body.th-crash .slide.teal{background:var(--pat),linear-gradient(135deg,#1b1b1b,#2b2b2b 60%,#3a3a3a)}
+body.th-crash .timer button,body.th-crash .gbtn,body.th-crash .wbtn:not(.alt),body.th-crash .prow button,body.th-crash .simcard .go,body.th-crash .tag{color:#111}
+body.th-crash .title .bar{height:14px;width:220px;background:repeating-linear-gradient(45deg,#111 0 12px,#ffd000 12px 24px);border-radius:3px}
+body.th-crash .title h1{text-transform:uppercase;letter-spacing:.01em}
+body.th-crash .choice.right{background:#1f7a4d;border-color:#ffd000}
+body.th-crash table.dt th{background:#151515}
+body.th-crash ul.pts li::before{background:repeating-linear-gradient(45deg,#111 0 4px,#ffd000 4px 8px)}
+
+/* ---- drive: night drive (Day 2). Dark windshield, glowing dash, brake lights ---- */
+body.th-drive{--bg:#05070d;--glow:#10233f;--navy:#0f2744;--teal:#0e7490;--teal2:#67e8f9;--amber:#ff3b3b;--gold:#44e0ff;--s1:#05070d;--s2:#10233f;--s3:#1d3b66;--c4:#ff3b3b;--c5:#44e0ff;--c6:#f59e0b;
+ --fd:"Oswald","Arial Narrow",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Crect x='146' y='120' width='8' height='40'/%3E%3Crect x='146' y='20' width='8' height='40'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='3' fill='%23ff3b3b' fill-opacity='.25'/%3E%3Ccircle cx='76' cy='60' r='3' fill='%23ff3b3b' fill-opacity='.25'/%3E%3C/svg%3E")}
+body.th-drive .slide h2,body.th-drive .title h1{text-transform:uppercase;font-weight:700;letter-spacing:.01em}
+body.th-drive .slide.dark{background:var(--pat),linear-gradient(#05070d 55%,#141a26)}
+body.th-drive .slide:not(.dark):not(.teal){background:#eef2f7}
+body.th-drive .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#ff3b3b,#ff3b3b 30%,#0f2744 30%,#0f2744 70%,#44e0ff 70%)}
+body.th-drive .slide:not(.dark):not(.teal) .kicker{color:#c81e1e}
+body.th-drive .title .bar{background:#ff3b3b;box-shadow:0 0 18px 4px rgba(255,59,59,.55)}
+body.th-drive .stat .n{color:var(--gold);text-shadow:0 0 14px rgba(68,224,255,.5)}
+body.th-drive .slide:not(.dark):not(.teal) .stat .n{text-shadow:none;color:#0f2744}
+
+/* ---- ems: ambulance (Day 3). Clean white, red-and-yellow reflective chevrons, blue star of life ---- */
+body.th-ems{--bg:#0d2b6b;--glow:#1458c8;--navy:#0d2b6b;--teal:#1458c8;--teal2:#bcd4ff;--amber:#c8102e;--gold:#ffd000;--s1:#0d2b6b;--s2:#1458c8;--s3:#2f6fe0;--c4:#c8102e;--c5:#1458c8;--c6:#e08a00;
+ --fd:"Archivo Black","Arial Black",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23ffffff' fill-opacity='.06' transform='translate(100 100)'%3E%3Crect x='-9' y='-40' width='18' height='80' rx='3'/%3E%3Crect x='-9' y='-40' width='18' height='80' rx='3' transform='rotate(60)'/%3E%3Crect x='-9' y='-40' width='18' height='80' rx='3' transform='rotate(-60)'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-ems .slide:not(.dark):not(.teal){background:#fff}
+body.th-ems .slide:not(.dark):not(.teal)::before{height:16px;background:repeating-linear-gradient(-45deg,#c8102e 0 20px,#ffd000 20px 40px)}
+body.th-ems .slide:not(.dark):not(.teal) .kicker{color:#c8102e}
+body.th-ems .slide.dark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;margin:0;background:repeating-linear-gradient(-45deg,#c8102e 0 20px,#ffd000 20px 40px)}
+body.th-ems .title .bar{background:#ffd000}
+body.th-ems .slide.dark .foot{bottom:28px}
+
+/* ---- home: house at night (Day 4). Deep night blue, one warm lit window ---- */
+body.th-home{--bg:#0b1428;--glow:#1d2d50;--navy:#14213d;--teal:#2a6f97;--teal2:#a9d6f5;--amber:#ffb703;--gold:#ffd166;--s1:#0b1428;--s2:#14213d;--s3:#25406e;--c4:#e63946;--c5:#2a6f97;--c6:#8338ec;
+ --fd:"Space Grotesk","Arial",sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='200'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='30' cy='30' r='1.4' opacity='.4'/%3E%3Ccircle cx='190' cy='40' r='1.1' opacity='.35'/%3E%3Ccircle cx='120' cy='16' r='1.6' opacity='.3'/%3E%3C/g%3E%3Cpath d='M170 150l30-26 30 26v40h-60z' fill='%23ffb703' fill-opacity='.07'/%3E%3Crect x='192' y='162' width='14' height='14' fill='%23ffd166' fill-opacity='.18'/%3E%3C/svg%3E")}
+body.th-home .slide h2,body.th-home .title h1{font-weight:700}
+body.th-home .slide:not(.dark):not(.teal){background:#fbf7ee}
+body.th-home .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#14213d,#ffb703)}
+body.th-home .slide:not(.dark):not(.teal) .kicker{color:#b35c00}
+body.th-home .timer button,body.th-home .gbtn,body.th-home .wbtn:not(.alt),body.th-home .prow button,body.th-home .simcard .go{color:#14213d}
+
+/* ---- osha: workplace safety signs (Day 5). Sign yellow, black, warning orange ---- */
+body.th-osha{--bg:#141414;--glow:#3d2a00;--navy:#141414;--teal:#0b6e4f;--teal2:#ffe066;--amber:#ff7f00;--gold:#ffd000;--s1:#141414;--s2:#2b2b2b;--s3:#3d3d3d;--c4:#d62828;--c5:#0b6e4f;--c6:#1d4ed8;
+ --fd:"Archivo Black","Arial Black",Arial,sans-serif}
+body.th-osha .slide.dark{background:repeating-linear-gradient(45deg,rgba(255,208,0,.05) 0 30px,transparent 30px 60px),radial-gradient(circle at 80% 10%,#3d2a00,#141414 60%)}
+body.th-osha .slide:not(.dark):not(.teal){background:#fffbe6}
+body.th-osha .slide:not(.dark):not(.teal)::before{height:14px;background:repeating-linear-gradient(45deg,#141414 0 18px,#ffd000 18px 36px)}
+body.th-osha .slide:not(.dark):not(.teal) h2{display:inline-block;align-self:flex-start;background:#ffd000;border:4px solid #141414;padding:4px 16px 6px}
+body.th-osha .slide:not(.dark):not(.teal) .kicker{display:inline-block;align-self:flex-start;background:#ff7f00;color:#141414;padding:3px 12px;border:3px solid #141414}
+body.th-osha .slide.teal{background:linear-gradient(135deg,#0b6e4f,#0f8a63)}
+body.th-osha .timer button,body.th-osha .gbtn,body.th-osha .wbtn:not(.alt),body.th-osha .prow button,body.th-osha .simcard .go,body.th-osha .tag{color:#141414}
+body.th-osha .title .bar{background:#ff7f00}
+
+/* ---- show: game show (Day 6). Purple and gold ---- */
+body.th-show{--bg:#240a6b;--glow:#5b2bd1;--navy:#3a0ca3;--teal:#1d3fd6;--teal2:#c7d2fe;--amber:#ffd000;--gold:#ffd000;--s1:#240a6b;--s2:#3a0ca3;--s3:#5b2bd1;--c4:#e11d48;--c5:#1d3fd6;--c6:#0e9f6e;
+ --fd:"Bungee","Arial Black",sans-serif}
+body.th-show .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#3a0ca3,#ffd000)}
+body.th-show .slide:not(.dark):not(.teal) .kicker{color:#5b2bd1}
+body.th-show .timer button,body.th-show .gbtn,body.th-show .wbtn:not(.alt),body.th-show .prow button,body.th-show .simcard .go,body.th-show .tag{color:#240a6b}
+
+/* ===== Unit 6 renderer styles ===== */
+/* corners: Four Corners myth vote */
+.crn{display:grid;grid-template-columns:1fr 300px;gap:26px;flex:1;min-height:0}
+.crn .stmt{font-family:var(--fd);font-size:40px;line-height:1.15;margin:4px 0 18px}
+.crn .cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crn .cc{border:3px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px;font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05)}
+.crn .cc span{font-size:15px;opacity:.75;font-weight:600}
+.crn .ans{margin-top:16px;font-size:23px;line-height:1.35;background:rgba(255,255,255,.1);border-left:8px solid var(--gold);padding:14px 18px;border-radius:10px;display:none}
+.crn .ans b:first-child{display:inline-block;background:var(--gold);color:#111;border-radius:6px;padding:0 10px;margin-right:8px}
+.crn .nav{display:flex;flex-direction:column;gap:10px}
+.crn .nav button{font:800 18px var(--fb);text-align:left;border:2px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.crn .nav button.on{border-color:var(--gold);background:rgba(255,255,255,.16)}
+.crn .nav button.done{opacity:.6}
+.crn .row{display:flex;gap:12px;margin-top:14px}
+/* crashlab */
+.cl{display:grid;grid-template-columns:1fr 330px;gap:22px;flex:1;min-height:0}
+.cl svg{width:100%;height:100%;background:#1b1b1b;border-radius:16px}
+.cl .ctl{display:flex;flex-direction:column;gap:10px}
+.cl label{font-size:18px;font-weight:800}
+.cl input[type=range]{width:100%;accent-color:var(--gold)}
+.cl .seg{display:flex;gap:8px}.cl .seg button{flex:1;font:800 18px var(--fb);border:3px solid rgba(255,255,255,.35);border-radius:10px;padding:10px;background:transparent;color:#fff;cursor:pointer}
+.cl .seg button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.cl .out{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;font-size:18px;line-height:1.35}
+.cl .out i{font-style:normal;font-weight:800;color:var(--gold)}
+.cl .out b{font-family:var(--fd);font-size:40px;display:block;line-height:1.05;color:var(--gold)}
+.cl .log{font-size:15px;line-height:1.35;max-height:150px;overflow:auto}
+.cl .log div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:3px 0}
+.cl .go{font:800 22px var(--fb);background:var(--gold);color:#111;border:0;border-radius:12px;padding:12px;cursor:pointer}
+/* react: reaction-time ruler chart & distance */
+.rx{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;align-items:center}
+.rx .road{height:120px;background:#2a2f3a;border-radius:12px;position:relative;overflow:hidden}
+.rx .road i{position:absolute;top:56px;height:8px;width:60px;background:#ffd84d;border-radius:3px}
+.rx .car{position:absolute;top:30px;left:10px;width:90px;height:56px;background:#44e0ff;border-radius:12px 22px 10px 10px;transition:left 1.4s linear}
+.rx .bar2{height:30px;border-radius:8px;margin-top:6px;transition:width 1.2s}
+.rx .big{font-family:var(--fd);font-size:84px;line-height:1;color:var(--gold)}
+.rx table{width:100%;font-size:20px;border-collapse:collapse}.rx td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.15)}
+/* checklist (911 call card) */
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1}
+.ck .card911{background:#fff;color:#111;border-radius:18px;padding:20px 24px;font-size:22px;line-height:1.35;border-left:14px solid var(--amber)}
+.ck .card911 b{display:block;font-family:var(--fd);font-size:26px;margin-bottom:6px}
+.ck ol{font-size:24px;line-height:1.35;margin:0;padding-left:30px}.ck li{margin-bottom:10px;cursor:pointer}.ck li.ok{text-decoration:line-through;opacity:.6}
+.ck .row{display:flex;gap:10px;margin-top:12px}
+/* house (hazard hotspots on a drawn house) */
+.hz{display:grid;grid-template-columns:1fr 320px;gap:22px;flex:1;min-height:0}
+.hz svg{width:100%;height:100%;border-radius:16px}
+.hz .spot{cursor:pointer}
+.hz .info{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;font-size:19px;line-height:1.4;min-height:200px}
+.hz .info b{display:block;font-family:var(--fd);font-size:28px;color:var(--gold);margin-bottom:6px}
+.hz .cnt{font-size:18px;opacity:.8;margin-top:8px}
+/* verdict cards: Legal or Not? */
+.vd{display:flex;flex-direction:column;flex:1;gap:16px}
+.vd .sc{font-size:34px;font-weight:800;line-height:1.25;background:#fff;color:#141414;border:5px solid #141414;border-radius:6px;padding:20px 26px}
+.vd .row{display:flex;gap:14px;align-items:center}
+.vd .ans{display:none;font-size:24px;line-height:1.35;border-left:10px solid var(--amber);padding:12px 18px;background:rgba(0,0,0,.05);border-radius:8px}
+.vd .ans b.v{display:inline-block;color:#fff;border-radius:6px;padding:0 10px;margin-right:8px}
+.vd .pg{font-size:18px;opacity:.7;margin-left:auto}
+/* game board */
+.gb{display:grid;gap:10px;flex:1;min-height:0}
+.gb .ch{font:400 20px var(--fd);text-align:center;color:var(--gold);display:flex;align-items:center;justify-content:center;line-height:1.1;padding:6px;background:rgba(0,0,0,.25);border-radius:10px}
+.gb button.t{font:400 40px var(--fd);background:#1d3fd6;color:var(--gold);border:0;border-radius:12px;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.gb button.t.used{opacity:.18;cursor:default}
+.gbq{position:absolute;inset:0;background:#1d3fd6;color:#fff;z-index:3;display:none;flex-direction:column;padding:56px 72px;gap:18px}
+.gbq.on{display:flex}
+.gbq .qq{font-family:var(--fd);font-size:40px;line-height:1.2}
+.gbq .aa{display:none;font-size:30px;font-weight:800;background:rgba(0,0,0,.25);border-left:10px solid var(--gold);padding:14px 20px;border-radius:10px}
+.gbq .row{display:flex;gap:12px;margin-top:auto}
+.gbq .pts{font:400 26px var(--fd);color:var(--gold)}
+.teams{display:flex;gap:12px;margin-top:10px}
+.teams div{flex:1;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
+.teams b{font-family:var(--fd);font-size:28px;color:var(--gold)}
+.teams button{font:800 16px var(--fb);border:0;border-radius:8px;padding:4px 9px;cursor:pointer;margin-left:4px}

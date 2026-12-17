@@ -1,0 +1,28 @@
+/* Spanish strings shared by the Unit 6 sim engine (u6-sim/engine.js). */
+window.ES=Object.assign(window.ES||{},{
+"← Back":"← Atrás",
+"Forward →":"Adelante →",
+"Continue":"Continuar",
+"Exit question":"Pregunta de salida",
+"Bonus round":"Ronda extra",
+"Health · Unit 6 · Day 1":"Salud · Unidad 6 · Día 1",
+"Health · Unit 6 · Day 2":"Salud · Unidad 6 · Día 2",
+"Health · Unit 6 · Day 3":"Salud · Unidad 6 · Día 3",
+"Health · Unit 6 · Day 4":"Salud · Unidad 6 · Día 4",
+"Health · Unit 6 · Day 5":"Salud · Unidad 6 · Día 5",
+"Health · Unit 6 · Day 6":"Salud · Unidad 6 · Día 6",
+"Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.":"Tu trabajo se guarda en esta Chromebook. Al final descargarás una imagen de tu tarjeta de resultados y la subirás a Schoology.",
+"Right on the first try: <b>1 of 7</b>":"Correctas al primer intento: <b>1 de 7</b>",
+"Finished: <b>12/17/2026, 7:11:09 PM</b>":"Terminado: <b>12/17/2026, 7:11:09 PM</b>",
+"Not quite. Look again and try once more.":"No exactamente. Mira otra vez e inténtalo una vez más.",
+"Not quite. Keep trying: you need the right answer to move on.":"No exactamente. Sigue intentando: necesitas la respuesta correcta para avanzar.",
+"Write at least 90 characters (0 so far).":"Escribe al menos 90 caracteres (0 hasta ahora).",
+"Correct on the first try: full credit.":"Correcto en el primer intento: crédito completo.",
+"These are harder on purpose. They <b>can’t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.":"Estas son más difíciles a propósito. <b>No pueden bajar tu nota</b>. Cada una que aciertes agrega una estrella a tu tarjeta de resultados. Responde las que quieras o ve directo a tus resultados.",
+"<b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.":"<b>¿Quieres un mejor puntaje?</b> Puedes intentarlo de nuevo desde el principio. Tus respuestas de este intento se borrarán, así que descarga o toma una captura de esta tarjeta primero si quieres guardarla.",
+"Try again from the start":"Intentar de nuevo desde el principio",
+"Click again to confirm.":"Haz clic otra vez para confirmar.",
+"Vote":"Votar",
+"Myth":"Mito","Fact":"Hecho","Agree":"De acuerdo","Disagree":"En desacuerdo","Not sure":"No estoy seguro","It depends":"Depende",
+"Legal":"Legal","Not legal":"No es legal"
+});
