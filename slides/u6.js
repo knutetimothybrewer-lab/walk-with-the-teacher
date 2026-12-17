@@ -67,4 +67,15 @@ R.ruler=function(s,o){s.className+=" dark";var mph=o.mph||55;
     s.querySelector(".res").innerHTML="Focused: <b>"+ta.toFixed(2)+" s</b> = <b>"+fa+" ft</b> at "+mph+" mph.<br>Texting: <b>"+tb.toFixed(2)+" s</b> = <b>"+fbb+" ft</b>.<br>Texting added <b>"+Math.max(0,fbb-fa)+" ft</b> before your foot even moves.";}
   [ra,rb].forEach(function(r){r.onclick=stop;r.oninput=up});up();};
 
+
+/* 911 call checklist: scenario cards on the left (cycle), tap-to-check items on the right (each reveals why the dispatcher asks) */
+R.ck911=function(s,o){s.className+=" dark";var ci=0,C=o.cases||[];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Call 911")+'</div><h2>'+md(o.h)+'</h2><div class="c911"><div>'+(C.length?'<div class="card911"><b class="ct"></b><span class="cd"></span></div><div class="row"><button class="wbtn cp">◀</button><button class="wbtn cn">'+esc(o.next||"Next scenario ▶")+'</button></div>':'')+(o.timer?h.timer(o.timer,o.tlabel||"Role-play"):'')+'</div>'+
+   '<div><ul>'+o.items.map(function(x){return '<li><b>'+md(x.t)+'</b><small>'+md(x.d)+'</small></li>'}).join("")+'</ul><div class="cnt"></div></div></div>'+(o.cap?'<div class="cap" style="color:rgba(255,255,255,.75)">'+md(o.cap)+'</div>':'');
+  var L=s.querySelectorAll("li"),cnt=s.querySelector(".cnt");
+  function count(){var n=s.querySelectorAll("li.ok").length;cnt.textContent=n+" of "+L.length+" covered"}
+  L.forEach(function(li){li.onclick=function(e){e.stopPropagation();li.classList.toggle("ok");count()}});count();
+  function show(){if(!C.length)return;var c=C[ci];s.querySelector(".ct").textContent=(ci+1)+". "+c.t;s.querySelector(".cd").innerHTML=md(c.d);L.forEach(function(li){li.classList.remove("ok")});count()}
+  if(C.length){s.querySelector(".cn").onclick=function(e){e.stopPropagation();ci=(ci+1)%C.length;show()};s.querySelector(".cp").onclick=function(e){e.stopPropagation();ci=(ci+C.length-1)%C.length;show()};show();}};
+
 });
