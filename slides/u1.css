@@ -121,3 +121,26 @@ body.th-u1log .stat .n{font-family:"Libre Franklin",Arial,sans-serif;font-weight
 .tkd button{background:#fff;border:3px solid #1f2a37;border-radius:14px;height:150px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px;font:800 20px "Libre Franklin",Arial;color:#1f2a37}
 .tkd button span{font:700 72px/1 "Kalam",cursive}.tkd button.y span{color:#16a34a}.tkd button.n span{color:#dc2626}
 .tks{font-size:26px;line-height:1.35}.tks b{font-family:"Libre Franklin",Arial;font-weight:800}
+
+/* Day 6: campus map (wood, chalkboard, parchment) */
+body.th-u1map{--bg:#2b2118;--glow:#5a3d26;--navy:#2b2118;--teal:#244338;--teal2:#cfe3c9;--amber:#b5651d;--gold:#f2c14e;--s1:#244338;--s2:#8a5a33;--s3:#b5651d;--c4:#244338;--c5:#8a5a33;--c6:#b5651d;--muted:#6b5643;--fd:"Alfa Slab One","Rockwell",serif}
+body.th-u1map .slide h2,body.th-u1map .title h1{font-family:var(--fd);font-weight:400;letter-spacing:0}
+body.th-u1map .slide:not(.dark):not(.teal){background:#fbf5e3;color:#2b2118;box-shadow:inset 0 0 0 14px #8a5a33,inset 0 0 0 18px #5a3d26}
+body.th-u1map .slide:not(.dark):not(.teal) h2{color:#2b2118}
+body.th-u1map .kicker{font-family:"Schibsted Grotesk","Libre Franklin",sans-serif;color:#8a5a33;letter-spacing:.12em}
+body.th-u1map .timer button,body.th-u1map .wbtn:not(.alt),body.th-u1map .gbtn,body.th-u1map .simcard .go{color:#fff}
+.u1b-gb{display:grid;gap:10px;flex:1;min-height:0;grid-template-rows:auto repeat(3,1fr)}
+.u1b-ch{background:#244338;color:#f4f2e8;border:6px solid #8a5a33;border-radius:6px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.1}
+.u1b-ch i{font:600 22px "Caveat",cursive;font-style:normal;color:#f2c14e}.u1b-ch span{font:400 19px "Alfa Slab One",serif}
+.u1b-t{font:400 40px "Alfa Slab One",serif;background:#fbf5e3;color:#8a5a33;border:3px dashed #8a5a33;border-radius:10px;cursor:pointer;box-shadow:0 4px 0 rgba(90,61,38,.35)}
+.u1b-t:hover{background:#f2c14e;color:#2b2118}.u1b-t.used{opacity:.2;cursor:default}
+.u1b-teams{display:flex;gap:12px;margin-top:10px;position:relative;z-index:4}
+.u1b-teams div{flex:1;background:#244338;color:#f4f2e8;border-radius:10px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
+.u1b-teams b{font:400 28px "Alfa Slab One",serif;color:#f2c14e}.u1b-teams button{font:800 16px "Libre Franklin",sans-serif;border:0;border-radius:8px;padding:4px 9px;cursor:pointer;margin-left:4px}
+.u1b-q{position:absolute;inset:0;bottom:118px;background:#244338;color:#f4f2e8;z-index:3;display:none;flex-direction:column;padding:40px 72px 20px;gap:16px;border:10px solid #8a5a33;border-radius:0 0 18px 18px}
+.u1b-q.on{display:flex}.u1b-q .pts{font:600 30px "Caveat",cursive;color:#f2c14e}.u1b-q .qq{font:400 36px/1.2 "Alfa Slab One",serif}
+.u1b-q .oo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.u1b-q .oo div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;font-size:23px;font-weight:700}
+.u1b-q .oo i{font:400 24px "Alfa Slab One",serif;font-style:normal;color:#2b2118;background:#f2c14e;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
+.u1b-q .oo div.ok{background:#2f7d4a}.u1b-q .oo div.dim{opacity:.35}
+.u1b-q .aa{display:none;font-size:26px;font-weight:700;background:rgba(0,0,0,.25);border-left:10px solid #f2c14e;padding:12px 18px;border-radius:10px}.u1b-q .al{font-family:"Alfa Slab One",serif;color:#f2c14e;margin-right:6px}
+.u1b-q .row{display:flex;gap:12px;margin-top:auto;align-items:center}
