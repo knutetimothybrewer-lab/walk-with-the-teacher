@@ -23,7 +23,7 @@ R.guess=function(s,o){s.className+=" dark";var mid=Math.round((o.min+o.max)/2);
   s.innerHTML='<div class="kicker">'+esc(o.k||"Guess first")+'</div><h2'+(o.q.length>85?' class="long"':'')+'>'+md(o.q)+'</h2><div class="guess"><div class="gnum"><span class="gv">'+mid+'</span>'+esc(o.unit||"")+'</div><input type="range" min="'+o.min+'" max="'+o.max+'" value="'+mid+'"><button class="gbtn">Lock in the class guess</button><div class="gres" style="display:none"><div>Our guess<b class="g1"></b></div><div style="background:#1b8a7c">The real number<b class="g2"></b></div></div><div class="reveal" style="display:none">'+md(o.why)+'</div></div>';
   var r=s.querySelector("input"),gv=s.querySelector(".gv");r.oninput=function(){gv.textContent=r.value};r.onclick=function(e){e.stopPropagation()};
   s.querySelector(".gbtn").onclick=function(e){e.stopPropagation();s.querySelector(".gres").style.display="grid";s.querySelector(".g1").textContent=r.value+(o.unit||"");countTo(s.querySelector(".g2"),o.ans,"",o.unit||"",0);s.querySelector(".reveal").style.display="block";this.style.display="none";};};
-R.flips=function(s,o){s.innerHTML='<div class="kicker">'+esc(o.k||"Tap to flip")+'</div><h2>'+md(o.h)+'</h2><div class="flips" style="grid-template-columns:repeat('+(o.cols||3)+',1fr)">'+o.cards.map(function(c,i){return '<div class="flip"><div class="in"><div class="fa" style="background:'+(c.c||COLORS[i%COLORS.length])+'">'+md(c.f)+'<small>'+(o.hint||"TAP TO FLIP")+'</small></div><div class="ba">'+(c.t?'<b class="'+(["MYTH","RISK","CHECK IT","PASSIVE","AGGRESSIVE"].indexOf(c.t)>-1?"no":"")+'">'+esc(c.t)+'</b>':'')+md(c.b)+'</div></div></div>'}).join("")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+R.flips=function(s,o){s.innerHTML='<div class="kicker">'+esc(o.k||"Tap to flip")+'</div><h2>'+md(o.h)+'</h2><div class="flips'+(o.small?' fsm':'')+'" style="grid-template-columns:repeat('+(o.cols||3)+',1fr)">'+o.cards.map(function(c,i){return '<div class="flip"><div class="in"><div class="fa" style="background:'+(c.c||COLORS[i%COLORS.length])+'">'+md(c.f)+'<small>'+(o.hint||"TAP TO FLIP")+'</small></div><div class="ba">'+(c.t?'<b class="'+(["MYTH","RISK","CHECK IT","PASSIVE","AGGRESSIVE"].indexOf(c.t)>-1?"no":"")+'">'+esc(c.t)+'</b>':'')+'<span>'+md(c.b)+'</span></div></div></div>'}).join("")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
   s.querySelectorAll(".flip").forEach(function(f){f.onclick=function(e){e.stopPropagation();f.classList.toggle("f")}});};
 R.bars=function(s,o){if(o.dark)s.className+=" dark";var mx=o.max||Math.max.apply(null,o.items.map(function(i){return i.v}));
   s.innerHTML='<div class="kicker">'+esc(o.k||"The data")+'</div><h2>'+md(o.h)+'</h2><div class="bars">'+o.items.map(function(i,k){return '<div class="bar"><div>'+md(i.l)+'</div><div class="tr"><div class="fl" data-w="'+(i.v/mx*100)+'" style="background:'+(i.c||COLORS[k%COLORS.length])+'">'+esc(i.t||i.v)+'</div></div></div>'}).join("")+'</div>'+(o.src?'<div class="cap">'+md(o.src)+'</div>':'');
@@ -274,6 +274,39 @@ R.cookies=function(s,o){s.className+=" dark";var N=o.n||12,T=o.chips||60,DL=o.de
     else{say(o.s2||"");res.innerHTML=""}};
   b4.onclick=function(e){e.stopPropagation();var wasP=pills;reset();if(wasP){b1.onclick(e);later(function(){b2.onclick(e)},1000);later(function(){b3.onclick(e)},1000+N*180+900)}};
   s._enter=function(){setTimeout(reset,60)};s._leave=clear;};
+/* invest: money spent on alcohol vs. the same money invested (ages a0..a1, effective yearly return o.rate) */
+R.invest=function(s,o){s.className+=" dark";
+  var A0=o.a0||21,A1=o.a1||65,RT=o.rate||.07,W=600,H=330,L=78,B=36,Tp=14,Rt=16,v=o.v||20,ageNow=A1,raf=null;
+  var rm=Math.pow(1+RT,1/12)-1;
+  function fv(per,yrs){var m=per*52/12,n=Math.round(yrs*12);return rm?m*(Math.pow(1+rm,n)-1)/rm:m*n}
+  function spent(per,yrs){return per*52*yrs}
+  function $(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function X(a){return L+(a-A0)/(A1-A0)*(W-L-Rt)}
+  var mx=1;function Y(d){return H-B-d/mx*(H-B-Tp)}
+  function nice(x){var p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="ivw">'+
+   '<div class="ivc"><label>'+esc(T("Spent on alcohol each week"))+' <b class="ivv"></b></label><input type="range" class="ivr" min="0" max="'+(o.max||150)+'" step="1" value="'+v+'">'+
+   '<div class="ivp">'+(o.presets||[]).map(function(p,i){return '<button data-v="'+p.v+'"><b>'+esc(p.l)+'</b><small>'+md(p.d||"")+'</small></button>'}).join("")+'</div>'+
+   '<button class="ivplay">▶ '+esc(T("Play"))+' '+A0+'–'+A1+'</button></div>'+
+   '<div class="ivch"><svg viewBox="0 0 '+W+' '+H+'"><g class="ivgrid"></g><path class="ivinv" fill="rgba(250,204,21,.28)" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/><path class="ivsp" fill="rgba(248,113,113,.35)" stroke="#f87171" stroke-width="3"/><line class="ivcur" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="4 5"/></svg>'+
+   '<div class="ivread"><div><small>'+esc(T("Age"))+'</small><b class="ivage"></b></div><div><small>'+esc(T("Spent on alcohol"))+'</small><b class="ivs"></b></div><div><small>'+esc(T("If invested instead"))+'</small><b class="ivi"></b></div></div></div>'+
+   '<div class="ivside"><div class="cblab">'+esc(T("Instead, it could become"))+'</div><div class="ivuse">'+(o.uses||[]).map(function(u){return '<div class="cbxi"><b>'+md(u.t)+'</b><span>'+md(u.d)+'</span></div>'}).join("")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function grid(){var top=Math.max(1000,fv(v,A1-A0)),stp=nice(top/4);mx=Math.ceil(top/stp)*stp;var g="";for(var k=0;k*stp<=mx+1e-6;k++){var d=k*stp;g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="rgba(255,255,255,.1)"/><text x="'+(L-8)+'" y="'+(Y(d)+5)+'" text-anchor="end" font-size="14" fill="rgba(255,255,255,.65)">'+(d>=1e6?"$"+(d/1e6).toFixed(d%1e6?1:0)+"M":d>=1000?"$"+Math.round(d/1000)+"k":"$"+d)+'</text>'}
+    for(var a=A0;a<=A1;a+=(a===A0?9:10)){var aa=a===A0?A0:a;if(aa!==A0&&A1-aa<8)continue;g+='<text x="'+X(aa)+'" y="'+(H-B+22)+'" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.7)">'+T("age")+' '+aa+'</text>'}
+    if((A1-A0)%10)g+='<text x="'+X(A1)+'" y="'+(H-B+22)+'" text-anchor="end" font-size="14" fill="rgba(255,255,255,.7)">'+T("age")+' '+A1+'</text>';
+    q(".ivgrid").innerHTML=g}
+  function area(f,upto){var d="M"+X(A0)+","+Y(0);for(var a=A0;a<=upto+1e-9;a+=.25)d+="L"+X(a).toFixed(1)+","+Y(f(v,a-A0)).toFixed(1);var e=Math.min(upto,A1);d+="L"+X(e).toFixed(1)+","+Y(f(v,e-A0)).toFixed(1)+"L"+X(e).toFixed(1)+","+Y(0)+"Z";return d}
+  function draw(){q(".ivv").textContent=$(v)+" "+T("a week")+" · "+$(v*52)+" "+T("a year");q(".ivinv").setAttribute("d",area(fv,ageNow));q(".ivsp").setAttribute("d",area(spent,ageNow));
+    var x=X(ageNow);q(".ivcur").setAttribute("x1",x);q(".ivcur").setAttribute("x2",x);q(".ivcur").setAttribute("y1",Tp);q(".ivcur").setAttribute("y2",H-B);
+    q(".ivage").textContent=Math.floor(ageNow);q(".ivs").textContent=$(spent(v,ageNow-A0));q(".ivi").textContent=$(fv(v,ageNow-A0));
+    s.querySelectorAll(".ivp button").forEach(function(b){b.classList.toggle("sel",+b.dataset.v===v)})}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null}q(".ivplay").textContent="▶ "+T("Play")+" "+A0+"–"+A1}
+  function play(){stop();ageNow=A0;var t0=null,ms=o.ms||6000;q(".ivplay").textContent="❚❚ "+T("Pause");function st(t){if(!t0)t0=t;ageNow=Math.min(A1,A0+(t-t0)/ms*(A1-A0));draw();if(ageNow<A1)raf=requestAnimationFrame(st);else stop()}raf=requestAnimationFrame(st)}
+  q(".ivr").oninput=function(){stop();v=+this.value;grid();ageNow=A1;draw()};
+  s.querySelectorAll(".ivp button").forEach(function(b){b.onclick=function(e){e.stopPropagation();v=+b.dataset.v;q(".ivr").value=v;grid();play()}});
+  q(".ivplay").onclick=function(e){e.stopPropagation();if(raf)stop();else play()};
+  grid();draw();s._enter=function(){setTimeout(play,250)};s._leave=stop;};
 /* helpers */
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
