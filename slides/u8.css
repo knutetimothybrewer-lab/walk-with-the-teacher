@@ -93,3 +93,14 @@ body.th-space .title::after{content:"";position:absolute;right:90px;top:120px;wi
 .u8nav button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 18px var(--fb);cursor:pointer}
 body.th-space .card,body.th-space .card b{color:#fff}
 body.th-space .slide:not(.dark):not(.teal) .kicker{color:#c9184a}
+/* Day 4 look: microscope lab (dark lab bench, glowing specimen circles) */
+body.th-micro{--bg:#07131c;--glow:#0d3b3a;--navy:#0b2230;--teal:#14b8a6;--teal2:#99f6e4;--amber:#a3e635;--gold:#a3e635;--s1:#0b2230;--s2:#0e7490;--s3:#15803d;--c4:#be185d;--c5:#0e7490;--c6:#15803d;--soft:#eef6f5;--fd:"Space Grotesk","Libre Franklin",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220'%3E%3Cg fill='none' stroke='%2399f6e4' stroke-opacity='.14' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3Ccircle cx='170' cy='140' r='34'/%3E%3Ccircle cx='190' cy='40' r='14'/%3E%3C/g%3E%3Ccircle cx='54' cy='46' r='7' fill='%23a3e635' fill-opacity='.18'/%3E%3Ccircle cx='176' cy='134' r='9' fill='%2314b8a6' fill-opacity='.2'/%3E%3C/svg%3E")}
+body.th-micro .slide:not(.dark):not(.teal){background:linear-gradient(rgba(14,116,144,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(14,116,144,.06) 1px,transparent 1px) 0 0/40px 40px,#f4faf9}
+body.th-micro .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#14b8a6,#a3e635)}
+body.th-micro .slide:not(.dark):not(.teal) .kicker{color:#0e7490}
+body.th-micro .slide h2,body.th-micro .title h1{font-weight:700;letter-spacing:-.01em}
+body.th-micro .card,body.th-micro .card b{color:#fff}
+body.th-micro .title::after{content:"";position:absolute;right:80px;top:100px;width:300px;height:300px;border-radius:50%;border:14px solid #1e293b;box-shadow:0 0 0 4px #14b8a6,0 0 60px rgba(20,184,166,.5),inset 0 0 60px rgba(0,0,0,.6);background:radial-gradient(circle at 40% 40%,#a3e635 0 7%,transparent 8%),radial-gradient(circle at 62% 58%,#14b8a6 0 11%,transparent 12%),radial-gradient(circle at 35% 68%,#99f6e4 0 5%,transparent 6%),radial-gradient(circle,#0d3b3a,#07131c)}
+body.th-micro .u8sc{outline:4px solid #14b8a6;box-shadow:0 0 40px rgba(20,184,166,.45)}
+.u8lt.b{background:#a3e635}.u8lt.v{background:#22d3ee}.u8lt.yes{background:#f43f5e;color:#fff}.u8lt.no{background:#a3e635}.u8lt.m{background:#f59e0b}.u8lt.f{background:#22d3ee}
