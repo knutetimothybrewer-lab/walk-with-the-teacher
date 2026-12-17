@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 3 look: happiness label */
+:root{--bg:#faf7f0;--deep:#111;--accent:#e8590c;--accent2:#ffb347;--soft:#fff1e6;--line:#d9d2c3;--font-display:"Archivo Black","Libre Franklin",sans-serif}
+.bar{background:#111;border-bottom:6px solid #e8590c}
+h2{font-weight:400}
+.card{border:3px solid #111;border-radius:6px;box-shadow:none}
+.hero h1{font-weight:400;border-bottom:12px solid #111;display:inline-block;padding-bottom:4px}
+.eyebrow{color:#e8590c;letter-spacing:.14em}
+.btn{border-radius:6px}
+.tool{border-top:10px solid #111;margin-top:18px;padding-top:12px}
+.tool h3{font-family:var(--font-display);font-weight:400;font-size:24px;margin:0 0 6px}
+.bxsq{position:relative;width:200px;height:200px;border:5px solid #111;margin:30px auto}
+.bxd{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#e8590c}
+.bxtx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px}.bxtx span{font:400 40px var(--font-display);color:#e8590c}
+.stars{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}.stars button{font-size:26px;background:none;border:0;color:#ccc;padding:0 2px;line-height:1}.stars button.on{color:#e8590c}
+.qt{font:400 46px var(--font-display);text-align:center;color:#e8590c}
+.lab{border:3px solid #111;background:#fff;padding:10px 14px;margin:10px 0}.lab b{font-family:var(--font-display);font-weight:400;font-size:28px;display:block;border-bottom:10px solid #111;padding-bottom:4px;margin-bottom:6px}
+.lab div{border-bottom:1px solid #111;padding:6px 0}
+.picks label{display:block;border:2px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff}.picks input{margin-right:8px;accent-color:#e8590c}
+.picks label.on{border-color:#e8590c;background:var(--soft)}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day3-toolkit.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">The Toolkit</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+function A(){return U2.S().answers}
+var HB=[["Going for a 10-minute walk",0],["Texting a friend to talk it out",0],["Making a list and doing the first step",0],["Box breathing before a test",0],["Getting 8 to 10 hours of sleep",0],["Scrolling for hours to avoid thinking",1],["Vaping to calm down",1],["Skipping the class you're stressed about",1],["Staying up all night to catch up",1],["Keeping everything to yourself",1]];
+function stepHB(app){
+  U2.head(app,"Part 1 · Helps or backfires?","Feels good now vs. works later",'<p><b>Coping</b> is anything you do to handle stress or hard feelings. Some tools help now <i>and</i> later. Others feel good for a minute and cost you later. Tap a tool, then tap its group.</p>');
+  U2.sorter(app,"sortHB",HB.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Helps",h:"Works now and later"},{t:"Backfires",h:"Feels good now, costs later"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"hb2","Why does vaping or drinking to calm down backfire?",["It works really well, but it just costs way too much money","Withdrawal makes anxiety worse, so you need more","It only backfires for adults, and it never backfires for teens","It has no effect on stress in either direction"],1,"Nicotine and alcohol withdrawal feel like anxiety, so the 'fix' keeps the stress cycle going.",function(){U2.nextBtn(app,U2.T("Next: three kinds of tools"),true)});});
+}
+var KT=[["Box breathing",0],["A walk or shooting hoops",0],["Listening to calm music",0],["Breaking homework into small steps",1],["Asking a teacher for an extension",1],["Saying no to one extra commitment",1],["Talking to a friend",2],["Seeing the school counselor",2],["Calling a grandparent",2]];
+function stepKinds(app){
+  U2.head(app,"Part 2 · Three kinds of tools","Calm the body · Shrink the problem · Reach out",'<p>Some tools <b>calm the body</b> (they turn the alarm down). Some <b>shrink the problem</b> (the stressor gets smaller). Some <b>reach out</b> to people. A good toolkit has all three.</p>');
+  U2.sorter(app,"sortKT",KT.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Calm the body",h:"Turns the alarm down"},{t:"Shrink the problem",h:"Makes the stressor smaller"},{t:"Reach out",h:"Gets support from people"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.chain(d,[
+     ["k1","Mia (fictional) has a huge project due Friday and can't sleep. Which plan uses two kinds of tools?",["Ignore the project completely until late Thursday night","Scroll on her phone until she finally falls asleep each night","Split the project into steps and do box breathing at bedtime","Tell herself she'll just wing it"],2,"Splitting it up shrinks the problem; box breathing calms the body so she can sleep."],
+     ["k2","Why is reaching out a strong tool?",["It does both: support calms you and others help solve it","Other people will step in and fix every one of your problems for you","It only works if the person you talk to is a trained professional","It means you never need any other tools"],0,"Talking calms the alarm, and the other person can help you think, plan or find more help."]],
+     function(){U2.nextBtn(app,U2.T("Next: try the tools"),true)});});
+}
+function stars(host,key,label){var w=document.createElement("div");w.className="stars";w.innerHTML='<span>'+U2.esc(U2.T(label))+'</span>';var v=(A().rate||{})[key]||0;
+  for(var i=1;i<=5;i++){(function(i){var b=document.createElement("button");b.textContent="★";b.title=i;if(i<=v)b.className="on";b.onclick=function(){var r=A().rate||{};r[key]=i;A().rate=r;U2.save();w.querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j<i)});host.dispatchEvent(new Event("rated"))};w.appendChild(b)})(i)}
+  host.appendChild(w);}
+function stepTry(app){
+  U2.head(app,"Part 3 · Try the tools","Four tools, about 2 minutes each",'<p>Try each tool for real, then rate it from 1 to 5 stars. There are no wrong ratings: different tools work for different people.</p>');
+  var c=document.createElement("div");c.className="card";app.appendChild(c);
+  /* 1 box breathing */
+  var t1=document.createElement("div");t1.className="tool";t1.innerHTML='<h3>1. '+U2.esc(U2.T("Box breathing"))+'</h3><p>'+U2.esc(U2.T("Follow the dot: in for 4, hold for 4, out for 4, hold for 4. Three rounds."))+'</p><div class="bxsq"><i class="bxd" style="left:0;top:100%"></i><div class="bxtx"><b class="ph">'+U2.esc(U2.T("Ready"))+'</b><span class="nn"></span></div></div><button class="btn bgo">▶ '+U2.esc(U2.T("Start"))+'</button>';c.appendChild(t1);
+  var PH=["Breathe in","Hold","Breathe out","Hold"],dot=t1.querySelector(".bxd");
+  t1.querySelector(".bgo").onclick=function(){var b=this;b.disabled=true;var t=0,tot=4*4*3*10;var tm=setInterval(function(){var s=Math.floor(t/40)%4,f=(t%40)/40;var a=[[0,100],[0,0],[100,0],[100,100]][s],e=[[0,0],[100,0],[100,100],[0,100]][s];dot.style.left=(a[0]+(e[0]-a[0])*f)+"%";dot.style.top=(a[1]+(e[1]-a[1])*f)+"%";t1.querySelector(".ph").textContent=U2.T(PH[s]);t1.querySelector(".nn").textContent=4-Math.floor(f*4);t++;if(t>=tot){clearInterval(tm);t1.querySelector(".ph").textContent=U2.T("Done");t1.querySelector(".nn").textContent="";b.disabled=false;A().did1=1;U2.save();c.dispatchEvent(new Event("rated"))}},100)};
+  stars(t1,"box","Rate box breathing:");
+  /* 2 grounding */
+  var t2=document.createElement("div");t2.className="tool";t2.innerHTML='<h3>2. '+U2.esc(U2.T("5-4-3-2-1 grounding"))+'</h3><p>'+U2.esc(U2.T("Look around wherever you are. Type what you notice. Short answers are fine."))+'</p>';c.appendChild(t2);
+  var g1=U2.writeBox(t2,"g5","5 things you can see:",10),g2=U2.writeBox(t2,"g4","4 things you can feel (touch):",10),g3=U2.writeBox(t2,"g3","3 things you can hear:",8);
+  var p2=document.createElement("p");p2.className="muted";p2.textContent=U2.T("Then silently notice 2 things you can smell and 1 thing you can taste.");t2.appendChild(p2);
+  stars(t2,"ground","Rate grounding:");
+  /* 3 solitude minute */
+  var t3=document.createElement("div");t3.className="tool";t3.innerHTML='<h3>3. '+U2.esc(U2.T("A minute of solitude"))+'</h3><p>'+U2.esc(U2.T("Cal Newport says most of us almost never have a minute with no input. Press start, look away from the screen, and just think. No phone, no music."))+'</p><div class="qt">1:00</div><button class="btn sgo">▶ '+U2.esc(U2.T("Start 1 minute"))+'</button>';c.appendChild(t3);
+  t3.querySelector(".sgo").onclick=function(){var b=this;b.disabled=true;var l=60,q=t3.querySelector(".qt");var tm=setInterval(function(){l--;q.textContent="0:"+(l<10?"0":"")+l;if(l<=0){clearInterval(tm);q.textContent=U2.T("Done");b.disabled=false;A().did3=1;U2.save();c.dispatchEvent(new Event("rated"))}},1000)};
+  var g4=U2.writeBox(t3,"solo","What did your mind wander to? (No need to be personal.)",10);
+  stars(t3,"solo","Rate the solitude minute:");
+  /* 4 thank-you note */
+  var t4=document.createElement("div");t4.className="tool";t4.innerHTML='<h3>4. '+U2.esc(U2.T("A three-sentence thank-you note"))+'</h3><p>'+U2.esc(U2.T("Write to someone who helped you: a coach, a teacher, a friend, a family member. Be specific. You decide whether to send it."))+'</p>';c.appendChild(t4);
+  var g5=U2.writeBox(t4,"thanks","My thank-you note:",60,"Dear ___, thank you for…");
+  stars(t4,"thanks","Rate the thank-you note:");
+  var nb=U2.nextBtn(app,U2.T("Next: happiness macros"),false);
+  function chk(){var r=A().rate||{};var ok=A().did1&&A().did3&&r.box&&r.ground&&r.solo&&r.thanks&&g1.value.trim().length>=10&&g2.value.trim().length>=10&&g3.value.trim().length>=8&&g4.value.trim().length>=10&&g5.value.trim().length>=60;nb.disabled=!ok;
+    A().rateText=U2.T("Box breathing")+" "+(r.box||0)+"★ · "+U2.T("Grounding")+" "+(r.ground||0)+"★ · "+U2.T("Solitude")+" "+(r.solo||0)+"★ · "+U2.T("Thank-you note")+" "+(r.thanks||0)+"★";U2.save()}
+  c.addEventListener("rated",chk);c.addEventListener("wchange",chk);[t1,t2,t3,t4].forEach(function(t){t.addEventListener("rated",chk);t.addEventListener("wchange",chk)});
+  var hint=document.createElement("p");hint.className="muted";hint.textContent=U2.T("Finish all four tools and rate each one to unlock Next.");app.appendChild(hint);chk();
+}
+var MAC=[["Laughing with friends at lunch about a funny video",0,"Pleasure shared with people and remembered: enjoyment."],["Finally landing a skateboard trick after weeks of practice",1,"The good feeling after hard work: satisfaction."],["Helping your little cousin learn to ride a bike",2,"You matter to someone, and you're serving them: meaning."],["Getting your first paycheck from a job you worked hard at",1,"Earned through effort: satisfaction."],["A family dinner where everyone tells stories",0,"Pleasure plus people plus memory: enjoyment."],["Training to become an EMT because you want to help people",2,"Purpose and a reason that matters: meaning."]];
+function stepMacros(app){
+  U2.head(app,"Part 4 · Happiness macros","Arthur Brooks's three macronutrients",'<div class="lab"><b>'+U2.esc(U2.T("Happiness Facts"))+'</b><div><b style="display:inline;border:0;font-size:18px">'+U2.esc(U2.T("Enjoyment"))+'</b> '+U2.esc(U2.T("pleasure plus people and memory"))+'</div><div><b style="display:inline;border:0;font-size:18px">'+U2.esc(U2.T("Satisfaction"))+'</b> '+U2.esc(U2.T("the joy that comes after effort"))+'</div><div><b style="display:inline;border:0;font-size:18px">'+U2.esc(U2.T("Meaning"))+'</b> '+U2.esc(U2.T("purpose: your life matters to someone"))+'</div></div><p>'+U2.esc(U2.T("Harvard's Arthur Brooks says happiness needs all three every day, like a balanced diet. Which macro does each moment give?"))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,MAC.map(function(m,i){return ["mac"+i,m[0],["Enjoyment","Satisfaction","Meaning"],m[1],m[2]]}),function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"mac6","Why does Brooks say pleasure alone isn't enough?",["Pleasure is always bad for you and should be avoided at all costs","Pleasure fades fast unless it's shared and remembered","Pleasure only counts toward happiness if you pay money for it","Pleasure is the same thing as meaning"],1,"Pleasure alone is like sugar: quick, then gone. Enjoyment adds people and memory.",function(){U2.nextBtn(app,U2.T("Next: my one-week plan"),true)});});
+}
+var TOOLS=["Box breathing","5-4-3-2-1 grounding","A phone-free walk","A thank-you note","Exercise or movement","Talking to someone I trust","Making a step-by-step plan","Protecting my sleep"];
+function stepPlan(app){
+  U2.head(app,"Part 5 · My one-week plan","Pick two tools and make them stick",'<p><b>If-then plans</b> decide <i>before</i> the stress hits: “<b>If</b> [situation], <b>then</b> I will [tool].” Research finds they make people much more likely to follow through. Keep it general if you like: you don\'t have to share anything personal.</p>');
+  var c=document.createElement("div");c.className="card picks";app.appendChild(c);c.innerHTML='<p><b>'+U2.esc(U2.T("Pick exactly two tools:"))+'</b></p>';
+  var pk=A().picks||[];
+  TOOLS.forEach(function(t){var l=document.createElement("label");l.innerHTML='<input type="checkbox">'+U2.esc(U2.T(t));var i=l.querySelector("input");i.checked=pk.indexOf(t)>-1;l.classList.toggle("on",i.checked);
+    i.onchange=function(){pk=A().picks||[];if(i.checked){if(pk.length>=2){i.checked=false;U2.alertBox(U2.T("Pick only two. Uncheck one first."));return}pk.push(t)}else pk=pk.filter(function(x){return x!==t});A().picks=pk;A().picksText=pk.map(U2.T).join(" + ");U2.save();l.classList.toggle("on",i.checked);c.dispatchEvent(new Event("wchange"))};c.appendChild(l)});
+  var w=document.createElement("div");w.className="card";app.appendChild(w);
+  var a=U2.writeBox(w,"if1","If-then plan #1: If … then I will …",30,"If I start scrolling after 10 p.m., then I will…"),b=U2.writeBox(w,"if2","If-then plan #2: If … then I will …",30,"If I feel my chest tighten before a test, then I will…");
+  var nb=U2.nextBtn(app,U2.T("Next: exit ticket"),false);
+  function chk(){var ok=(A().picks||[]).length===2&&/\bif\b/i.test(a.value)&&/\bthen\b/i.test(a.value)&&/\bif\b/i.test(b.value)&&/\bthen\b/i.test(b.value)&&a.value.trim().length>=30&&b.value.trim().length>=30;
+    if(U2.T("If")!=="If"){ok=(A().picks||[]).length===2&&a.value.trim().length>=30&&b.value.trim().length>=30}nb.disabled=!ok}
+  c.addEventListener("wchange",chk);w.addEventListener("wchange",chk);chk();
+  var m=document.createElement("p");m.className="muted";m.textContent=U2.T("Pick two tools and write two plans that use the words “if” and “then.”");app.appendChild(m);
+}
+function stepExit(app){
+  U2.head(app,"Part 6 · Exit ticket","Show what you know","<p>Answer on your own.</p>");
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["exit1","Which is a healthy coping tool that also shrinks the problem?",["Avoiding the person you argued with","Making a plan and doing the first step","Scrolling on your phone until the bad feeling goes away","Pretending the problem isn't there"],1,"A plan makes the stressor itself smaller."],
+   ["exit2","Which moment is an example of Brooks's “satisfaction”?",["Eating a snack while watching a show","Getting a brand-new pair of expensive shoes as a birthday gift","Finishing a hard project you worked on for weeks","Sleeping in really late on a Saturday with nothing planned"],2,"Satisfaction is the reward that comes after effort."]],function(){
+    var c=document.createElement("div");c.className="card";h.appendChild(c);
+    var a=U2.writeBox(c,"ex1","Which tool from today worked best for you, and when could you use it?",40);
+    var b=U2.writeBox(c,"ex2","Explain the difference between coping that helps and coping that backfires. Give one example of each.",40);
+    var nb=U2.nextBtn(h,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,40],[b,40]]);});
+}
+window.SIM={key:"u2d3.toolkit.v1",title:"The Toolkit",unit:"Unit 2 · Day 3",tag:"u2d3",
+ intro:"Coping is a skill. In this lab you'll sort tools that help from tools that backfire, learn the three kinds of tools, actually try four of them, find Arthur Brooks's three happiness macros, and build your own one-week plan. About 20 to 25 minutes.",
+ steps:[stepHB,stepKinds,stepTry,stepMacros,stepPlan,stepExit],
+ scoreIds:["sortHB","hb2","sortKT","k1","k2","mac0","mac1","mac2","mac3","mac4","mac5","mac6","exit1","exit2"],
+ written:[["rateText","My tool ratings:"],["picksText","My two tools this week:"],["if1","If-then plan #1:"],["if2","If-then plan #2:"],["ex1","The tool that worked best for me:"],["ex2","Coping that helps vs. backfires:"]],
+ challenge:[
+  ["What percent of U.S. teens said they're online “almost constantly” in 2024?",["About 10%","About 25%","About 46%","About 80%"],2,"46%, up from 24% in 2014–15 (Pew Research Center)."],
+  ["Cal Newport's term for almost never having time alone with your own thoughts is…",["Solitude deprivation","A digital detox","Fear of missing out (FOMO)","Screen fatigue syndrome"],0,"Solitude deprivation (Newport, Digital Minimalism, 2019)."],
+  ["In the 2023 review of 97 reviews, physical activity's effect on depression symptoms was…",["Zero","About as large as therapy or medication","Ten times larger than any other kind of treatment","Only found in adults over 65"],1,"About as large as therapy or medication for mild to moderate symptoms (British Journal of Sports Medicine, 2023)."],
+  ["In box breathing, how many seconds is each side of the box?",["2","4","8","10"],1,"4 in, 4 hold, 4 out, 4 hold."],
+  ["People who wrote and delivered a gratitude letter felt happier for about…",["One hour","One day","One month","Ten years"],2,"About a month (Seligman and colleagues, 2005)."],
+  ["Which of Brooks's macros is about purpose and mattering to others?",["Enjoyment","Satisfaction","Meaning","Pleasure"],2,"Meaning: a sense that your life matters."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>

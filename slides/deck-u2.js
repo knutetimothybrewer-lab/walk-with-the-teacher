@@ -96,6 +96,32 @@ R.breathe=function(s,o){s.className+=" dark";var KEY="u2-pulse-"+(o.id||"a"),P={
   s.querySelectorAll(".brin input").forEach(function(inp){inp.onclick=stop;inp.oninput=function(){P[inp.dataset.k]=inp.value===""?"":+inp.value;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}show()}});
   s._leave=function(){clear();tx.textContent=T("Ready");ck.textContent=""};show();};
 
+
+/* Nutrition-label style "Happiness Facts": tap a row to see what it is, an example and how to get more */
+R.label=function(s,o){var rows=o.rows;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Happiness facts")+'</div><h2>'+md(o.h)+'</h2><div class="lbw"><div class="lbl"><div class="lbt">'+esc(T(o.title||"Happiness Facts"))+'</div><div class="lbs">'+md(o.serving||"")+'</div><div class="lbbar"></div><div class="lbam">'+esc(T("Amount per day"))+'<span>'+esc(T("% Daily Value"))+'</span></div>'+rows.map(function(r,i){return '<button class="lbr" data-i="'+i+'"><b>'+esc(T(r.n))+'</b> '+esc(T(r.sub||""))+'<span>'+esc(r.dv||"")+'</span></button>'}).join("")+'<div class="lbbar thin"></div><div class="lbfoot">'+md(o.foot||"")+'</div></div><div class="lbd"><p class="lbhint">'+md(o.hint||"Tap a row on the label.")+'</p></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".lbd");
+  s.querySelectorAll(".lbr").forEach(function(b){b.onclick=function(e){stop(e);var r=rows[+b.dataset.i];s.querySelectorAll(".lbr").forEach(function(x){x.classList.toggle("on",x===b)});
+    d.innerHTML='<div class="lbdn">'+esc(T(r.n))+'</div><p>'+md(r.what)+'</p><div class="hbdk">'+esc(T("Example"))+'</div><p>'+md(r.ex)+'</p><div class="hbdk">'+esc(T("How to get more"))+'</div><p>'+md(r.more)+'</p>'}});
+  s._leave=function(){s.querySelectorAll(".lbr").forEach(function(x){x.classList.remove("on")});d.innerHTML='<p class="lbhint">'+md(o.hint||"Tap a row on the label.")+'</p>'};};
+
+/* Box breathing: a dot travels around a square, 4 seconds per side */
+R.boxbreath=function(s,o){s.className+=" dark";var sec=o.sec||4,PH=["Breathe in","Hold","Breathe out","Hold"];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Try a tool")+'</div><h2>'+md(o.h)+'</h2><div class="bxw"><div class="bxs"><div class="bxsq"><i class="bxd"></i><span class="bxl t">'+esc(T("Breathe in"))+'</span><span class="bxl r">'+esc(T("Hold"))+'</span><span class="bxl b">'+esc(T("Breathe out"))+'</span><span class="bxl l">'+esc(T("Hold"))+'</span><div class="bxtx"><b class="bxph">'+esc(T("Ready"))+'</b><span class="bxn"></span></div></div><button class="bxgo">▶ '+esc(T("Start: 4 rounds"))+'</button></div><div class="bxr">'+md(o.side||"")+'</div></div>';
+  var dot=s.querySelector(".bxd"),ph=s.querySelector(".bxph"),n=s.querySelector(".bxn"),tm=null;
+  var P=[[0,100],[100,100],[100,0],[0,0]];/* corners: bottom-left start going up */
+  function pos(k,f){var a=[[0,100],[0,0],[100,0],[100,100]][k],b=[[0,0],[100,0],[100,100],[0,100]][k];dot.style.left=(a[0]+(b[0]-a[0])*f)+"%";dot.style.top=(a[1]+(b[1]-a[1])*f)+"%"}
+  function reset(){clearInterval(tm);pos(0,0);ph.textContent=T("Ready");n.textContent=""}
+  s.querySelector(".bxgo").onclick=function(e){stop(e);clearInterval(tm);var t=0,total=sec*4*(o.rounds||4)*10;
+    tm=setInterval(function(){var side=Math.floor(t/(sec*10))%4,f=(t%(sec*10))/(sec*10);pos(side,f);ph.textContent=T(PH[side]);n.textContent=sec-Math.floor(f*sec);t++;if(t>=total){clearInterval(tm);ph.textContent=T("Done");n.textContent=""}},100)};
+  s._leave=reset;reset();};
+
+/* 5-4-3-2-1 grounding: step through the senses */
+R.ground=function(s,o){s.className+=" dark";var G=o.steps;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Try a tool")+'</div><h2>'+md(o.h)+'</h2><div class="gdw">'+G.map(function(g,i){return '<button class="gds" data-i="'+i+'"><b>'+g.n+'</b><span>'+esc(T(g.t))+'</span><em>'+esc(T(g.ex))+'</em></button>'}).join("")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  s.querySelectorAll(".gds").forEach(function(b){b.onclick=function(e){stop(e);b.classList.toggle("on")}});
+  s._leave=function(){s.querySelectorAll(".gds").forEach(function(x){x.classList.remove("on")})};};
+
 /* Help strip on every slide when DECK.help is set */
 document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("u2deck");if(!D.help)return;var h=document.createElement("div");h.id="u2help";h.innerHTML=md(D.help);
   var st=document.getElementById("stage");if(st)st.appendChild(h);});
