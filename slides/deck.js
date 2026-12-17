@@ -393,6 +393,27 @@ R.reels=function(s,o){s.className+=" dark";var BET=o.bet||5,C0=o.credits||200,cr
   q(".rl1").onclick=function(e){e.stopPropagation();spin(1)};q(".rl10").onclick=function(e){e.stopPropagation();spin(10)};q(".rl100").onclick=function(e){e.stopPropagation();spin(1000)};q(".rlre").onclick=function(e){e.stopPropagation();reset()};
   q(".rlt").onclick=function(e){e.stopPropagation()};q(".rltc").onchange=function(){truth=this.checked};
   q(".rlbulbs").innerHTML=new Array(15).join("<i></i>");reset();};
+/* Phone app: a fictional betting app; tap each part to reveal the tactic */
+R.phoneapp=function(s,o){s.className+=" dark";var it=o.items||[];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Tap the app")+'</div><h2>'+md(o.h)+'</h2><div class="paw"><div class="pph"><div class="ppn"></div><div class="ppsc">'+
+   it.map(function(x,i){return '<button class="ppi ppi-'+(x.kind||"row")+'" data-i="'+i+'">'+md(x.ui)+'</button>'}).join("")+'</div></div>'+
+   '<div class="ppd"><div class="ppc">'+esc(T("Tactics found"))+': <b class="ppf">0</b> / '+it.length+'</div><div class="ppx">'+esc(T(o.tap||"Tap any part of the app to see the tactic."))+'</div><button class="ppall">'+esc(T("Show all tactics"))+'</button></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)},seen={};
+  function show(i){var x=it[i];seen[i]=1;s.querySelectorAll(".ppi").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i);if(seen[b.dataset.i])b.classList.add("seen")});
+    q(".ppx").innerHTML='<div class="ppt">'+md(x.t)+'</div><div>'+md(x.d)+'</div>';q(".ppf").textContent=Object.keys(seen).length}
+  s.querySelectorAll(".ppi").forEach(function(b){b.onclick=function(e){e.stopPropagation();show(+b.dataset.i)}});
+  q(".ppall").onclick=function(e){e.stopPropagation();q(".ppx").innerHTML=it.map(function(x){return '<div class="ppl"><b>'+md(x.t)+'</b> '+md(x.d)+'</div>'}).join("");it.forEach(function(_,i){seen[i]=1});s.querySelectorAll(".ppi").forEach(function(b){b.classList.add("seen")});q(".ppf").textContent=it.length}};
+/* Parlay: each leg is a -110 bet; payout grows, real chance shrinks faster */
+R.parlay=function(s,o){s.className+=" dark";var BET=o.bet||10,MX=o.max||10,n=o.start||2;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Interactive")+'</div><h2>'+md(o.h)+'</h2><div class="plw"><div class="plc"><label>'+esc(T("Legs in the parlay"))+' <b class="pln"></b></label><input type="range" class="plr noadv" min="1" max="'+MX+'" value="'+n+'"><div class="pllegs"></div></div>'+
+   '<div class="pls"><div><small>'+esc(T("The app pays on a $10 bet"))+'</small><b class="plp g"></b></div><div><small>'+esc(T("Your real chance to hit"))+'</small><b class="plch"></b></div><div><small>'+esc(T("A fair payout would be"))+'</small><b class="plf"></b></div><div><small>'+esc(T("House edge"))+'</small><b class="ple r"></b></div></div></div>'+
+   '<p class="plnote">'+md(o.note||"")+'</p>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function fmt(v){return "$"+Math.round(v).toLocaleString()}
+  function upd(){var d=Math.pow(1+100/110,n),p=Math.pow(.5,n),edge=1-d*p;q(".pln").textContent=n;
+    q(".plp").textContent=fmt(BET*d);q(".plch").textContent=(p>=.01?(Math.round(p*1000)/10)+"%":"1 "+T("in")+" "+Math.round(1/p).toLocaleString());q(".plf").textContent=fmt(BET*Math.pow(2,n));q(".ple").textContent=(Math.round(edge*1000)/10)+"%";
+    var h="";for(var i=0;i<n;i++)h+='<span>'+T("Leg")+' '+(i+1)+' · 50%</span>';q(".pllegs").innerHTML=h}
+  q(".plr").oninput=function(){n=+this.value;upd()};q(".plr").onclick=function(e){e.stopPropagation()};upd()};
 /* helpers */
 /* ===== Unit 4 Day 6 (social media influence) renderers: hero, trend, payladder, algofeed, dopa, decode ===== */
 R.hero=function(s,o){s.className+=" hero";

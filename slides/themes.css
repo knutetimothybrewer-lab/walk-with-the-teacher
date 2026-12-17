@@ -62,3 +62,17 @@ body.th-neon .simcard .go{background:#e11d48;box-shadow:0 0 16px rgba(225,29,72,
 body.th-neon table.dt th{background:#4c1d95}
 body.th-neon{--fd:"Tilt Neon","Libre Franklin",sans-serif}
 body.th-neon .slide.dark .q,body.th-neon .slide.dark .quote{text-shadow:0 0 10px rgba(240,171,252,.55),0 0 26px rgba(192,38,211,.45)}
+/* betapp (Unit 5 Day 3): dark-mode betting-app look, bet-slip green */
+body.th-betapp{--bg:#05070a;--glow:#064e3b;--navy:#0f172a;--teal:#059669;--teal2:#a7f3d0;--amber:#00c853;--gold:#00e676;--s1:#0b1220;--s2:#111827;--s3:#059669;--c4:#ef4444;--c5:#3b82f6;--c6:#00c853;--fd:"Inter","Libre Franklin",sans-serif}
+body.th-betapp .slide.dark{background:radial-gradient(circle at 85% 0%,rgba(0,230,118,.18),transparent 45%),linear-gradient(180deg,#0b1220,#05070a)}
+body.th-betapp .slide.teal{background:linear-gradient(135deg,#05070a,#064e3b 60%,#00a152)}
+body.th-betapp .slide:not(.dark):not(.teal){background:#f6f8fa}
+body.th-betapp .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#00e676,#00c853)}
+body.th-betapp .slide h1,body.th-betapp .slide h2{font-family:"Inter","Libre Franklin",sans-serif;font-weight:800;letter-spacing:-.02em}
+body.th-betapp .slide .kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:rgba(0,230,118,.14);color:#00e676;border-radius:999px;padding:4px 14px;letter-spacing:.04em}
+body.th-betapp .slide .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#00e676;box-shadow:0 0 8px #00e676}
+body.th-betapp .slide:not(.dark):not(.teal) .kicker{background:#dcfce7;color:#047857}
+body.th-betapp .slide.title h1{font-size:88px}
+body.th-betapp .simcard .go{background:#00c853;color:#03140a}
+body.th-betapp table.dt th{background:#0f172a}
+body.th-betapp .card{border-radius:22px}
