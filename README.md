@@ -334,4 +334,4 @@ Every Unit 4 and Unit 5 sim and slide deck has an **Español** button. Sims show
 
 Rebuilt Dec 2026. Each day has a deck in `slides/` (one look per day, Español button) and a self-paced sim with the v2 scoring (retry until right: 100/50/25/0), six bonus challenge questions, a try-again button and a download-screenshot results card.
 
-- Day 1, Know Your Numbers: deck `slides/unit1-day1.html` (theme `clinic`; new deck.js renderers `bpcheck` and `rangebar`). Sim: Check-Up Clinic (`unit1-day1-checkup-clinic/`): Pulse Lab, reading the ranges, three patients, doctor talk, where to go for care. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit1-day1-checkup-clinic/`
+- Day 1, Know Your Numbers: deck `slides/unit1-day1.html` (theme `chart`; new deck.js renderers `bpcheck` and `rangebar`). Sim: Check-Up Clinic (`unit1-day1-checkup-clinic/`): Pulse Lab, reading the ranges, three patients, doctor talk, where to go for care. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit1-day1-checkup-clinic/`
