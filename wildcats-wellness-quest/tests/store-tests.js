@@ -26,7 +26,7 @@ console.log('== Fresh state, save, resume');
 let st = fakeStorage(); ok(St.useStorage(st), 'storage probe ok');
 let init = St.init(); ok(init.mode === 'new', 'first load is new');
 let s1 = init.state; s1.student.alias = 'wildcat42'; St.save(s1);
-const it0 = W.ITEM_BY_ID['m1.c01']; const rec = St.ensureItem(s1, 'm1.c01'); P.submit(it0, rec, { dom: 'env' }); St.save(s1);
+const it0 = W.ITEM_BY_ID['m1.c01']; const rec = St.ensureItem(s1, 'm1.c01'); P.submit(it0, rec, { dom: 'sleep' }); St.save(s1);
 let init2 = St.init(); ok(init2.mode === 'resumed' && init2.state.session.id === s1.session.id, 'reload resumes same session');
 ok(init2.state.items['m1.c01'].attempts.length === 1, 'attempt count survives reload');
 ok(near(init2.state.items['m1.c01'].attempts[0].awarded, 0), 'wrong first answer score survives');
@@ -76,7 +76,7 @@ let newer = JSON.parse(JSON.stringify(a)); const rn = newer.items['m4.c1']; P.st
 const older = St.exportRecord(a);   // 1 attempt
 let imp = St.importRecord(older, newer); ok(imp.ok && imp.state.items['m4.c1'].attempts.length === 2, 'older backup cannot reduce attempt counts (merge keeps 2)');
 // different session cannot replace work in progress
-let other = St.newState(); const ro = St.ensureItem(other, 'm1.c01'); P.submit(W.ITEM_BY_ID['m1.c01'], ro, { dom: 'phys' });
+let other = St.newState(); const ro = St.ensureItem(other, 'm1.c01'); P.submit(W.ITEM_BY_ID['m1.c01'], ro, { dom: 'bp' });
 let r5 = St.importRecord(St.exportRecord(other), a); ok(!r5.ok && /different session/.test(r5.message), 'different-session record cannot replace work in progress');
 // empty device can recover
 let empty = St.newState(); let r6 = St.importRecord(St.exportRecord(other), empty); ok(r6.ok && r6.state.session.id === other.session.id, 'empty device can restore a backup');

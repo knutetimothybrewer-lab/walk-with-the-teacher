@@ -11,14 +11,14 @@
         { id: '0.2', title: 'How this works', kind: 'howto' },
         { id: '0.3', title: 'Practice (not graded)', kind: 'practice' }
       ] },
-    { id: 1, short: 'Hub', title: 'Whole-Health Hub', place: 'hub', placeName: 'Wellness Hub', est: 6, color: 'teal', max: 12,
-      intro: 'Sort situations by the dimension MOST directly involved, then trace a ripple effect.',
-      guide: 'Wellness is active and ongoing, not just the absence of illness.',
+    { id: 1, short: 'Inside', title: 'Inside the Numbers', place: 'hub', placeName: 'Body Lab', est: 6, color: 'teal', max: 12,
+      intro: 'Sort situations by the health number they are mostly about, then explain how a habit moves a number.',
+      guide: 'Every number describes one system: the push, the pace, and what is in the blood.',
       stages: [
-        { id: '1.1', title: 'Sort the situations', kind: 'sort', example: 1 },
+        { id: '1.1', title: 'Which number?', kind: 'sort', example: 1 },
         { id: '1.2', title: 'Overlap Lab', kind: 'overlap' },
-        { id: '1.3', title: 'Ripple effect', kind: 'form' },
-        { id: '1.4', title: 'Ripple chain', kind: 'form' }
+        { id: '1.3', title: 'Habit to number', kind: 'form' },
+        { id: '1.4', title: 'Habit chain', kind: 'form' }
       ] },
     { id: 2, short: 'Numbers', title: 'Know Your Numbers', place: 'nurse', placeName: 'Nurse’s Office', est: 7, color: 'coral', max: 16,
       intro: 'Read fictional adult check-up numbers with the reference panel. A reading is a reason for follow-up, never an automatic diagnosis.',
@@ -39,8 +39,8 @@
         { id: '3.4', title: 'SMART repair', kind: 'form' },
         { id: '3.5', title: 'SMART builder', kind: 'form', example: 3, reflection: true }
       ] },
-    { id: 4, short: 'Media Lab', title: 'Fact or Fiction Media Lab', place: 'lab', placeName: 'Media Lab', est: 7, color: 'violet', max: 18,
-      intro: 'Open every tab on five fictional posts, rate each, and pick the strongest evidence. Some are credible.',
+    { id: 4, short: 'Claims', title: 'Claim Check Lab', place: 'lab', placeName: 'Claim Check Lab', est: 7, color: 'violet', max: 18,
+      intro: 'Open every tab on fictional posts about steps, workouts and fat-burner pills, rate each, and pick the strongest evidence. Some are credible.',
       guide: 'A sales motive deserves scrutiny but does not prove a claim false.',
       stages: [
         { id: '4.1', title: 'Case 1', kind: 'form', example: 4 }, { id: '4.2', title: 'Case 2', kind: 'form' }, { id: '4.3', title: 'Case 3', kind: 'form' },

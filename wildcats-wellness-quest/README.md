@@ -1,5 +1,7 @@
 # Wildcats Wellness Quest: Small Choices, Whole Health
 
+> **Dec 2026 (v2.0):** realigned to the rebuilt Unit 1 days (1 Know Your Numbers, 2 Inside the Numbers, 3 Move More, 4 Exercise: Why It Works, 5 My Numbers Plan). Mission 1 now tests what each number measures and how habits move them; Mission 4 checks step, fat-burner and workout claims. Storage version is `wwq-2.0`, so records saved by the old version are never re-scored against the new content. No ordering questions.
+
 An animated, walk-through **summative assessment** for a high school health unit. Students move around an illustrated Wildcat High campus with a guide (Pounce) and a fictional classmate (Jordan), investigate fictional situations, play a seven-day choices simulation, and show what they understand. It is scored automatically (**100 points, 0 teacher-graded**) and ends with an immediate results page and a downloadable report.
 
 - Static HTML/CSS/JavaScript. **No server, accounts, API keys, paid services or build step.** Local relative paths only.
@@ -14,10 +16,10 @@ An animated, walk-through **summative assessment** for a high school health unit
 | # | Mission (campus building) | Points | Experience |
 |---|---|---|---|
 | 0 | Welcome (front gate) | 0 | Pick an avatar, learn controls and the attempt policy, try an ungraded practice item |
-| 1 | Whole-Health Hub | 12 | Sort 10 situations by *primary* dimension (click, drag or keyboard), Overlap Lab (unscored), ripple-effect item, then a **ripple-chain checkpoint** (unscored) |
+| 1 | Inside the Numbers (Body Lab) | 12 | Sort 10 situations by the health number they are mostly about (blood pressure, resting heart rate, blood sugar, cholesterol, sleep), Overlap Lab (one habit, many numbers; unscored), a habit-to-number mechanism item, then a **habit chain checkpoint** (unscored, full form only) |
 | 2 | Know Your Numbers (nurse's office) | 16 | Fictional **adult** check-ups, reference panel, metric meanings, reading and follow-up judgments, lifestyle links, intake questions |
 | 3 | Habit Workshop | 18 | Ratings analysis, habit-loop repair, strategies, SMART repair, SMART builder with a keyed compatibility matrix |
-| 4 | Fact or Fiction Media Lab | 18 | Five fictional posts (fad diet, supplement ad, influencer, before/after photo, AI/deepfake) with Author/Evidence/Purpose/Independent tabs, plus a checklist |
+| 4 | Claim Check Lab | 18 | Fictional posts about step counts (10,000 myth vs. the 2025 7,000-step review), fat-burner pills and spot reduction, and workout intensity (talk test), with Author/Evidence/Purpose/Independent tabs, plus a checklist. Cases 4-5 (before/after photo, AI video) are full form only |
 | 5 | STOP Crossroads | 14 | Two branching situations plus a structured justification, and a third **STOP situation about setting limits and speaking up** (unscored checkpoint) |
 | 6 | Thousand Choices Simulator (dashboard) | 16 | Play Jordan's week (12 decisions, unscored), play **Maya's week** as a second pass with a different starting profile (6 decisions, unscored), a **compare-two-weeks checkpoint** (unscored), then five questions on fixed case weeks |
 | 7 | Final Transfer (dashboard top floor) | 6 | A new integrated case: three decisions plus claim-evidence-reasoning, then a **second case with a SMART plan** (unscored checkpoint) and **My 7-day plan**, a guided self-check and plan card (unscored, no right answers) |

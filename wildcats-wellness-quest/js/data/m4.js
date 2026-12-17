@@ -1,4 +1,4 @@
-/* Mission 4 — Fact or Fiction Media Lab (18 points)
+/* Mission 4 — Claim Check Lab (18 points). Cases 1-3 match Unit 1 Days 3-4 (steps, fat-burner pills, workout intensity); cases 4-5 are full-form only.
  * 5 case types x (rating 1 + evidence 2) = 15, + 3-point checklist application.
  * EVERY post, account, product and study excerpt here is FICTIONAL and labeled as such in the interface.
  * Real guidance is cited separately (NCCIH, NLM MedlinePlus "Evaluating Internet Health Information").
@@ -43,52 +43,52 @@
       why: 'Credibility comes from checkable evidence: who is behind the claim, what research actually supports it, why it was posted, and whether INDEPENDENT sources agree. Polish, popularity, confident delivery and a sales motive alone do not decide it.', variants: variants, caseType: type });
   }
 
-  /* ---------- Case 1: fad diet ---------- */
-  defCase('m4.c1', 'fad diet', 'Media literacy: fad diet claim', [
-    post('m4.c1.a', 'notc', PO('Fictional feed', '@PureGlowDetox', '“5-Day Lemon Flush: toxins GONE, fatigue cured, GUARANTEED! Drink only lemon-maple juice. 10,000 happy people!”',
-      'Account opened 3 weeks ago. No name or credentials.', 'Cites “a big study” with no title or link; six testimonial screenshots.', 'Links to an $89 kit with a code and a countdown: “Only 3 left!”',
-      'No health group backs it. Fictional Public Health Library: juice-only cleanses are not shown to remove toxins or cure fatigue.', 'bottle'),
-      [['a', 'Promises guaranteed results and cures: a miracle claim.', 2], ['b', 'Only testimonials and an unnamed study with no link.', 2], ['c', 'No independent source supports it; a health library disagrees.', 2], ['d', 'Sells a kit with a code (a motive to scrutinize).', 1], ['e', 'Thousands liked and shared it.', 0], ['f', 'The photos look bright and professional.', 0]]),
-    post('m4.c1.b', 'ques', PO('Fictional feed', '@jess.eats.well', '“A protein-rich breakfast can help you feel more alert. A small study found it did! My 21-day plan is $29.”',
-      '“Jess R., RDN” (fictional) lists credentials; no license number shown.', 'Fictional study: 24 adults, 3 weeks, self-reported alertness. Funded by a breakfast brand (disclosed).', 'Sells a $29 plan; also posts free tips.',
-      'Two fictional articles describe similar small studies and say larger trials are needed.', 'plate'),
-      [['a', 'Small, short study with a self-reported measure.', 2], ['b', 'Funded by a breakfast-food brand.', 2], ['c', 'Independent articles say larger trials are needed.', 2], ['d', 'Lists credentials, but no license to check.', 1], ['e', 'Sells a $29 plan (a motive worth noting).', 1], ['f', 'Has 50,000 followers.', 0]]),
-    post('m4.c1.c', 'cred', PO('Fictional clinic page', '@HillcrestRD', '“Do juice cleanses “detox” you? Your liver and kidneys already do. A review of 12 studies found no benefit; guidance linked below.”',
-      'Dr. Amara Lee, RD (fictional): hospital clinic; license number listed and checkable.', 'Links fictional national nutrition guidance and a 12-study review; explains the limits.', 'No product sold; educational account run by the clinic.',
-      'A university health service and a public health library (fictional) give the same advice.', 'plate'),
-      [['a', 'Cites a many-study review and public guidance, not testimonials.', 2], ['b', 'Independent organizations give the same advice.', 2], ['c', 'No product is sold; the purpose is education.', 2], ['d', 'The author is a registered dietitian (still needs checking).', 1], ['e', 'The post is long and detailed.', 0], ['f', 'It has a hospital logo.', 0]])
+  /* ---------- Case 1: step-count claim (Unit 1 Day 3) ---------- */
+  defCase('m4.c1', 'step-count claim', 'Claim check: step-count claim', [
+    post('m4.c1.a', 'notc', PO('Fictional feed', '@StepQueenFit', '“Under 10,000 steps = a WASTED day! My SmartStep band is the ONLY way to hit it. Doctors agree! Code STEP50, ends tonight.”',
+      'Account opened last month. No name or credentials.', 'No study named; “doctors agree” with no names or links.', 'Sells a $79 band with a code and a countdown.',
+      'Fictional public health library: the 10,000 goal came from a 1960s pedometer ad, and benefits start far below it.', 'avatar'),
+      [['a', 'Calls a day “wasted” under 10,000, but benefits start far below.', 2], ['b', '“Doctors agree,” yet no doctors or studies are named at all.', 2], ['c', 'An independent source says 10,000 came from a 1960s ad.', 2], ['d', 'Sells a band with a code and a countdown timer.', 1], ['e', 'The post has more than 80,000 likes and shares.', 0], ['f', 'The video is upbeat and the music is catchy.', 0]]),
+    post('m4.c1.b', 'ques', PO('Fictional feed', '@walkwithjay', '“Walking 12,000 steps a day dropped my resting heart rate from 78 to 64! A small study agrees. #ad StrideShoes”',
+      'Jay (fictional) says he is a personal trainer; no certification listed.', 'His own tracker screenshots, plus a fictional study of 30 adults for 6 weeks.', 'Sponsored by a shoe brand (disclosed) with a promo code.',
+      'Larger reviews agree that more walking can lower resting heart rate, but not that everyone gets his exact numbers.', 'avatar'),
+      [['a', 'One person’s tracker data is a story, not a controlled study.', 2], ['b', 'The study is small and short: 30 adults for only 6 weeks.', 2], ['c', 'Bigger reviews back the idea but not his exact numbers.', 2], ['d', 'A shoe brand sponsors the post (disclosed, still a motive).', 1], ['e', 'He calls himself a trainer but lists no certification.', 1], ['f', 'His photos make him look very athletic.', 0]]),
+    post('m4.c1.c', 'cred', PO('Fictional health department page', '@RiversideHealthDept', '“Good news: you don’t need 10,000. A 2025 review of 57 studies linked about 7,000 steps a day to a 47% lower risk of early death than 2,000. Teens: aim for 60 active minutes a day.”',
+      'Fictional county health department; a named epidemiologist wrote it.', 'Links the real review (Lancet Public Health, 2025) and notes it studied adults.', 'Public education; nothing is sold.',
+      'University summaries and the CDC teen guideline say the same things.', 'avatar'),
+      [['a', 'Links the original review and states its limits (adults).', 2], ['b', 'Independent sources and the CDC say the same thing.', 2], ['c', 'Nothing is sold; the purpose is public education.', 2], ['d', 'A named expert wrote it (still worth checking).', 1], ['e', 'It has an official-looking logo at the top.', 0], ['f', 'The numbers in it are big and easy to remember.', 0]])
   ]);
 
-  /* ---------- Case 2: supplement ad ---------- */
-  defCase('m4.c2', 'supplement ad', 'Media literacy: supplement ad', [
-    post('m4.c2.a', 'ques', PO('Fictional ad', 'NutraPeak (ad)', '“FocusPlus capsules: studied ingredient X may support attention. Try it for 30 days. AD”',
-      'Brand account for a fictional supplement company; labeled “AD.”', 'Fictional 8-week study, 40 adults, tested a higher dose than the capsules contain; modest results.', 'Sells capsules; subscription discount.',
-      'A fictional university review calls the evidence limited and mixed.', 'bottle'),
-      [['a', 'The study used a higher dose than the product.', 2], ['b', 'An independent review calls the evidence limited and mixed.', 2], ['c', 'The study’s results were modest.', 2], ['d', 'Labeled ad with cautious wording (“may support”).', 1], ['e', 'Sells capsules (motive to scrutinize).', 1], ['f', 'Hundreds of five-star reviews.', 0]]),
-    post('m4.c2.b', 'notc', PO('Fictional ad', 'NeuroBoost Gummies', '“Instantly boost IQ by 300%! Cures anxiety. ZERO side effects! Buy 2 get 1 free: ends in 10 minutes!”',
-      'Seller page; no address, staff or credentials.', 'Only near-identical five-star reviews; no research.', 'Time-limited offer to rush a purchase.',
-      'No outside tests or reviews. A fictional consumer-safety site lists it as “unverified.”', 'bottle'),
-      [['a', 'Impossible claims: +300% IQ, a cure, zero side effects.', 2], ['b', 'Only similar-sounding reviews; no research.', 2], ['c', 'Pressures buyers with a 10-minute deadline.', 2], ['d', 'The seller lists no address or staff.', 1], ['e', 'The gummy packaging is colorful.', 0], ['f', 'Many people clicked.', 0]]),
-    post('m4.c2.c', 'cred', PO('Fictional pharmacy ad', 'Hillcrest Pharmacy (ad)', '“People whose clinician finds low iron may be advised to take iron. Ask your clinician or pharmacist first. AD”',
-      'A fictional pharmacy chain; a licensed pharmacist’s name and number are listed.', 'Links public guidance from a fictional health agency; modest claim; says ask a clinician first.', 'Sells supplements but sends readers to a clinician first.',
-      'The fictional agency and a clinic site give consistent advice.', 'bottle'),
-      [['a', 'Links public guidance; keeps the claim modest.', 2], ['b', 'Tells readers to ask a clinician first.', 2], ['c', 'Independent agencies give consistent advice.', 2], ['d', 'It is an ad, so keep the sales motive in mind.', 1], ['e', 'The logo looks official.', 0], ['f', 'It has many shares.', 0]])
+  /* ---------- Case 2: fat-burner supplement ad (Unit 1 Day 4 myth check) ---------- */
+  defCase('m4.c2', 'fat-burner ad', 'Claim check: fat-burner supplement ad', [
+    post('m4.c2.a', 'ques', PO('Fictional ad', 'ThermoLean (ad)', '“ThermoLean capsules: our green tea extract may slightly raise the calories you burn. Try it for 30 days. AD”',
+      'Brand account for a fictional supplement company; labeled “AD.”', 'Fictional 8-week study, 40 adults, tested a higher dose than the capsules contain; tiny effect.', 'Sells capsules with a subscription discount.',
+      'A fictional university review calls the effect small and says it is no substitute for movement.', 'bottle'),
+      [['a', 'The study used a higher dose than the capsules contain.', 2], ['b', 'An independent review says the effect is small at best.', 2], ['c', 'The study’s result was tiny, even at the higher dose.', 2], ['d', 'It is a labeled ad with careful wording (“may”).', 1], ['e', 'The company sells capsules (a motive to scrutinize).', 1], ['f', 'The product has hundreds of five-star reviews.', 0]]),
+    post('m4.c2.b', 'notc', PO('Fictional ad', 'MeltAway Pills', '“MeltAway melts BELLY fat while you sleep! No exercise needed. ZERO side effects! Buy 2 get 1 free: ends in 10 minutes!”',
+      'Seller page; no address, staff or credentials.', 'Only near-identical five-star reviews; no research.', 'A 10-minute deadline to rush a purchase.',
+      'A fictional consumer-safety site lists it as “unverified.” The FDA has found hidden drugs in some weight-loss supplements.', 'bottle'),
+      [['a', 'Claims to melt fat from one spot, which no pill can do.', 2], ['b', 'Only similar-sounding reviews and no research at all.', 2], ['c', 'Pressures buyers with a 10-minute deadline.', 2], ['d', 'The seller lists no address, staff or credentials.', 1], ['e', 'The bottle and the label are bright and colorful.', 0], ['f', 'Thousands of people clicked on the ad today.', 0]]),
+    post('m4.c2.c', 'cred', PO('Fictional pharmacy page', 'Hillcrest Pharmacy', '“No pill melts fat from one spot. Thinking about a weight-loss supplement? Talk with a pharmacist first: the FDA has found hidden drugs in some.”',
+      'A fictional pharmacy chain; a licensed pharmacist’s name and license number are listed.', 'Links an FDA warning page and a public health article on spot reduction.', 'The pharmacy sells supplements but tells readers to ask first.',
+      'The FDA page and a university clinic site give the same advice.', 'bottle'),
+      [['a', 'Links the FDA warning; the claim is modest and checkable.', 2], ['b', 'Tells readers to ask a pharmacist before buying anything.', 2], ['c', 'Independent sources give the same advice.', 2], ['d', 'The pharmacy sells supplements, so keep that in mind.', 1], ['e', 'The logo looks official and the page is clean.', 0], ['f', 'The post has been shared many times.', 0]])
   ]);
 
-  /* ---------- Case 3: influencer claim ---------- */
-  defCase('m4.c3', 'influencer claim', 'Media literacy: influencer claim', [
-    post('m4.c3.a', 'cred', PO('Fictional feed', '@CoachDani', '“Teens need about 8–10 hours of sleep, says the CDC. Link below. Try phone-off at 10:30 this week.”',
-      'Coach Dani (fictional): certified athletic trainer; certification number can be verified.', 'Links the CDC sleep page and summarizes the teen range accurately.', 'Free education; no products or codes.',
-      'The CDC and pediatric guidance give the same range.', 'avatar'),
-      [['a', 'Links the original CDC guidance and summarizes it accurately.', 2], ['b', 'Independent sources give the same range.', 2], ['c', 'No product sold; the purpose is education.', 2], ['d', 'The certification can be verified.', 1], ['e', 'The tone is friendly and fun.', 0], ['f', 'Many followers.', 0]]),
-    post('m4.c3.b', 'ques', PO('Fictional feed', '@TeenFitTyler', '“Straight A’s after Mega Greens every morning! I also sleep 9 hours and eat breakfast. #sponsored”',
-      'Tyler (fictional): teen creator, 200,000 followers, no health training.', 'One personal story; he also changed sleep and breakfast, so the drink’s effect can’t be separated.', 'Sponsored by the brand (disclosed); promo code.',
-      'No independent source links greens drinks to grades.', 'avatar'),
-      [['a', 'Changed several habits at once; the drink’s effect can’t be separated.', 2], ['b', 'No independent source links the drink to grades.', 2], ['c', 'One personal story, not research.', 2], ['d', 'Sponsorship is disclosed: honest, but still a motive.', 1], ['e', 'He is not a trained expert.', 1], ['f', 'He has 200,000 followers.', 0]]),
-    post('m4.c3.c', 'notc', PO('Fictional feed', '@HealthTruthHank', '“Cold showers cure anxiety better than ANY treatment. Experts hide this. Don’t ask your doctor!”',
-      'Anonymous; bio says “I read a lot.”', 'One personal story and “studies prove it,” none named.', 'Sells a $49 cold-plunge course; says “doctors are lying.”',
-      'No independent source agrees. A fictional medical library says cold exposure doesn’t replace professional care.', 'avatar'),
-      [['a', 'Tells people not to ask a doctor.', 2], ['b', '“Studies prove it,” but none named.', 2], ['c', 'No independent source agrees; a medical library disagrees.', 2], ['d', 'Sells a $49 course.', 1], ['e', 'The video is short and catchy.', 0], ['f', 'Many views.', 0]])
+  /* ---------- Case 3: workout-intensity claim (Unit 1 Day 4 zones and talk test) ---------- */
+  defCase('m4.c3', 'workout claim', 'Claim check: workout intensity claim', [
+    post('m4.c3.a', 'cred', PO('Fictional feed', '@CoachDani', '“Brisk walking counts! If you can talk but not sing, you’re in the moderate zone. Teens need 60 active minutes a day, says the CDC. Link below.”',
+      'Coach Dani (fictional): certified athletic trainer; certification number can be verified.', 'Links the CDC activity guidelines and explains the talk test accurately.', 'Free education; no products or codes.',
+      'The CDC and the American Heart Association describe the talk test the same way.', 'avatar'),
+      [['a', 'Links the CDC guidelines and summarizes them correctly.', 2], ['b', 'Independent sources describe the talk test the same way.', 2], ['c', 'Nothing is sold; the purpose is education.', 2], ['d', 'The certification can be verified.', 1], ['e', 'The tone is friendly and fun to watch.', 0], ['f', 'The account has many followers.', 0]]),
+    post('m4.c3.b', 'ques', PO('Fictional feed', '@TeenFitTyler', '“1,000 crunches a day flattened my stomach in 3 weeks! I also started running and quit soda. #sponsored by AbRoller”',
+      'Tyler (fictional): teen creator, 200,000 followers, no fitness training.', 'One personal story; he changed three habits at once, so the crunches’ effect can’t be separated.', 'Sponsored by an ab-roller brand (disclosed); promo code.',
+      'Crunches do build stomach muscle, but independent sources say you can’t pick where fat comes off.', 'avatar'),
+      [['a', 'He changed three habits at once, so crunches can’t get the credit.', 2], ['b', 'Independent sources say there is no spot reduction.', 2], ['c', 'One personal story, not research.', 2], ['d', 'Sponsorship is disclosed: honest, but still a motive.', 1], ['e', 'Crunches really do build stomach muscle.', 1], ['f', 'He has 200,000 followers.', 0]]),
+    post('m4.c3.c', 'notc', PO('Fictional feed', '@NoPainNoGainNate', '“If you can still TALK, you’re wasting your workout. Go all-out every single day or don’t bother. Walking is useless. Coaches hide this!”',
+      'Anonymous; bio says “I train hard.”', '“Science proves it,” but no study is named.', 'Sells a $49 “max effort” program.',
+      'The CDC counts moderate activity like brisk walking, and health groups warn that all-out training every day raises injury risk.', 'avatar'),
+      [['a', 'Calls walking useless, but the CDC counts moderate activity.', 2], ['b', '“Science proves it,” but no study is named.', 2], ['c', 'Independent sources disagree and warn about injury risk.', 2], ['d', 'Sells a $49 program.', 1], ['e', 'The video is short and catchy.', 0], ['f', 'It has many views.', 0]])
   ]);
 
   /* ---------- Case 4: manipulated before/after photo ---------- */

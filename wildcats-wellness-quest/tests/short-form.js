@@ -17,21 +17,21 @@ console.log('== Rosters in Node');
   ok(W.ITEMS.length === 40 && near(sum(), 100), 'short = 40 items, exactly 100 points');
   ok(W.CHECKS.length === 1 && W.CHECKS[0].id === 'ck.m7.plan' && W.ACTIVITIES.every(a => a.id !== 'playWeek2'), 'short drops three unscored checkpoints and Maya’s week');
   ok(W.SHORT.retiredItems.every(id => !W.ITEM_BY_ID[id]) && W.ITEMS.every(i => W.ITEM_BY_ID[i.id] === i), 'retired items are not in the live roster; lookup matches');
-  ok(W.CONFIG.assessmentVersion === 'wwq-1.0-short', 'short uses its own storage version (never the full form’s keys)');
+  ok(W.CONFIG.assessmentVersion === 'wwq-2.0-short', 'short uses its own storage version (never the full form’s keys)');
   ok(Object.keys(W.Policy.MISSION_MAX).every(k => W.Policy.MISSION_MAX[k] === W.Policy.maxByMission()[k]) && Object.values(W.Policy.maxByMission()).reduce((a, b) => a + b, 0) === 100, 'mission maximums add to 100');
   const keep = new Set(W.ITEMS.map(i => i.id)); ok(W.MISSIONS.every(m => m.stages.every(s => W.itemsForStage(s.id).length || ['setup', 'howto', 'practice', 'overlap', 'play', 'myplan', 'form', 'sort'].includes(s.kind))), 'no stage is left empty');
   ok(W.MISSIONS.every(m => m.stages.length > 0) && W.MISSIONS.every(m => m.stages.every(s => !W.SHORT.retiredStages.includes(s.id))), 'retired stages are gone from every mission');
   ok(W.MISSIONS.every(m => m.stages.filter(s => s.kind === 'form').every(s => W.itemsForStage(s.id).length > 0)), 'every remaining question stage still has its question');
   W.applyRoster('long');
-  ok(W.ITEMS.map(i => i.id + ':' + i.pts).join() === full && JSON.stringify(W.MISSIONS.map(m => m.stages.map(s => s.id))) === fullStages && W.CONFIG.assessmentVersion === 'wwq-1.0', 'switching back to long restores the original items, points, stages and version exactly');
+  ok(W.ITEMS.map(i => i.id + ':' + i.pts).join() === full && JSON.stringify(W.MISSIONS.map(m => m.stages.map(s => s.id))) === fullStages && W.CONFIG.assessmentVersion === 'wwq-2.0', 'switching back to long restores the original items, points, stages and version exactly');
   // legacy detection against several storage shapes
   const mk = keys => ({ length: keys.length, key: i => keys[i], getItem: k => keys.includes(k) ? '1' : null });
   ok(!W.hasLegacyRecord(mk([])) && !W.hasLegacyRecord(null), 'empty storage is not legacy');
-  ok(['active', 'submitted', 'history', 'outbox', 'cool'].every(n => W.hasLegacyRecord(mk(['x', 'wwq:wwq-1.0:' + n]))), 'any full-form key (active, submitted, history, outbox, cool) marks a device as legacy');
-  ok(!W.hasLegacyRecord(mk(['wwq:wwq-1.0-short:active', 'wwq:wwq-1.0-short:submitted'])), 'short-form keys do not look like legacy');
-  ok(W.hasLegacyRecord({ getItem: k => k === 'wwq:wwq-1.0:submitted' ? '{}' : null }), 'storage without key()/length is probed by name');
-  W.CONFIG.roster = 'auto'; ok(W.chooseRoster(mk(['wwq:wwq-1.0:active'])) === 'long' && W.chooseRoster(mk([])) === 'short', "'auto': legacy device -> long, fresh device -> short");
-  W.CONFIG.roster = 'long'; ok(W.chooseRoster(mk([])) === 'long', "'long' forces the full form"); W.CONFIG.roster = 'short'; ok(W.chooseRoster(mk(['wwq:wwq-1.0:active'])) === 'short', "'short' forces the short form");
+  ok(['active', 'submitted', 'history', 'outbox', 'cool'].every(n => W.hasLegacyRecord(mk(['x', 'wwq:wwq-2.0:' + n]))), 'any full-form key (active, submitted, history, outbox, cool) marks a device as legacy');
+  ok(!W.hasLegacyRecord(mk(['wwq:wwq-2.0-short:active', 'wwq:wwq-2.0-short:submitted'])), 'short-form keys do not look like legacy');
+  ok(W.hasLegacyRecord({ getItem: k => k === 'wwq:wwq-2.0:submitted' ? '{}' : null }), 'storage without key()/length is probed by name');
+  W.CONFIG.roster = 'auto'; ok(W.chooseRoster(mk(['wwq:wwq-2.0:active'])) === 'long' && W.chooseRoster(mk([])) === 'short', "'auto': legacy device -> long, fresh device -> short");
+  W.CONFIG.roster = 'long'; ok(W.chooseRoster(mk([])) === 'long', "'long' forces the full form"); W.CONFIG.roster = 'short'; ok(W.chooseRoster(mk(['wwq:wwq-2.0:active'])) === 'short', "'short' forces the short form");
 }
 
 console.log('== Saved work, in a real browser (original-code fixtures, default settings)');

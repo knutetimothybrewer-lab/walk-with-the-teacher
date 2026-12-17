@@ -45,9 +45,9 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     for (let si = 0; si < stages.length; si++) {
       const st = stages[si]; await page.waitForFunction(id => WWQ.App.state.progress.pos.s === id, st.id);
       if (st.kind === 'sort') {
-        const DN = { phys: 'Physical', ment: 'Mental', emo: 'Emotional', soc: 'Social', env: 'Environmental' };
+        const DN = { bp: 'Blood pressure', hr: 'Resting heart rate', sug: 'Blood sugar', chol: 'Cholesterol', sleep: 'Sleep' };
         const cards = await page.evaluate(() => WWQ.ITEMS.filter(i => i.st === '1.1').map(i => ({ text: WWQ.Policy.variantAt(i, 0).ctx, key: WWQ.Policy.variantAt(i, 0).key })));
-        for (const c of cards) { const t = c.text.slice(0, 30).replace(/"/g, '\\"'); await page.evaluate(t => { const el = [...document.querySelectorAll('.tray .sortcard')].find(x => x.textContent.startsWith(t)); el && el.setAttribute('data-kbt', '1'); }, c.text.slice(0, 30)); await tabTo('.sortcard[data-kbt="1"]'); await K('Enter'); await page.evaluate(() => document.querySelectorAll('[data-kbt]').forEach(e => e.removeAttribute('data-kbt'))); await tabTo(`.bin[aria-label="${DN[c.key]} dimension"] .place button`); await K('Enter'); }
+        for (const c of cards) { const t = c.text.slice(0, 30).replace(/"/g, '\\"'); await page.evaluate(t => { const el = [...document.querySelectorAll('.tray .sortcard')].find(x => x.textContent.startsWith(t)); el && el.setAttribute('data-kbt', '1'); }, c.text.slice(0, 30)); await tabTo('.sortcard[data-kbt="1"]'); await K('Enter'); await page.evaluate(() => document.querySelectorAll('[data-kbt]').forEach(e => e.removeAttribute('data-kbt'))); await tabTo(`.bin[aria-label="${DN[c.key]} number"] .place button`); await K('Enter'); }
         await act('#btn-submit');
       } else if (st.kind === 'overlap') { for (let i = 0; i < 3; i++) { await tabTo('.card button.btn.sm[aria-pressed="false"]'); await K('Enter'); } await act('button.btn.primary.big:not([disabled])'); }
       else if (st.kind === 'play') {

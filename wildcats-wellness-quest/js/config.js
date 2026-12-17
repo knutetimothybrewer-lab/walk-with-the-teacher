@@ -12,7 +12,7 @@
 
     // Changing this changes the browser-storage keys, which starts a fresh local record on every device.
     // Only change it between class sets, and only as a deliberate teacher decision (see docs/TEACHER_SETUP.md).
-    assessmentVersion: 'wwq-1.0',
+    assessmentVersion: 'wwq-2.0', // 2.0 (Dec 2026): Missions 1 and 4 realigned to the rebuilt Unit 1 days; new key so old records are never re-scored against new content
 
     // Which test form students get. 'auto' (default): a device that already holds a full-form record keeps the full form, so nobody's saved
     // work is touched, and every fresh start gets the shorter form (about 45 min). 'long' = everyone gets the full form (about 56 min).
