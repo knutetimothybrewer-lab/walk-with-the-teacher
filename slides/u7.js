@@ -54,4 +54,26 @@ R.caff=function(s,o){s.className+=" dark";var MX=o.max||250,L=o.limit||100;
   var d=s.querySelector(".u7d");
   s.querySelectorAll(".u7cfr").forEach(function(b){b.onclick=function(e){stop(e);s.querySelectorAll(".u7cfr").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var it=o.items[+b.dataset.i];d.innerHTML='<h3>'+it.mg+' mg</h3><p><b>'+md(it.l)+'</b></p><p>'+md(it.d||"")+'</p>'}});
   s._enter=function(){s.querySelectorAll(".u7cfr .f").forEach(function(f,i){f.style.width="0";setTimeout(function(){f.style.width=f.dataset.w+"%"},150+i*250)})};};
+
+/* Activity rings (week). o.goals=[{l,max,c}] x3, o.items=[{l,e,add:[a,b,c],d}]; each tap adds one day (max 7). */
+R.rings=function(s,o){s.className+=" dark";var G=o.goals,wk=[],DN=o.dayN||["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var R0=[112,84,56];
+  function svg(){var c='<svg viewBox="0 0 260 260" class="u7rg">';G.forEach(function(g,i){var r=R0[i],C=2*Math.PI*r;c+='<circle cx="130" cy="130" r="'+r+'" fill="none" stroke="'+g.c+'" stroke-opacity=".22" stroke-width="22"/><circle class="u7arc" data-i="'+i+'" cx="130" cy="130" r="'+r+'" fill="none" stroke="'+g.c+'" stroke-width="22" stroke-linecap="round" stroke-dasharray="0 '+C+'" transform="rotate(-90 130 130)"/>'});return c+'</svg>';}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7rw"><div class="u7ra">'+o.items.map(function(it,i){return '<button data-i="'+i+'"><span class="e">'+esc(it.e||"")+'</span>'+md(it.l)+'</button>'}).join("")+'<button class="u7rr">↺ '+esc(o.resetL||"Start the week over")+'</button></div><div class="u7rc">'+svg()+'<div class="u7rl">'+G.map(function(g,i){return '<div><i style="background:'+g.c+'"></i><span>'+esc(g.l)+'</span> <b data-g="'+i+'">0 / '+g.max+'</b></div>'}).join("")+'</div></div><div class="u7rd"><div class="u7wk"></div><div class="hint">'+esc(o.tap||"Tap an activity to add it as one day of your week.")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var hint=s.querySelector(".u7rd .hint"),wkd=s.querySelector(".u7wk");
+  function draw(){var tot=[0,0,0];wk.forEach(function(k){o.items[k].add.forEach(function(v,i){tot[i]+=v})});
+    s.querySelectorAll(".u7arc").forEach(function(a){var i=+a.dataset.i,r=R0[i],C=2*Math.PI*r,f=Math.min(tot[i]/G[i].max,1);a.setAttribute("stroke-dasharray",(f*C)+" "+C);a.style.opacity=f>0?1:0});
+    s.querySelectorAll("[data-g]").forEach(function(b){var i=+b.dataset.g;b.textContent=Math.min(tot[i],G[i].max)+" / "+G[i].max+(tot[i]>=G[i].max?" ✓":"")});
+    wkd.innerHTML=DN.map(function(d,i){var k=wk[i];return '<span class="'+(k===undefined?"":"on")+'"><b>'+esc(d)+'</b>'+(k===undefined?"":esc(o.items[k].e||""))+'</span>'}).join("");}
+  s.querySelectorAll(".u7ra button[data-i]").forEach(function(b){b.onclick=function(e){stop(e);if(wk.length>=7){hint.innerHTML=esc(o.fullL||"Your week is full. Start the week over to try a different mix.");return}var k=+b.dataset.i,it=o.items[k];wk.push(k);draw();hint.innerHTML='<b>'+md(it.l)+'</b><br>'+md(it.d||"")}});
+  s.querySelector(".u7rr").onclick=function(e){stop(e);wk=[];draw();hint.textContent=o.tap||"Tap an activity to add it as one day of your week."};
+  draw();};
+
+/* Effort scale 1-10 with talk test. o.levels=[{n:[lo,hi],l,talk,ex,c}] */
+R.rpe=function(s,o){s.className+=" dark";
+  var btn=[];for(var n=1;n<=10;n++){var lv=o.levels.filter(function(L){return n>=L.n[0]&&n<=L.n[1]})[0];btn.push('<button data-n="'+n+'" style="--c:'+lv.c+';height:'+(40+n*24)+'px">'+n+'</button>')}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7rp"><div class="u7rb">'+btn.join("")+'</div><div class="u7d"><div class="hint">'+esc(o.tap||"Tap a number.")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".u7d");
+  s.querySelectorAll(".u7rb button").forEach(function(b){b.onclick=function(e){stop(e);var n=+b.dataset.n,L=o.levels.filter(function(L){return n>=L.n[0]&&n<=L.n[1]})[0];s.querySelectorAll(".u7rb button").forEach(function(x){x.classList.toggle("on",x===b)});
+    d.innerHTML='<h3 style="color:'+L.c+'">'+n+' · '+md(L.l)+'</h3><p><b>'+md(L.talk)+'</b></p><p>'+md(L.ex||"")+'</p>'}});};
 })();
