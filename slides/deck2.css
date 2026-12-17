@@ -184,3 +184,18 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .tlnav .cbtn{background:var(--navy);color:#fff}.dark .tlnav .cbtn{background:var(--gold);color:#111}
 .tlnav{display:flex;gap:10px}
 .slide.dark .cards+.cap,.slide.dark .dsw+.cap{color:rgba(255,255,255,.8)}
+/* invest: spent vs invested */
+.ivw{display:grid;grid-template-columns:280px 1fr 230px;gap:20px;align-items:start;margin-top:4px}
+.ivc label{display:block;font-size:17px;font-weight:700;margin:4px 0 4px}.ivc label b{display:block;color:var(--gold);font-size:19px}.ivc input{width:100%;accent-color:var(--gold)}
+.ivp{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+.ivp button{text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:6px 10px;cursor:pointer}
+.ivp button b{display:block;font-size:15px}.ivp button small{display:block;font-size:12.5px;opacity:.75;line-height:1.25}
+.ivp button.sel{border-color:var(--gold);background:rgba(250,204,21,.14)}
+.ivplay{width:100%;font:700 16px var(--fb);padding:10px;border-radius:10px;border:0;background:var(--amber);color:#111;cursor:pointer}
+.ivch svg{width:100%;display:block}
+.ivread{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;margin-top:4px}
+.ivread small{display:block;font-size:13px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.ivread b{font-size:34px;font-weight:800;line-height:1.05}.ivread .ivs{color:#f87171}.ivread .ivi{color:#facc15}
+.ivside{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}.ivuse{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.flip .ba>span>b:first-child{display:block;margin-bottom:4px}
+.flips.fsm .flip .ba{font-size:16.5px;padding:14px 18px}.flips.fsm .flip .ba b{font-size:15px}.flips.fsm .flip .ba>span>b:first-child{font-size:19px}

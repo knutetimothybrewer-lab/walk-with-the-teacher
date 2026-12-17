@@ -80,6 +80,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .bactrack span::before{content:"";position:absolute;left:50%;top:-28px;height:26px;border-left:2px dashed var(--navy)}
 .wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.mgrid div{background:rgba(127,127,127,.12);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}.mgrid b{display:block;font-size:16px;margin-bottom:2px}@media(max-width:640px){.mgrid{grid-template-columns:1fr}}
+.adbox{position:relative;border-radius:14px;overflow:hidden;margin:12px 0;min-height:190px;background:linear-gradient(#ff9a5a,#ffcf7a 55%,#2b6cb0 56%,#1d4e89);color:#fff}.adsky{position:absolute;inset:0}.adsun{position:absolute;left:62%;top:38%;width:90px;height:90px;border-radius:50%;background:#fff3c4;box-shadow:0 0 60px #fff3c4}.adwave{position:absolute;left:0;right:0;bottom:0;height:44%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 30px,transparent 30px 60px)}.adtxt{position:relative;padding:22px 24px}.adbrand{font-family:var(--font-display);font-size:30px;letter-spacing:.06em;text-shadow:0 2px 8px rgba(0,0,0,.35)}.adtag{font-size:24px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.35)}.adsmall{position:relative;margin-top:70px;font-size:12px;opacity:.9}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day3-one-night.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
@@ -122,7 +123,7 @@ function nextBtn(host,label,enabled){
   b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
 }
 
-var STEPS=[stepStart,stepPour,stepBAC,stepNight,stepMorning,stepExit,stepResults];
+var STEPS=[stepStart,stepPour,stepBAC,stepNight,stepMorning,stepMoney,stepExit,stepResults];
 function render(){
   var app=$("app");app.innerHTML="";
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
@@ -288,12 +289,47 @@ function stepMorning(app){
       if($("m3"))return;var e=document.createElement("div");e.id="m3";d.appendChild(e);
       var c2=document.createElement("div");c2.className="card";c2.innerHTML='<p><b>The long run.</b> Years of heavy drinking damage the body. <b>Liver:</b> fatty liver, then alcoholic hepatitis, then cirrhosis (scars that don’t heal). <b>Heart:</b> high blood pressure and a weakened heart muscle. <b>Brain:</b> memory problems, and teen brains are still developing into the 20s. <b>Cancer:</b> alcohol causes at least 7 kinds. About <b>178,000</b> people in the U.S. die each year from excessive drinking (CDC, 2020–2021).</p>';e.appendChild(c2);
       mcq(e,"morn3","Which organ does most of the work of breaking down alcohol, and can end up permanently scarred (cirrhosis)?",["The heart","The liver","The lungs","The stomach"],1,
-        "The liver. Heavy drinking causes fatty liver, then hepatitis (swelling), then cirrhosis: scar tissue that doesn’t heal.",function(){if(!$("mn"))nextBtn(e,"Next: exit ticket",true).id="mn";});});});
+        "The liver. Heavy drinking causes fatty liver, then hepatitis (swelling), then cirrhosis: scar tissue that doesn’t heal.",function(){if(!$("mn"))nextBtn(e,"Next: the ad and the wallet",true).id="mn";});});});
 }
 
-/* ---------- 5. Exit ---------- */
+
+/* ---------- 5. The ad and the wallet: alcohol marketing and money ---------- */
+function stepMoney(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · The ad and the wallet</div><h2>Who is selling Alex the night?</h2>'+
+  '<p>Before the party, Alex scrolled past this ad three times. It’s made up, but it’s built like real ones.</p>'+
+  '<div class="adbox"><div class="adsky"><div class="adsun"></div><div class="adwave"></div></div><div class="adtxt"><div class="adbrand">COASTLINE LIGHT</div><div class="adtag">Live the weekend.</div><div class="adsmall">Friends. Sunsets. No limits. · Please drink responsibly.</div></div></div>'+
+  '<div class="mgrid"><div><b>$3.45 billion</b>What 14 alcohol companies spent on marketing in one year (FTC, 2011 data). That’s about $9.5 million a day.</div><div><b>12 of 12</b>Long-term studies that found teens who see more alcohol ads drink more (2017 review).</div><div><b>More than half</b>Share of all U.S. alcohol drunk by the heaviest 10% of drinkers, who average about 74 drinks a week.</div><div><b>45%</b>Americans who know alcohol causes cancer. The warning label hasn’t changed since 1988 (Surgeon General, 2025).</div></div></div><div id="kq"></div>';
+  var h=$("kq");
+  mcq(h,"mkt1","The Coastline Light ad shows friends laughing at a beach sunset. What important fact does it leave out?",["Which nearby stores sell the beer at the very lowest price","That alcohol can cause cancer and slows judgment","Whether the beach in the ad is a real place you could visit","Whether the actors in the ad are really friends in real life"],1,
+    "Ads sell a feeling and leave out the costs: hangovers, DUIs, injuries, cancer and addiction.",function(){
+    if($("k2"))return;var d=document.createElement("div");d.id="k2";h.appendChild(d);
+    mcq(d,"mkt2","The ad says “drink responsibly.” But the heaviest 10% of drinkers drink more than half of all alcohol. What does that suggest?",["Heavy drinkers mostly buy cheap brands that never run any ads","Alcohol companies depend on a lot of heavy drinking","Most adults drink about 74 drinks every week with no harm","The “drink responsibly” message has ended heavy drinking"],1,
+      "If everyone drank “responsibly,” the companies would lose much of their sales. The slogan sounds caring, but the business depends on heavy drinking.",function(){
+      if($("k3"))return;var e=document.createElement("div");e.id="k3";d.appendChild(e);
+      mcq(e,"mkt3","A 2023 review of 107 studies (4.8 million people) tested “a drink a day is good for your heart.” What did it find?",["Light drinkers lived much longer than people who never drank at all","No benefit: light drinkers didn’t live longer","Red wine protects the heart, but beer and liquor don’t help at all","Only adults over 65 get a real health benefit from a daily drink"],1,
+        "Older studies counted sick ex-drinkers as “non-drinkers,” which made drinkers look healthier. Fixing that, the benefit disappeared. (Stockwell et al., 2023)",function(){
+        if($("k4"))return;var f=document.createElement("div");f.id="k4";e.appendChild(f);
+        var c=document.createElement("div");c.className="card";
+        c.innerHTML='<p><b>The wallet.</b> Ads never show the price tag over a lifetime. Drag the slider: what if that money went into an investment that grows about <b>7% a year</b> (roughly the U.S. stock market’s long-run average after inflation; not guaranteed) from age 21 to 65?</p>'+
+          '<label for="mw"><b id="mwv"></b></label><input type="range" id="mw" min="0" max="150" step="1" value="20" style="width:100%">'+
+          '<div class="mgrid"><div><b id="mws"></b>Spent on alcohol by age 65</div><div><b id="mwi"></b>If invested instead, by age 65</div></div>'+
+          '<p class="muted" style="font-size:14px">The average U.S. household spent $643 on alcohol in 2024, about $12 a week (BLS).</p>';
+        f.appendChild(c);
+        function upd(){var v=+$("mw").value;$("mwv").textContent="$"+v+" a week";$("mws").textContent=money(v*52*44);$("mwi").textContent=money(grow(v,44));}
+        $("mw").oninput=upd;upd();
+        mcq(f,"mkt4","Jordan spends $20 a week on alcohol from age 21 to 65: $45,760 total. About how much would it grow to if Jordan invested it instead?",["About $46,000, the same amount","About $90,000","About $285,000","More than $5 million"],2,
+          "About $285,000. Invested money earns growth on its growth, so it grows faster the longer it sits.",function(){
+          if($("k5"))return;var g=document.createElement("div");g.id="k5";g.className="card";f.appendChild(g);
+          g.innerHTML='<p><b>Your turn.</b> Rewrite the Coastline Light slogan so it’s honest, <b>or</b> say what you would do with $1,040 a year instead, and why.</p><textarea id="mkw" maxlength="600"></textarea>';
+          var w=$("mkw");w.value=S.answers.mktWhy||"";var nb=nextBtn(g,"Next: exit ticket",w.value.trim().length>=30);nb.id="mkn";
+          w.oninput=function(){S.answers.mktWhy=w.value;save();nb.disabled=w.value.trim().length<30;};});});});});
+}
+function grow(perWeek,yrs){var r=Math.pow(1.07,1/12)-1,m=perWeek*52/12,n=yrs*12;return m*(Math.pow(1+r,n)-1)/r}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+
+/* ---------- 6. Exit ---------- */
 function stepExit(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit ticket</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="eq"></div>';
   var h=$("eq");
   mcq(h,"exit1","At a party, you find someone who threw up, can’t be woken up, and has cold, bluish skin. What do you do?",["Let them sleep it off on the couch and check later","Give them strong coffee and water to wake them up","Put them in a cold shower to bring them around","Call 911, turn them on their side, and stay"],3,"PUBS sign means call 911, recovery position, stay.",function(){
     if($("e2"))return;var d=document.createElement("div");d.id="e2";h.appendChild(d);
@@ -306,7 +342,7 @@ function stepExit(app){
 
 /* ---------- 5. Results ---------- */
 function stepResults(app){
-  var ids=["pour","pourQ","bac1","bac2","est0","dec0","est1","dec1","est2","dec2","est3","dec3","est4","dec4","nightQ","morn1","morn2","morn3","exit1","exit2"];
+  var ids=["pour","pourQ","bac1","bac2","est0","dec0","est1","dec1","est2","dec2","est3","dec3","est4","dec4","nightQ","morn1","morn2","morn3","mkt1","mkt2","mkt3","mkt4","exit1","exit2"];
   var tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
   S.finished=S.finished||Date.now();save();
   var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
@@ -318,13 +354,13 @@ function stepResults(app){
   '<div class="grid"><div>Safest choice on first try: <b>'+dec+' of 5</b></div><div>BAC estimates: <b>'+est+'%</b></div><div>Pours close: <b>'+Math.round((S.scores.pour||0)*3)+' of 3</b></div><div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
   '<p>Completion code <span class="code">'+code+'</span></p></div>'+
   '<div class="card"><p><b>To turn in:</b> take a screenshot of the results card above and submit it in Schoology. Then press the button below and paste your written answer into the same Schoology assignment.</p><button class="btn" id="cp">Copy my written answer</button> <span class="muted" id="cpd"></span></div>';
-  var T_="One Night, Five Decisions (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy plan: "+(S.answers.exitWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
+  var T_="One Night, Five Decisions (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy plan: "+(S.answers.exitWhy||"")+"\n\nAd and wallet: "+(S.answers.mktWhy||"");var WA_=T_.split("\n").slice(3).join("\n").trim();
   if(WA_)app.querySelector(".res").insertAdjacentHTML("beforeend",'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+esc(WA_)+'</div></div>');
   var tc_=$("cp").parentNode,tp_=tc_.querySelector("p"),cw_=/code word/.test(tp_.innerHTML);
   tp_.innerHTML='<b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)'+(cw_?" Your code word isn’t on the card, so it stays private.":"");
   var dl_=document.createElement("button");dl_.className="btn";dl_.textContent="Download screenshot";tc_.insertBefore(dl_,$("cp"));tc_.insertBefore(document.createTextNode(" "),$("cp"));
   dl_.onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,"u4d3")};
-  $("cp").onclick=function(){var t="One Night, Five Decisions (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy plan: "+(S.answers.exitWhy||"");
+  $("cp").onclick=function(){var t="One Night, Five Decisions (U4 D4) — "+S.name+"\nScore: "+pct+"%  Code: "+code+"\n\nMy plan: "+(S.answers.exitWhy||"")+"\n\nAd and wallet: "+(S.answers.mktWhy||"");
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("cpd").textContent="Copied."},function(){$("cpd").textContent="Couldn't copy automatically; select and copy the text below.";var ta=document.createElement("textarea");ta.value=t;app.appendChild(ta);});};
 }
 function saveCardPNG(el,name,tag){
