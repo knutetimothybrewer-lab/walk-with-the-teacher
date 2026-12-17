@@ -167,13 +167,17 @@ async function completeRescueLab(page) {
   for (let i = 0; i < 10; i++) await page.click('#aed-pad');
   await page.waitForFunction(() => /Simulation complete/.test((document.querySelector('.sim-summary') || {}).textContent || ''), null, { timeout: 10000 });
 }
-/** Tag six posts in the feed and walk through the practice registry. */
-async function completeFeedLab(page) {
-  await page.waitForSelector('.feed-lab');
-  const tags = { p1: 'myth', p2: 'fact', p3: 'myth', p4: 'myth', p5: 'opinion', p6: 'fact' };
-  for (const [id, t] of Object.entries(tags)) await page.click('.tag-btn[data-post=' + id + '][data-tag=' + t + ']');
-  await page.click('#ftab-reg');
-  for (let i = 0; i < 3; i++) await page.click('#reg-next');
+/** Hang a sign on every hazard, check every schedule and open every rights card. */
+async function completeShopLab(page) {
+  await page.waitForSelector('.shop-lab');
+  const signs = await page.locator('#spanel-signs .tagbar').count();
+  for (let i = 0; i < signs; i++) await page.locator('#spanel-signs .tagbar').nth(i).locator('.tag-btn').first().click();
+  await page.click('#stab-rules');
+  const jobs = await page.locator('#spanel-rules .tagbar').count();
+  for (let i = 0; i < jobs; i++) await page.locator('#spanel-rules .tagbar').nth(i).locator('.tag-btn').first().click();
+  await page.click('#stab-rights');
+  const cards = await page.locator('#spanel-rights .btn').count();
+  for (let i = 0; i < cards; i++) await page.locator('#spanel-rights .btn').nth(i).click();
   await page.waitForFunction(() => /Simulation complete/.test((document.querySelector('.sim-summary') || {}).textContent || ''), null, { timeout: 5000 });
 }
 /** Build the escape plan, get out of both fires with it, and treat three cases. */
@@ -214,10 +218,10 @@ async function completeRoadLab(page) {
   await page.waitForFunction(() => /Simulation complete/.test((document.querySelector('.sim-summary') || {}).textContent || ''), null, { timeout: 5000 });
 }
 async function completeSim(page) {
-  await page.waitForSelector('.road-lab, .home-lab, .feed-lab, .crash-lab, .rescue-lab', { timeout: 10000 }).catch(() => {}); // sims load on demand
+  await page.waitForSelector('.road-lab, .home-lab, .shop-lab, .crash-lab, .rescue-lab', { timeout: 10000 }).catch(() => {}); // sims load on demand
   if (await page.locator('.road-lab').count()) return completeRoadLab(page);
   if (await page.locator('.home-lab').count()) return completeHomeLab(page);
-  if (await page.locator('.feed-lab').count()) return completeFeedLab(page);
+  if (await page.locator('.shop-lab').count()) return completeShopLab(page);
   if (await page.locator('.crash-lab').count()) return completeCrashLab(page);
   if (await page.locator('.rescue-lab').count()) return completeRescueLab(page);
   throw new Error('unknown simulation');
@@ -231,4 +235,4 @@ async function check(page, id) {
 }
 const feedback = (page, id) => page.locator('#item-' + id + ' .feedback').innerText();
 
-module.exports = { getJson, Ctl, CODES, signIn, open, beginAssessment, startChapter, goToUnit, itemsOf, answer, check, completeCrashLab, completeRescueLab, completeFeedLab, completeHomeLab, completeRoadLab, completeSim, feedback, assert };
+module.exports = { getJson, Ctl, CODES, signIn, open, beginAssessment, startChapter, goToUnit, itemsOf, answer, check, completeCrashLab, completeRescueLab, completeShopLab, completeHomeLab, completeRoadLab, completeSim, feedback, assert };

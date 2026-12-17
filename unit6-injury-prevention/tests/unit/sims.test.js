@@ -6,17 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'sims', f), 'utf8');
 
-test('Mission 3 feed never mentions the three scored myths (care, open casket, age/health) or their facts', () => {
-  const src = read('feed.js').toLowerCase();
-  ['casket', 'try as hard', 'too old', 'age and health', 'declared', 'dressed for the service', 'automatically rule'].forEach((needle) => assert.ok(!src.includes(needle), 'feed.js contains "' + needle + '"'));
-});
-
-test('Mission 3 feed: every post has a verdict, a fact and a source, and the six-post minimum is possible', () => {
-  const src = read('feed.js');
-  const posts = src.match(/\{ id: 'p\d'[^]*?src: '[^']*' \}/g) || [];
-  assert.equal(posts.length, 8);
-  posts.forEach((p) => { assert.match(p, /truth: '(myth|fact|opinion)'/); assert.match(p, /fact: '/); assert.match(p, /src: '/); });
-  assert.ok(posts.filter((p) => /truth: 'myth'/.test(p)).length >= 3 && posts.filter((p) => /truth: 'fact'/.test(p)).length >= 3 && posts.filter((p) => /truth: 'opinion'/.test(p)).length >= 1);
+test('Mission 3 shop lab uses different hazards and workers from the scored questions', () => {
+  const src = read('shop.js').toLowerCase();
+  ['meat slicer', 'forklift', 'dough mixer', 'low pipe', 'saw blade', 'open panel', '8:30', 'october'].forEach((needle) => assert.ok(!src.includes(needle), 'shop.js contains "' + needle + '"'));
 });
 
 test('Mission 1 crash lab does not show the belt or helmet effectiveness percentages, and Mission 2 rescue lab never says "Chain of Survival" in order', () => {

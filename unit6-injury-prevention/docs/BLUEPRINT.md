@@ -66,3 +66,17 @@ Mix: 4 multiple choice, 3 multi-select-style (12, 20 + scenario), 2 sort, 3 matc
 | 5 Digital and Road Safety | 20 | 4 | Phone-and-road scenes (drive, bike, walk) and ruler drop |
 
 Open questions 1 to 5 above were answered by the teacher (phrase `HEALTH-TEACHER`, 25/15 points, cyclist helmet, illustrative physics, Day 4 wording). Items still open are in `DISCREPANCIES.md`.
+
+---
+## v2 realignment (Dec 17 2026)
+The unit was rebuilt as six v2 days (D1 Not an Accident, D2 Eyes Up, D3 First Five Minutes, D4 Home Base, D5 Safe at Work and in the Shop, D6 review + this test). The test keeps five missions, 22 questions and 100 points, and now matches the new days:
+
+| Mission | Day | Points | Change |
+|---|---|---|---|
+| 1 Not an Accident | D1 | 20 | Title only |
+| 2 First Five Minutes | D3 | 25 | M2-03 (compression rate from a trace, a hands-on CPR skill now done outside school) became M2-08 (Delaware Good Samaritan law). M2-04 (CPR with breaths at the pool) became M2-09 (the organ-donation reply, moved here from Mission 3). M2-02/06 and M2-05/07 unchanged. |
+| 3 Safe at Work and in the Shop | D5 | 15 | New. Shop sim (hang signs, check teen work schedules, worker rights). M3-04 sign levels (match), M3-05 legal or not for workers under 18 (select all), M3-06 worker rights (single). The organ-donation feed and M3-01/03 were retired. |
+| 4 Home Base | D4 | 20 | M4-03 (extinguisher classes, no longer taught) became M4-05 (first move for CO, poisoning and burns). |
+| 5 Eyes Up | D2 | 20 | Title only |
+
+No ordering questions. Mission order stays as built (Day 2 content is Mission 5).
