@@ -1,18 +1,18 @@
 {
  "version": "1.0.0",
- "items": 66,
+ "items": 69,
  "perMission": {
   "m1": {
    "min": 13,
    "max": 13,
-   "smin": 291,
-   "smax": 294
+   "smin": 327,
+   "smax": 330
   },
   "m2": {
    "min": 18,
    "max": 18,
-   "smin": 571,
-   "smax": 576
+   "smin": 618,
+   "smax": 623
   },
   "m3": {
    "min": 16,
@@ -23,8 +23,8 @@
   "m4": {
    "min": 13,
    "max": 13,
-   "smin": 395,
-   "smax": 396
+   "smin": 441,
+   "smax": 442
   },
   "m5": {
    "min": 10,
@@ -48,8 +48,8 @@
  "stat": {
   "pts": 99.99999999999999,
   "byLvl": {
-   "K": 20,
-   "AP": 46,
+   "K": 21,
+   "AP": 45,
    "AN": 27,
    "SY": 7
   },
@@ -67,7 +67,7 @@
    "slots": 5,
    "match": 6,
    "multi": 5,
-   "mc": 13,
+   "mc": 16,
    "num": 1,
    "slider": 3,
    "hotspot": 2,
@@ -76,16 +76,18 @@
   },
   "byConcept": {
    "macro-roles": 3,
-   "myplate-build": 4,
+   "meal-build": 4,
    "micro-functions": 2,
    "produce-data": 2,
-   "balanced-pattern": 2,
+   "pyramid-2026": 1,
+   "balanced-pattern": 1,
    "servings-calc": 2,
    "pct-dv": 3.9999999999999996,
    "dual-column": 2,
    "label-reading": 1,
    "front-vs-label": 2,
-   "added-sugar-names": 4,
+   "added-sugar-names": 3.0000000000000004,
+   "caffeine-teens": 1,
    "product-compare": 3,
    "fitt-variables": 3,
    "intensity-talk": 2,
@@ -95,7 +97,8 @@
    "marketing-tech": 6,
    "pqvd": 2,
    "health-halo": 3,
-   "source-credibility": 2,
+   "source-credibility": 1,
+   "body-image-media": 1,
    "smart-components": 3,
    "goal-repair": 4,
    "barriers-strategies": 3,
@@ -115,8 +118,8 @@
  "versionStats": {
   "min": 100,
   "max": 100,
-  "secMin": 2726,
-  "secMax": 2749
+  "secMin": 2855,
+  "secMax": 2878
  },
- "mcShare": 13
+ "mcShare": 16
 }

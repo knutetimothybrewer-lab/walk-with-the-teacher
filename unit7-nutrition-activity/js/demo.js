@@ -4,7 +4,7 @@ import { rng, shuffled } from './util.js';
 
 const FIRST = ['Avery', 'Jordan', 'Riley', 'Sam', 'Taylor', 'Morgan', 'Casey', 'Devon', 'Priya', 'Mateo', 'Amara', 'Luis', 'Mei', 'Noah', 'Zara', 'Kofi', 'Elena', 'Omar', 'Ines', 'Tariq', 'Hana', 'Diego', 'Quinn', 'Rowan', 'Sasha', 'Leilani', 'Emeka', 'Ravi'];
 const LAST = ['Quill', 'Marsh', 'Okafor', 'Lindqvist', 'Reyes', 'Tanaka', 'Brightwater', 'Castellanos', 'Nguyen', 'Abernathy', 'Petrov', 'Halloran', 'Mbeki', 'Fontaine', 'Sorensen', 'Alvarado', 'Whitlock', 'Desai', 'Kowalski', 'Ferreira', 'Bellamy', 'Ishikawa', 'Montague', 'Oyelaran', 'Delacroix', 'Hartwell', 'Vasquez', 'Pemberton'];
-const CONCEPT_BIAS = { 'pct-dv': -1.1, 'resilience-efficiency': -0.8, 'causal-chain': -0.7, 'plan-build': -0.5, 'dual-column': -0.4, 'emerging-tech': -0.4, 'smart-components': 0.7, 'goal-repair': 0.5, 'myplate-build': 0.5, 'macro-roles': 0.4, pqvd: 0.4 };
+const CONCEPT_BIAS = { 'pct-dv': -1.1, 'resilience-efficiency': -0.8, 'causal-chain': -0.7, 'plan-build': -0.5, 'dual-column': -0.4, 'emerging-tech': -0.4, 'smart-components': 0.7, 'goal-repair': 0.5, 'meal-build': 0.5, 'macro-roles': 0.4, pqvd: 0.4 };
 const BLOCK_BIAS = { 'Block 1/2': { labels: -0.1 }, 'Block 3/4': { labels: -0.5, marketing: 0.15 }, 'Block 6/7': { systems: -0.55, goals: 0.2 }, 'Block 8/9': { activity: 0.35, found: 0.2 } };
 const CREDIT = [1, 0.85, 0.75];
 const sig = (x) => 1 / (1 + Math.exp(-x));
