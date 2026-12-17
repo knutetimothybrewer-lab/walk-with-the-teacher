@@ -145,11 +145,19 @@ export default {
       explain: 'Ingredients are listed from the greatest weight to the least. Corn syrup comes first, and cane sugar and honey are sugars too, so added sugars are likely a large share of the bar.'
     } },
     { kind: 'q', block: 'm2b', q: {
-      id: 'l-alias', domain: 'labels', concept: 'added-sugar-names', skill: 'identify', difficulty: 2, qt: 'multi-select', lvl: 'AP', pts: 2, sec: 60,
+      id: 'l-alias', domain: 'labels', concept: 'added-sugar-names', skill: 'identify', difficulty: 2, qt: 'multi-select', lvl: 'AP', pts: 1, sec: 60,
       type: 'multi', prompt: 'Select ALL of these ingredients that are sources of added sugars.',
       opts: [['a', 'Brown rice syrup'], ['b', 'Whole-grain oats'], ['c', 'Evaporated cane juice'], ['d', 'Dextrose'], ['e', 'Almonds'], ['f', 'Honey'], ['g', 'Soy lecithin']],
       ans: ['a', 'c', 'd', 'f'], hints: ['Added sugars can hide under many names: syrups, juices that are evaporated or concentrated, and words ending in -ose.', 'Whole foods such as grains and nuts are not added sugars.'],
       explain: 'Brown rice syrup, evaporated cane juice, dextrose and honey are added sugars. Oats and almonds are whole foods, and soy lecithin is an emulsifier.'
+    } },
+    { kind: 'q', block: 'm2b', q: {
+      id: 'l-caff', domain: 'labels', concept: 'caffeine-teens', skill: 'apply', difficulty: 2, qt: 'multiple choice', lvl: 'AP', pts: 1, sec: 50,
+      type: 'mc', stim: { title: 'Back of the can (Fictional energy drink, 16 oz)', paras: ['Caffeine: 160 mg per can. Added sugars: 54 g. Not recommended for children.'] },
+      prompt: '{N1} drinks one of these cans after school. The American Academy of Pediatrics says teens should have no more than 100 mg of caffeine a day. Which is the best conclusion?',
+      opts: [['a', 'One can is already over the teen limit.'], ['b', 'It is fine, since 160 mg is far below the 400 mg adult limit.'], ['c', 'It is a smart pick before practice because it hydrates you.'], ['d', 'Caffeine leaves the body in an hour, so sleep is not affected.']],
+      ans: 'a', hints: ['Compare the caffeine on the can with the teen limit, not the adult one.', 'About half the caffeine is still in the body 5 to 6 hours later.'],
+      explain: '160 mg is more than the 100 mg a day suggested for teens, so one can is over the limit. The 400 mg figure is for healthy adults. Energy drinks are not sports drinks, and caffeine can still affect sleep many hours later.'
     } },
     { kind: 'pool', id: 'gro-pool', groups: [{ pick: 1, items: GRO.map(groceryStage) }] }
   ]

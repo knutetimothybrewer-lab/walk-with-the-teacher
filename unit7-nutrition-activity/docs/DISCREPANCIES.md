@@ -20,7 +20,7 @@ The assignment asked for every PowerPoint, worksheet, guided-notes packet and do
 | FITT vocabulary | Time = how long (some units say Duration); Type = what kind (some units say Mode) |
 | %DV benchmarks and Daily Values | 5% or less low, 20% or more high; DV values for a 2,000-calorie reference diet |
 | `f-kcal` (4-4-9) | The calories-from-macronutrients calculation is included with the factors stated in the question. Remove it if you did not teach it (then rebalance 1 point) |
-| `f-plate` (MyPlate) | Counts cream cheese, cream and whipped topping as NOT dairy-group foods, and fortified soy milk as a dairy-group alternative (MyPlate classification) |
+| `f-plate` (food groups) | Counts cream cheese, cream and whipped topping as NOT dairy-group foods, and fortified soy milk as a dairy-group alternative (USDA food-group classification, unchanged in the 2025-2030 guidelines) |
 | Health halo, PAUSE-QUESTION-VERIFY-DECIDE | Definitions are standard; the four step names are exactly as written in the brief |
 | SMART wording | Specific, Measurable, Achievable, Relevant, Time-bound (not "Attainable" or "Realistic") |
 | Food, Inc. 2 content | The film itself was not available. Items assess the concepts listed in the brief (food systems, food environments, consolidation, resilience vs efficiency, access, insecurity, ultra-processed foods, marketing, agriculture and environment trade-offs, workers, policy, regenerative agriculture, emerging technology, individual vs systemic influences) using public data. No question depends on a name, date or scene from the film; `s-doc` teaches how to evaluate a documentary claim |

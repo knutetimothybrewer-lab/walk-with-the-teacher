@@ -67,13 +67,20 @@ export default {
       ans: 'a', hints: ['A halo effect means one good-sounding feature changes your impression of everything else. Which option describes that, and uses the label as the check?'],
       explain: 'The health halo effect is when a positive claim about one feature leads people to assume the whole product is healthy. The label shows the product has 14 g of added sugars (28% DV) and no fiber, so the claims do not tell the whole story.' } },
     { kind: 'q', block: 'm4b', q: {
-      id: 'm-sources', domain: 'marketing', concept: 'source-credibility', skill: 'evaluate', difficulty: 2, qt: 'source credibility sort', lvl: 'AP', pts: 2, sec: 80,
+      id: 'm-sources', domain: 'marketing', concept: 'source-credibility', skill: 'evaluate', difficulty: 2, qt: 'source credibility sort', lvl: 'AP', pts: 1, sec: 80,
       type: 'sort', prompt: 'A post claims a supplement helps teens recover faster. Sort each possible source by how credible it is for checking that claim.',
       bins: [['cred', 'More credible'], ['weak', 'Less credible']],
       items: [['a', 'A CDC or NIH web page summarizing research on the topic'], ['b', 'A peer-reviewed study with a control group, published in a medical journal'], ['c', 'A registered dietitian explaining the research and linking sources'], ['d', 'The supplement company\'s own website listing customer testimonials'], ['e', 'An influencer\'s affiliate-link post with a discount code'], ['f', 'Five-star reviews on the product\'s sales page']],
       ans: { a: 'cred', b: 'cred', c: 'cred', d: 'weak', e: 'weak', f: 'weak' },
       hints: ['Ask of each source: does it rely on research and expertise, and does it gain money if you believe the claim?'],
       explain: 'Government health agencies, peer-reviewed research and registered dietitians who cite sources are credible. A company\'s own website, a paid affiliate post and reviews on a sales page all have a financial interest or are anecdotes, not evidence.' } },
+    { kind: 'q', block: 'm4b', q: {
+      id: 'm-body', domain: 'marketing', concept: 'body-image-media', skill: 'evaluate', difficulty: 2, qt: 'scenario', lvl: 'AP', pts: 1, sec: 50,
+      type: 'mc', stim: { title: 'Scenario', paras: ['A fitness influencer posts a perfect-looking gym photo to sell a workout plan. {N1} says, "My body will never look like that. Something is wrong with me."'] },
+      prompt: 'Which response is the most accurate?',
+      opts: [['a', 'Lighting, poses, edits and picking 1 of 200 shots make it an unfair comparison.'], ['b', 'The photo proves the plan works, so buying it is the fastest way to look the same.'], ['c', 'If a photo looks real it is real, because apps cannot change how bodies look much.'], ['d', 'You can tell how healthy someone is just by looking at how their body looks online.']],
+      ans: 'a', hints: ['Think about everything that happens before a photo gets posted.', 'Health cannot be judged by looking at a body, and editing apps change shapes in one tap.'],
+      explain: 'Posted fitness photos are chosen from many shots and shaped by lighting, posing and editing, so comparing an everyday body to them is not fair. You cannot judge health by looking, and a photo is marketing, not evidence that a product works.' } },
     { kind: 'q', block: 'm4b', q: {
       id: 'm-study', domain: 'marketing', concept: 'influence-evidence', skill: 'evaluate', difficulty: 3, qt: 'data-table interpretation', lvl: 'AN', pts: 2, sec: 90,
       type: 'mc',
