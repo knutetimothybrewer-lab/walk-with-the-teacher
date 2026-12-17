@@ -33,6 +33,18 @@ R.spectrum=function(s,o){s.className+=" dark";var Z={h:["Healthy","#16a34a"],u:[
 /* say3: a situation and its passive, aggressive and assertive versions, revealed in order */
 R.say3=function(s,o){s.className+=" dark";var C3=[["Passive","#60a5fa"],["Aggressive","#ef4444"],["Assertive","#22c55e"]];
   s.innerHTML='<div class="kicker">'+esc(o.k||"Say it three ways")+'</div><h2>'+md(o.h)+'</h2><div class="u8sit">'+md(o.sit)+'</div><div class="u8s3">'+o.lines.map(function(l,i){return '<div class="frag" style="--zc:'+C3[i][1]+'"><b>'+C3[i][0]+'</b><q>'+md(l.q)+'</q><span>'+md(l.d)+'</span></div>'}).join("")+'</div>'+(o.cap?'<div class="cap" style="color:rgba(255,255,255,.7)">'+md(o.cap)+'</div>':'');};
+
+/* signal: scenarios one at a time; class picks green (clear yes), yellow (unclear: stop and ask) or red (no) */
+R.signal=function(s,o){s.className+=" dark";var L=[["g","Green: clear yes"],["y","Yellow: unclear, stop and ask"],["r","Red: no"]],i=0;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Green, yellow or red?")+'</div><h2>'+md(o.h)+'</h2><div class="u8sg"><div><div class="u8sc"></div><div class="u8why"></div><div class="u8nav"><button class="pv">◀ Back</button><span class="ct"></span><button class="nx">Next scenario ▶</button></div></div><div class="u8lights">'+L.map(function(l){return '<button class="u8lt '+l[0]+'" data-c="'+l[0]+'">'+l[1]+'</button>'}).join("")+'</div></div>';
+  var sc=s.querySelector(".u8sc"),wy=s.querySelector(".u8why"),ct=s.querySelector(".ct");
+  function show(){var it=o.items[i];sc.innerHTML='<small>SCENARIO '+(i+1)+' OF '+o.items.length+'</small><span>'+md(it.t)+'</span>';wy.innerHTML="";ct.textContent=(i+1)+" / "+o.items.length;
+    s.querySelectorAll(".u8lt").forEach(function(b){b.classList.remove("on","dim")});}
+  s.querySelectorAll(".u8lt").forEach(function(b){b.onclick=function(e){e.stopPropagation();var it=o.items[i];
+    s.querySelectorAll(".u8lt").forEach(function(x){x.classList.toggle("on",x.dataset.c===it.c);x.classList.toggle("dim",x.dataset.c!==it.c)});wy.innerHTML=md(it.why);}});
+  s.querySelector(".pv").onclick=function(e){e.stopPropagation();if(i>0){i--;show()}};
+  s.querySelector(".nx").onclick=function(e){e.stopPropagation();if(i<o.items.length-1){i++;show()}};
+  show();};
 /* spectrum theme: every slide is dark */
 Object.keys(R).forEach(function(k){var f=R[k];R[k]=function(s,o){f(s,o);if(/\bth-spectrum\b/.test(document.body.className)&&!/\bdark\b/.test(s.className))s.className+=" dark";};});
 }]);
