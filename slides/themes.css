@@ -127,3 +127,13 @@ body.th-forecast .slide h1{text-transform:uppercase;letter-spacing:.02em}body.th
 body.th-forecast .slide:not(.dark):not(.teal)::before{height:12px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7)}
 body.th-forecast .title .bar{background:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7)}
 body.th-forecast table.dt th{background:#0b3d91}
+
+/* Unit 3 Day 4: newsroom fact-check (newsprint, double rules, red stamps) */
+body.th-news{--fd:"Playfair Display",Georgia,serif;--bg:#1b1b1b;--glow:#333;--navy:#1b1b1b;--teal:#c62828;--teal2:#ffcdd2;--amber:#c62828;--gold:#ffcc80;--s1:#1b1b1b;--s2:#c62828;--s3:#455a64;--c4:#c62828;--c5:#6d4c41;--c6:#37474f}
+body.th-news .slide:not(.dark):not(.teal){background:#f6f1e7}
+body.th-news .slide:not(.dark):not(.teal)::before{height:9px;background:none;border-top:3px solid #1b1b1b;border-bottom:1.5px solid #1b1b1b;box-sizing:border-box}
+body.th-news .slide.dark{background:#1b1b1b}
+body.th-news .kicker{color:#c62828;letter-spacing:.14em}
+body.th-news .slide h2{border-bottom:3px double #1b1b1b;padding-bottom:6px}body.th-news .slide.dark h2{border-bottom-color:#c62828}
+body.th-news .title .bar{background:#c62828}
+body.th-news table.dt th{background:#1b1b1b}
