@@ -1,0 +1,102 @@
+/* Unit 2 (Mental Health) slide types. Loaded after deck.js; adds renderers through window.DECKX. */
+(function(){
+"use strict";
+var X=window.DECKX;if(!X)return;var R=X.R,D=X.D,md=X.md,esc=X.esc,T=X.T;
+function stop(e){e.stopPropagation()}
+
+/* Word cloud: the teacher types the class's anonymous words; tap a word to mark it as "about illness" */
+R.wordcloud=function(s,o){s.className+=" dark";var KEY="u2-wordcloud-"+(o.id||"a");
+  var W={};try{W=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Anonymous word cloud")+'</div><h2>'+md(o.h)+'</h2><div class="wcw"><div class="wcl"></div><div class="wcr"><div class="wcin"><input type="text" maxlength="30" placeholder="'+esc(T("Type a word, press Enter"))+'"><button class="wcadd">'+esc(T("Add"))+'</button></div><p class="wchint">'+md(o.hint||"")+'</p><div class="wcsum"></div><button class="wcclr">'+esc(T("Clear the cloud"))+'</button></div></div>';
+  var cl=s.querySelector(".wcl"),inp=s.querySelector("input"),sum=s.querySelector(".wcsum");
+  function saveW(){try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){}}
+  function draw(){var ks=Object.keys(W),mx=1,tot=0,ill=0;ks.forEach(function(k){mx=Math.max(mx,W[k].n);tot+=W[k].n;if(W[k].i)ill+=W[k].n});
+    cl.innerHTML=ks.length?ks.sort(function(a,b){return W[b].n-W[a].n}).map(function(k){var f=20+Math.round(W[k].n/mx*40);return '<button class="wcw1'+(W[k].i?" ill":"")+'" data-k="'+esc(k)+'" style="font-size:'+f+'px">'+esc(k)+(W[k].n>1?'<sup>'+W[k].n+'</sup>':'')+'</button>'}).join(""):'<p class="wcempty">'+esc(T("Words show up here."))+'</p>';
+    sum.innerHTML=tot?'<b>'+Math.round(ill/tot*100)+'%</b> '+esc(T("of our words are about illness or problems"))+'<span>'+esc(T("Tap a word to mark it."))+'</span>':'';
+    cl.querySelectorAll(".wcw1").forEach(function(b){b.onclick=function(e){stop(e);W[b.dataset.k].i=!W[b.dataset.k].i;saveW();draw()}});}
+  function add(){var v=inp.value.trim().toLowerCase();if(!v)return;W[v]=W[v]||{n:0,i:false};W[v].n++;inp.value="";saveW();draw();}
+  inp.onclick=stop;inp.onkeydown=function(e){e.stopPropagation();if(e.key==="Enter")add()};
+  s.querySelector(".wcadd").onclick=function(e){stop(e);add()};
+  var armed=false;s.querySelector(".wcclr").onclick=function(e){stop(e);if(!armed){armed=true;this.textContent=T("Tap again to clear");return}W={};saveW();armed=false;this.textContent=T("Clear the cloud");draw()};
+  draw();};
+
+/* Forecast: the mental health continuum as weather. Tap a zone; play a fictional teen's two weeks. */
+R.forecast=function(s,o){s.className+=" dark";var Z=o.zones,n=Z.length;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The continuum")+'</div><h2>'+md(o.h)+'</h2><div class="fcw"><div class="fcband">'+Z.map(function(z,i){return '<button class="fcz" data-i="'+i+'" style="background:'+z.c+'"><span class="fci">'+z.ic+'</span><b>'+esc(z.l)+'</b></button>'}).join("")+'<div class="fcm" style="display:none"><span></span></div></div><div class="fcarrow"><span>'+esc(o.left||"")+'</span><span>'+esc(o.right||"")+'</span></div><div class="fcd"><div class="hbdk">'+esc(o.tap||"Tap a zone")+'</div></div>'+(o.walk?'<div class="fcplay"><button class="trchip">▶ '+esc(o.play||"Play")+'</button><span class="fcday"></span></div>':'')+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".fcd"),m=s.querySelector(".fcm"),tm=null;
+  function zone(i){s.querySelectorAll(".fcz").forEach(function(b){b.classList.toggle("sel",+b.dataset.i===i)});var z=Z[i];
+    d.innerHTML='<div class="hbdn" style="color:var(--gold)">'+z.ic+' '+esc(z.l)+'</div><div class="fccols"><div><div class="hbdk">'+esc(T("What it can look like"))+'</div><p>'+md(z.look)+'</p></div><div><div class="hbdk">'+esc(T("What helps"))+'</div><p>'+md(z.help)+'</p></div></div>';}
+  s.querySelectorAll(".fcz").forEach(function(b){b.onclick=function(e){stop(e);clearInterval(tm);zone(+b.dataset.i)}});
+  if(o.walk){var pb=s.querySelector(".fcplay button"),day=s.querySelector(".fcday");
+    pb.onclick=function(e){stop(e);clearInterval(tm);var k=0;m.style.display="";
+      function stepw(){var w=o.walk[k];m.style.left=w.x+"%";m.querySelector("span").textContent=o.who||"";day.innerHTML='<b>'+esc(w.d)+'</b> '+md(w.t);zone(Math.min(n-1,Math.floor(w.x/(100/n))));k++;if(k>=o.walk.length)clearInterval(tm);}
+      stepw();tm=setInterval(stepw,o.speed||2200);};}
+  s._leave=function(){clearInterval(tm)};};
+
+/* Dual continuum: tap each fictional teen to place them on two axes (mental health x mental illness) */
+R.dualaxis=function(s,o){s.className+=" dark";var P=o.people;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Two different scales")+'</div><h2>'+md(o.h)+'</h2><div class="dxw"><div class="dxl">'+P.map(function(p,i){return '<button class="dxp" data-i="'+i+'"><b>'+esc(p.n)+'</b><span>'+md(p.t)+'</span></button>'}).join("")+'</div><div class="dxr"><div class="dxg"><div class="dxq q0"><em>'+md(o.q[0])+'</em></div><div class="dxq q1"><em>'+md(o.q[1])+'</em></div><div class="dxq q2"><em>'+md(o.q[2])+'</em></div><div class="dxq q3"><em>'+md(o.q[3])+'</em></div>'+P.map(function(p,i){return '<div class="dxdot" data-i="'+i+'" style="left:'+p.x+'%;top:'+(100-p.y)+'%">'+esc(p.n.charAt(0))+'</div>'}).join("")+'</div><div class="dxy">'+md(o.yl)+'</div><div class="dxx">'+md(o.xl)+'</div></div></div><div class="dxd"></div>';
+  var d=s.querySelector(".dxd");
+  s.querySelectorAll(".dxp").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i;b.classList.add("on");s.querySelector('.dxdot[data-i="'+i+'"]').classList.add("on");s.querySelectorAll(".dxdot").forEach(function(x){x.classList.toggle("hi",+x.dataset.i===i)});d.innerHTML='<b>'+esc(P[i].n)+':</b> '+md(P[i].why);}});
+  s._leave=function(){s.querySelectorAll(".dxp,.dxdot").forEach(function(x){x.classList.remove("on","hi")});d.innerHTML=""};};
+
+
+/* Heart monitor: a live ECG line. "Stressor" speeds it up and lists body effects; "Brake pedal" slows it down. */
+R.monitor=function(s,o){s.className+=" dark";var base=o.base||72,hi=o.hi||128,lo=o.lo||64;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live monitor")+'</div><h2>'+md(o.h)+'</h2><div class="mnw"><div class="mnl"><div class="mnscr"><canvas width="1000" height="250"></canvas><div class="mnbpm"><b>'+base+'</b><span>BPM</span></div></div><div class="mnbtns"><button class="mnb st">'+esc(T(o.b1||"⚡ Stressor hits"))+'</button><button class="mnb br">'+esc(T(o.b2||"🫁 Brake pedal: long exhale"))+'</button></div></div><div class="mnr"><div class="mnhd"></div><ul class="mnfx"></ul></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var cv=s.querySelector("canvas"),cx=cv.getContext("2d"),W=cv.width,H=cv.height,bpm=base,goal=base,ph=0,x=0,py=H*.62,last=0,raf=0,tms=[];
+  var bE=s.querySelector(".mnbpm b"),hd=s.querySelector(".mnhd"),fx=s.querySelector(".mnfx");
+  function wave(p){if(p<.08)return 0;if(p<.16)return -10*Math.sin((p-.08)/.08*Math.PI);if(p<.22)return 0;if(p<.24)return 12;if(p<.27)return -95;if(p<.30)return 30;if(p<.42)return 0;if(p<.58)return -22*Math.sin((p-.42)/.16*Math.PI);return 0}
+  function frame(t){if(!last)last=t;var dt=Math.min(.05,(t-last)/1000);last=t;bpm+=(goal-bpm)*Math.min(1,dt*.9);bE.textContent=Math.round(bpm);
+    var col=bpm>100?"#ff3b47":bpm>80?"#ffb03b":"#4be38a";var steps=Math.max(1,Math.round(dt*260));
+    for(var i=0;i<steps;i++){ph=(ph+dt/steps*bpm/60)%1;var nx=x+1,ny=H*.62+wave(ph)*(H/250)*(bpm>100?1.08:1);
+      cx.clearRect(nx,0,26,H);cx.strokeStyle=col;cx.lineWidth=3;cx.beginPath();cx.moveTo(x,py);cx.lineTo(nx,ny);cx.stroke();x=nx;py=ny;if(x>=W){x=0;cx.clearRect(0,0,26,H)}}
+    bE.parentNode.style.color=col;raf=requestAnimationFrame(frame)}
+  function list(h,items){tms.forEach(clearTimeout);tms=[];hd.innerHTML=md(h);fx.innerHTML="";items.forEach(function(it,i){tms.push(setTimeout(function(){var li=document.createElement("li");li.innerHTML=md(it);fx.appendChild(li)},450+i*650))})}
+  s.querySelector(".st").onclick=function(e){stop(e);goal=hi;list(o.h1||"Alarm on",o.stress)};
+  s.querySelector(".br").onclick=function(e){stop(e);goal=lo;list(o.h2||"Brake on",o.calm)};
+  s._enter=function(){cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(frame)};
+  s._leave=function(){cancelAnimationFrame(raf);tms.forEach(clearTimeout);bpm=goal=base;hd.innerHTML="";fx.innerHTML="";cx.clearRect(0,0,W,H);x=0};
+  setTimeout(function(){if(s.classList.contains("on"))s._enter()},50);};
+
+/* Pressure Test: 3 timed rounds of the same paper task; the teacher enters the class averages to graph them. */
+R.pressuretest=function(s,o){s.className+=" dark";var KEY="u2-pt-"+(o.id||"a"),sec=o.sec||30,V=[];try{V=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The Pressure Test")+'</div><h2>'+md(o.h)+'</h2><div class="ptw"><div class="ptl"><div class="ptrs">'+o.rounds.map(function(r,i){return '<button class="ptr" data-i="'+i+'">'+esc(T(r.l))+'</button>'}).join("")+'</div><div class="ptst"><div class="ptban"></div><div class="ptclock">'+sec+'</div><div class="ptmsg">'+md(o.hint||"")+'</div></div></div><div class="ptr2"><div class="hbdk">'+esc(T("Class average score"))+'</div>'+o.rounds.map(function(r,i){return '<label class="ptin"><span>'+esc(T(r.s||r.l))+'</span><input type="number" min="0" max="99" data-i="'+i+'" value="'+(V[i]!=null?V[i]:"")+'"></label>'}).join("")+'<div class="ptbars"></div><button class="ptrev">'+esc(T("Reveal"))+'</button><div class="ptrevt"></div></div></div>';
+  var clock=s.querySelector(".ptclock"),ban=s.querySelector(".ptban"),msg=s.querySelector(".ptmsg"),st=s.querySelector(".ptst"),bars=s.querySelector(".ptbars"),tm=null;
+  function draw(){var mx=Math.max.apply(null,[1].concat(V.filter(function(v){return v!=null&&!isNaN(v)})));bars.innerHTML=o.rounds.map(function(r,i){var v=V[i];return '<div class="ptbar"><i style="height:'+(v?Math.round(v/mx*72):0)+'%"></i><b>'+(v!=null&&v!==""?v:"–")+'</b><span>'+(i+1)+'</span></div>'}).join("")}
+  s.querySelectorAll(".ptin input").forEach(function(inp){inp.onclick=stop;inp.oninput=function(){var v=inp.value===""?null:+inp.value;V[+inp.dataset.i]=v;try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}draw()}});
+  s.querySelectorAll(".ptr").forEach(function(b){b.onclick=function(e){stop(e);clearInterval(tm);var r=o.rounds[+b.dataset.i],left=sec;
+    s.querySelectorAll(".ptr").forEach(function(x){x.classList.toggle("on",x===b)});st.className="ptst r"+b.dataset.i;ban.innerHTML=md(r.ban||"");msg.innerHTML=md(r.msg||"");clock.textContent=left;
+    tm=setInterval(function(){left--;clock.textContent=left;if(left<=0){clearInterval(tm);clock.textContent=T("PENCILS DOWN");st.className="ptst done"}},1000)}});
+  s.querySelector(".ptrev").onclick=function(e){stop(e);s.querySelector(".ptrevt").innerHTML=md(o.reveal||"")};
+  s._leave=function(){clearInterval(tm);st.className="ptst";clock.textContent=sec;ban.innerHTML="";s.querySelector(".ptrevt").innerHTML=""};draw();};
+
+/* Performance curve: drag the pressure slider along an upside-down U */
+R.curve=function(s,o){s.className+=" dark";var Z=o.zones;
+  var pts=[];for(var i=0;i<=100;i++){var y=Math.exp(-Math.pow((i-50)/24,2));pts.push((60+i*8.8).toFixed(1)+","+(330-y*260).toFixed(1))}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The performance curve")+'</div><h2>'+md(o.h)+'</h2><div class="cvw"><svg viewBox="0 0 1000 380" class="cvs"><line x1="60" y1="330" x2="950" y2="330" class="ax"/><line x1="60" y1="330" x2="60" y2="40" class="ax"/><polyline points="'+pts.join(" ")+'" class="cvl"/><text x="505" y="370" class="cvt">'+esc(T(o.xl||"Pressure →"))+'</text><text x="40" y="190" class="cvt" transform="rotate(-90 40 190)">'+esc(T(o.yl||"Performance →"))+'</text><g class="cvpts"></g><circle r="16" class="cvd"/></svg><div class="cvr"><input type="range" min="0" max="100" value="10" class="cvsl"><div class="cvz"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var sl=s.querySelector(".cvsl"),dot=s.querySelector(".cvd"),zd=s.querySelector(".cvz");
+  function upd(){var v=+sl.value,y=Math.exp(-Math.pow((v-50)/24,2));dot.setAttribute("cx",60+v*8.8);dot.setAttribute("cy",330-y*260);var z=Z[0];for(var i=0;i<Z.length;i++){if(v<=Z[i].max){z=Z[i];break}}dot.style.fill=z.c;zd.innerHTML='<b style="color:'+z.c+'">'+esc(T(z.l))+'</b><p>'+md(z.t)+'</p>'}
+  sl.oninput=upd;sl.onclick=stop;
+  s._enter=function(){var V=[];try{V=JSON.parse(localStorage.getItem("u2-pt-"+(o.pt||"a")))||[]}catch(e){}var g=s.querySelector(".cvpts"),xs=[12,50,88],mx=Math.max.apply(null,[1].concat(V.filter(function(v){return v!=null})));
+    g.innerHTML=V.map(function(v,i){if(v==null||v==="")return "";var x=60+xs[i]*8.8,y=330-v/mx*260;return '<circle cx="'+x+'" cy="'+y+'" r="9" class="cvp"/><text x="'+(x+14)+'" y="'+(y+5)+'" class="cvpt">'+esc(T("Round"))+' '+(i+1)+'</text>'}).join("")};
+  upd();setTimeout(function(){if(s.classList.contains("on"))s._enter()},50);};
+
+/* Pulse check + guided cyclic sigh (two quick inhales, one long exhale) */
+R.breathe=function(s,o){s.className+=" dark";var KEY="u2-pulse-"+(o.id||"a"),P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Pulse check")+'</div><h2>'+md(o.h)+'</h2><div class="brw"><div class="brl"><div class="brc"><div class="brb"></div><div class="brtx">'+esc(T("Ready"))+'</div></div><div class="brclock"></div></div><div class="brr"><button class="brbtn" data-m="p1">'+esc(T("① 30-second pulse"))+'</button><button class="brbtn" data-m="b">'+esc(T("② 1 minute of cyclic sighing"))+'</button><button class="brbtn" data-m="p2">'+esc(T("③ 30-second pulse again"))+'</button><div class="brin"><label><span>'+esc(T("Class average before"))+'</span><input type="number" data-k="a" value="'+(P.a||"")+'"></label><label><span>'+esc(T("Class average after"))+'</span><input type="number" data-k="b" value="'+(P.b||"")+'"></label><div class="brres"></div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var b=s.querySelector(".brb"),tx=s.querySelector(".brtx"),ck=s.querySelector(".brclock"),res=s.querySelector(".brres"),tm=null,tt=[];
+  function clear(){clearInterval(tm);tt.forEach(clearTimeout);tt=[];b.style.transition="none";b.style.transform="scale(.45)"}
+  function count(n,label){clear();var left=n;tx.textContent=label;ck.textContent=left;tm=setInterval(function(){left--;ck.textContent=left;if(left<=0){clearInterval(tm);ck.textContent=T("Stop. Count ×2 = beats per minute")}},1000)}
+  function breathe(){clear();var left=60;ck.textContent=left;tm=setInterval(function(){left--;ck.textContent=left>0?left:T("Done");if(left<=0)clearInterval(tm)},1000);
+    function cyc(t0){[[0,"Breathe in through your nose",.8,2000],[2000,"Sip in a little more",1,900],[2900,"Long, slow breath out through your mouth",.45,6000]].forEach(function(p){tt.push(setTimeout(function(){tx.textContent=T(p[1]);b.style.transition="transform "+p[3]+"ms ease-in-out";b.style.transform="scale("+p[2]+")"},t0+p[0]))})}
+    for(var c=0;c<7;c++)cyc(c*8900);}
+  s.querySelectorAll(".brbtn").forEach(function(x){x.onclick=function(e){stop(e);var m=x.dataset.m;if(m==="b")breathe();else count(30,T(m==="p1"?"Count your pulse: before":"Count your pulse: after"))}});
+  function show(){if(P.a&&P.b){var d=P.a-P.b;res.innerHTML=d>0?md(T("Down")+" **"+d+"** "+T("beats per 30 seconds. That's the brake pedal working.")):md(T("No drop this time. That's OK: the long exhale still trains the brake."))}else res.innerHTML=""}
+  s.querySelectorAll(".brin input").forEach(function(inp){inp.onclick=stop;inp.oninput=function(){P[inp.dataset.k]=inp.value===""?"":+inp.value;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}show()}});
+  s._leave=function(){clear();tx.textContent=T("Ready");ck.textContent=""};show();};
+
+/* Help strip on every slide when DECK.help is set */
+document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("u2deck");if(!D.help)return;var h=document.createElement("div");h.id="u2help";h.innerHTML=md(D.help);
+  var st=document.getElementById("stage");if(st)st.appendChild(h);});
+})();

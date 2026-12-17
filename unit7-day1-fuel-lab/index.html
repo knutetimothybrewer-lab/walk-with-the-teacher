@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 1 look: periodic table of food (clean white, element tiles) */
+:root{--accent:#e8590c}
+body{background:#fff}
+.bar{background:#1d2433;border-bottom:0}.bar::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#ffb000 0 25%,#e8590c 25% 50%,#7048e8 50% 75%,#1c7ed6 75%)}
+.hero{position:relative}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.tile{position:relative;aspect-ratio:1/1.05;border:0;border-radius:12px;color:#fff;text-align:left;padding:10px 12px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.tile .sy{font:700 44px/1 "Space Grotesk",sans-serif;margin:8px 0 2px}.tile .cg{position:absolute;right:10px;top:10px;font-size:12px}.tile .nm{font-size:14px;font-weight:600}
+.tile.seen::after{content:"✓";position:absolute;right:10px;bottom:8px;font-weight:800}
+.tile.on{outline:4px solid #1d2433;outline-offset:2px}
+.tinfo{background:#f1f3f5;border-radius:12px;padding:14px 16px;min-height:90px}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.calc div{border-radius:10px;padding:10px;color:#fff;text-align:center;font-weight:700}
+.calc b{display:block;font:700 30px "Space Grotesk",sans-serif}
+.who3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.dayp{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.dayp.done{border-color:var(--teal);background:var(--teal-soft)}
+.meal{margin:10px 0}.meal label{font-weight:700;display:block;margin-bottom:4px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.mt{border-radius:10px;padding:8px 10px;font-size:14px;background:var(--red-soft);border-left:5px solid var(--red)}
+.mt.ok{background:var(--teal-soft);border-left-color:var(--teal)}
+.mt b{display:block;font-size:18px}
+.log{background:#f8f9fa;border-left:5px solid #7048e8;border-radius:10px;padding:10px 14px;margin:10px 0}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day1-fuel-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+
+/* ---------- 1. The elements ---------- */
+var EL=[
+ {sy:"C",nm:"Carbohydrates",cg:"4 cal/g",c:"#e89b00",d:"Main fuel for your brain and muscles. Rice, oats, bread, tortillas, fruit, beans, potatoes. Fiber is a carb you can't digest; it keeps you full."},
+ {sy:"P",nm:"Protein",cg:"4 cal/g",c:"#e8590c",d:"Builds and repairs muscle, skin and hair. Chicken, fish, eggs, beans, lentils, tofu, yogurt, nuts. Spread it across your meals."},
+ {sy:"F",nm:"Fat",cg:"9 cal/g",c:"#7048e8",d:"Stores energy, builds every cell wall and helps you absorb vitamins A, D, E and K. Nuts, olive oil, avocado, fish, eggs, cheese."},
+ {sy:"Vi",nm:"Vitamins",cg:"0 cal/g",c:"#2b8a3e",d:"Help turn food into energy, heal cuts and fight infection. Vitamin C helps you absorb iron. Vitamin D helps you use calcium."},
+ {sy:"Mi",nm:"Minerals",cg:"0 cal/g",c:"#1c7ed6",d:"Calcium builds bone, iron carries oxygen, potassium helps your heart beat. Milk, yogurt, fortified soy milk, beans, spinach, bananas."},
+ {sy:"H₂O",nm:"Water",cg:"0 cal/g",c:"#0c8599",d:"About 60% of you. Carries nutrients, cools you down and cushions your brain. Pale yellow urine means you're drinking enough."}];
+function stepElements(app){
+  var seen=S().answers.seen=S().answers.seen||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · The elements</div><h2>Six things your body runs on</h2><p>Tap all six elements. Three give you energy (calories). Three give zero calories but you can\'t live without them.</p><div class="tiles" id="tl"></div><div class="tinfo" id="ti">Tap an element.</div></div><div id="q"></div>';
+  EL.forEach(function(e,i){var b=document.createElement("button");b.className="tile"+(seen[i]?" seen":"");b.style.background=e.c;b.innerHTML='<div class="cg">'+e.cg+'</div><div class="sy">'+e.sy+'</div><div class="nm">'+e.nm+'</div>';
+    b.onclick=function(){seen[i]=1;U7.save();document.querySelectorAll(".tile").forEach(function(x){x.classList.remove("on")});b.classList.add("on","seen");$("ti").innerHTML='<b style="color:'+e.c+'">'+e.nm+' · '+e.cg+'</b><br>'+e.d;check()};$("tl").appendChild(b)});
+  function check(){if(Object.keys(seen).length<6||$("q").childNodes.length)return;
+    U7.chain($("q"),[
+     ["el1","Which group gives <b>zero calories</b> but is still essential?",["Carbohydrates, protein and fat","Vitamins, minerals and water","Only protein and water","Only fat and vitamins"],1,"Vitamins, minerals and water have no calories. They run the chemistry that turns the other three into energy and body parts."],
+     ["el2","What is one important job of <b>fat</b>?",["It is the only fuel that the brain is able to use","It helps you absorb vitamins A, D, E and K","It carries oxygen in your blood","It has no job; the body just stores it"],1,"Fat builds cell walls and carries the fat-soluble vitamins A, D, E and K. Iron carries oxygen; the brain mostly runs on carbs."]],
+     function(){U7.nextBtn($("q"),"Next: energy math",true)});}
+  check();}
+
+/* ---------- 2. Energy math (4-4-9) ---------- */
+function stepEnergy(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Energy math</div><h2>4, 4, 9</h2><p>Every gram of carbohydrate or protein gives about <b>4 calories</b>. Every gram of fat gives about <b>9</b>. Try the calculator, then answer.</p>'+
+   '<label>Carbs: <b id="cv">20</b> g</label><input type="range" id="c" min="0" max="80" value="20"><label>Protein: <b id="pv">10</b> g</label><input type="range" id="p" min="0" max="60" value="10"><label>Fat: <b id="fv">5</b> g</label><input type="range" id="f" min="0" max="40" value="5">'+
+   '<div class="calc"><div style="background:#e89b00"><b id="c4">80</b>from carbs</div><div style="background:#e8590c"><b id="p4">40</b>from protein</div><div style="background:#7048e8"><b id="f9">45</b>from fat</div></div><p style="font-size:22px">Total: <b id="tot">165</b> calories</p></div><div id="q"></div>';
+  function up(){var c=+$("c").value,p=+$("p").value,f=+$("f").value;$("cv").textContent=c;$("pv").textContent=p;$("fv").textContent=f;$("c4").textContent=c*4;$("p4").textContent=p*4;$("f9").textContent=f*9;$("tot").textContent=c*4+p*4+f*9;}
+  ["c","p","f"].forEach(function(k){$(k).oninput=up});up();
+  U7.chain($("q"),[
+   ["en1","A wrap has <b>30 g carbs, 20 g protein and 10 g fat</b>. About how many calories?",["200","290","330","600"],1,"30 × 4 = 120, 20 × 4 = 80, 10 × 9 = 90. Total 290."],
+   ["en2","Which gives <b>more</b> energy: 10 g of fat or 20 g of carbohydrate?",["The 20 g of carbohydrate (80 calories)","The 10 g of fat (90 calories)","They give exactly the same energy","You can't compare different nutrients"],1,"10 × 9 = 90 beats 20 × 4 = 80. Fat packs more than twice the energy per gram."]],
+   function(){U7.nextBtn($("q"),"Next: sort it",true)});}
+
+/* ---------- 3. Sort ---------- */
+var SORT=[
+ {t:"🍚 White rice",b:0,why:"Rice is mostly carbohydrate."},{t:"🥣 Oatmeal",b:0,why:"Oats are mostly carbohydrate, with fiber."},{t:"🍎 Apple",b:0,why:"Fruit is mostly carbohydrate (natural sugar and fiber)."},
+ {t:"🍗 Chicken breast",b:1,why:"Lean chicken is mostly protein."},{t:"🥚 Egg whites",b:1,why:"The white of the egg is almost all protein."},{t:"🐟 Canned tuna",b:1,why:"Tuna is mostly protein."},
+ {t:"🫒 Olive oil",b:2,why:"Oil is pure fat."},{t:"🧈 Butter",b:2,why:"Butter is mostly fat."},{t:"🥑 Avocado",b:2,why:"Avocado is mostly fat, the healthy kind."},
+ {t:"🥜 Peanut butter",b:3,why:"Peanut butter has lots of fat AND protein."},{t:"🫘 Black beans",b:3,why:"Beans give carbs, fiber AND protein."},{t:"🥛 Milk",b:3,why:"Milk has carbs, protein and fat."}];
+function stepSort(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Sort it</div><h2>Mostly carb, protein, fat, or more than one?</h2><p>Tap a food, then tap its bin. Same rule as your food cards in class. Many foods are really a mix.</p><div id="sw"></div></div><div id="q"></div>';
+  U7.sort($("sw"),"sort",["Mostly carb","Mostly protein","Mostly fat","More than one"],U7.shuffle(SORT).map(function(x){return x}).sort(function(){return 0}),function(){if(!$("sn"))U7.nextBtn($("q"),"Next: build three teen days",true).id="sn"});}
+
+/* ---------- 4. Build three teen days ---------- */
+/* each option: v veg, f fruit, d dairy, g whole grain, p protein, h healthy fat, s added sugar (g) */
+var DAYS=[
+ {who:"Marcus, 16 · Game day",ctx:"Marcus has a soccer game at 5 p.m. He needs steady energy all day.",meals:[
+  ["Breakfast",[["Frosted cereal with milk",{d:1,s:12}],["Oatmeal made with milk, with banana and peanut butter",{d:1,f:1,g:1,p:1,h:1}],["Nothing, he overslept",{}],["Toaster pastry and orange soda",{s:31}]]],
+  ["Lunch",[["Two slices of pepperoni pizza and fries",{p:1}],["Turkey sandwich on whole wheat, baby carrots, apple, milk",{p:1,g:1,v:1,f:1,d:1}],["Chips and a sports drink",{s:34}],["Large plain pasta",{}]]],
+  ["Snack",[["Candy bar",{s:24}],["Plain yogurt with berries",{d:1,f:1,p:1}],["Bag of pretzels",{}],["Energy drink",{s:54}]]],
+  ["Dinner",[["Burger, fries and a soda",{p:1,s:39}],["Salmon, roasted potatoes, green beans and a salad",{p:1,v:2,h:1}],["Instant ramen",{}],["Two hot dogs on white buns",{p:1}]]]]},
+ {who:"Ana, 17 · Shop shift",ctx:"Ana works 4 to 9 p.m. at a restaurant. She needs food she can pack, and she gets one 15-minute break.",meals:[
+  ["Breakfast",[["Eggs, whole-wheat toast and an orange",{p:1,g:1,f:1,h:1}],["Iced coffee with flavored syrup",{s:30}],["Two donuts",{s:24}],["Nothing, no time",{}]]],
+  ["Lunch",[["Chicken and black bean bowl with brown rice, peppers and salsa",{p:1,g:1,v:2}],["Gas-station burrito and a soda",{p:1,s:39}],["A bag of chips",{}],["Cup of noodles",{}]]],
+  ["Break snack",[["Cheese stick, an apple and baby carrots",{d:1,f:1,p:1,v:1}],["Fries from the kitchen",{}],["Gummy candy",{s:28}],["Nothing",{}]]],
+  ["Dinner (after 9 p.m.)",[["Leftover fries from work",{}],["Yogurt, whole-grain cereal and a glass of milk",{d:2,g:1,p:1}],["Cookies and juice",{s:40}],["Skip it and go to bed",{}]]]]},
+ {who:"Dev, 15 · Lazy Sunday",ctx:"Dev doesn't drink milk (lactose intolerant) and his family cooks a lot of Indian food.",meals:[
+  ["Breakfast",[["Sugary cereal with almond milk",{s:14}],["Vegetable upma (semolina), and fortified soy milk",{v:1,d:1,p:1}],["Leftover cake",{s:26}],["Nothing until noon",{}]]],
+  ["Lunch",[["Chana masala (chickpeas) with brown rice and cucumber raita made with soy yogurt",{p:1,g:1,v:1,d:1}],["Chips and salsa",{v:1}],["Frozen pizza",{p:1}],["Two packs of crackers",{}]]],
+  ["Snack",[["Mango and a handful of almonds",{f:1,h:1}],["Soda and candy",{s:52}],["Ice cream",{s:20}],["Nothing",{}]]],
+  ["Dinner",[["Chicken tikka with whole-wheat roti, spinach dal and a banana, plus fortified soy milk",{p:1,g:1,v:1,f:1,d:1,h:1}],["Takeout fried rice",{}],["Cereal for dinner",{s:12}],["Instant noodles",{}]]]]}];
+function tally(day,ch){var t={v:0,f:0,d:0,g:0,h:0,prot:[],sug:[]};day.meals.forEach(function(m,i){var o=m[1][ch[i]]||["",{}],x=o[1];["v","f","d","g","h"].forEach(function(k){t[k]+=x[k]||0});t.prot.push(!!x.p);t.sug.push(x.s||0)});return t;}
+function checks(day,ch){var t=tally(day,ch),mainP=t.prot.slice(0,2).concat([t.prot[3]]).every(Boolean);
+  return [["Vegetables",t.v+" of 3",t.v>=3],["Fruits",t.f+" of 2",t.f>=2],["Dairy or fortified soy",t.d+" of 3",t.d>=3],["Whole grains",t.g+" (aim 2-4)",t.g>=2],["Protein at breakfast, lunch, dinner",mainP?"yes":"no",mainP],["A healthy fat",t.h?"yes":"no",t.h>=1],["Added sugar under 10 g every meal",Math.max.apply(null,t.sug)+" g max",Math.max.apply(null,t.sug)<=10]];}
+function stepDays(app){
+  var A=S().answers.days=S().answers.days||[[],[],[]];var cur=S().answers.dayCur||0;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Build three teen days</div><h2>Make each day work</h2><p>Pick one choice for each meal. Watch the checks turn green. All seven must be green before you move to the next teen. The targets come from the 2025-2030 Dietary Guidelines.</p><div class="who3" id="w3"></div></div><div class="card" id="dc"></div><div id="q"></div>';
+  function allOk(i){return A[i].length===4&&checks(DAYS[i],A[i]).every(function(c){return c[2]})}
+  function top(){$("w3").innerHTML=DAYS.map(function(d,i){return '<div class="dayp'+(allOk(i)?" done":"")+'"><b>'+(allOk(i)?"✓ ":"")+d.who+'</b></div>'}).join("")}
+  function draw(){var d=DAYS[cur],ch=A[cur];
+    $("dc").innerHTML='<h3>'+d.who+'</h3><p class="muted">'+d.ctx+'</p>'+d.meals.map(function(m,i){return '<div class="meal"><label for="m'+i+'">'+m[0]+'</label><select id="m'+i+'"><option value="">Choose…</option>'+m[1].map(function(o,k){return '<option value="'+k+'"'+(ch[i]===k?" selected":"")+'>'+o[0]+'</option>'}).join("")+'</select></div>'}).join("")+'<div class="meters" id="mt"></div><div id="dn"></div>';
+    d.meals.forEach(function(m,i){$("m"+i).onchange=function(){var v=this.value;ch[i]=v===""?undefined:+v;U7.save();meters()}});meters();}
+  function meters(){var ch=A[cur];var full=[0,1,2,3].every(function(i){return ch[i]!==undefined});
+    $("mt").innerHTML=checks(DAYS[cur],ch).map(function(c){return '<div class="mt'+(full&&c[2]?" ok":"")+'" data-no-es>'+T(c[0])+'<b>'+T(c[1])+'</b></div>'}).join("");top();
+    $("dn").innerHTML="";if(full&&allOk(cur)){if(cur<2){var b=document.createElement("button");b.className="btn";b.textContent=T("Next teen ▶");b.onclick=function(){cur++;S().answers.dayCur=cur;U7.save();draw()};$("dn").appendChild(b);}else finish();}
+    else if(full){$("dn").innerHTML='<div class="fb bad">'+T("Not there yet. Look at the red checks and swap a meal.")+'</div>';}}
+  function finish(){if($("q").childNodes.length)return;var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+    var ta=U7.writeBox(c,"swapWhy","Pick one swap you made today. What did it fix, and why would it work for that teen\'s real life?",40);U7.gate($("q"),[[ta,40]],"Next: nutrient detective");}
+  top();draw();if([0,1,2].every(allOk))finish();}
+
+/* ---------- 5. Nutrient detective ---------- */
+function stepDetect(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Nutrient detective</div><h2>What\'s missing?</h2><p>Each fictional teen\'s day is missing something important. Find it, then pick the fix.</p></div><div id="q"></div>';
+  var h=$("q");
+  function log(t){var d=document.createElement("div");d.className="log";d.innerHTML=t;h.appendChild(d)}
+  log('<b>Jaylen, 15:</b> soda and a breakfast sandwich · burger and fries · chips · pasta with meat sauce. Never drinks milk, no yogurt, no greens.');
+  U7.mcq(h,"det1","Which nutrient is Jaylen most likely short on?",["Calcium","Fat","Protein","Carbohydrates"],0,"No dairy, no fortified soy and no leafy greens means very little calcium, right when his bones are building their strength for life.",function(){
+    log('<b>Sofia, 16:</b> feels tired and dizzy at practice. Eats bagels, pasta, salad with no beans, fruit. Doesn\'t eat meat.');
+    U7.mcq(h,"det2","What would most likely help Sofia?",["More soda and candy for quick energy before practice","Iron foods like beans and spinach, with vitamin C","Skipping lunch so she can rest more during the day","Only drinking water and avoiding all solid snacks"],1,"Iron carries oxygen. Teen girls need more iron once periods start. Plant iron absorbs better with vitamin C (oranges, peppers). A doctor can check iron with a blood test.",function(){
+      log('<b>Rico, 17:</b> white bread, white rice, juice, crackers, chicken nuggets. No fruit with skin, no vegetables, no beans.');
+      U7.mcq(h,"det3","Rico is often hungry an hour after eating. What is his day missing most?",["Fiber","Salt","Sugar","Caffeine"],0,"Refined grains and juice have had the fiber removed. Fiber from whole grains, beans, fruit and vegetables slows digestion so energy lasts longer.",function(){U7.nextBtn(h,"Next: exit check",true)});});});}
+
+/* ---------- 6. Exit check ---------- */
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+  U7.chain($("q"),[
+   ["x1","In January 2026 the federal government replaced MyPlate. What does the new guide look like?",["A plate split into four equal parts with a glass of milk on the side","An upside-down pyramid with produce, protein and dairy on top","A long list of foods that Americans are now banned from eating","A free calorie-counting app that tracks every bite a person eats"],1,"The 2025-2030 Dietary Guidelines use an upside-down pyramid. Whole grains sit at the narrow tip."],
+   ["x2","Under the new guidelines, what is the most added sugar suggested for any one meal?",["10 grams","25 grams","50 grams","There is no limit"],0,"No more than 10 g of added sugar in a meal, about 2½ teaspoons. Sugar that is naturally in fruit and plain milk doesn't count."]],
+   function(){var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+    var ta=U7.writeBox(c,"exitWhy","Explain to a friend why a balanced day needs all three macronutrients. Give one food example for each.",50);U7.gate($("q"),[[ta,50]],"Next");});}
+
+window.SIM={key:"fuelLab.u7d1.v1",title:"Fuel Lab",tag:"u7d1",unitDay:"Health · Unit 7 · Day 1",
+ intro:"Food is chemistry. In this lab you'll meet the six things your body runs on, do the energy math, sort foods, and fix three real-feeling teen days using the 2026 federal food guide.",
+ steps:[stepElements,stepEnergy,stepSort,stepDays,stepDetect,stepExit],
+ scored:["el1","el2","en1","en2","sort","det1","det2","det3","x1","x2"],weights:{sort:3},scoreOf:{sort:function(){return U7.sortScore("sort",SORT.length)}},
+ extra:function(){return [[T("Sort"),Math.round(U7.sortScore("sort",SORT.length)*100)+"%"],[T("Teen days fixed"),"3 / 3"]]},
+ written:[["Swap I made and why:","swapWhy"],["Why a day needs all three macronutrients:","exitWhy"]],
+ help:"Questions about food, your body or eating? Talk to your school nurse or counselor. If eating ever feels out of control, the ANAD helpline is <b>1-888-375-7767</b>.",
+ challenge:[
+  ["A sports drink has 34 g of added sugar. How many teaspoons is that? (4 g = 1 teaspoon)",["About 3","About 8½","About 15","About 34"],1,"34 ÷ 4 = 8.5 teaspoons, more than three meals' worth under the new 10 g per meal advice."],
+  ["Why do growing teens need more calcium than most adults?",["Teen bones are building most of their lifetime strength","Teens lose most of their calcium through fast hair growth","Calcium gives growing teens extra calories for sports","Adults can no longer absorb any calcium from their food"],0,"Peak bone building happens in the teen years. Calcium and vitamin D now pay off for decades."],
+  ["Which pair helps your body absorb plant iron best?",["Spinach with orange slices","Spinach with a can of soda","Beans with a cup of black coffee","Lentils with nothing else at all"],0,"Vitamin C (orange) helps absorb the iron in plants. Coffee and tea can block some of it."],
+  ["A snack has 8 g protein, 12 g fat and 20 g carbs. About how many calories?",["148","220","300","400"],1,"8 × 4 = 32, 12 × 9 = 108, 20 × 4 = 80. Total 220."],
+  ["Some experts criticized the 2026 guidelines. What did Harvard's nutrition school question?",["The advice to cut back on added sugar","The push for more protein and saturated fat","The advice to eat more vegetables every day","The advice to drink water instead of soda"],1,"They praised the sugar advice but questioned more protein and full-fat foods. Checking more than one expert source is part of reading health news."],
+  ["Which statement about 'good' and 'bad' foods is most accurate?",["One cookie is enough to ruin an otherwise healthy day","Patterns over days and weeks matter more than one food","Fat-free foods are always the healthiest choice in a store","Fruit is bad for you because it has natural sugar in it"],1,"Health comes from patterns. No single food makes or breaks you."]]};
+U7.start();
+</script>
+</body>
+</html>

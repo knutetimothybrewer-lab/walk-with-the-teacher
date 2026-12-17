@@ -1,0 +1,103 @@
+/* Unit 7 (Nutrition and Physical Activity) day themes and renderer styles. Loaded only by unit7-day*.html. */
+
+/* elements: periodic table of food, clean white with element tiles (Unit 7 Day 1) */
+body.th-elements{--bg:#12151c;--glow:#2b3242;--navy:#1d2433;--teal:#2f9e44;--teal2:#b2f2bb;--amber:#e8590c;--gold:#ffb000;--s1:#1d2433;--s2:#2b3242;--s3:#2f9e44;--c4:#e03131;--c5:#1c7ed6;--c6:#7048e8;--fd:"Space Grotesk","Libre Franklin",sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'%3E%3Crect x='14' y='14' width='56' height='60' rx='6'/%3E%3Crect x='104' y='100' width='56' height='60' rx='6'/%3E%3C/g%3E%3Ctext x='30' y='56' font-family='Arial' font-weight='700' font-size='26' fill='%23ffffff' fill-opacity='.06'%3EC%3C/text%3E%3Ctext x='122' y='142' font-family='Arial' font-weight='700' font-size='26' fill='%23ffffff' fill-opacity='.06'%3EP%3C/text%3E%3C/svg%3E")}
+body.th-elements .slide.dark{background:var(--pat),radial-gradient(circle at 80% 8%,#2b3242,#12151c 62%)}
+body.th-elements .slide:not(.dark):not(.teal){background:#fff}
+body.th-elements .slide:not(.dark):not(.teal)::before{height:12px;background:linear-gradient(90deg,#ffb000 0 25%,#e8590c 25% 50%,#7048e8 50% 75%,#1c7ed6 75%)}
+body.th-elements .slide h1,body.th-elements .slide h2,body.th-elements .q{font-family:"Space Grotesk","Libre Franklin",sans-serif;font-weight:700;letter-spacing:-.01em}
+body.th-elements .slide .kicker{color:#e8590c}
+body.th-elements .slide.dark .kicker{color:#ffb000}
+body.th-elements .slide.title{background:#fff;color:#1d2433}
+body.th-elements .slide.title h1{color:#1d2433;font-size:84px}
+body.th-elements .slide.title .kicker{color:#e8590c}
+body.th-elements .slide.title .sub{color:#495057;max-width:640px}
+body.th-elements .slide.title .bar{background:linear-gradient(90deg,#ffb000,#e8590c,#7048e8)}
+body.th-elements .slide.title::before{content:"";position:absolute;right:80px;top:170px;width:330px;height:360px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='360'%3E%3Cg font-family='Arial' font-weight='700' fill='%23fff'%3E%3Crect x='0' y='0' width='150' height='165' rx='12' fill='%23ffb000'/%3E%3Ctext x='22' y='34' font-size='22'%3E4%3C/text%3E%3Ctext x='46' y='112' font-size='76'%3EC%3C/text%3E%3Ctext x='22' y='148' font-size='17'%3Ecarbs%3C/text%3E%3Crect x='170' y='0' width='150' height='165' rx='12' fill='%23e8590c'/%3E%3Ctext x='192' y='34' font-size='22'%3E4%3C/text%3E%3Ctext x='216' y='112' font-size='76'%3EP%3C/text%3E%3Ctext x='192' y='148' font-size='17'%3Eprotein%3C/text%3E%3Crect x='85' y='185' width='150' height='165' rx='12' fill='%237048e8'/%3E%3Ctext x='107' y='219' font-size='22'%3E9%3C/text%3E%3Ctext x='135' y='297' font-size='76'%3EF%3C/text%3E%3Ctext x='107' y='333' font-size='17'%3Efat%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat}
+body.th-elements .slide.teal{background:var(--pat),linear-gradient(135deg,#1d2433,#2b3242 60%,#2f9e44)}
+body.th-elements .simcard .go{background:#e8590c}
+body.th-elements table.dt th{background:#1d2433}
+
+/* elements renderer: tap a tile */
+.u7el{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:start}
+.u7tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.u7t{position:relative;aspect-ratio:1/1.08;border:0;border-radius:14px;color:#fff;text-align:left;padding:12px 14px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.u7t:hover,.u7t.on{transform:translateY(-4px)}
+.u7t.on{outline:5px solid #fff;outline-offset:-5px}
+.u7t .n{font-size:22px;font-weight:700}
+.u7t .sy{font:700 64px/1 "Space Grotesk",sans-serif;margin:6px 0 4px}
+.u7t .nm{font-size:17px;font-weight:600}
+.u7t .cg{position:absolute;right:12px;top:12px;font-size:13px;opacity:.9}
+.u7d{background:rgba(255,255,255,.08);border-radius:16px;padding:22px 24px;min-height:360px;font-size:22px;line-height:1.4}
+.slide:not(.dark) .u7d{background:#f1f3f5}
+.u7d h3{font:700 34px "Space Grotesk",sans-serif;margin:0 0 8px}
+.u7d .row{margin:10px 0}.u7d .row b{display:block;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.u7d .hint{opacity:.7;font-size:22px}
+
+/* pyramid renderer: 2025-2030 upside-down pyramid vs MyPlate */
+.u7py{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;flex:1}
+.u7tri{display:flex;flex-direction:column;align-items:center;gap:8px}
+.u7lay{border:0;color:#fff;font:700 21px "Space Grotesk",sans-serif;padding:14px 10px;cursor:pointer;text-align:center;border-radius:6px;transition:filter .15s,transform .15s}
+.u7lay:hover,.u7lay.on{filter:brightness(1.12);transform:scale(1.02)}
+.u7lay small{display:block;font:600 15px "Libre Franklin",sans-serif;opacity:.9}
+.u7plate{position:relative;width:360px;height:360px;border-radius:50%;margin:0 auto;overflow:hidden;box-shadow:0 0 0 14px #fff,0 0 0 18px #ced4da}
+.u7plate i{position:absolute;font:700 18px "Space Grotesk",sans-serif;color:#fff;font-style:normal}
+.u7sw{display:flex;gap:10px;margin-bottom:12px}
+.u7sw button{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:8px 18px;font:700 18px "Libre Franklin",sans-serif;cursor:pointer}
+.u7sw button.on{background:#e8590c;border-color:#e8590c;color:#fff}
+
+/* agree / debate columns */
+.u7ad{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.u7ad>div{border-radius:16px;padding:20px 24px;font-size:22px;line-height:1.35}
+.u7ad h3{margin:0 0 10px;font:700 28px "Space Grotesk",sans-serif}
+.u7ad ul{margin:0;padding-left:24px}.u7ad li{margin:8px 0}
+
+/* urine color chart */
+.u7pee{display:flex;gap:10px;margin:10px 0}
+.u7pee div{flex:1;height:120px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-weight:700;font-size:17px;color:#1d2433}
+
+/* ===== Day 2: the label look ===== */
+body.th-label{--bg:#111;--glow:#2a2a2a;--navy:#111;--teal:#2f9e44;--teal2:#b2f2bb;--amber:#e8590c;--gold:#ffd43b;--s1:#111;--s2:#343a40;--s3:#2f9e44;--c4:#e03131;--c5:#1c7ed6;--c6:#7048e8;--fd:"Helvetica Neue",Arial,sans-serif}
+body.th-label .slide.dark{background:repeating-linear-gradient(#111 0 46px,#1b1b1b 46px 48px)}
+body.th-label .slide:not(.dark):not(.teal){background:#fff}
+body.th-label .slide:not(.dark):not(.teal)::before{height:14px;background:#111}
+body.th-label .slide h1,body.th-label .slide h2,body.th-label .q{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:-.02em}
+body.th-label .slide.title{background:#fff;color:#111}
+body.th-label .slide.title h1{color:#111;font-size:92px}
+body.th-label .slide.title .kicker{color:#111}
+body.th-label .slide.title .bar{background:#111;height:12px}
+body.th-label .slide.title::before{content:"";position:absolute;right:7%;top:16%;width:300px;height:430px;border:5px solid #111;background:linear-gradient(#111,#111) 0 64px/100% 10px no-repeat,repeating-linear-gradient(#fff 0 34px,#111 34px 35px);opacity:.92}
+body.th-label .slide.title .sub{color:#343a40;max-width:600px}
+.u7lab{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start;margin-top:10px}
+.u7nf{border:3px solid #111;padding:6px 10px;background:#fff;color:#111;font-family:"Helvetica Neue",Arial,sans-serif}
+.u7nf .nft{font-weight:900;font-size:28px;line-height:1;border-bottom:1px solid #111;padding-bottom:3px}
+.u7lr{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #111;background:none;padding:1px 2px;font:inherit;font-size:13px;color:#111;text-align:left;cursor:default}
+.u7lr.tap{cursor:pointer}.u7lr.tap:hover,.u7lr.on,.u7ing.on{background:#ffec99}
+.u7lr.big{font-size:15px;font-weight:700}.u7lr.thick{border-bottom:8px solid #111}.u7lr.thin{border-bottom:4px solid #111}
+.u7lr.cal{font-size:24px;font-weight:900;border-bottom:5px solid #111}
+.u7lr.ind span{padding-left:16px}.u7lr.ind2 span{padding-left:32px}
+.u7nf .nfdv{font-size:11px;padding-top:4px}
+.u7ing{display:block;width:100%;margin:0 0 12px;border:2px dashed #111;background:#fff;color:#111;font:inherit;font-size:13px;text-align:left;padding:8px;cursor:pointer}
+.u7cb{display:grid;grid-template-columns:300px 1fr;gap:26px;margin-top:10px}
+.u7dr{display:grid;gap:8px}
+.u7dr button{display:flex;align-items:center;gap:10px;border:2px solid #111;background:#fff;color:#111;border-radius:10px;padding:8px 12px;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.u7dr button .e{font-size:24px}.u7dr button.on{background:#111;color:#fff}
+.u7st{display:grid;grid-template-columns:230px 1fr;gap:8px 22px;align-items:end}.u7leg{grid-column:1/3;font-size:14px;display:flex;align-items:center;gap:6px}.u7leg .u7cube{position:static;display:inline-block;width:18px;height:16px;animation:none}
+.u7pile{position:relative;height:400px;min-height:400px;border-bottom:4px solid #111}
+.u7cube{position:absolute;width:32px;height:30px;background:#fff;border:2px solid #868e96;border-radius:4px;box-shadow:inset -5px -5px 0 #e9ecef;animation:u7drop .25s ease-out}
+.u7cube.over{border-color:#e03131;box-shadow:inset -5px -5px 0 #ffc9c9}
+@keyframes u7drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+.u7lim{position:absolute;left:-6px;right:-6px;border-top:3px dashed #2f9e44;z-index:2}
+.u7lim span{position:absolute;right:0;top:-22px;font-size:12px;font-weight:700;color:#2f9e44;background:#fff;padding:0 4px}
+.u7cr .big{font-size:64px;font-weight:900;line-height:1}.u7cr .row{font-size:20px;margin:6px 0}
+
+.u7cf{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:14px}
+.u7cfl{position:relative;display:grid;gap:12px;padding-top:26px}
+.u7cfr{display:grid;grid-template-columns:240px 1fr;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px}
+.u7cfr .n{font-size:17px;font-weight:700}.u7cfr .t{position:relative;height:34px;display:block}
+.u7cfr .f{display:block;height:34px;border-radius:0 6px 6px 0;background:#ffd43b;transition:width .9s ease}.u7cfr .f.over{background:#ff6b6b}
+.u7cfr .f{position:relative}.u7cfr b{position:absolute;left:100%;top:6px;margin-left:8px;font-size:18px;white-space:nowrap}.u7cfr.on .n{text-decoration:underline}
+.u7cfline{position:absolute;top:0;bottom:0;border-left:3px dashed #69db7c;z-index:2;pointer-events:none}
+.u7cfline span{position:absolute;top:0;left:6px;font-size:13px;font-weight:700;color:#69db7c;white-space:nowrap}

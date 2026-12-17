@@ -40,3 +40,34 @@ body.th-clinic .title::after{content:"";position:absolute;right:70px;top:90px;wi
 .u8st b{font-size:22px;line-height:1.2;color:var(--navy)}
 .u8st span{font-size:18px;line-height:1.3;color:var(--muted)}
 .dark .u8st{background:rgba(255,255,255,.08)}.dark .u8st b{color:#fff}.dark .u8st span{color:rgba(255,255,255,.75)}
+
+/* Day 2: the spectrum (dark slides, green-yellow-red bar through the whole deck) */
+body.th-spectrum{--bg:#0e1117;--glow:#1f2a37;--navy:#1f2937;--teal:#16a34a;--teal2:#bbf7d0;--amber:#f59e0b;--gold:#fde68a;--s1:#14532d;--s2:#a16207;--s3:#b91c1c;--c4:#dc2626;--c5:#16a34a;--c6:#2563eb;--fd:"Space Grotesk","Libre Franklin",Arial,sans-serif;
+ --pat:linear-gradient(transparent,transparent)}
+body.th-spectrum .slide.dark{background:radial-gradient(circle at 85% 0%,rgba(22,163,74,.16),transparent 40%),radial-gradient(circle at 10% 100%,rgba(220,38,38,.14),transparent 42%),#0e1117}
+body.th-spectrum .slide::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,#16a34a 0%,#84cc16 25%,#facc15 50%,#f97316 72%,#dc2626 100%)}
+body.th-spectrum .slide h2,body.th-spectrum .title h1{font-weight:700;letter-spacing:-.01em}
+body.th-spectrum .title::after{content:"HEALTHY · UNHEALTHY · ABUSIVE";position:absolute;left:72px;right:72px;top:auto;height:auto;bottom:120px;padding-top:34px;font:700 22px var(--fb);letter-spacing:.2em;color:rgba(255,255,255,.75);background:linear-gradient(90deg,#16a34a,#facc15 50%,#dc2626) top/100% 16px no-repeat;border-radius:4px}
+body.th-spectrum .slide.dark ul.pts li{color:#e8edf3}
+/* spectrum: three zones + chips you tap to place */
+.u8sp{margin-top:18px;display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.u8bar{position:relative;height:86px;border-radius:16px;background:linear-gradient(90deg,#16a34a 0%,#84cc16 22%,#facc15 45%,#f97316 68%,#dc2626 100%)}
+.u8bar span{position:absolute;top:50%;transform:translateY(-50%);font:800 24px var(--fd);color:#0e1117;letter-spacing:.06em}
+.u8pin{position:absolute;bottom:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid #0e1117;opacity:0;transition:opacity .3s,left .5s}
+.u8pin.on{opacity:1}
+.u8chips{display:grid;gap:12px}
+.u8chip{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;color:#fff;font:600 21px var(--fb);text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center}
+.u8chip i{font-style:normal;flex:0 0 auto;min-width:30px;height:30px;border-radius:50%;background:#fff;color:#0e1117;font:800 17px var(--fb);display:flex;align-items:center;justify-content:center}
+.u8chip.done{border-color:var(--zc)}.u8chip.done i{background:var(--zc);color:#fff}
+.u8chip small{display:block;font-weight:400;font-size:17px;color:rgba(255,255,255,.78);margin-top:3px}
+.u8zones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.u8zone{border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.06);border-top:10px solid var(--zc)}
+.u8zone>b{display:block;font:700 28px var(--fd);color:var(--zc);margin-bottom:8px}
+.u8zone p{margin:0;font-size:20px;line-height:1.38;color:#e8edf3}.u8zone p b{color:#fff}
+/* say3: one situation, three ways to say it */
+.u8sit{background:rgba(255,255,255,.08);border-radius:16px;padding:16px 22px;font-size:24px;margin:10px 0 18px;color:#fff}
+.u8s3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;align-content:start}
+.u8s3 div{border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.06);border-left:10px solid var(--zc)}
+.u8s3 div>b{display:block;font:700 26px var(--fd);color:var(--zc);margin-bottom:8px}
+.u8s3 q{display:block;font-size:23px;line-height:1.35;color:#fff;quotes:"“" "”"}
+.u8s3 span{display:block;margin-top:10px;font-size:18px;color:rgba(255,255,255,.75)}

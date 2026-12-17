@@ -148,3 +148,23 @@ window.ES=Object.assign(window.ES||{},{
 "Timing depends only on how much exercise a person gets": "El momento depende solo de cuánto ejercicio hace una persona",
 "Many factors shape timing, so a range of several years is normal. A doctor can check if it is very early or very late.": "Muchos factores influyen en el momento, así que un rango de varios años es normal. Un médico puede revisar si es muy temprano o muy tarde."
 });
+window.ES=Object.assign(window.ES||{},{
+"What happens right after an ovary releases an egg (ovulation)?": "¿Qué pasa justo después de que un ovario libera un óvulo (ovulación)?",
+"A sperm reaches the egg inside the ovary": "Un espermatozoide llega al óvulo dentro del ovario",
+"The egg moves into a fallopian tube": "El óvulo pasa a una trompa de Falopio",
+"The egg implants in the uterus lining": "El óvulo se implanta en el revestimiento del útero",
+"The uterus lining sheds as a period": "El revestimiento del útero se desprende como una regla",
+"After ovulation the egg moves into a fallopian tube, where a sperm may reach it.": "Después de la ovulación, el óvulo pasa a una trompa de Falopio, donde puede llegar un espermatozoide.",
+"What happens right after a sperm fertilizes the egg?": "¿Qué pasa justo después de que un espermatozoide fecunda el óvulo?",
+"It divides into more cells on the way to the uterus": "Se divide en más células camino al útero",
+"The baby is born within a few days after that": "El bebé nace unos pocos días después",
+"The egg goes back into the ovary to keep growing": "El óvulo regresa al ovario para seguir creciendo",
+"The lining of the uterus sheds right away as a period": "El revestimiento del útero se desprende enseguida como una regla",
+"The fertilized egg starts dividing into more cells while it travels down the tube to the uterus.": "El óvulo fecundado empieza a dividirse en más células mientras baja por la trompa hacia el útero.",
+"After the fertilized egg implants in the uterus lining, what comes next?": "Después de que el óvulo fecundado se implanta en el revestimiento del útero, ¿qué sigue?",
+"Ovulation releases a brand new egg that same month": "La ovulación libera un óvulo nuevo ese mismo mes",
+"Fertilization happens up in the fallopian tube": "La fecundación ocurre arriba, en la trompa de Falopio",
+"It grows into a fetus over three trimesters": "Crece hasta ser un feto durante tres trimestres",
+"The egg travels back up the fallopian tube again": "El óvulo vuelve a subir por la trompa de Falopio",
+"Once it implants, the embryo grows and becomes a fetus through three trimesters until birth.": "Una vez implantado, el embrión crece y se convierte en feto durante tres trimestres hasta el nacimiento."
+});
