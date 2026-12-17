@@ -32,7 +32,7 @@ body{background:linear-gradient(180deg,#1f2a5a 0,#7a3d78 220px,#fde2e4 520px,#ff
 <main class="wrap" id="app"></main>
 <div class="help">Want to talk through a big decision? A parent or trusted adult, the school counselor or the school nurse can help. If someone is pressuring or hurting you, it’s never your fault: loveisrespect.org, text LOVEIS to 22522, or call 911 in an emergency.</div>
 <script>
-var PR=["Pregnancy and STIs, 100%","Pregnancy only","Lowers both, not 100%"],ST=["S: State","T: Think of options","O: Observe consequences","P: Pick"];
+var PR=["Pregnancy and STIs, 100%","Pregnancy only","Lowers both, not 100%"],KT=["Barrier","Hormonal","Sterilization"],ST=["S: State","T: Think of options","O: Observe consequences","P: Pick"];
 window.SIM={key:"crossroads.u8d5.v1",tag:"u8d5",unitLine:"Health · Unit 8 · Day 5",title:"Crossroads",
 intro:"Follow Jordan, a fictional junior with a big goal, through five short parts: the goal, how well methods work, the STOP model, pressure lines, and a plan. Nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
 parts:[
@@ -42,11 +42,14 @@ parts:[
      ["Which benefit fits Jordan’s goal best?",["More time and energy for school and the nursing program","Being able to skip studying and practicing for the CNA exam next year","Making friends stop talking to Jordan","Never having to make any decisions again"],0,"Waiting removes the risk of an unplanned pregnancy or STI while Jordan works toward a career."],
      ["Jordan dated someone before and was sexually active. Can Jordan choose abstinence now?",["Yes, anyone can choose it at any time","No, it only counts if you never had sex","Only with a parent’s written permission","Only after waiting at least five years"],0,"Anyone can choose abstinence at any time, for any reason."]]},
 {name:"How well methods work",h:"Compare the methods",
- lead:'<p>Out of 100 people using each method for a year (typical use), about how many get pregnant? <small>(CDC; “no method” from Contraceptive Technology)</small></p><div class="meth"><div><span>Abstinence (kept)</span><i style="--w:0%;--c:#22c55e"></i><b>0</b></div><div><span>Implant</span><i style="--w:1%;--c:#f59e0b"></i><b>0.1</b></div><div><span>IUD</span><i style="--w:1%;--c:#f59e0b"></i><b>0.8</b></div><div><span>Shot</span><i style="--w:4%;--c:#fb923c"></i><b>4</b></div><div><span>Pill</span><i style="--w:7%;--c:#fb923c"></i><b>7</b></div><div><span>Male condom</span><i style="--w:13%;--c:#ec4899"></i><b>13</b></div><div><span>No method</span><i style="--w:85%;--c:#ef4444"></i><b>85</b></div></div>',
+ lead:'<p>Out of 100 people using each method for a year (typical use), about how many get pregnant? <small>(CDC; “no method” from Contraceptive Technology)</small></p><div class="meth"><div><span>Abstinence (kept)</span><i style="--w:0%;--c:#22c55e"></i><b>0</b></div><div><span>Implant</span><i style="--w:1%;--c:#f59e0b"></i><b>0.1</b></div><div><span>IUD</span><i style="--w:1%;--c:#f59e0b"></i><b>0.8</b></div><div><span>Shot</span><i style="--w:4%;--c:#fb923c"></i><b>4</b></div><div><span>Pill</span><i style="--w:7%;--c:#fb923c"></i><b>7</b></div><div><span>Male condom</span><i style="--w:13%;--c:#ec4899"></i><b>13</b></div><div><span>No method</span><i style="--w:85%;--c:#ef4444"></i><b>85</b></div></div><p><b>Barrier</b> methods (condoms) block sperm. <b>Hormonal</b> methods (pill, patch, ring, shot, implant) stop ovulation. <b>Sterilization</b> (vasectomy, tubal ligation) is surgery meant to be permanent.</p>',
  qs:[["Abstinence",PR,0,"Both, completely, as long as it’s kept.",1],
      ["Birth control pill",PR,1,"Pregnancy only. The pill doesn’t protect against STIs.",1],
      ["Condoms, used correctly every time",PR,2,"They lower the risk of pregnancy and many STIs, but don’t remove it.",1],
      ["Implant or IUD",PR,1,"Pregnancy only. No STI protection.",1],
+     ["External or internal condom",KT,0,"Barrier: it blocks sperm, and it’s the only kind that also lowers STI risk.",1],
+     ["Pill, patch or shot",KT,1,"Hormonal: hormones stop ovulation. No STI protection.",1],
+     ["Vasectomy or tubal ligation",KT,2,"Sterilization: surgery meant to be permanent, for adults. No STI protection.",1],
      ["Out of 100 people relying on condoms for a year, about how many get pregnant?",["About 13","About 1","About 50","None of them at all"],0,"About 13 in 100 with typical use, because people make mistakes in real life."]]},
 {name:"The STOP model",h:"Jordan’s crossroads",
  lead:'<p>At a party, Jordan’s partner Sam keeps pushing Jordan to go somewhere alone and “stop being so careful.” Jordan uses STOP.</p><div class="steps5"><div><b>S: State</b>The decision and your values</div><div><b>T: Think</b>Of at least three options</div><div><b>O: Observe</b>Consequences, now and later</div><div><b>P: Pick</b>A responsible choice, and why</div></div><p>Which STOP step is each thought?</p>',

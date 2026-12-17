@@ -188,5 +188,18 @@ window.ES=Object.assign(window.ES||{},{
 "Only pick whatever your friends would choose": "Elegir solo lo que elegirían tus amigos",
 "Open the decision up to a group vote": "Someter la decisión a votación del grupo",
 "Overlook all of the risks and decide as quickly as you can": "Ignorar todos los riesgos y decidir lo más rápido posible",
-"O = Observe the possible consequences, right away and later.": "O = Observar las posibles consecuencias, de inmediato y más adelante."
+"O = Observe the possible consequences, right away and later.": "O = Observar las posibles consecuencias, de inmediato y más adelante.",
+"Barrier": "De barrera",
+"Hormonal": "Hormonal",
+"Sterilization": "Esterilización",
+"External or internal condom": "Condón externo o interno",
+"Barrier: it blocks sperm, and it’s the only kind that also lowers STI risk.": "De barrera: bloquea los espermatozoides, y es el único tipo que también baja el riesgo de ITS.",
+"Pill, patch or shot": "Pastilla, parche o inyección",
+"Hormonal: hormones stop ovulation. No STI protection.": "Hormonal: las hormonas detienen la ovulación. No protege contra las ITS.",
+"Vasectomy or tubal ligation": "Vasectomía o ligadura de trompas",
+"Sterilization: surgery meant to be permanent, for adults. No STI protection.": "Esterilización: cirugía pensada para ser permanente, para adultos. No protege contra las ITS.",
+"<b>Barrier</b> methods (condoms) block sperm. <b>Hormonal</b> methods (pill, patch, ring, shot, implant) stop ovulation. <b>Sterilization</b> (vasectomy, tubal ligation) is surgery meant to be permanent.": "Los métodos <b>de barrera</b> (condones) bloquean los espermatozoides. Los métodos <b>hormonales</b> (pastilla, parche, anillo, inyección, implante) detienen la ovulación. La <b>esterilización</b> (vasectomía, ligadura de trompas) es una cirugía pensada para ser permanente.",
+"methods (condoms) block sperm.": "(condones) bloquean los espermatozoides.",
+"methods (pill, patch, ring, shot, implant) stop ovulation.": "(pastilla, parche, anillo, inyección, implante) detienen la ovulación.",
+"(vasectomy, tubal ligation) is surgery meant to be permanent.": "(vasectomía, ligadura de trompas) es una cirugía pensada para ser permanente."
 });
