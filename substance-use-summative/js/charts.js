@@ -18,21 +18,21 @@ export const CHARTS = {
     note: 'Selected years, rounded to the nearest whole percent. Source: CDC National Center for Health Statistics, National Health Interview Survey. Comparisons across the 1997 redesign should be made with caution.'
   },
   youth: {
-    title: 'High school students: current cigarette and e-cigarette use, 2011 to 2024',
-    desc: 'Line chart with two lines. Cigarette use falls from 15.8 percent in 2011 to 1.7 percent in 2024. E-cigarette use rises from 1.5 percent in 2011 to a peak of 27.5 percent in 2019, then falls to 7.8 percent in 2024.',
-    xLabel: 'Survey year', yLabel: 'Percent of high school students (past 30 days)', unit: '%', yDomain: [0, 30], xTicks: [2011, 2014, 2017, 2019, 2021, 2024], decimals: 1,
+    title: 'High school students: current cigarette and e-cigarette use, 2011 to 2025',
+    desc: 'Line chart with two lines. Cigarette use falls from 15.8 percent in 2011 to 1.7 percent in 2024. E-cigarette use rises from 1.5 percent in 2011 to a peak of 27.5 percent in 2019, then falls to 7.8 percent in 2024 and 7.1 percent in 2025.',
+    xLabel: 'Survey year', yLabel: 'Percent of high school students (past 30 days)', unit: '%', yDomain: [0, 30], xTicks: [2011, 2014, 2017, 2019, 2021, 2025], decimals: 1,
     series: [
-      { id: 'ecig', label: 'E-cigarettes', color: '#ff9d57', dash: '', points: [[2011, 1.5], [2014, 13.4], [2015, 16.0], [2017, 11.7], [2018, 20.8], [2019, 27.5], [2020, 19.6], [2021, 11.3], [2022, 14.1], [2023, 10.0], [2024, 7.8]] },
+      { id: 'ecig', label: 'E-cigarettes', color: '#ff9d57', dash: '', points: [[2011, 1.5], [2014, 13.4], [2015, 16.0], [2017, 11.7], [2018, 20.8], [2019, 27.5], [2020, 19.6], [2021, 11.3], [2022, 14.1], [2023, 10.0], [2024, 7.8], [2025, 7.1]] },
       { id: 'cig', label: 'Cigarettes', color: '#7cc4ff', dash: '8 5', points: [[2011, 15.8], [2014, 9.2], [2017, 7.6], [2018, 8.1], [2019, 5.8], [2020, 4.6], [2021, 1.9], [2022, 2.0], [2023, 1.9], [2024, 1.7]] }
     ],
     annotations: [{ x: 2020.5, text: 'Survey methods changed (COVID-19)' }],
-    note: 'Selected survey years. Source: CDC and FDA, National Youth Tobacco Survey. Data collection in 2020 and 2021 was affected by COVID-19, so comparisons across those years need caution.'
+    note: 'Selected survey years. Source: CDC and FDA, National Youth Tobacco Survey. Data collection in 2020 and 2021 was affected by COVID-19, so comparisons across those years need caution. The 2025 high school cigarette figure was not reported separately, so that line ends in 2024.'
   },
   youthMini: {
     title: 'High school e-cigarette use, selected years', compact: true,
-    desc: 'Line chart. High school e-cigarette use rises to 27.5 percent in 2019 and falls to 7.8 percent in 2024.',
-    xLabel: 'Survey year', yLabel: 'Percent of students', unit: '%', yDomain: [0, 30], xTicks: [2014, 2019, 2024], decimals: 1,
-    series: [{ id: 'ecig', label: 'E-cigarettes (HS)', color: '#c75a00', points: [[2014, 13.4], [2017, 11.7], [2018, 20.8], [2019, 27.5], [2021, 11.3], [2022, 14.1], [2023, 10.0], [2024, 7.8]] }]
+    desc: 'Line chart. High school e-cigarette use rises to 27.5 percent in 2019 and falls to 7.1 percent in 2025.',
+    xLabel: 'Survey year', yLabel: 'Percent of students', unit: '%', yDomain: [0, 30], xTicks: [2014, 2019, 2025], decimals: 1,
+    series: [{ id: 'ecig', label: 'E-cigarettes (HS)', color: '#c75a00', points: [[2014, 13.4], [2017, 11.7], [2018, 20.8], [2019, 27.5], [2021, 11.3], [2022, 14.1], [2023, 10.0], [2024, 7.8], [2025, 7.1]] }]
   },
   route: {
     title: 'Illustration: strength of effects over time, by how cannabis is taken',
