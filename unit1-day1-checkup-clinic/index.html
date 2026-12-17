@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-Up Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+
+
+:root{--navy:#16305c;--navy-soft:#e3ecfa;--teal:#0f8b6c;--teal-soft:#dcf3ec;--bg:#f4f8ff;--font-display:"Schibsted Grotesk","Libre Franklin",Arial,sans-serif}
+body{background:linear-gradient(90deg,transparent 40px,#f2a3a3 40px 42px,transparent 42px),repeating-linear-gradient(#f7faff 0 31px,#d9e5f6 31px 32px)}
+.hero h1,.res h2,.big,.stat b{font-weight:800}
+.eyebrow{font-family:"Caveat",cursive;font-size:24px;letter-spacing:0;text-transform:none;color:#2f6bd6}
+.chart{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:14px 16px;position:relative;margin:16px 0}
+.chart::before{content:"";position:absolute;left:50%;top:-12px;width:90px;margin-left:-45px;height:16px;background:#8a93a5;border-radius:5px}
+.chart .hw{font-family:"Caveat",cursive;font-size:26px;color:#2f6bd6;line-height:1.2}
+.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.ref th,.ref td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.ref th{background:var(--navy);color:#fff}
+.rb{position:relative;display:flex;height:38px;border-radius:10px;margin:28px 0 8px}.rb div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;text-align:center}
+.rb div:first-child{border-radius:10px 0 0 10px}.rb div:last-of-type{border-radius:0 10px 10px 0}
+.rb .mk{position:absolute;top:-22px;bottom:-6px;width:4px;background:#141d29;border-radius:2px;transition:left .6s}
+.rb .mk b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#141d29;color:#fff;border-radius:6px;padding:0 8px;font-size:14px;white-space:nowrap}
+.tmr{font-family:var(--font-display);font-size:64px;color:var(--navy);line-height:1}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pl .card{margin:0}
+
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day1-checkup-clinic.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Check-Up Clinic</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom activity with fictional patients, not medical advice. Chest pain, fainting or trouble breathing: call <b>911</b>.</div>
+<script>
+var CFG={key:"checkupClinic.u1d1.v1",tag:"u1d1",eyebrow:"Health · Unit 1 · Day 1",title:"Check-Up Clinic",short:"Check-Up Clinic",
+ intro:"Today you work at a teen health clinic (fictional patients). First you take your own pulse. Then you read the ranges, help three patients, practice talking to a doctor and decide where to go for care.",
+ scored:["ranges","p1","p2","p3","talk","where"],
+ parts:[["Read the ranges",["ranges"]],["Three patients",["p1","p2","p3"]],["Doctor talk",["talk"]],["Where to go",["where"]]],
+ written:[["My question for a doctor","myq"]],
+ extra:function(){var a=S.answers;return a.hr?'<p style="margin:4px 0">My Pulse Lab: resting <b>'+a.hr+' bpm</b>'+(a.hr2?', after step-ups <b>'+a.hr2+' bpm</b>':'')+'</p>':''}};
+
+function rangeBar(host,v){var lo=30,hi=130,P=function(x){return Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100))};
+  host.innerHTML='<div class="rb"><div style="width:'+P(60)+'%;background:#2f6bd6">Under 60</div><div style="width:'+(P(100)-P(60))+'%;background:#0f8b6c">Typical resting range: 60-100</div><div style="width:'+(100-P(100))+'%;background:#d62839">Over 100</div><span class="mk" style="left:'+P(v)+'%"><b>'+v+' bpm</b></span></div>';}
+function stepPulse(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Pulse Lab</div><h2>Find your resting heart rate</h2><p>Sit still for a minute. Put two fingers (not your thumb) on the thumb side of your wrist or the side of your neck. Press Start and count every beat until the timer stops.</p><div class="row"><button class="btn" id="t1">Start 15-second count</button><span class="tmr" id="tv">15</span></div><p style="margin-top:12px"><label>Beats I counted in 15 seconds: <input type="number" id="c1" min="5" max="50"></label></p><div id="r1"></div></div><div id="more"></div>';
+  var run=null;function timer(btn,out){btn.onclick=function(){clearInterval(run);var t=15;out.textContent=t;btn.disabled=true;run=setInterval(function(){t--;out.textContent=t;if(t<=0){clearInterval(run);btn.disabled=false;btn.textContent="Count again";out.textContent="Stop!"}},1000)}}
+  timer($("t1"),$("tv"));
+  var c=$("c1");if(S.answers.hr)c.value=Math.round(S.answers.hr/4);
+  function upd(){var n=+c.value;if(n>=5&&n<=50){S.answers.hr=n*4;save();$("r1").innerHTML='<p><b>'+n+' × 4 = '+(n*4)+' beats per minute.</b></p><div id="bar1"></div>';rangeBar($("bar1"),n*4);more()}}
+  c.oninput=upd;
+  var shown=false;function more(){if(shown)return;shown=true;var m=$("more");m.innerHTML='<div class="card"><h3>Now move</h3><p>Do 30 seconds of step-ups on a stair or chair (or a wall sit), then count 15 seconds again right away. Skip this if you have a health reason not to exercise.</p><div class="row"><button class="btn alt" id="t2">Start 15-second count</button><span class="tmr" id="tv2">15</span></div><p style="margin-top:12px"><label>Beats in 15 seconds after moving (optional): <input type="number" id="c2" min="5" max="60"></label></p><p class="muted" id="r2"></p></div><div id="nx"></div>';
+    timer($("t2"),$("tv2"));var c2=$("c2");if(S.answers.hr2)c2.value=Math.round(S.answers.hr2/4);
+    c2.oninput=function(){var n=+c2.value;if(n>=5&&n<=60){S.answers.hr2=n*4;save();$("r2").textContent="After moving: "+n*4+" bpm. Your muscles needed more oxygen, so your heart sped up to deliver it."}};
+    nextBtn($("nx"),"Next: read the ranges",true);}
+  if(S.answers.hr)upd();
+}
+function stepRanges(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Read the ranges</div><h2>The clinic reference chart</h2><table class="ref"><tr><th>Number</th><th>Healthy</th><th>Borderline / elevated</th><th>High</th></tr><tr><td>Blood pressure (13+)</td><td>under 120 <b>and</b> under 80</td><td>120-129 and under 80</td><td>130+ <b>or</b> 80+</td></tr><tr><td>Resting heart rate</td><td>60-100</td><td></td><td>over 100 at rest</td></tr><tr><td>Total cholesterol</td><td>under 170</td><td>170-199</td><td>200+</td></tr><tr><td>LDL cholesterol</td><td>under 110</td><td>110-129</td><td>130+</td></tr><tr><td>Fasting blood sugar</td><td>under 100</td><td>100-125</td><td>126+</td></tr></table><p class="muted" style="font-size:14px;margin-top:6px">Use the chart. For blood pressure, only one number has to be high.</p></div><div id="q"></div>';
+  sortQ($("q"),"ranges","Sort each fictional teen's reading.",[
+   ["Blood pressure 116/74",0,"Both numbers in range."],
+   ["Blood pressure 124/78",1,"Top number 120-129 with the bottom under 80 is elevated."],
+   ["Blood pressure 132/76",2,"Top number 130+ is Stage 1 high."],
+   ["Blood pressure 118/86",2,"The bottom number alone (80-89) makes it Stage 1 high."],
+   ["Resting heart rate 76",0,"Inside 60-100."],
+   ["Fasting blood sugar 112",1,"100-125 is the prediabetes range."],
+   ["Total cholesterol 182",1,"170-199 is borderline."],
+   ["LDL cholesterol 138",2,"130 or more is high."]],
+   ["Healthy","Borderline / elevated","High"],"Readings outside the healthy range are a reason to recheck and follow up, not to panic.",function(){nextBtn($("q"),"Next: the patients",true)});
+}
+function patient(app,n,chart,id,q,opts,c,why,next){
+  app.innerHTML='<div class="eyebrow">Part 3 · Patient '+n+' of 3</div><div class="chart"><div class="hw">'+chart+'</div></div><div id="q"></div>';
+  mcq($("q"),id,q,opts,c,why,function(){nextBtn($("q"),next,true)});
+}
+function stepP1(app){patient(app,1,"Maya, 16 · sports physical<br>BP 134/82 · HR 88<br>\"I ran here from the bus. I feel fine.\"","p1","What is the best next step for Maya?",
+ ["Start blood pressure medicine today","Rest, recheck, and confirm at more visits","Nothing, since teens can’t have high blood pressure","Quit every sport until a heart doctor clears her"],1,
+ "Rushing, nerves and caffeine raise a reading. She should sit quietly for 5 minutes and recheck. A diagnosis needs high readings at 3 separate visits.","Next patient");}
+function stepP2(app){patient(app,2,"Dev, 15 · school nurse<br>Resting HR 104 · sleep 5.5 h<br>3 energy drinks a day","p2","Which change is most likely to bring Dev’s resting heart rate down?",
+ ["Switch to one giant energy drink every morning","Skip breakfast so his body has less to digest","Cut the energy drinks and get more sleep","Do a hard workout right before measuring it"],2,
+ "Caffeine and short sleep both push resting heart rate up. Fewer energy drinks and more sleep are the fix, and the nurse should recheck in a few weeks.","Next patient");}
+function stepP3(app){patient(app,3,"Ari, 17 · yearly checkup<br>Fasting blood sugar 108<br>Dad has type 2 diabetes · sits most of the day","p3","What does Ari’s 108 mean?",
+ ["Healthy, so nothing matters until it reaches 200","Prediabetes range: move daily and follow up","Diabetes for sure, so Ari needs insulin starting tonight","It only counts if Ari’s blood pressure is high too"],1,
+ "100-125 is the prediabetes range. Family history raises Ari’s risk, but daily movement, sleep and fewer sugary drinks can bring it back down. The doctor will recheck.","Next: talk to the doctor");}
+function stepTalk(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Talk to the doctor</div><h2>Four moves at any checkup</h2><p><b>Bring</b> questions and your medicines. <b>Ask</b> what the number means for you. <b>Repeat back</b> the plan. <b>Ask</b> what stays private.</p></div><div id="q"></div>';
+  mcq($("q"),"talk","Which question gets you the most useful answer about a number?",
+   ["Can we skip the blood pressure part since I’m in a hurry?","Is this number healthy for me, and what would help it?","Is it okay if I don’t mention the supplements I take?","Can you just tell my parents and I’ll wait outside?"],1,
+   "Ask what the number means for you and what would help. Always mention medicines and supplements: some raise blood pressure or heart rate.",function(){
+    if($("w"))return;var d=document.createElement("div");d.id="w";$("q").appendChild(d);
+    writeQ(d,"myq","Write one question you would ask a doctor about one of YOUR numbers (blood pressure, heart rate, sleep, BMI, cholesterol or blood sugar).",30);
+    gateNext(d,function(){return (S.answers.myq||"").trim().length>=30},"Next: where to go");});
+}
+function stepWhere(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Where to go</div><h2>Match the care to the situation</h2><p>The school nurse is free and right down the hall. A doctor or clinic handles checkups and follow-ups. 911 is for emergencies.</p></div><div id="q"></div>';
+  sortQ($("q"),"where","Where should each fictional teen go first?",[
+   ["A quick blood pressure recheck during the school day",0,"The nurse can recheck for free."],
+   ["Feeling lightheaded in class after skipping breakfast",0,"The nurse can help and decide if more care is needed."],
+   ["No well visit in 3 years",1,"Teens should have a checkup every year."],
+   ["The nurse found high readings twice and says to get a full workup",1,"A doctor confirms and plans the next steps."],
+   ["A friend collapses and isn’t breathing normally",2,"Call 911 right away."],
+   ["Sudden severe chest pain and trouble breathing",2,"These are emergency signs. Call 911."]],
+   ["School nurse","Doctor or clinic","Call 911"],"",function(){nextBtn($("q"),"See my results",true)});
+}
+var STEPS=[stepStart,stepPulse,stepRanges,stepP1,stepP2,stepP3,stepTalk,stepWhere,stepResults];
+
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, 3rd 25%, then 0 */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.5:tries===3?0.25:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 50% credit. ":tries===3?"Correct on the third try: 25% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
+
+var CH=[["A cross-country runner has a resting heart rate of 50. What’s the most likely reason?", ["Her heart pumps more blood per beat", "Her heart is weak and can’t keep up anymore", "She drank too much coffee before class", "Resting heart rate drops when people are sick"], 0, "Training makes the heart muscle stronger, so it moves more blood each beat and can beat less often."], ["A reading is 118/84. Which category?", ["Normal, because the top number is under 120", "Elevated", "Stage 1 high", "Stage 2 high"], 2, "The bottom number 80-89 is enough to make it Stage 1, even with a normal top number."], ["Why is BMI called a screening tool, not a diagnosis?", ["It can’t tell muscle from fat", "It is only used for adults over 65", "It measures blood sugar instead of weight", "Doctors are not allowed to look at it"], 0, "BMI uses only height and weight, so doctors combine it with other numbers and questions."], ["What does the bottom blood pressure number measure?", ["Pressure while the heart squeezes", "Pressure between heartbeats", "Heartbeats per minute at rest", "How much oxygen is in the blood"], 1, "Diastolic (bottom) is the pressure while the heart relaxes between beats."], ["Which of these can raise a resting heart-rate reading?", ["Sitting quietly for five minutes first", "A good night of 9 hours of sleep", "Caffeine, stress or a fever", "Being a well-trained endurance athlete"], 2, "Caffeine, stress, illness, nicotine and dehydration all push it up."], ["How often should teens have a well visit (checkup)?", ["Only when they feel sick", "Every 5 years after age 12", "Once a year", "Only before playing a school sport"], 2, "The American Academy of Pediatrics recommends a yearly well visit from age 11 to 21."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
+render();
+</script>
+</body>
+</html>

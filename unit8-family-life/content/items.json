@@ -491,41 +491,73 @@
           "items": [
             {
               "id": "C1-04",
-              "type": "order",
-              "topic": "Order the stages from ovulation to birth",
-              "prompt": "Put these stages in order, from first to last.",
-              "points": 2,
+              "type": "single",
+              "topic": "Stages from ovulation to birth: what comes next",
+              "prompt": "A sperm cell has joined the egg in a fallopian tube (fertilization). What happens next?",
+              "points": 1,
               "cog": "understand",
               "obj": [
                 "FL1.4",
                 "FL1.2"
               ],
-              "secs": 70,
+              "secs": 45,
               "unlockAfter": null,
-              "steps": [
+              "options": [
                 {
-                  "id": "s3ee53",
+                  "id": "o2ece97",
+                  "text": "A second egg is released to join the first one."
+                },
+                {
+                  "id": "o5e0909",
                   "text": "The fertilized egg divides as it travels toward the uterus."
                 },
                 {
-                  "id": "sd7ae4",
+                  "id": "o6944e6",
                   "text": "An egg is released from an ovary (ovulation)."
                 },
                 {
-                  "id": "s255b8",
-                  "text": "The embryo develops into a fetus over the months of pregnancy."
+                  "id": "o704b19",
+                  "text": "The embryo develops into a fetus right away in the tube."
                 },
                 {
-                  "id": "s8fff6",
-                  "text": "A sperm cell joins the egg in a fallopian tube (fertilization, also called conception)."
+                  "id": "oc10157",
+                  "text": "The fetus is born."
+                }
+              ]
+            },
+            {
+              "id": "C1-07",
+              "type": "single",
+              "topic": "Stages from ovulation to birth: implantation",
+              "prompt": "The fertilized egg has reached the uterus. What is the next stage?",
+              "points": 1,
+              "cog": "understand",
+              "obj": [
+                "FL1.4",
+                "FL1.2"
+              ],
+              "secs": 45,
+              "unlockAfter": null,
+              "options": [
+                {
+                  "id": "o391a50",
+                  "text": "An egg is released from an ovary (ovulation)."
                 },
                 {
-                  "id": "s524d7",
+                  "id": "o4752e4",
                   "text": "Birth."
                 },
                 {
-                  "id": "s6870f",
+                  "id": "o759509",
                   "text": "The embryo attaches to the lining of the uterus (implantation)."
+                },
+                {
+                  "id": "o894fb3",
+                  "text": "A sperm cell joins the egg (fertilization)."
+                },
+                {
+                  "id": "ofa09ef",
+                  "text": "The egg travels back into the fallopian tube to wait for birth."
                 }
               ]
             }
@@ -2726,36 +2758,71 @@
           "items": [
             {
               "id": "C5-05",
-              "type": "order",
-              "topic": "Order the steps of a health advocacy effort",
-              "prompt": "A student group wants to advocate for accurate health information at school. Put their steps in the best order.",
-              "points": 2,
+              "type": "single",
+              "topic": "Steps of a health advocacy effort: first step",
+              "prompt": "A student group wants to advocate for accurate health information at school. What should they do FIRST?",
+              "points": 1,
               "cog": "apply",
               "obj": [
                 "STD8"
               ],
-              "secs": 70,
+              "secs": 45,
               "unlockAfter": null,
-              "steps": [
+              "options": [
                 {
-                  "id": "sd4b76",
-                  "text": "Gather facts from credible sources."
+                  "id": "o019335",
+                  "text": "Share a message with a poster or announcement."
                 },
                 {
-                  "id": "s633d6",
-                  "text": "Check whether it helped and improve it."
+                  "id": "o315b86",
+                  "text": "Decide the one clear message to share."
                 },
                 {
-                  "id": "sa4b99",
-                  "text": "Share the message, for example with a poster, announcement, or short presentation."
+                  "id": "o3488fc",
+                  "text": "Ask friends to like the group’s social media page before anything else."
                 },
                 {
-                  "id": "sa144f",
+                  "id": "o6aeb13",
                   "text": "Choose a health issue that matters to the school or community."
                 },
                 {
-                  "id": "s7726f",
+                  "id": "oe54731",
+                  "text": "Check whether the effort helped."
+                }
+              ]
+            },
+            {
+              "id": "C5-06",
+              "type": "single",
+              "topic": "Steps of a health advocacy effort: what comes next",
+              "prompt": "The group has chosen its issue and gathered facts from credible sources. What should they do next?",
+              "points": 1,
+              "cog": "apply",
+              "obj": [
+                "STD8"
+              ],
+              "secs": 45,
+              "unlockAfter": null,
+              "options": [
+                {
+                  "id": "o8da05a",
+                  "text": "Share the message right away, before deciding who it is for."
+                },
+                {
+                  "id": "oa9b29b",
+                  "text": "Stop, since the facts are already gathered."
+                },
+                {
+                  "id": "oc3e2bc",
+                  "text": "Choose a different health issue."
+                },
+                {
+                  "id": "oc88a2e",
                   "text": "Decide who the audience is and the one clear message to share."
+                },
+                {
+                  "id": "oe0cf54",
+                  "text": "Check whether it helped and improve it."
                 }
               ]
             }
@@ -3195,6 +3262,6 @@
       ]
     }
   ],
-  "structureHash": "68d2e1e46e27a098e378086acfcf95bf5627ca3163376586819b4721f52707aa",
+  "structureHash": "73c2f679c22d86b010d1a46270cd90dd6e12d2965cd078f312dbb847311ea72e",
   "points": 100
 }

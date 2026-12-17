@@ -20,7 +20,7 @@ export default [
   { id: 'B4', src: 'B', topic: 'Why a pattern beats one isolated symptom', items: ['s5-10', 's5-09'] },
   { id: 'B5', src: 'B', topic: 'Patterns, not labels: stress, anxiety, depression, panic, grief, emotional distress (definition, signs, pattern to notice)', items: ['s5-03'] },
   { id: 'B6', src: 'B', topic: '"Most useful clue" matching table', items: ['s5-04'] },
-  { id: 'B7', src: 'B', topic: 'Smartphone/social media timeline (2007 iPhone, 2010 Instagram, 2012 Facebook acquisition)', items: ['s6-01'], note: 'The brief says teen smartphone ownership crossed 50% around 2012; Pew data says later (see DISCREPANCIES.md), so no ownership-share claim is made in the timeline.' },
+  { id: 'B7', src: 'B', topic: 'Smartphone/social media timeline (2007 iPhone, 2010 Instagram, 2012 Facebook acquisition)', items: ['s6-01', 's6-01b'], note: 'The brief says teen smartphone ownership crossed 50% around 2012; Pew data says later (see DISCREPANCIES.md), so no ownership-share claim is made in the timeline.' },
   { id: 'B8', src: 'B', topic: 'Pew data (95% smartphone; 44% anxious without phone) and the "77% several times a day" figure (CDC)', items: ['s6-03'], note: 'Stats appear in the reading; the item tests what they do and do not show.' },
   { id: 'B9', src: 'B', topic: 'CDC comparison: frequent vs. less-frequent social media users on persistent sadness', items: ['s6-03'] },
   { id: 'B10', src: 'B', topic: 'Correlation ≠ causation; "major cause" vs. "proceed with caution"; stronger causal claim; evidence for causation; third variable', items: ['s6-05', 's6-06', 's6-07'] },
@@ -30,7 +30,7 @@ export default [
   { id: 'B14', src: 'B', topic: 'How to help: Notice → Ask → Listen → Connect; "not responsible for solving, responsible for not ignoring"', items: ['s8-02', 's8-10'], note: 'See DISCREPANCIES.md: Section B lists Notice→Ask→Listen→Connect, Section D lists Listen→Validate→Ask→Connect. The app teaches Section D\'s sequence.' },
   // C. Stress and the Brain
   { id: 'C1', src: 'C · Stress and the Brain', topic: 'Stressor = anything the brain reads as a demand (not always bad)', items: ['s4-01'] },
-  { id: 'C2', src: 'C', topic: 'Stress cycle and fight/flight pathway: amygdala → hypothalamus → adrenals (adrenaline, cortisol) → body ready', items: ['s4-02', 's4-x1'] },
+  { id: 'C2', src: 'C', topic: 'Stress cycle and fight/flight pathway: amygdala → hypothalamus → adrenals (adrenaline, cortisol) → body ready', items: ['s4-02', 's4-02b', 's4-x1'] },
   { id: 'C3', src: 'C', topic: 'Sympathetic "gas pedal" and the whole-body changes', items: ['s4-03'] },
   { id: 'C4', src: 'C', topic: 'Recovery "brake pedal" (parasympathetic): sleep, breathing, movement, support, time', items: ['s4-03', 's4-06'] },
   { id: 'C5', src: 'C', topic: 'Acute vs. chronic: "Am I recovering?"', items: ['s4-04', 's4-09'] },

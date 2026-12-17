@@ -31,7 +31,7 @@ function walk(el){
   if(el.nodeType===3){doText(el);return}
   if(el.nodeType!==1||SKIP[el.tagName]||el.hasAttribute("data-no-es"))return;
   ["placeholder","title","aria-label"].forEach(function(a){var v=el.getAttribute(a);if(v){var r=tr(norm(v));if(r!=null)el.setAttribute(a,r)}});
-  if(el.firstElementChild&&hasText(el)&&simple(el)){var k=keyOf(el);if(VAL.has(k))return;if(ES[k]!==undefined){el.innerHTML=ES[k];return}}
+  if(el.firstElementChild&&hasText(el)&&simple(el)){var k=keyOf(el);if(VAL.has(k))return;var rk=tr1(k);if(rk!=null){el.innerHTML=rk;return}}
   for(var c=el.firstChild;c;){var nx=c.nextSibling;walk(c);c=nx}
 }
 window.I18N={lang:lang,tr:function(s){return lang==="es"?(tr(norm(s))||s):s}};

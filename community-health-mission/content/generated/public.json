@@ -716,7 +716,7 @@
      "points": 3,
      "minutes": 1.5,
      "title": "Agent, host, environment, and next steps",
-     "prompt": "First, match each piece of the picnic scenario to the agent-host-environment triangle. Then put the investigation steps in the order a health department would usually do them.",
+     "prompt": "First, match each piece of the picnic scenario to the agent-host-environment triangle. Then answer: the health department has collected and counted the case reports. Which step usually comes next?",
      "needsGraph": false,
      "fields": [
       {
@@ -753,28 +753,24 @@
       },
       {
        "id": "ord",
-       "type": "order",
-       "label": "Order the steps",
-       "items": [
+       "type": "single",
+       "label": "Next step",
+       "options": [
         {
-         "id": "s3",
-         "t": "Compare who ate what among ill and well people"
-        },
-        {
-         "id": "s5",
-         "t": "Use findings to take action (for example remove the food and advise the public)"
-        },
-        {
-         "id": "s1",
-         "t": "Collect and count the case reports (surveillance)"
-        },
-        {
-         "id": "s4",
-         "t": "Test samples and inspect how food was prepared and stored"
-        },
-        {
-         "id": "s2",
+         "id": "a",
          "t": "Interview ill and well attendees about what they ate"
+        },
+        {
+         "id": "b",
+         "t": "Use findings to take action (for example remove the food)"
+        },
+        {
+         "id": "c",
+         "t": "Test samples and inspect how food was prepared"
+        },
+        {
+         "id": "d",
+         "t": "Tell the public which food caused it"
         }
        ]
       }
@@ -2952,8 +2948,8 @@
      "id": "M6-U1",
      "points": 4,
      "minutes": 2,
-     "title": "Awareness or advocacy, and the planning order",
-     "prompt": "Classify each action. Then put the advocacy planning steps in order.",
+     "title": "Awareness or advocacy, and the next planning step",
+     "prompt": "Classify each action. Then answer: your team has named the problem. Which advocacy planning step comes next?",
      "needsGraph": false,
      "fields": [
       {
@@ -2990,36 +2986,24 @@
       },
       {
        "id": "ord",
-       "type": "order",
-       "label": "Order the steps",
-       "items": [
+       "type": "single",
+       "label": "Next step",
+       "options": [
         {
-         "id": "p5",
-         "t": "Message"
+         "id": "a",
+         "t": "Gather evidence that shows the problem is real"
         },
         {
-         "id": "p2",
-         "t": "Evidence"
+         "id": "b",
+         "t": "Write the message"
         },
         {
-         "id": "p7",
-         "t": "Evaluation"
+         "id": "c",
+         "t": "Take action at the school board meeting"
         },
         {
-         "id": "p4",
-         "t": "Solution"
-        },
-        {
-         "id": "p1",
-         "t": "Problem"
-        },
-        {
-         "id": "p6",
-         "t": "Action"
-        },
-        {
-         "id": "p3",
-         "t": "Audience"
+         "id": "d",
+         "t": "Evaluate whether the plan worked"
         }
        ]
       }

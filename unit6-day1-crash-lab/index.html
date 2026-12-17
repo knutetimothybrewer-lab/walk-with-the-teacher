@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Lab: Not an Accident</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-unit6-day1-crash-lab.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="crash">
+<div class="bar"><div class="bar-in"><span class="brand">Crash Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom simulation. Crash forces come from a simple physics model, so treat them as estimates. Statistics are from the CDC and NHTSA.</div>
+<script src="../u6-sim/engine.js"></script>
+<script>
+window.CFG={key:"crashLab.u6d1.v1",tag:"u6d1",eyebrow:"Health · Unit 6 · Day 1",title:"Crash Lab: Not an Accident",short:"Crash Lab",
+ intro:"Are injuries just bad luck? In this lab you will vote on common myths, read real injury data, run crash tests with and without a seat belt, and test a bike helmet. Then you will explain how one injury could be prevented.",
+ scored:["myth1","d1","d2","crash1","crash2","helm1","exit1"],
+ parts:[["Myths",["myth1"]],["Reading data",["d1","d2"]],["Crash tests",["crash1","crash2"]],["Helmets",["helm1"]],["Exit question",["exit1"]]],
+ written:[["Before, during, after","plan"]],
+ extra:function(){var r=S.answers.runs||[];if(!r.length)return "";return '<div class="grid" style="text-align:left"><div>Crash tests run: <b>'+r.length+'</b></div><div>Highest force: <b>'+Math.max.apply(null,r.map(function(x){return x.g}))+' g</b></div></div>'}};
+
+/* 1. Online Four Corners */
+function stepMyths(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Four Corners</div><h2>Myth or fact?</h2><p>In class, students walk to a corner for each statement. Here, tap your answer. The real data appears after you vote. Votes are not graded.</p></div><div id="v"></div><div id="q"></div>';
+  var ok=voteQ($("v"),"corners",[
+   ["I’m a good driver, so I don’t really need a seat belt.","Myth","Belts protect you from <b>other</b> drivers too. In 2023, <b>54%</b> of young drivers (15–20) killed in crashes were not buckled, when belt use was known (NHTSA)."],
+   ["Most teens who die are killed by diseases like cancer.","Myth","For ages 15–19, <b>injuries</b> cause far more deaths than any disease. Crashes alone killed <b>2,687</b> teens ages 15–19 in 2024 (CDC)."],
+   ["Helmets are really only for little kids and beginners.","Myth","A bike helmet cuts the risk of a serious head injury by about <b>69%</b> at any skill level (40 studies)."],
+   ["My car has airbags, so the seat belt doesn’t matter much.","Myth","Airbags are built to work <b>with</b> belts. Without a belt you can be thrown into an opening airbag and badly hurt (NHTSA)."],
+   ["Most serious injuries are predictable and preventable.","Fact","The same risks show up again and again: speed, no belt, alcohol, phones. Patterns can be predicted, so they can be prevented."],
+   ["Teen guys die from injuries at a higher rate than teen girls.","Fact","Ages 10–19 in 2024: <b>16.3</b> vs. <b>6.7</b> deaths per 100,000, about 2.4 times higher for males (CDC)."]],
+   ["Agree","Disagree","Not sure","It depends"]);
+  var q=$("q");
+  function more(){if($("m1"))return;var d=document.createElement("div");d.id="m1";q.appendChild(d);
+    mcq(d,"myth1","Which statement is a FACT?",["Airbags work well enough without a seat belt","Helmets matter mostly for beginning riders","Most teen deaths are caused by disease","Most serious teen injuries follow patterns"],3,"Injuries follow patterns (speed, no belt, alcohol, phones), so they can be predicted and prevented.",function(){nextBtn(d,"Next: read the data",true)});}
+  var g=document.createElement("div");q.appendChild(g);
+  var b=gateNext(g,ok,"Continue");b.onclick=function(){g.remove();more()};
+  if(ok())more();
+}
+/* 2. Data cards */
+function stepData(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Read the data</div><h2>What kills teens ages 15–19 by injury?</h2>'+
+  '<p>CDC data for 2024: <b>4,235</b> U.S. teens ages 15–19 died from unintentional injuries.</p>'+
+  '<div class="data"><div style="border-left:6px solid #ffd000"><b>2,687</b>motor vehicle crashes<br>12.0 per 100,000</div><div style="border-left:6px solid #d62828"><b>854</b>poisoning (mostly drug overdoses)<br>3.8 per 100,000</div><div style="border-left:6px solid #2563eb"><b>221</b>drowning<br>1.0 per 100,000</div></div>'+
+  '<p class="muted" style="font-size:14px">Source: CDC National Center for Health Statistics, Data Brief 565 (2024 data). A <b>count</b> is how many people. A <b>rate</b> is how many per 100,000 people in that group.</p></div><div id="q"></div>';
+  mcq($("q"),"d1","What does “12.0 per 100,000” mean for crashes?",["Only 12 teens in the whole U.S. died in a crash","About 12 of every 100,000 teens 15–19 died in a crash","12% of all teens in the U.S. were injured in a crash in 2024","Crashes caused 12 out of every 100 teen deaths"],1,"A rate per 100,000 lets you compare groups of different sizes.",function(){
+    if($("d2w"))return;var d=document.createElement("div");d.id="d2w";$("q").appendChild(d);
+    mcq(d,"d2","Which statement does this data support?",["Car crashes cause more teen injury deaths than all other injuries combined","Drowning and poisoning together kill far more teens every year than crashes do","Most teen injury deaths come from falls and fires at home","The data proves that every crash is caused by a teen driver"],0,"2,687 of 4,235 is about 63%. The data shows how many died, not who caused each crash.",function(){nextBtn(d,"Next: crash tests",true)});});
+}
+/* 3. Crash lab */
+function drawCar(svg,cx,bx,by,cr,belt){var cw=250-cr;
+  var wall='<rect x="660" y="80" width="40" height="230" fill="#8a8a8a"/><g fill="#ffd000">'+[0,1,2,3,4,5].map(function(k){return '<rect x="660" y="'+(80+k*40)+'" width="40" height="20"/>'}).join("")+'</g>';
+  var road='<rect x="0" y="300" width="760" height="80" fill="#2b2b2b"/>';
+  var car='<g transform="translate('+cx+',0)"><rect x="0" y="210" width="'+cw+'" height="70" rx="14" fill="#f4f3ee" stroke="#111" stroke-width="4"/><path d="M40 210 L80 160 L'+(cw-70)+' 160 L'+(cw-30)+' 210 Z" fill="#cfe3f2" stroke="#111" stroke-width="4"/><circle cx="55" cy="282" r="24" fill="#111"/><circle cx="'+(cw-55)+'" cy="282" r="24" fill="#111"/></g>';
+  var dummy='<g transform="translate('+bx+','+by+')"><circle r="17" fill="#ffd000" stroke="#111" stroke-width="3"/><path d="M-17 0a17 17 0 0 1 17-17V0z M17 0a17 17 0 0 1-17 17V0z" fill="#111"/><rect x="-14" y="18" width="28" height="44" rx="8" fill="#ffd000" stroke="#111" stroke-width="3"/></g>';
+  svg.innerHTML='<rect width="760" height="380" fill="#1b1b1b"/>'+road+wall+car+dummy+(belt?'<line x1="'+(cx+118)+'" y1="190" x2="'+(bx+12)+'" y2="'+(by+60)+'" stroke="#d62828" stroke-width="6"/>':"");}
+function stepLab(app){
+  var runs=S.answers.runs=S.answers.runs||[];
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Crash tests</div><h2>Belted vs. unbelted</h2><p>In a crash the car stops, but your body keeps moving. A belt lets you slow down <b>with</b> the car over its crumple zone. Unbelted, you stop when you hit the dashboard or windshield. Run at least <b>4 tests</b>: try the same speed belted and unbelted, and try at least two different speeds.</p>'+
+  '<div class="lab"><svg viewBox="0 0 760 380" id="cv"></svg><div class="ctl"><div><b>Speed: <span id="sp">30</span> mph</b><input type="range" id="rg" min="10" max="70" step="10" value="30"></div><button class="seg on" id="bOn">Belted</button><button class="seg" id="bOff">Unbelted</button></div>'+
+  '<div class="row" style="margin-top:10px"><button class="btn acc" id="go">Crash test ▶</button><span class="out" id="out">Pick a speed and press Crash test.</span></div></div>'+
+  '<table class="log" id="log"></table><p class="muted" style="font-size:13px">Model: a belted body stops over about 0.7 m; an unbelted body stops over about 6 cm when it hits the inside of the car. Real crashes vary.</p></div><div id="q"></div>';
+  var belt=true,busy=false,svg=$("cv");drawCar(svg,40,180,175,0,true);
+  $("rg").oninput=function(){$("sp").textContent=this.value};
+  $("bOn").onclick=function(){belt=true;this.className="seg on";$("bOff").className="seg"};
+  $("bOff").onclick=function(){belt=false;this.className="seg on";$("bOn").className="seg"};
+  function table(){$("log").innerHTML='<tr><th>Test</th><th>Speed</th><th>Seat belt</th><th>Peak force</th></tr>'+runs.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+r.mph+' mph</td><td>'+(r.belt?"Belted":"Unbelted")+'</td><td><b>'+r.g+' g</b></td></tr>'}).join("")}
+  table();
+  function enough(){var sp={},pair=false;runs.forEach(function(r){sp[r.mph]=sp[r.mph]||{};sp[r.mph][r.belt?1:0]=1});Object.keys(sp).forEach(function(k){if(sp[k][0]&&sp[k][1])pair=true});return runs.length>=4&&pair&&Object.keys(sp).length>=2}
+  $("go").onclick=function(){if(busy)return;busy=true;var mph=+$("rg").value,v=mph*0.44704,g=Math.round(v*v/(2*(belt?0.7:0.06)*9.81)),t0=null,b=belt;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/800),cx=40+370*p,cr=0,bx=cx+140,by=175;
+      if(p>=1){var q=Math.min(1,(t-t0-800)/450);cr=40*q;cx=410+cr;bx=cx+140+(b?18*q:90*q);by=175-(b?0:22*q);}
+      drawCar(svg,cx,bx,by,cr,b);if(t-t0<1250)requestAnimationFrame(f);else{busy=false;runs.push({mph:mph,belt:b,g:g});save();table();
+        $("out").innerHTML='<b>'+g+' g</b> on the body at '+mph+' mph, '+(b?'belted':'unbelted')+'.';if(enough())qs();}}
+    requestAnimationFrame(f);};
+  function qs(){if($("c1"))return;var d=document.createElement("div");d.id="c1";$("q").appendChild(d);
+    mcq(d,"crash1","At the same speed, why is the force so much bigger without a belt?",["The car is going faster when no one wears a belt","Without a belt the body stops over a much shorter distance","Seat belts make the car itself heavier, so it stops more slowly","Unbelted riders sit closer to the front of the car"],1,"Force depends on how quickly you stop. Stopping over a few centimeters instead of most of a meter means far more force.",function(){
+      if($("c2"))return;var e=document.createElement("div");e.id="c2";d.appendChild(e);
+      mcq(e,"crash2","Look at your tests. What happens to the force when the speed doubles (for example, 30 to 60 mph)?",["It stays about the same if you are belted","It goes up about four times, not just two","It doubles, exactly the same way the speed did","It goes down because the crash is shorter"],1,"Energy and force grow with speed times speed. Double the speed means about 4 times the force. Speed is the force multiplier.",function(){nextBtn(e,"Next: helmet test",true)});});}
+  if(enough())qs();
+}
+/* 4. Helmet */
+function stepHelmet(app){
+  var H=S.answers.helm=S.answers.helm||{};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Helmet test</div><h2>A bike crash at 15 mph</h2><p>Your head hits the pavement. A helmet’s foam crushes, which makes your head stop over a longer distance, like a seat belt for your brain. Try both.</p>'+
+  '<div class="lab"><svg viewBox="0 0 760 260" id="hv"></svg><div class="row" style="margin-top:10px"><button class="seg" id="h1">With helmet</button><button class="seg" id="h0">No helmet</button></div><div class="out" id="hout"></div></div>'+
+  '<div class="data" id="hd" hidden><div style="border-left:6px solid #ffd000"><b>51%</b>lower risk of any head injury</div><div style="border-left:6px solid #d62828"><b>69%</b>lower risk of a serious head injury</div><div style="border-left:6px solid #151515"><b>65%</b>lower risk of a deadly head injury</div></div><p class="muted" style="font-size:13px" id="hs" hidden>Bicycle helmets, 40 studies of more than 64,000 injured cyclists (Olivier and Creighton, International Journal of Epidemiology, 2017).</p></div><div id="q"></div>';
+  function draw(h){$("hv").innerHTML='<rect width="760" height="260" fill="#1b1b1b"/><rect y="200" width="760" height="60" fill="#3a3a3a"/><circle cx="380" cy="160" r="40" fill="#f2c9a0" stroke="#111" stroke-width="4"/>'+(h?'<path d="M334 156a46 46 0 0 1 92 0z" fill="#ffd000" stroke="#111" stroke-width="4"/><text x="470" y="120" fill="#ffd000" font-size="22" font-weight="800">foam crushes ↓</text>':'<text x="440" y="120" fill="#ff6b6b" font-size="22" font-weight="800">skull hits pavement</text>')+'<path d="M300 200 L460 200" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>';}
+  draw(true);
+  var v=15*0.44704;
+  function run(h){H[h?1:0]=1;save();draw(h);var g=Math.round(v*v/(2*(h?0.03:0.006)*9.81));$("hout").innerHTML='<b>about '+g+' g</b> on the head '+(h?'with':'without')+' a helmet.';if(H[0]&&H[1]){$("hd").hidden=false;$("hs").hidden=false;qs()}}
+  $("h1").onclick=function(){run(true)};$("h0").onclick=function(){run(false)};
+  function qs(){if($("hq"))return;var d=document.createElement("div");d.id="hq";$("q").appendChild(d);
+    mcq(d,"helm1","How does a helmet protect your brain?",["It stops crashes from happening in the first place","Its foam crushes so your head stops more gradually","It keeps your head warm so the brain heals faster","It only matters for people who are learning to ride"],1,"Same physics as a belt: more stopping distance means less force. That is why a cracked helmet must be replaced.",function(){nextBtn(d,"Next: explain it",true)});}
+  if(H[0]&&H[1]){$("hd").hidden=false;$("hs").hidden=false;qs()}
+}
+/* 5. Explain + exit */
+function stepExplain(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Before, during, after</div><h2>Every injury has three chances</h2><p><b>Before</b>: choices that stop the crash or fall. <b>During</b>: things that lower the force (belt, helmet, airbag, life jacket). <b>After</b>: fast help (911, first aid).</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"plan","Pick one teen injury risk from today (car crash, overdose, drowning or a bike crash). Name one BEFORE, one DURING and one AFTER way to prevent or reduce the injury, and use one number from today.",90);
+  var g=document.createElement("div");h.appendChild(g);
+  gateNext(g,function(){return (S.answers.plan||"").trim().length>=90},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Maya, 16, says: “Crashes are just bad luck. If it’s going to happen, it happens.” What is the best response using today’s data?",["She’s right, because crashes can’t be predicted or prevented at all","Only bad drivers get hurt, so good drivers can relax","Belts and speed change the force, so risk is not just luck","Helmets and belts matter only on very long trips"],2,"Injuries follow patterns. Protection (belts, helmets) and choices (speed, phones, alcohol) change who gets hurt and how badly.",function(){nextBtn($("q"),"Bonus round",true)});
+}
+startSim([stepMyths,stepData,stepLab,stepHelmet,stepExplain,stepExit],[
+ ["A crash at 40 mph puts about 4 times the force on an unbelted body as a crash at what speed?",["10 mph","20 mph","30 mph","160 mph"],1,"Force grows with speed squared: 40 is twice 20, so the force is about 4 times."],
+ ["A news story says: “Teen crash deaths fell from 2,800 to 2,700.” What else would you want to know before calling it progress?",["How many teens were driving and how far (the rate)","Which teen was driving the car in each crash","The colors and brands of the cars that were in the crashes","Whether the reporter has a driver’s license"],0,"Counts can fall because fewer people drove. A rate (per 100,000 teens or per mile driven) gives a fairer comparison."]]);
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Built from the **topic summary only**; the nine original files were not received. Exact wording, figures and item ideas must be checked against the files before items are finalized. This public document contains no answer keys.
 
-**Format:** 5 missions, 20 scored questions, 100 points. Each mission = simulation → progress chips → unlocks its questions. 3 attempts per question (100/85/75%). Server-enforced limit **90 min**; designed pace **~70 min** (sims ~6 min each, questions ~2 min each). Sign-in: first, last, block (1/2, 3/4, 8/9), class code. Standards tags use NHES 1/2/3/7/8 as the summary gives them.
+**Format:** 5 missions, 22 scored questions, 100 points. Each mission = simulation → progress chips → unlocks its questions. 3 attempts per question (100/85/75%). Server-enforced limit **90 min**; designed pace **~70 min** (sims ~6 min each, questions ~2 min each). Sign-in: first, last, block (1/2, 3/4, 8/9), class code. Standards tags use NHES 1/2/3/7/8 as the summary gives them.
 
 ## Missions and simulations
 | # | Mission | NHES | Simulation (nothing in it shows a scored answer) | Unlock |
@@ -22,10 +22,10 @@ Built from the **topic summary only**; the nine original files were not received
 
 **M2 – 25 pts (see open question 2)**
 5. Drag sort (with click alternative) · cardiac arrest vs. heart attack features · NHES 1 · easy
-6. Ordering · five-link Chain of Survival · NHES 1 · medium
+6. Two multiple choice (5 options, 3 + 2 pts) · first link, then the link after calling 911, in the Chain of Survival · NHES 1 · medium (was an ordering item until Dec 2026)
 7. Numeric entry · rate (per min) from a timed tap trace · NHES 7 · medium
 8. Scenario, multiple choice (5 options) · which approach fits (sudden teen collapse, drowning, infant), incl. A-B-C vs. C-A-B · NHES 1/7 · hard
-9. Ordering · AED steps in a described scene · NHES 7 · medium
+9. Two multiple choice (5 options, 3 + 2 pts) · first AED step, then the step after a shock · NHES 7 · medium (was an ordering item until Dec 2026)
 
 **M3 – 15 pts** (smaller topic)
 10. Matching · three donation myths → facts · NHES 8 · easy

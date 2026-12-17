@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "items": 64,
+ "items": 66,
  "perMission": {
   "m1": {
    "min": 13,
@@ -11,8 +11,8 @@
   "m2": {
    "min": 18,
    "max": 18,
-   "smin": 587,
-   "smax": 592
+   "smin": 571,
+   "smax": 576
   },
   "m3": {
    "min": 16,
@@ -23,8 +23,8 @@
   "m4": {
    "min": 13,
    "max": 13,
-   "smin": 383,
-   "smax": 384
+   "smin": 395,
+   "smax": 396
   },
   "m5": {
    "min": 10,
@@ -67,11 +67,10 @@
    "slots": 5,
    "match": 6,
    "multi": 5,
-   "mc": 10,
+   "mc": 13,
    "num": 1,
    "slider": 3,
    "hotspot": 2,
-   "seq": 2,
    "plan": 1,
    "spots": 1
   },
@@ -116,8 +115,8 @@
  "versionStats": {
   "min": 100,
   "max": 100,
-  "secMin": 2730,
-  "secMax": 2753
+  "secMin": 2726,
+  "secMax": 2749
  },
- "mcShare": 10
+ "mcShare": 13
 }

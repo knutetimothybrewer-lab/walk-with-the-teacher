@@ -11,11 +11,11 @@ const pub = JSON.parse(fs.readFileSync(path.join(root, 'content/items.json'), 'u
 const allItems = [];
 pub.chapters.forEach((c) => c.units.forEach((u) => u.items.forEach((i) => allItems.push(i))));
 
-test('public content totals 100 points over 20 items (or is marked partial while missions are still being built)', () => {
+test('public content totals 100 points over 22 items (or is marked partial while missions are still being built)', () => {
   const pts = allItems.reduce((a, i) => a + i.points, 0);
   assert.equal(pts, pub.points);
-  if (pub.meta.partial) { assert.ok(pts < 100 && allItems.length < 20); return; }
-  assert.equal(allItems.length, 20);
+  if (pub.meta.partial) { assert.ok(pts < 100 && allItems.length < 22); return; }
+  assert.equal(allItems.length, 22); // Dec 2026: the two ordering items became four "which step comes next?" items
   assert.equal(pts, 100);
 });
 

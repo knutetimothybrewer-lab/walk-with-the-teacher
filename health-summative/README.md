@@ -4,7 +4,7 @@ An animated, game-like, **self-grading** assessment for a high school (grade 10)
 
 * Static website: no accounts, no ads, no trackers, no build step. Works on Chromebooks (Chrome), phones and tablets.
 * About **47 minutes** for a typical student on the short form that ships by default (see `TIMING.md`; the full set is about 60 minutes, and you get it back by emptying `disabledItems` in `config.js`). A 90-minute limit is enforced (`timeLimitMinutes` in `config.js`; 0 turns it off); the work so far is submitted automatically at zero.
-* **81 questions (64 scored, 93 points, plus 17 unscored checkpoints)**, across 10 stations (+ a welcome screen and a final screen). Checkpoints are required for completion but worth 0 points, are practice with the same hints and retries, and are never sent to your Sheet. To make one count, give it `points:` and rebalance (see `GRADING.md`).
+* **83 questions (66 scored, 93 points, plus 17 unscored checkpoints)**, across 10 stations (+ a welcome screen and a final screen). Checkpoints are required for completion but worth 0 points, are practice with the same hints and retries, and are never sent to your Sheet. To make one count, give it `points:` and rebalance (see `GRADING.md`).
 * Safe-messaging approach for a sensitive topic; "Need help? / Take a break" button on every screen; skip any scenario for full credit.
 
 > **Read first:** `DISCREPANCIES.md` (a short list of things to confirm against your slides) and `ROLLOUT.md` (counselor email, pilot plan, day-of checklist).
@@ -21,7 +21,7 @@ An animated, game-like, **self-grading** assessment for a high school (grade 10)
 | 3 | Connectedness & the Data | CDC reading, interactive YRBS trend chart, "supports / doesn't support / can't tell" |
 | 4 | Stress & the Brain | Animated pathway explorer, gas/brake sort, Recovery Dial, stress-over-time chart, coping loop, 3 practice situations |
 | 5 | Patterns, Not Labels | D.I.I.S. match, Pattern Match vignettes, "most useful clue", two D.I.I.S. Detective cases |
-| 6 | Phones, Teens & Evidence | Timeline builder, Pew/CDC reading, correlation vs. causation, third-variable animation |
+| 6 | Phones, Teens & Evidence | Timeline questions, Pew/CDC reading, correlation vs. causation, third-variable animation |
 | 7 | Red Flags & Safety | Red Flags Radar, safety overrides uncertainty, what to do (orange accents only here) |
 | 8 | Be a Bridge | Listen → Validate → Ask → Connect, two chat scenes with a trust meter (one with a safety moment), language swap |
 | 9 | Who Can Help? | Circle of Support, Navigator, Barrier Buster, WSCC |

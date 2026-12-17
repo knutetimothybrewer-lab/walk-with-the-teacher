@@ -51,10 +51,10 @@ export default {
       explain: 'Choice A is specific, measurable (20 minutes, 3 days), achievable for a beginner, relevant to tryouts, and time-bound (6 weeks). The others are unrealistic, vague, or based on trends rather than {N1}\'s own purpose.'
     } },
     { kind: 'q', block: 'm5c', q: {
-      id: 'g-plan', domain: 'goals', concept: 'goal-process', skill: 'sequence', difficulty: 2, qt: 'ranking', lvl: 'K', pts: 1, sec: 60,
-      type: 'seq', prompt: 'Put the steps of a behavior-change plan in a sensible order.',
-      steps: [['p1', 'Choose one specific behavior to change'], ['p2', 'Set a measurable target and a deadline'], ['p3', 'Predict barriers that could get in the way'], ['p4', 'Plan strategies for each barrier'], ['p5', 'Track progress, then review and adjust']],
-      ans: ['p1', 'p2', 'p3', 'p4', 'p5'], hints: ['A plan starts with what you will do, ends with checking how it went, and plans for problems before they happen.'],
+      id: 'g-plan', domain: 'goals', concept: 'goal-process', skill: 'sequence', difficulty: 2, qt: 'multiple choice', lvl: 'K', pts: 1, sec: 40,
+      type: 'mc', prompt: 'You chose one specific behavior to change and set a measurable target and deadline. What should your plan do next?',
+      opts: [['a', 'Predict barriers that could get in the way'], ['b', 'Track progress, then review and adjust'], ['c', 'Pick a second behavior to change at the same time'], ['d', 'Wait until the deadline to see what happened']],
+      ans: 'a', hints: ['A plan starts with what you will do, ends with checking how it went, and plans for problems before they happen.'],
       explain: 'Start with one specific behavior, set a measurable target and deadline, predict barriers, plan strategies for them, and then track progress and adjust.'
     } }
   ]
