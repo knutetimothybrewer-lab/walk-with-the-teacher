@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pressure Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 2 look: heart monitor */
+:root{--bg:#0b0d10;--deep:#14181f;--accent:#e0313f;--accent2:#ff5a66;--soft:#f6eeef;--font-display:"Space Grotesk","Libre Franklin",sans-serif}
+body{background:linear-gradient(rgba(255,59,71,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,59,71,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(circle at 80% 0,#2a0a0f,#0b0d10 520px)}
+.bar{background:#07090c;border-bottom:2px solid #e0313f}
+.hero h1{color:#fff}.hero .lead{color:#c9cfd6}.hero .eyebrow{color:#ff5a66}
+.wrap>.btn{background:#e0313f;margin-top:6px}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:#e0313f}
+.ekg{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='46'%3E%3Cpath d='M0 30h110l10-10 9 10h12l8 8 12-34 12 40 8-14h14l12-10 14 10h79' fill='none' stroke='%23ff3b47' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x;animation:ekg 3s linear infinite;margin:6px 0}
+@keyframes ekg{to{background-position:-320px 0}}
+/* pressure test */
+.pt-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pt-clock{font:700 46px/1 "JetBrains Mono",monospace;color:#1f8a5b;min-width:90px;text-align:right}
+.pt-ban{font-weight:800;color:#b3262f;min-height:24px}
+.pt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0;user-select:none}
+.pt-grid button{font:700 18px "JetBrains Mono",monospace;padding:6px 0;border:1.5px solid #e3d8da;background:#fff;border-radius:6px;color:#14181f}
+.pt-grid button.hit{background:#14181f;color:#fff;text-decoration:line-through}
+.pt-grid button.miss{background:#fbe4e1;border-color:#e0313f}
+.pt-grid.off{opacity:.35;pointer-events:none}
+.r2 .pt-clock{color:#e08a00;animation:tick 1s steps(2) infinite}.r3 .pt-clock{color:#e0313f;animation:tick .5s steps(2) infinite}.r3{box-shadow:0 0 0 4px #e0313f}
+@keyframes tick{50%{transform:scale(1.06)}}
+.watch{font-size:14px;color:#b3262f;font-weight:700}
+.ptbars{display:flex;gap:18px;align-items:flex-end;height:170px;margin:10px 0 4px}
+.ptbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px}
+.ptbars i{flex:none;display:block;width:100%;background:#e0313f;border-radius:6px 6px 0 0}
+.ptbars b{font-size:22px}
+/* breathe */
+.brc{position:relative;height:280px;display:flex;align-items:center;justify-content:center;background:#0b0d10;border-radius:14px;margin:10px 0}
+.brb{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#4be38a 0,#1f8a5b 60%,rgba(31,138,91,.2) 72%);transform:scale(.45)}
+.brtx{position:relative;color:#fff;font:800 20px var(--font-body);text-align:center;max-width:240px;text-shadow:0 2px 8px #000}
+.brk{position:absolute;right:14px;top:10px;font:700 28px "JetBrains Mono",monospace;color:#ffd166}
+.rate{display:flex;align-items:center;gap:12px}.rate input{flex:1;accent-color:#e0313f}.rate b{font:700 26px "JetBrains Mono",monospace;min-width:40px}
+.labbtn{display:inline-block;background:#14181f;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 18px;margin:6px 0}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day2-pressure-lab.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">The Pressure Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+var LET="ABCDFGHKLMNPRSTUVWXYZ";
+function grid(seed){var r=seed,a=[];function rnd(){r=(r*9301+49297)%233280;return r/233280}
+  for(var i=0;i<144;i++)a.push(LET.charAt(Math.floor(rnd()*LET.length)));
+  var spots=[];while(spots.length<30){var k=Math.floor(rnd()*144);if(spots.indexOf(k)<0)spots.push(k)}spots.forEach(function(k){a[k]="E"});
+  /* look-alike letters make it a real search */
+  for(var j=0;j<10;j++){var q=Math.floor(rnd()*144);if(a[q]!=="E")a[q]=j%2?"F":"B"}return a;}
+var ROUNDS=[
+ {l:"Round 1: Relaxed",msg:"Take your time. Nothing rides on this. Just do your best.",ban:"",seed:11},
+ {l:"Round 2: The clock",msg:"The clock is running. Every second counts.",ban:"⏱ The clock is running",seed:29},
+ {l:"Round 3: It counts",msg:"This round is scored. Your class can see the results.",ban:"⚠ This round counts toward your score",seed:47}];
+function pressureRound(app,i,onDone){
+  var R=ROUNDS[i],c=document.createElement("div");c.className="card r"+(i+1);app.appendChild(c);
+  c.innerHTML='<div class="pt-top"><div><div class="eyebrow">'+U2.esc(U2.T(R.l))+'</div><div class="pt-ban">'+U2.esc(U2.T(R.ban))+'</div><div class="muted">'+U2.esc(U2.T(R.msg))+'</div>'+(i===2?'<div class="watch">👀 '+U2.esc(U2.T("3 classmates are watching your screen"))+'</div>':'')+'</div><div class="pt-clock">30</div></div><div class="pt-grid off"></div><button class="btn go">'+U2.esc(U2.T("Start round"))+' '+(i+1)+'</button>';
+  var g=c.querySelector(".pt-grid"),ck=c.querySelector(".pt-clock"),go=c.querySelector(".go"),hits=0,miss=0,tm=null;
+  grid(R.seed).forEach(function(ch){var b=document.createElement("button");b.textContent=ch;b.onclick=function(){if(b.classList.contains("hit"))return;if(ch==="E"){b.classList.add("hit");hits++}else{b.classList.add("miss");miss++;setTimeout(function(){b.classList.remove("miss")},300)}};g.appendChild(b)});
+  go.onclick=function(){go.remove();g.classList.remove("off");var left=30;tm=setInterval(function(){left--;ck.textContent=left;if(left<=0){clearInterval(tm);g.classList.add("off");ck.textContent="0";
+    var sc=Math.max(0,hits-miss);var a=U2.S().answers.pt||[];a[i]=sc;U2.S().answers.pt=a;U2.save();
+    var p=document.createElement("p");p.innerHTML='<b>'+U2.esc(U2.T("Time!"))+'</b> '+U2.esc(U2.T("E's found:"))+' '+hits+' · '+U2.esc(U2.T("wrong taps:"))+' '+miss+' · '+U2.esc(U2.T("score:"))+' <b>'+sc+'</b>';c.appendChild(p);onDone()}},1000)};
+}
+function stepPressure(app){
+  U2.head(app,"Part 1 · The Pressure Test","Same task, three rounds",'<div class="ekg"></div><p>Tap every letter <b>E</b> in the grid. Each round lasts <b>30 seconds</b>. Wrong taps take a point away. Do your best in all three rounds.</p>');
+  var done=U2.S().answers.pt||[];
+  function run(i){if(i>2){results();return}if(done[i]!=null){var c=document.createElement("div");c.className="card";c.innerHTML='<b>'+U2.esc(U2.T(ROUNDS[i].l))+'</b>: '+U2.esc(U2.T("score:"))+' '+done[i];app.appendChild(c);run(i+1);return}
+    pressureRound(app,i,function(){done=U2.S().answers.pt;run(i+1)})}
+  function results(){var a=U2.S().answers.pt,mx=Math.max(1,a[0],a[1],a[2]);var c=document.createElement("div");c.className="card";app.appendChild(c);
+    c.innerHTML='<div class="eyebrow">'+U2.esc(U2.T("The reveal"))+'</div><h2>'+U2.esc(U2.T("None of the rounds counted."))+'</h2><p>'+U2.esc(U2.T("Round 3 never counted toward anything. Here are your three scores:"))+'</p><div class="ptbars">'+a.map(function(v,i){return '<div><i style="height:'+Math.round(v/mx*120)+'px"></i><b>'+v+'</b>'+U2.esc(U2.T("Round"))+' '+(i+1)+'</div>'}).join("")+'</div><p class="muted">'+U2.esc(U2.T("Many people do a little better with a clock (round 2) and worse when it feels high-stakes and someone is watching (round 3). Your results might be different, and that's fine: practice and luck play a part too."))+'</p>';
+    U2.S().answers.ptText=a.join(" → ");U2.save();
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"curve1","What does the performance curve say about pressure?",["More pressure always makes people do better","Pressure has no effect on how well people perform","Some pressure helps, but too much makes performance drop","The less pressure you feel, the better you will always do"],2,"It's an upside-down U: a little pressure sharpens focus, too much hurts. Psychologists call it the Yerkes–Dodson curve.",function(){U2.nextBtn(app,U2.T("Next: stressor or response"),true)});}
+  run(0);
+}
+var SR=[["A pop quiz is announced",0],["An argument with a parent",0],["A car swerves toward you",0],["Tryouts for the team",0],["A 20-page reading due tomorrow",0],["Heart pounding",1],["Sweaty palms",1],["Mind goes blank",1],["Tight shoulders",1],["Butterflies in your stomach",1]];
+var ED=[["Nerves that help you focus at a big game","Eustress","It's short and it gives you energy for a goal."],
+ ["Months of worry about money at home","Distress","Long-lasting and mostly out of your control. That's distress, and a reason to talk to someone."],
+ ["Excitement before your first day at a new job","Eustress","A challenge you chose. The nerves fade once you start."],
+ ["Getting picked on in a group chat every single day","Distress","Ongoing and harmful. Tell a trusted adult."]];
+function stepSR(app){
+  U2.head(app,"Part 2 · Stressor or response?","The demand vs. what your body does",'<p>A <b>stressor</b> is the demand (a test, a fight, a deadline). The <b>stress response</b> is what your body and brain do about it. Tap an item, then tap its group.</p>');
+  U2.sorter(app,"sortSR",SR.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Stressor",h:"The demand or event"},{t:"Stress response",h:"What your body does"}],function(){
+    var d=document.createElement("div");app.appendChild(d);var h=document.createElement("div");h.className="card";h.innerHTML='<p><b>'+U2.esc(U2.T("Eustress"))+'</b> '+U2.esc(U2.T("helps you rise to a challenge."))+' <b>'+U2.esc(U2.T("Distress"))+'</b> '+U2.esc(U2.T("feels like too much or lasts too long."))+'</p>';d.appendChild(h);
+    U2.chain(d,ED.map(function(e,i){return ["e"+i,e[0]+": "+U2.T("eustress or distress?"),["Eustress","Distress"],e[1]==="Eustress"?0:1,e[2]]}),function(){U2.nextBtn(app,U2.T("Next: the alarm system"),true)});});
+}
+function stepAlarm(app){
+  U2.head(app,"Part 3 · The alarm system","What happens in the first seconds",'<div class="ekg"></div><p>Your senses spot a threat → the <b>amygdala</b> sounds the alarm → the <b>hypothalamus</b> signals the body → the <b>adrenal glands</b> release <b>adrenaline</b> (seconds) and <b>cortisol</b> (hours) → fight, flight or freeze.</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["a0","Which part of the brain works like a smoke alarm?",["Cerebellum","Amygdala","Brain stem","Occipital lobe"],1,"The amygdala reacts to threats before you even have time to think."],
+   ["a1","Which hormone acts in seconds and gets your heart pounding?",["Insulin","Melatonin","Growth hormone","Adrenaline"],3,"Adrenaline is the fast one. Cortisol keeps you on alert for hours."],
+   ["a2","Cortisol is the stress hormone that…",["lasts for hours and keeps you on alert","only works while you are asleep at night","makes the heart slow way down right away","is only made by people with anxiety"],0,"Cortisol lasts much longer than adrenaline. If the alarm never shuts off, cortisol stays high, and that's part of why chronic stress wears the body down."],
+   ["a3","Jayden (fictional) studied hard but blanked on a test after hearing it was worth half his grade. What happened?",["He must not have actually studied for the test at all","Stress hormones turned down his thinking brain","The stress completely erased his memory forever","He is a bad test taker and he always will be"],1,"Adrenaline and cortisol turn down the prefrontal cortex (the thinking brain). Calming the body first brings it back online."]],
+   function(){U2.nextBtn(app,U2.T("Next: the 3D brain"),true)});
+}
+function stepBrain(app){
+  U2.head(app,"Part 4 · Inside the brain","Visit the 3D Stress Lab",'<p>Open the 3D lab in a new tab. Add a stressor (try <b>Surprise pop quiz</b>) and watch which regions light up and which go dim. Then add a coping tool. Come back here to answer.</p><a class="labbtn" href="../stress-brain-lab.html" target="_blank" rel="noopener">🧠 '+U2.esc(U2.T("Open the 3D Stress Lab"))+' ↗</a><p class="muted">'+U2.esc(U2.T("Can't open it? You can still answer from what you learned in class."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["b0","When a stressor hits, which region gets turned down (dims)?",["Cerebellum, the balance center","Occipital lobe, the vision center","Spinal cord, the body's highway","Prefrontal cortex, the planner"],3,"The prefrontal cortex is the planner. Stress turns its volume down, which is why your mind goes blank."],
+   ["b1","In the lab, which nerve acts as the body's brake pedal wiring?",["Optic nerve","Spinal cord","Vagus nerve","Sciatic nerve"],2,"The vagus nerve carries the brake signal that slows your heart. A long exhale activates it."],
+   ["b2","The lab has two kinds of coping tools. How is “Break it into small steps” different from “Slow breathing”?",["They do the very same thing to the body and the brain","Breathing calms the body, and small steps shrink the demand","Small steps calm the heart, and breathing finishes the work","Only breathing works; small steps don't lower stress"],1,"Some tools calm the body (recovery). Others make the stressor smaller (demand). The best plans use both."]],
+   function(){U2.nextBtn(app,U2.T("Next: short or long stress"),true)});
+}
+var AC=[["A near-miss in traffic",0],["Nerves before a class presentation",0],["A tryout this afternoon",0],["A surprise pop quiz",0],["Months of fighting at home",1],["Sleeping 4 hours a night for weeks",1],["Being bullied all semester",1],["Caring for a sick family member every day",1]];
+function stepAC(app){
+  U2.head(app,"Part 5 · Short or long?","Acute vs. chronic stress",'<p><b>Acute</b> stress lasts minutes to hours, then you recover. <b>Chronic</b> stress lasts weeks or months, and the alarm never fully turns off. Sort each situation.</p>');
+  U2.sorter(app,"sortAC",AC.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Acute",h:"Short, then recovery"},{t:"Chronic",h:"Weeks or months"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"c1","What can chronic stress do to the body over time?",["Cause headaches, poor sleep and getting sick more often","Build a stronger immune system and a sharper memory over time","Make a person grow taller and get stronger muscles","Nothing at all, once a person gets used to it"],0,"When the alarm never shuts off, sleep, immunity, blood pressure and mood all take a hit. The problem is stress without recovery.",function(){U2.nextBtn(app,U2.T("Next: the brake pedal"),true)});});
+}
+function stepBrake(app){
+  U2.head(app,"Part 6 · The brake pedal","One minute of cyclic sighing",'<p>A long, slow exhale signals your <b>vagus nerve</b> to slow your heart. <b>Cyclic sighing</b>: breathe in through your nose, sip in a little more air, then let it out slowly through your mouth. In a Stanford study (2023), 5 minutes a day for a month improved mood more than mindfulness meditation.</p>');
+  var c=document.createElement("div");c.className="card";app.appendChild(c);
+  var r0=U2.S().answers.rate0||5,r1=U2.S().answers.rate1||5;
+  c.innerHTML='<p><b>'+U2.esc(U2.T("How stressed do you feel right now?"))+'</b> (1 = '+U2.esc(U2.T("calm"))+', 10 = '+U2.esc(U2.T("very stressed"))+')</p><div class="rate"><input type="range" min="1" max="10" value="'+r0+'" class="rt0"><b class="rv0">'+r0+'</b></div><div class="brc"><div class="brb"></div><div class="brtx">'+U2.esc(U2.T("Press start when you're ready"))+'</div><div class="brk"></div></div><button class="btn bgo">▶ '+U2.esc(U2.T("Start 1 minute"))+'</button><div class="after" hidden><p><b>'+U2.esc(U2.T("How stressed do you feel now?"))+'</b></p><div class="rate"><input type="range" min="1" max="10" value="'+r1+'" class="rt1"><b class="rv1">'+r1+'</b></div></div>';
+  var b=c.querySelector(".brb"),tx=c.querySelector(".brtx"),k=c.querySelector(".brk"),af=c.querySelector(".after");
+  function bind(n){var i=c.querySelector(".rt"+n),v=c.querySelector(".rv"+n);i.oninput=function(){v.textContent=i.value;U2.S().answers["rate"+n]=+i.value;U2.S().answers.rateText=(U2.S().answers.rate0||5)+" → "+(U2.S().answers.rate1||5);U2.save()}}bind(0);bind(1);
+  function after(){af.hidden=false;U2.S().answers.breathed=1;U2.S().answers.rateText=(U2.S().answers.rate0||5)+" → "+(U2.S().answers.rate1||5);U2.save();
+    var d=document.createElement("div");app.appendChild(d);
+    U2.chain(d,[
+     ["br1","Why does a long, slow exhale calm you down?",["It burns off every bit of adrenaline in your bloodstream","It makes your brain fall asleep for a moment","It switches on the body's brake system","It stops your heart for a second so it can reset"],2,"The exhale activates the parasympathetic (brake) system through the vagus nerve, and the heart slows."],
+     ["br2","Which is the best brake right before a test?",["Scrolling social media until the bell","Telling yourself you're going to fail","Chugging an energy drink in the hallway","A few slow breaths with long exhales"],3,"Slow breathing calms the body so your thinking brain comes back online."]],
+     function(){U2.nextBtn(app,U2.T("Next: exit ticket"),true)});}
+  if(U2.S().answers.breathed){c.querySelector(".bgo").remove();tx.textContent=U2.T("Done");after();return}
+  c.querySelector(".bgo").onclick=function(){this.remove();var left=60;k.textContent=left;var tm=setInterval(function(){left--;k.textContent=left;if(left<=0){clearInterval(tm);k.textContent="";tx.textContent=U2.T("Done. Notice how your body feels.");b.style.transform="scale(.45)";after()}},1000);
+    function cyc(t0){[[0,"Breathe in through your nose",.8,2000],[2000,"Sip in a little more",1,900],[2900,"Long, slow breath out",.45,5600]].forEach(function(p){setTimeout(function(){if(left<=0)return;tx.textContent=U2.T(p[1]);b.style.transition="transform "+p[3]+"ms ease-in-out";b.style.transform="scale("+p[2]+")"},t0+p[0])})}
+    for(var i=0;i<7;i++)cyc(i*8500);};
+}
+function stepExit(app){
+  U2.head(app,"Part 7 · Exit ticket","Show what you know","<p>Answer on your own.</p>");
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["exit1","Which situation shows healthy stress (eustress)?",["Weeks of worry that wreck your sleep","Nerves that help you focus at a tryout","Panic that makes you skip school for days","Stress that never seems to turn off"],1,"Short nerves that help you reach a goal are eustress."],
+   ["exit2","Which best describes chronic stress?",["A short burst of nerves before a game or test","Stress that always helps you perform your best","Stress that lasts weeks and doesn't shut off","The fast heartbeat from a scary movie scene"],2,"Chronic stress lasts weeks or months and the alarm never fully turns off."]],function(){
+    var c=document.createElement("div");c.className="card";h.appendChild(c);
+    var a=U2.writeBox(c,"ex1","What happened to your scores in the Pressure Test? Explain it with the performance curve.",40);
+    var b=U2.writeBox(c,"ex2","Name one stressor in a teen's life and one brake that could help. Explain why it works.",40);
+    var nb=U2.nextBtn(h,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,40],[b,40]]);});
+}
+window.SIM={key:"u2d2.pressure.v1",title:"The Pressure Lab",unit:"Unit 2 · Day 2",tag:"u2d2",
+ intro:"Stress is your body's alarm. In this lab you'll take a three-round Pressure Test, sort stressors from stress responses, follow the alarm through your brain and body, visit the 3D Stress Lab, tell short stress from long stress, and try one minute of the brake pedal. About 25 minutes.",
+ steps:[stepPressure,stepSR,stepAlarm,stepBrain,stepAC,stepBrake,stepExit],
+ scoreIds:["curve1","sortSR","e0","e1","e2","e3","a0","a1","a2","a3","b0","b1","b2","sortAC","c1","br1","br2","exit1","exit2"],
+ written:[["ptText","My Pressure Test scores (rounds 1 → 2 → 3):"],["rateText","My stress before → after 1 minute of breathing:"],["ex1","Pressure Test and the performance curve:"],["ex2","A stressor and a brake that helps:"]],
+ challenge:[
+  ["What percent of U.S. high school students got 8+ hours of sleep on school nights in 2025?",["About 24%","About 50%","About 75%","About 90%"],0,"Only about 24% (CDC Youth Risk Behavior Survey, 2025). Short sleep makes the stress alarm louder."],
+  ["How many hours of sleep do teens need each night?",["5 to 6","6 to 7","8 to 10","11 to 13"],2,"8 to 10 hours (American Academy of Sleep Medicine)."],
+  ["In a Pew survey, what share of teens said they feel a lot of pressure to get good grades?",["About 20%","About 40%","About 61%","About 90%"],2,"61%. It was the top pressure teens named (Pew Research Center, 2019)."],
+  ["Which glands release adrenaline and cortisol?",["Thyroid","Adrenal","Pituitary","Salivary"],1,"The adrenal glands sit on top of your kidneys."],
+  ["The parasympathetic nervous system is the body's…",["Gas pedal","Brake pedal","Steering wheel","Fuel tank"],1,"Brake pedal. The sympathetic system is the gas pedal."],
+  ["In the Stanford breathing study, how long did people practice each day?",["30 seconds","5 minutes","30 minutes","2 hours"],1,"Just 5 minutes a day for a month (Balban et al., Cell Reports Medicine, 2023)."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>
