@@ -308,6 +308,108 @@ R.invest=function(s,o){s.className+=" dark";
   q(".ivplay").onclick=function(e){e.stopPropagation();if(raf)stop();else play()};
   grid();draw();s._enter=function(){setTimeout(play,250)};s._leave=stop;};
 /* helpers */
+/* ===== Unit 4 Day 6 (social media influence) renderers: hero, trend, payladder, algofeed, dopa, decode ===== */
+R.hero=function(s,o){s.className+=" hero";
+  var rnd=function(){var x=7;return function(){x=(x*16807)%2147483647;return x/2147483647}}(),sc="";
+  for(var i=0,a=0;i<70;i++){a+=0.55+rnd()*0.5;var r=18+rnd()*34;sc+=(i?"L":"M")+(250+Math.cos(a)*r*1.25).toFixed(1)+","+(338+Math.sin(a)*r*0.9).toFixed(1)}
+  var scrap=function(x,y,w,h,rot,c){var l="";for(var j=14;j<h-6;j+=9)l+='<rect x="'+(x+10)+'" y="'+(y+j)+'" width="'+(w-20-((j*7)%23))+'" height="3.2" fill="#1b1916" opacity=".28"/>';return '<g transform="rotate('+rot+' '+(x+w/2)+' '+(y+h/2)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(c||"#efe4cf")+'" stroke="#cbbb9c"/>'+l+'</g>'};
+  var tiles=[[440,300,"#d8432f",'<path d="M0 6c-5-9-19-5-14 7 3 7 14 15 14 15s11-8 14-15c5-12-9-16-14-7z" fill="#fff" transform="translate(28,18)"/>'],
+    [396,392,"#2f80ed",'<path d="M14 22h8v20h-8zM24 42h16c3 0 5-2 5-5l2-11c1-3-1-5-4-5h-9l1-7c1-4-4-5-6-1l-5 10z" fill="#fff"/>'],
+    [474,402,"#f4c95d",'<path d="M12 14h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H26l-9 8v-8h-5a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#1b1916"/>'],
+    [450,496,"#d6336c",'<circle cx="28" cy="28" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="22" cy="25" r="2.4" fill="#fff"/><circle cx="34" cy="25" r="2.4" fill="#fff"/><path d="M20 37c4-5 12-5 16 0" stroke="#fff" stroke-width="3" fill="none"/>']];
+  var art='<svg class="heroart" viewBox="0 0 560 620" aria-hidden="true">'+
+    scrap(20,40,190,120,-6)+scrap(330,20,200,150,5,"#e6d8bd")+scrap(10,430,170,150,4,"#e6d8bd")+scrap(360,540,180,80,-4)+
+    '<g class="ransom" font-family="Alfa Slab One,Georgia,serif" font-size="34"><g transform="rotate(-8 60 120)"><rect x="34" y="92" width="40" height="46" fill="#1b1916"/><text x="54" y="128" text-anchor="middle" fill="#efe4cf">F</text></g><g transform="rotate(6 100 120)"><rect x="78" y="96" width="38" height="44" fill="#d8432f"/><text x="97" y="131" text-anchor="middle" fill="#fff">E</text></g><g transform="rotate(-4 140 120)"><rect x="120" y="90" width="40" height="48" fill="#efe4cf" stroke="#1b1916" stroke-width="2"/><text x="140" y="127" text-anchor="middle" fill="#1b1916">E</text></g><g transform="rotate(9 182 120)"><rect x="164" y="94" width="40" height="46" fill="#2f80ed"/><text x="184" y="130" text-anchor="middle" fill="#fff">D</text></g></g>'+
+    '<path d="M150 620 L158 476 C112 446 104 382 132 318 C160 258 236 236 300 252 C342 262 362 300 366 334 L382 368 C386 376 378 380 370 380 L372 398 C374 410 366 414 360 416 L358 434 C354 452 330 456 306 452 L306 488 C352 500 404 540 420 620 Z" fill="#1f2a44"/>'+
+    '<path class="scrib" d="'+sc+'" fill="none" stroke="#d8432f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<g class="strings" stroke="#d8432f" stroke-width="2.4" fill="none"><path d="M214 92 L214 318"/><path d="M246 98 L240 300"/><path d="M276 98 L270 306"/><path d="M304 92 L298 330"/></g>'+
+    '<g class="hand" fill="#1f2a44"><path d="M180 0 L330 0 L326 40 C318 60 312 66 304 70 L306 94 C306 100 300 100 300 94 L296 74 L282 76 L280 100 C280 106 272 106 272 100 L270 78 L254 78 L250 102 C250 108 242 108 242 102 L242 78 L226 74 L218 96 C216 102 208 100 210 94 L214 70 C200 60 186 40 180 0 Z"/></g>'+
+    '<g transform="rotate(-14 410 470)"><rect x="372" y="420" width="78" height="134" rx="12" fill="#1b1916"/><rect x="378" y="432" width="66" height="106" rx="6" fill="#efe4cf"/><ellipse cx="411" cy="484" rx="26" ry="15" fill="#fff" stroke="#1b1916" stroke-width="2"/><circle class="iris" cx="411" cy="484" r="10" fill="#2f5d8a"/><circle cx="411" cy="484" r="4.5" fill="#1b1916"/><path d="M386 470 Q411 452 436 470" stroke="#1b1916" stroke-width="2" fill="none"/></g>'+
+    '<path d="M340 470 C352 462 372 462 384 470 L392 498 C380 506 360 506 346 500 Z" fill="#1f2a44"/>'+
+    tiles.map(function(t,k){return '<g class="tile t'+k+'" transform="translate('+t[0]+','+t[1]+')"><rect width="56" height="56" rx="12" fill="'+t[2]+'" stroke="#1b1916" stroke-width="2"/>'+t[3]+'</g>'}).join("")+'</svg>';
+  s.innerHTML='<div class="herow"><div class="herot"><div class="kicker">Health · '+esc(D.unit)+'</div><h1>'+md(o.h)+'</h1><div class="herobar"></div><div class="sub">'+md(o.sub||"")+'</div></div>'+art+'</div>';};
+
+/* Multi-series trend chart: tap a year for the values; chips toggle series */
+R.trend=function(s,o){s.className+=" dark";var W=780,H=380,L=62,B=40,Tp=26,Rt=24,xs=o.x,mx=o.max||100,u=o.unit||"%";
+  function X(i){return L+i/(xs.length-1)*(W-L-Rt)}function Y(v){return H-B-v/mx*(H-B-Tp)}
+  var g="",st=mx/(o.ticks||5);for(var v=0;v<=mx+.001;v+=st)g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(L-10)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="15" fill="rgba(255,255,255,.7)">'+Math.round(v)+u+'</text>';
+  xs.forEach(function(x,i){g+='<text x="'+X(i)+'" y="'+(H-B+24)+'" text-anchor="middle" font-size="16" fill="rgba(255,255,255,.8)">'+x+'</text>'});
+  var ser=o.series.map(function(r,k){var d=r.y.map(function(y,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(y).toFixed(1)}).join(" ");
+    return '<g class="tser" data-k="'+k+'"><path class="tln" d="'+d+'" fill="none" stroke="'+r.c+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'+r.y.map(function(y,i){return '<circle class="tpt" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(y)+'" r="6" fill="'+r.c+'" stroke="#1b1916" stroke-width="2"/>'}).join("")+'</g>'}).join("");
+  var hits=xs.map(function(x,i){var w=(W-L-Rt)/(xs.length-1);return '<rect class="thit" data-i="'+i+'" x="'+(X(i)-w/2)+'" y="'+Tp+'" width="'+w+'" height="'+(H-B-Tp)+'" fill="transparent"/>'}).join("");
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The trend")+'</div><h2>'+md(o.h)+'</h2><div class="trw"><div class="trl"><svg viewBox="0 0 '+W+' '+H+'">'+g+'<line class="tcur" y1="'+Tp+'" y2="'+(H-B)+'" stroke="#fff8ea" stroke-width="2" stroke-dasharray="4 5" style="display:none"/>'+ser+hits+'</svg><div class="trchips">'+o.series.map(function(r,k){return '<button class="trchip" data-k="'+k+'" style="--cc:'+r.c+'"><i></i>'+esc(r.l)+'</button>'}).join("")+'<button class="trchip trplay">▶ '+esc(o.play||"Play the years")+'</button></div></div><div class="trd"><div class="hbdk">'+esc(o.tap||"Tap a year on the chart")+'</div></div></div>'+(o.src?'<div class="cap">'+md(o.src)+'</div>':'');
+  var on=o.series.map(function(){return true}),d=s.querySelector(".trd"),cur=s.querySelector(".tcur"),tm=null;
+  function pick(i){cur.style.display="";cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));s.querySelectorAll(".tpt").forEach(function(p){p.setAttribute("r",+p.dataset.i===i?10:6)});
+    d.innerHTML='<div class="hbdn" style="color:var(--gold)">'+xs[i]+'</div>'+o.series.map(function(r,k){return on[k]?'<div class="trv"><i style="background:'+r.c+'"></i><span>'+esc(r.l)+'</span><b>'+r.y[i]+u+'</b></div>':''}).join("")+((o.yn||{})[xs[i]]?'<p>'+md(o.yn[xs[i]])+'</p>':'');}
+  s.querySelectorAll(".thit").forEach(function(h){h.onclick=function(e){e.stopPropagation();clearInterval(tm);pick(+h.dataset.i)};h.onmouseenter=function(){pick(+h.dataset.i)}});
+  s.querySelectorAll(".trchip[data-k]").forEach(function(c){c.onclick=function(e){e.stopPropagation();var k=+c.dataset.k;on[k]=!on[k];c.classList.toggle("off",!on[k]);s.querySelector('.tser[data-k="'+k+'"]').style.display=on[k]?"":"none"}});
+  s.querySelector(".trplay").onclick=function(e){e.stopPropagation();clearInterval(tm);var i=0;pick(0);tm=setInterval(function(){i++;if(i>=xs.length){clearInterval(tm);return}pick(i)},900)};
+  s._enter=function(){s.querySelectorAll(".tln").forEach(function(p){var L2=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L2;p.style.strokeDashoffset=L2;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 2s ease";p.style.strokeDashoffset=0});};
+  s._leave=function(){clearInterval(tm)};};
+
+/* Influencer pay: follower slider -> per-post rate by tier, yearly estimate on a log ladder */
+R.payladder=function(s,o){s.className+=" dark";
+  var TI={ig:[[1e4,"Nano",10,100],[1e5,"Micro",100,500],[1e6,"Macro",5000,10000],[1e12,"Mega",10000,null]],tt:[[1e4,"Nano",50,200],[1e5,"Micro",200,800],[1e6,"Macro",800,5000],[1e12,"Mega",5000,50000]]};
+  var marks=o.marks||[];
+  function money(n){if(n>=1e9)return "$"+(n/1e9).toFixed(n>=1e10?0:2).replace(/\.?0+$/,"")+"B";if(n>=1e6)return "$"+(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M";if(n>=1e4)return "$"+Math.round(n/1e3)+"K";return "$"+Math.round(n).toLocaleString("en-US")}
+  function LX(v){return Math.max(0,Math.min(100,(Math.log10(Math.max(v,100))-2)/7*100))}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Follow the money")+'</div><h2>'+md(o.h)+'</h2><div class="pyw"><div class="pyc"><label>'+esc(T("Followers"))+': <b class="pyf"></b> <span class="pyt"></span></label><input type="range" class="pys" min="0" max="100" value="25" aria-label="Followers"><div class="bbrow"><button class="sel" data-p="ig">Instagram post</button><button data-p="tt">TikTok video</button></div><label>'+esc(T("Paid posts per month"))+': <b class="pyn"></b></label><input type="range" class="pyk" min="1" max="12" value="4" aria-label="Paid posts per month"><div class="pyout"><small>'+esc(T("Typical rate per paid post"))+'</small><b class="pyr"></b><small>'+esc(T("A full year of brand deals at that pace"))+'</small><b class="pyy"></b></div></div>'+
+    '<div class="pyl"><div class="pylt">'+esc(T("Yearly earnings ladder (each step is 10× bigger)"))+'</div><div class="pytr"><div class="pyband"></div>'+marks.map(function(m,i){return '<button class="pym" data-i="'+i+'" style="left:'+LX(m.v)+'%;--c:'+(m.c||"var(--gold)")+'"><i></i><span>'+esc(m.t)+'</span></button>'}).join("")+'</div><div class="pyax">'+["$100","$1K","$10K","$100K","$1M","$10M","$100M","$1B"].map(function(t,i){return '<span style="left:'+(i/7*100)+'%">'+t+'</span>'}).join("")+'</div><div class="pyd hbd"><div class="hbdk">'+esc(o.tap||"Tap a marker on the ladder")+'</div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var p="ig",sl=s.querySelector(".pys"),k=s.querySelector(".pyk"),d=s.querySelector(".pyd");
+  function up(){var f=Math.round(Math.pow(10,3+(+sl.value)/100*5)),t=TI[p].filter(function(x){return f<x[0]})[0],n=+k.value;
+    s.querySelector(".pyf").textContent=f>=1e6?(f/1e6).toFixed(f>=1e7?0:1).replace(/\.0$/,"")+"M":f>=1e3?Math.round(f/1e3)+"K":f;s.querySelector(".pyt").textContent="· "+T(t[1]);s.querySelector(".pyn").textContent=n;
+    s.querySelector(".pyr").textContent=money(t[2])+(t[3]?"–"+money(t[3]):"+");var lo=t[2]*n*12,hi=(t[3]||t[2]*5)*n*12;s.querySelector(".pyy").textContent=money(lo)+"–"+money(hi)+(t[3]?"":"+");
+    var b=s.querySelector(".pyband");b.style.left=LX(lo)+"%";b.style.width=Math.max(1.2,LX(hi)-LX(lo))+"%";}
+  sl.oninput=k.oninput=up;[sl,k].forEach(function(x){x.onclick=function(e){e.stopPropagation()}});
+  s.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(e){e.stopPropagation();p=b.dataset.p;s.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("sel",x===b)});up()}});
+  s.querySelectorAll(".pym").forEach(function(b){b.onclick=function(e){e.stopPropagation();s.querySelectorAll(".pym").forEach(function(x){x.classList.toggle("on",x===b)});var m=marks[+b.dataset.i];d.innerHTML='<div class="hbdn" style="color:'+(m.c||"var(--gold)")+'">'+esc(m.n||money(m.v))+'</div><div class="hbdl">'+md(m.t)+'</div><p>'+md(m.d||"")+'</p>'+(m.src?'<div class="hbds">'+md(m.src)+'</div>':'')}});
+  up();};
+
+/* Algorithm feed: watch or scroll past; the feed learns and narrows */
+R.algofeed=function(s,o){s.className+=" dark";var TP=o.topics,N=o.n||12;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Interactive model")+'</div><h2>'+md(o.h)+'</h2><div class="afw"><div class="afph"><div class="afn">'+esc(T("For You"))+' <span class="afc"></span></div><div class="afpost"></div><div class="afbtn"><button class="cbtn afw1">👀 '+esc(T("Watch it all"))+'</button><button class="cbtn afs1">⏭ '+esc(T("Scroll past"))+'</button></div></div><div class="afr"><div class="afrt">'+esc(T("What the algorithm thinks you like"))+'</div>'+TP.map(function(t,i){return '<div class="afb"><span>'+t.e+' '+esc(t.l)+'</span><span class="aft"><i style="background:'+t.c+'"></i></span><b>0%</b></div>'}).join("")+'<div class="afmsg"></div><div class="afctl"><button class="cbtn afbot">🤖 '+esc(o.bot||"Bot: watch only one topic")+'</button><button class="cbtn afrs">↺ '+esc(T("Start over"))+'</button></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var w,cnt,curT,ci,bt=null,msg=s.querySelector(".afmsg");
+  function share(){var t=w.reduce(function(a,b){return a+b},0);return w.map(function(x){return x/t})}
+  function draw(){var sh=share();s.querySelectorAll(".afb").forEach(function(b,i){b.querySelector("i").style.width=(sh[i]*100)+"%";b.querySelector("b").textContent=Math.round(sh[i]*100)+"%"});s.querySelector(".afc").textContent=cnt+" / "+N;}
+  function pickT(){var sh=share().map(function(x){return Math.pow(x,1.6)}),t=sh.reduce(function(a,b){return a+b},0),r=Math.random()*t;for(var i=0;i<sh.length;i++){r-=sh[i];if(r<=0)return i}return sh.length-1}
+  function show(){curT=pickT();var t=TP[curT],c=t.p[ci[curT]++%t.p.length];var p=s.querySelector(".afpost");p.style.setProperty("--c",t.c);p.innerHTML='<div class="afimg">'+t.e+'</div><div class="afcap"><b>@'+esc(t.u)+'</b> '+esc(T(c))+'</div>';p.classList.remove("in");p.getBoundingClientRect();p.classList.add("in");}
+  function act(watch){if(cnt>=N)return;w[curT]*=watch?2.1:0.7;cnt++;draw();
+    if(cnt>=N){var sh=share(),m=sh.indexOf(Math.max.apply(null,sh));msg.innerHTML=T("After")+" "+N+" "+T("swipes, your feed is")+" <b>"+Math.round(sh[m]*100)+"%</b> "+esc(TP[m].e+" "+T(TP[m].l))+". "+esc(T(o.end||"You never told it what you like. It watched what you watched."));s.querySelector(".afpost").innerHTML='<div class="afimg">🔁</div><div class="afcap">'+esc(T("Feed locked in. Press Start over to try a different you."))+'</div>';return}
+    show();}
+  function reset(){clearInterval(bt);bt=null;w=TP.map(function(){return 1});cnt=0;ci=TP.map(function(){return 0});msg.textContent=T(o.start||"Tap Watch or Scroll past. Don’t decide on purpose: react like you really would.");draw();show();}
+  s.querySelector(".afw1").onclick=function(e){e.stopPropagation();act(true)};s.querySelector(".afs1").onclick=function(e){e.stopPropagation();act(false)};
+  s.querySelector(".afrs").onclick=function(e){e.stopPropagation();reset()};
+  s.querySelector(".afbot").onclick=function(e){e.stopPropagation();reset();var tg=o.botTopic||0;msg.textContent=T("Bot account: watches every")+" "+TP[tg].e+" "+T(TP[tg].l)+" "+T("post to the end and skips everything else.");bt=setInterval(function(){if(cnt>=N){clearInterval(bt);return}act(curT===tg)},650)};
+  s._enter=reset;s._leave=function(){clearInterval(bt)};};
+
+/* Dopamine model: predictable vs random rewards; prediction-error bars */
+R.dopa=function(s,o){s.className+=" dark";var MAXN=24;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Interactive model")+'</div><h2>'+md(o.h)+'</h2><div class="dpw"><div class="dpl"><div class="bbrow"><button class="sel" data-m="r">🎰 '+esc(T("Random rewards (real apps)"))+'</button><button data-m="p">📏 '+esc(T("Same reward every time"))+'</button></div><div class="dpph"><div class="dpn">🔔</div><div class="dprw">'+esc(T("Tap Check"))+'</div></div><div class="bbrow"><button class="bbplay dpck">📱 '+esc(T("Check"))+'</button><button class="dpauto">⏩ '+esc(T("Check 20 times"))+'</button><button class="bbclr dprs">↺</button></div></div><div class="dpr"><div class="dprt">'+esc(T("Surprise signal each check (model)"))+'</div><svg class="dpsvg" viewBox="0 0 600 260"><line x1="0" x2="600" y1="130" y2="130" stroke="rgba(255,255,255,.5)" stroke-width="2"/><text x="6" y="22" font-size="15" fill="#f4c95d">'+esc(T("better than expected ↑"))+'</text><text x="6" y="252" font-size="15" fill="#ff8a7f">'+esc(T("worse than expected ↓"))+'</text><g class="dpb"></g></svg><div class="dpm"><span>'+esc(T("Pull to check again"))+'</span><span class="aft"><i></i></span><b>0</b></div><div class="dpx"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var mode="r",E,hist,tm=null,x=s.querySelector(".dpx");
+  function reward(){if(mode==="p")return [0.4,"❤️ 5 likes"];var r=Math.random();if(r<0.5)return [0,T("nothing new")];if(r<0.85)return [0.3,"❤️ "+(1+Math.floor(Math.random()*4))+" likes"];return [1,"🔥 "+(20+Math.floor(Math.random()*40))+" likes + a DM!"]}
+  function draw(){var bw=600/MAXN;s.querySelector(".dpb").innerHTML=hist.map(function(v,i){var h=Math.abs(v)*115;return '<rect x="'+(i*bw+3)+'" y="'+(v>=0?130-h:130)+'" width="'+(bw-6)+'" height="'+Math.max(2,h)+'" rx="3" fill="'+(v>=0?"#f4c95d":"#ff8a7f")+'"/>'}).join("");
+    var last=hist.slice(-6),pull=last.length?Math.min(1,last.reduce(function(a,b){return a+Math.abs(b)},0)/last.length*2.2):0;s.querySelector(".dpm i").style.width=(pull*100)+"%";s.querySelector(".dpm b").textContent=Math.round(pull*100);}
+  function check(){var rw=reward(),pe=rw[0]-E;E+=0.35*pe;hist.push(pe);if(hist.length>MAXN)hist.shift();s.querySelector(".dprw").textContent=rw[1];var n=s.querySelector(".dpn");n.classList.remove("pop");n.getBoundingClientRect();n.classList.add("pop");draw();
+    x.textContent=mode==="r"?T("Random: the brain can’t predict the next check, so surprise keeps firing. That keeps you checking."):(hist.length>5?T("Same reward every time: the brain learns it, the surprise fades and checking gets boring."):T("Keep checking and watch the bars."));}
+  function reset(){clearInterval(tm);E=0.2;hist=[];draw();s.querySelector(".dprw").textContent=T("Tap Check");x.textContent=T(o.start||"Each bar is a check. Tall bars mean a surprise.");}
+  s.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(e){e.stopPropagation();mode=b.dataset.m;s.querySelectorAll("[data-m]").forEach(function(q){q.classList.toggle("sel",q===b)});reset()}});
+  s.querySelector(".dpck").onclick=function(e){e.stopPropagation();clearInterval(tm);check()};
+  s.querySelector(".dprs").onclick=function(e){e.stopPropagation();reset()};
+  s.querySelector(".dpauto").onclick=function(e){e.stopPropagation();clearInterval(tm);var k=0;tm=setInterval(function(){check();if(++k>=20)clearInterval(tm)},260)};
+  s._enter=reset;s._leave=function(){clearInterval(tm)};};
+
+/* Decode a post: tap the hidden tactics */
+R.decode=function(s,o){s.className+=" dark";var P=o.post,H=o.spots;
+  function sp(i,txt){return '<span class="dcs" data-i="'+i+'">'+md(txt)+'<em>'+(i+1)+'</em></span>'}
+  var cap=P.caption.replace(/\[(\d+):([^\]]+)\]/g,function(_,i,t){return sp(+i,t)});
+  var img=P.img.replace(/\[(\d+):([^\]]+)\]/g,function(_,i,t){return sp(+i,t)});
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Decode the post")+'</div><h2>'+md(o.h)+'</h2><div class="dcw"><div class="dcph"><div class="dchd"><span class="dcav" style="background:'+(P.av||"#d6336c")+'">'+esc(P.ini||"")+'</span><div><b>'+esc(P.user)+'</b>'+(P.check?' <span class="dcv">✔</span>':'')+'<small>'+md(P.sub||"")+'</small></div></div><div class="dcimg" style="background:'+(P.bg||"linear-gradient(135deg,#f6d365,#fda085)")+'">'+img+'</div><div class="dclk">'+(P.likes||"").replace(/\[(\d+):([^\]]+)\]/g,function(_,i,t){return sp(+i,t)})+'</div><div class="dccap">'+cap+'</div><div class="dccm">'+(P.comments||[]).map(function(c){return '<div>'+c.replace(/\[(\d+):([^\]]+)\]/g,function(_,i,t){return sp(+i,t)})+'</div>'}).join("")+'</div></div><div class="dcr"><div class="dccount">'+esc(T("Tactics found"))+': <b>0</b> / '+H.length+'</div><div class="dcd hbd"><div class="hbdk">'+esc(o.tap||"Tap anything on the post that looks like a sales move.")+'</div></div><div class="dcl"></div><button class="cbtn dcall">'+esc(T("Show all tactics"))+'</button></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var f={};function reveal(i,quiet){f[i]=1;s.querySelectorAll('.dcs[data-i="'+i+'"]').forEach(function(e){e.classList.add("on")});s.querySelector(".dccount b").textContent=Object.keys(f).length;
+    s.querySelector(".dcl").innerHTML=H.map(function(h,k){return f[k]?'<span class="dct"><em>'+(k+1)+'</em>'+esc(h.t)+'</span>':''}).join("");
+    if(!quiet)s.querySelector(".dcd").innerHTML='<div class="hbdn" style="color:var(--gold);font-size:30px">'+(i+1)+'. '+esc(H[i].t)+'</div><p>'+md(H[i].d)+'</p>';}
+  s.querySelectorAll(".dcs").forEach(function(e){e.onclick=function(ev){ev.stopPropagation();reveal(+e.dataset.i)}});
+  s.querySelector(".dcall").onclick=function(e){e.stopPropagation();H.forEach(function(h,i){reveal(i,true)});s.querySelector(".dcd").innerHTML='<p>'+md(o.all||"")+'</p>'};
+  s._enter=function(){};};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 function build(){stage=document.getElementById("stage");if(D.theme)document.body.className+=" th-"+D.theme;

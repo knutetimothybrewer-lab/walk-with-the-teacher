@@ -21,3 +21,16 @@ body.th-stadium{--bg:#0a1626;--glow:#9a3412;--navy:#9a3412;--teal:#ea580c;--teal
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Cg stroke='%23ffffff' stroke-opacity='.06' stroke-width='3'%3E%3Cpath d='M0 60h200M40 0v120M80 0v120M120 0v120M160 0v120'/%3E%3C/g%3E%3C/svg%3E")}
 body.th-help{--bg:#04252b;--glow:#0e7490;--navy:#0e7490;--teal:#14b8a6;--teal2:#99f6e4;--amber:#f59e0b;--gold:#fde68a;--s1:#083344;--s2:#0e7490;--s3:#14b8a6;--c4:#e11d48;--c5:#6366f1;--c6:#65a30d;
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M70 50c-10-18-40-10-30 15 6 14 30 30 30 30s24-16 30-30c10-25-20-33-30-15z' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E")}
+/* collage: cut-paper newsprint, puppet strings, notification icons (Unit 4 Day 6, social media influence) */
+body.th-collage{--bg:#1b1916;--glow:#3b3027;--navy:#1f2a44;--teal:#2f5d8a;--teal2:#9cc3e6;--amber:#d8432f;--gold:#f4c95d;--s1:#1f2a44;--s2:#2b4673;--s3:#3b6ea8;--c4:#c0392b;--c5:#2f80ed;--c6:#d6336c;--soft:#e8dcc6;--muted:#5d5246;--ink:#1b1916;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220'%3E%3Cg fill='%23f1e9da' fill-opacity='.05'%3E%3Crect x='14' y='18' width='96' height='6'/%3E%3Crect x='14' y='30' width='84' height='4'/%3E%3Crect x='14' y='38' width='92' height='4'/%3E%3Crect x='14' y='46' width='70' height='4'/%3E%3Crect x='150' y='130' width='90' height='6'/%3E%3Crect x='150' y='142' width='80' height='4'/%3E%3Crect x='150' y='150' width='88' height='4'/%3E%3C/g%3E%3Cpath d='M190 40c-6-11-24-6-18 9 4 8 18 18 18 18s14-10 18-18c6-15-12-20-18-9z' fill='%23d8432f' fill-opacity='.10'/%3E%3Cpath d='M40 150h14v26H40zM56 176h22c4 0 6-3 6-6l3-14c1-4-2-7-6-7H66l2-9c1-5-6-7-8-2l-4 12z' fill='%239cc3e6' fill-opacity='.08'/%3E%3C/svg%3E")}
+body.th-collage .slide.dark{background:var(--pat),radial-gradient(circle at 82% 8%,#4a3a2c,#1b1916 62%)}
+body.th-collage .slide:not(.dark):not(.teal){background:radial-gradient(rgba(27,25,22,.07) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(170deg,#f4ecdd,#e9dcc4)}
+body.th-collage .slide:not(.dark):not(.teal)::before{height:16px;background:#1b1916;clip-path:polygon(0 0,100% 0,100% 55%,97% 80%,93% 50%,88% 90%,82% 55%,76% 85%,70% 45%,63% 95%,57% 50%,50% 80%,44% 40%,38% 90%,31% 55%,25% 85%,19% 45%,12% 90%,6% 50%,0 80%)}
+body.th-collage .slide .kicker{display:inline-block;align-self:flex-start;background:var(--amber);color:#fff8ea;padding:5px 12px 4px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 rgba(0,0,0,.25);font-size:16px}
+body.th-collage .slide:not(.dark):not(.teal) h2{color:#1b1916}
+body.th-collage .slide.dark h2,body.th-collage .slide.teal h2{color:#fff8ea}
+body.th-collage .flip .ba{background:#fbf6ec}
+body.th-collage .slide.teal{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(135deg,#1f2a44,#2b4673 60%,#3b6ea8)}
+body.th-collage .simcard .go{background:var(--amber)}
+body.th-collage table.dt th{background:#1b1916}

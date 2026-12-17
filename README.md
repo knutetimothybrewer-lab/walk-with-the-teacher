@@ -38,9 +38,11 @@ A self-paced review (about 25 minutes, works on Chromebooks) before the unit tes
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day6-case-files/`
 
-## The Group Chat. Unit 4, Day 6 (`unit4-day5-group-chat/`)
+## See Through the Influence. Unit 4, Day 6 (`unit4-day5-group-chat/`)
 
-A self-paced refusal-skills simulation (about 40 minutes, works on Chromebooks). Students sort ten influences by where they come from (peers, family, media, inside you) and notice which are protective, learn seven refusal moves, and then handle three phone-style group chats (a vape at a friend's house, a friend's Adderall during finals, a ride with a driver who has been drinking) with feedback on every reply. They finish by picking their two go-to moves, writing their own words and a private code word for a pickup, then answer exit questions. The results card shows their score, moves and script, plus a completion code to screenshot. The code word stays off the card.
+A self-paced media-literacy simulation about social media influence (about 35 minutes, works on Chromebooks). The folder name is unchanged so existing links keep working. Students train a brand-new feed by watching or scrolling past 12 posts and see how fast it narrows, follow the money (influencer pay by creator size, who actually gets rich), decode three fictional posts (a nicotine-pouch influencer, a fake "news" account, a celebrity tequila launch) by tapping each tactic and naming it, learn how unpredictable rewards and infinite scroll keep people checking, pick two moves and write an if-then plan, then run a real post through the 5 questions (who made it, who paid, what do they want, what's left out, who else says so). Exit questions, 6 optional challenge questions, a downloadable results card and a Spanish reader are included. Older Group Chat progress saved on a Chromebook is ignored (new save key).
+
+Deck: `slides/unit4-day5.html` (28 slides, collage theme) with interactive charts: TikTok-as-news trend (Pew 2020-2026), news platforms, influencer pay ladder, algorithm feed model, dopamine surprise model and two decode-the-post slides.
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day5-group-chat/`
 
