@@ -78,4 +78,13 @@ R.ck911=function(s,o){s.className+=" dark";var ci=0,C=o.cases||[];
   function show(){if(!C.length)return;var c=C[ci];s.querySelector(".ct").textContent=(ci+1)+". "+c.t;s.querySelector(".cd").innerHTML=md(c.d);L.forEach(function(li){li.classList.remove("ok")});count()}
   if(C.length){s.querySelector(".cn").onclick=function(e){e.stopPropagation();ci=(ci+1)%C.length;show()};s.querySelector(".cp").onclick=function(e){e.stopPropagation();ci=(ci+C.length-1)%C.length;show()};show();}};
 
+
+/* House-at-night hazard hunt (needs ../u6-sim/house.js). Tap a glowing spot to reveal the hazard and the fix. */
+R.hazards=function(s,o){s.className+=" dark";var H=window.U6House,P=H.SPOTS,found={};
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Hazard hunt")+'</div><h2>'+md(o.h)+'</h2><div class="hz"><div>'+H.svg(P)+'</div><div><div class="info"><b>'+esc(o.start||"Tap a glowing spot")+'</b>'+md(o.lead||"Each one is a real way people get hurt at home. Find all of them.")+'</div><div class="cnt"></div></div></div>';
+  var info=s.querySelector(".info"),cnt=s.querySelector(".cnt");
+  function count(){cnt.textContent=Object.keys(found).length+" of "+P.length+" found"}count();
+  s.querySelectorAll(".spot").forEach(function(g){g.onclick=function(e){e.stopPropagation();var i=+g.dataset.i,p=P[i];found[i]=1;g.querySelector(".ring").setAttribute("stroke","#7CFFB2");g.querySelector(".ring").setAttribute("fill","rgba(124,255,178,.18)");
+    info.innerHTML='<b>'+esc(p.t)+'</b>'+esc(p.d);count();}});};
+
 });

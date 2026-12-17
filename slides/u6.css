@@ -111,7 +111,7 @@ body.th-show .timer button,body.th-show .gbtn,body.th-show .wbtn:not(.alt),body.
 .c911 .row{display:flex;gap:10px;margin-top:12px}
 /* house (hazard hotspots on a drawn house) */
 .hz{display:grid;grid-template-columns:1fr 320px;gap:22px;flex:1;min-height:0}
-.hz svg{width:100%;height:100%;border-radius:16px}
+.hz svg{width:100%;height:auto;max-height:62vh;border-radius:16px;display:block}.hz .spot text{pointer-events:none}.hz .spot:focus{outline:none}.hz .spot:hover .ring{stroke-width:5}
 .hz .spot{cursor:pointer}
 .hz .info{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;font-size:19px;line-height:1.4;min-height:200px}
 .hz .info b{display:block;font-family:var(--fd);font-size:28px;color:var(--gold);margin-bottom:6px}

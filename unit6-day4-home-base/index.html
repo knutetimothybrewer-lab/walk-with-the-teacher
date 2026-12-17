@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Base: Hazard Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../u6-sim/engine.css">
+<style>
+.hunt{background:#0b1428;border-radius:14px;padding:10px}
+.hunt svg{width:100%;height:auto;display:block;border-radius:10px}
+.hunt .spot{cursor:pointer}.hunt .spot text{pointer-events:none}.hunt .spot:focus{outline:none}
+.hinfo{margin-top:10px;background:#14213d;color:#fff;border-radius:12px;padding:12px 16px;min-height:80px}
+.hinfo b{display:block;font-family:var(--font-display);color:#ffd166;font-size:22px;margin-bottom:4px}
+.room{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.room h3{margin:0 0 6px;font-size:18px}
+.room label{display:flex;gap:8px;align-items:center;padding:6px 4px;font-size:16px;cursor:pointer}
+.room .why{font-size:14px;margin-top:4px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-u6-sim.js"></script><script src="../i18n/es-u6-house.js"></script><script src="../i18n/es-unit6-day4-home-base.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body class="home">
+<div class="bar"><div class="bar-in"><span class="brand">Home Base</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="band"></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom simulation. Facts from the National Fire Protection Association, the American Red Cross, Poison Control and the CDC. Poison Control: 1-800-222-1222. Emergencies: 911.</div>
+<script src="../u6-sim/engine.js"></script>
+<script src="../u6-sim/house.js"></script>
+<script>
+window.CFG={key:"homeBase.u6d4.v1",tag:"u6d4",eyebrow:"Health · Unit 6 · Day 4",title:"Home Base: Hazard Hunt",short:"Home Base",
+ intro:"Most injuries don’t happen on a highway. They happen at home. Find the hazards hidden in a house at night, handle poison, carbon monoxide and a burn, build a fire escape plan, and check your own home.",
+ scored:["hz1","p1","co1","burn1","fire1","exit1"],
+ parts:[["Hazard hunt",["hz1"]],["Poison and CO",["p1","co1"]],["First aid",["burn1"]],["Escape plan",["fire1"]],["Exit question",["exit1"]]],
+ written:[["My home safety check","check"]],
+ extra:function(){var f=Object.keys(S.answers.found||{}).length;return f?'<div class="grid" style="text-align:left"><div>Hazards found: <b>'+f+' of 9</b></div><div>Escape plan: <b>'+((S.answers.esc||{}).ok?"complete":"not finished")+'</b></div></div>':""}};
+
+/* 1. Hazard hunt */
+function stepHunt(app){
+  var F=S.answers.found=S.answers.found||{},P=U6House.SPOTS;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Hazard hunt</div><h2>Find all 9 hazards</h2><p>It’s night in this house. Tap each glowing spot to find out how someone could get hurt there, and how to fix it.</p>'+
+  '<div class="hunt">'+U6House.svg(P)+'<div class="hinfo" id="hi"><b>Tap a glowing spot</b><span id="hc"></span></div></div></div><div id="q"></div>';
+  function mark(i){var g=app.querySelector('.spot[data-i="'+i+'"] .ring');g.setAttribute("stroke","#2ee06b");g.setAttribute("fill","rgba(46,224,107,.2)");}
+  function count(){var n=Object.keys(F).length;$("hc").textContent=n+" of 9 found";if(n>=P.length)qs();}
+  Object.keys(F).forEach(mark);count();
+  app.querySelectorAll(".spot").forEach(function(g){g.onclick=function(){var i=+g.dataset.i,p=P[i];F[i]=1;save();mark(i);
+    $("hi").innerHTML='<b>'+esc(p.t)+'</b><span>'+esc(p.d)+'</span><div id="hc" style="margin-top:6px;opacity:.8"></div>';count();}});
+  function qs(){if($("h1"))return;var d=document.createElement("div");d.id="h1";$("q").appendChild(d);
+    mcq(d,"hz1","Which hazard from the house could hurt someone even though they can’t see, smell or taste it?",["The clutter left all over the stairs","The car running inside the garage","The pan of food left on the hot stove","The pills sitting on the bathroom sink"],1,"Carbon monoxide from a running car has no color or smell. CO alarms are the only way to detect it.",function(){nextBtn(d,"Next: poison and CO",true)});}
+}
+/* 2. Poison and CO */
+function stepPoison(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Poison and carbon monoxide</div><h2>Invisible dangers</h2>'+
+  '<p><b>Poison Control: 1-800-222-1222.</b> Free, private and open 24/7 for any poison question. If the person won’t wake up, is having a seizure or isn’t breathing, call <b>911</b> instead.</p>'+
+  '<p><b>Carbon monoxide (CO)</b> comes from cars, generators, furnaces and gas stoves. It has no color or smell, and it feels like the flu: headache, dizziness, nausea.</p></div><div id="q"></div>';
+  mcq($("q"),"p1","Your 4-year-old cousin swallowed some of Grandma’s pills. He is awake and acting normal. What should you do?",["Wait to see if he starts to act sick","Make him throw up right away","Call Poison Control: 1-800-222-1222","Give him a big glass of milk"],2,"Poison Control will tell you exactly what to do. Don’t make someone throw up unless an expert says so. If he gets sleepy or has trouble breathing, call 911.",function(){
+    if($("c2"))return;var d=document.createElement("div");d.id="c2";$("q").appendChild(d);
+    mcq(d,"co1","It’s winter. The CO alarm goes off, and your mom and brother both have headaches. What’s the right move?",["Open a window and go back to sleep","Get everyone outside, then call 911","Take the alarm’s batteries out","Turn the heat up higher to warm the air"],1,"Headaches plus a CO alarm is an emergency. Get out into fresh air first, then call 911 or the fire department.",function(){nextBtn(d,"Next: first aid",true)});});
+}
+/* 3. First aid */
+function stepAid(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · First aid at home</div><h2>The first few minutes</h2>'+
+  '<div class="data"><div style="border-left:6px solid #e63946"><b>Burns</b>Cool, running water for 5–20 minutes. No ice, no butter.</div><div style="border-left:6px solid #2a6f97"><b>Cuts</b>Firm pressure with a clean cloth.</div><div style="border-left:6px solid #8338ec"><b>Head bumps</b>Vomiting, confusion or passing out: go to the ER.</div></div>'+
+  '<p class="muted" style="font-size:14px">Burn advice: American Red Cross.</p></div><div id="q"></div>';
+  mcq($("q"),"burn1","Your friend splashes boiling water on her arm while making noodles. What should she do first?",["Put ice right on it so it stops hurting","Cover it with butter or a thick cream","Run cool water over it for a while","Pop the blisters so they can heal faster"],2,"Cool running water for 5–20 minutes. Ice can damage the skin, butter traps heat, and blisters protect against infection. Big or deep burns need a doctor.",function(){nextBtn($("q"),"Next: escape plan",true)});
+}
+/* 4. Escape plan builder (not scored) + check */
+var ROOMS=[
+ ["Your bedroom (first floor)",[["Hide in the closet",0,"A closet is a trap, not an exit. Firefighters often find people hiding there."],["Bedroom door to the hallway",1],["Under the bed",0,"Hiding makes it harder for firefighters to find you."],["Bedroom window",1]]],
+ ["Living room",[["Up the stairs",0,"Smoke and heat rise. Going up moves you toward them."],["Front door",1],["Into the bathroom",0,"The bathroom has no way out. It’s a dead end."],["Sliding back door",1]]]];
+var MEET=[["Back inside to grab the dog",0,"Never go back in. Tell firefighters where pets are."],["The mailbox at the end of the driveway",1],["Our car in the attached garage",0,"An attached garage can fill with smoke and fire."],["The big tree in the neighbor’s front yard",1]];
+function stepPlan(app){
+  var E=S.answers.esc=S.answers.esc||{r:{},m:null};
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Escape plan</div><h2>Build an escape plan</h2><p>In class you sketched a plan. Here, build one for a one-story home with a basement. Pick <b>two ways out</b> of each room and <b>one meeting spot</b> outside. Then press Check my plan. This part is not graded.</p><div class="plan" id="pl"></div><div class="room"><h3>Meeting spot outside</h3><div id="mt"></div></div><button class="btn" id="ck">Check my plan</button><div id="fb"></div></div><div id="q"></div>';
+  ROOMS.forEach(function(r,ri){var d=document.createElement("div");d.className="room";d.innerHTML="<h3>"+esc(r[0])+"</h3>";var sel=E.r[ri]=E.r[ri]||[];
+    r[1].forEach(function(o,oi){var l=document.createElement("label");l.innerHTML='<input type="checkbox"'+(sel.indexOf(oi)>=0?" checked":"")+'><span>'+esc(o[0])+'</span>';l.querySelector("input").onchange=function(){var k=sel.indexOf(oi);if(this.checked&&k<0)sel.push(oi);if(!this.checked&&k>=0)sel.splice(k,1);save()};d.appendChild(l);});
+    var w=document.createElement("div");w.className="why";d.appendChild(w);$("pl").appendChild(d);});
+  MEET.forEach(function(o,oi){var l=document.createElement("label");l.innerHTML='<input type="radio" name="meet"'+(E.m===oi?" checked":"")+'><span>'+esc(o[0])+'</span>';l.querySelector("input").onchange=function(){E.m=oi;save()};$("mt").appendChild(l)});
+  var mw=document.createElement("div");mw.className="why";$("mt").appendChild(mw);
+  function check(){var ok=true,ws=app.querySelectorAll("#pl .why");
+    ROOMS.forEach(function(r,ri){var sel=E.r[ri]||[],bad=sel.filter(function(i){return !r[1][i][1]}),w=ws[ri];
+      if(bad.length){ok=false;w.className="why fb bad";w.textContent=r[1][bad[0]][2];}
+      else if(sel.length!==2){ok=false;w.className="why fb bad";w.textContent="Pick exactly two ways out.";}
+      else{w.className="why fb good";w.textContent="✓ Two safe ways out.";}});
+    if(E.m===null||E.m===undefined){ok=false;mw.className="why fb bad";mw.textContent="Pick a meeting spot.";}
+    else if(!MEET[E.m][1]){ok=false;mw.className="why fb bad";mw.textContent=MEET[E.m][2];}
+    else{mw.className="why fb good";mw.textContent="✓ Safe, easy to find, away from the house.";}
+    E.ok=ok;save();$("fb").className=ok?"fb good":"fb bad";$("fb").textContent=ok?"Your plan works. Practice it twice a year, once at night.":"Fix the parts marked in red, then check again.";if(ok)qs();}
+  $("ck").onclick=check;if(E.ok)check();
+  function qs(){if($("f1"))return;var d=document.createElement("div");d.id="f1";$("q").appendChild(d);
+    mcq(d,"fire1","The smoke alarm wakes you up. Your bedroom door feels hot. What do you do?",["Open the door fast and run through the smoke","Use your window, the second way out","Hide in the closet until someone comes for you","Call friends first to tell them what’s going on"],1,"A hot door means fire on the other side. Use your second way out, go to the meeting spot, and call 911 from outside.",function(){nextBtn(d,"Next: check your home",true)});}
+}
+/* 5. Home check + exit */
+function stepCheck(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Check your home</div><h2>Your home safety check</h2><p>Think about the home where you live (or one you know well). You don’t have to share anything private.</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"check","Name two hazards you could find in a real home (like the ones in the hunt). For each one, write how you would fix it or who you would tell. Then say where your family’s meeting spot is, or where it should be.",90);
+  var g=document.createElement("div");h.appendChild(g);
+  gateNext(g,function(){return (S.answers.check||"").trim().length>=90},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Jayden says: “We don’t need a smoke alarm. We’d smell the smoke and wake up.” What’s the best answer?",["He’s right, since smoke has a strong smell","Smoke can knock you out; alarms wake you","Alarms only matter in big apartment buildings","Smoke alarms are mostly for cooking fires"],1,"Smoke can make you sleep more deeply, not wake you. Almost 3 in 5 home fire deaths happen where there is no working smoke alarm.",function(){nextBtn($("q"),"Bonus round",true)});
+}
+startSim([stepHunt,stepPoison,stepAid,stepPlan,stepCheck,stepExit],[
+ ["Working smoke alarms lower the risk of dying in a home fire by about how much?",["About 10% lower","About 25% lower","About 54%","About 95% lower"],2,"NFPA found the death rate is about 54% lower in homes with working smoke alarms."],
+ ["Why should you never mix bleach with ammonia-based cleaners?",["It makes the bleach stop working at all","It creates a toxic gas you can breathe in","It stains the floor and counters right away","It makes the cleaner too weak to use"],1,"Bleach plus ammonia makes chloramine gas, which can burn your lungs. Use one product at a time with fresh air."]]);
+</script>
+</body>
+</html>
