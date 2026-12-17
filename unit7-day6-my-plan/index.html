@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Serif+Display&family=Caveat:wght@600;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 6 look: paper planner (cream dot-grid paper, washi tape, handwriting) */
+:root{--accent:#e07a5f}
+body{background:#fbf7ee radial-gradient(circle,#e3d9c4 1.1px,transparent 1.5px) 0 0/24px 24px;color:#22304a}
+.bar{background:#22304a;color:#fbf7ee}.bar::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#ef8fa3 0 25%,#f2cc60 25% 50%,#9fd1b9 50% 75%,#a9c1ef 75%)}
+.brand,.who{color:#fbf7ee}
+.card{background:#fff;border-color:#e8e0cf;border-radius:6px 14px 14px 6px;border-left:5px solid #ef8fa3;box-shadow:0 6px 16px rgba(34,48,74,.08)}
+.card h2,.card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.eyebrow{font:700 20px "Caveat",cursive;color:#22304a;background:#fde2d6;display:inline-block;padding:0 12px;transform:rotate(-1.5deg);letter-spacing:0;text-transform:none}
+.opt:hover{border-color:#e07a5f}
+.note{background:#fbf7ee;border-radius:8px;padding:10px 14px;font:600 22px "Caveat",cursive}.note s{color:#9aa3b2;text-decoration-color:#e07a5f}
+.fd{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:10px}
+.mtabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mtab{border:0;border-radius:10px 10px 0 0;padding:8px 14px;font:700 15px system-ui,sans-serif;background:#ece4d2;color:#22304a;cursor:pointer}.mtab.on{background:#22304a;color:#fbf7ee}
+.grp{margin-bottom:8px}.grp h4{margin:6px 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#e07a5f}
+.fi{margin:3px;padding:7px 10px;border:2px solid #9fd1b9;border-radius:999px;background:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;color:#22304a}.fi:hover{background:#f4efe3}
+.pl{background:#fff repeating-linear-gradient(180deg,transparent 0 31px,#dde8f5 31px 32px);border:1px solid #e8e0cf;border-radius:6px;padding:10px 14px;align-self:start;position:sticky;top:10px}
+.pl h3{margin:0 0 6px;font:400 24px "DM Serif Display",serif}
+.meal{padding:6px 8px;border-radius:8px;margin:4px 0;cursor:pointer}.meal.on{background:#fdf0e8;outline:2px dashed #e07a5f}.meal b{font:700 20px "Caveat",cursive}
+.mi{display:flex;flex-wrap:wrap;gap:4px;min-height:26px}
+.ci{background:#fbf7ee;color:#22304a;border:1px solid #e8e0cf;border-radius:6px;padding:3px 8px;font-size:13px;cursor:pointer}
+.mt{display:flex;justify-content:space-between;padding:5px 8px;margin:3px 0;border-radius:6px;background:#f1ece0;font-size:14px}.mt.ok{background:#3f8f74;color:#fff}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.dy{background:#fff;border:1px solid #e8e0cf;border-top:6px solid #a9c1ef;border-radius:6px;padding:8px}.dy:nth-child(2n){border-top-color:#ef8fa3}.dy:nth-child(3n){border-top-color:#9fd1b9}
+.dy b{font:400 20px "DM Serif Display",serif;display:block;margin-bottom:6px}
+.wsel{width:100%;font:13px system-ui,sans-serif;padding:5px;border-radius:6px;border:1px solid #cfc6b3;background:#fff;color:#22304a}
+.tg{margin-top:6px;display:flex;flex-wrap:wrap;gap:3px}.tg i{font-style:normal;font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px}
+.t0{background:#e6eefc}.t1{background:#fde2d6}.t2{background:#ecdcf3}.t3{background:#fbefc4}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:820px){.fd{grid-template-columns:1fr}.pl{position:static}.wk{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 1fr}}
+</style>
+
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day6-my-plan.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+function card(host,html){var c=document.createElement("div");c.className="card";c.innerHTML=html;host.appendChild(c);return c}
+
+/* ---------- 1. Fix the goal ---------- */
+function stepFix(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 1 · Fix the goal</div><h2>Make it SMART</h2><p>A SMART goal is <b>S</b>pecific, <b>M</b>easurable, <b>A</b>chievable, <b>R</b>elevant and <b>T</b>ime-bound. Pick the best version of each goal.</p><div class="note"><s>Eat healthier.</s> → <span>For the next 3 weeks, eat a vegetable I like at lunch and dinner, so I have energy for practice.</span></div></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["s1","Maya's goal: \"Drink more water.\" Which version is SMART?",["Drink water whenever I happen to remember to, starting at some point soon","Fill my bottle before 1st and 4th block every school day for 3 weeks","Drink a whole lot more water than everybody else on my team does each day","Drink only water, and never drink anything else ever again"],1,"It says what, how much and for how long, and Maya can check it off each day."],
+  ["s2","Andre's goal: \"Get in shape.\" Which version is SMART?",["Get in really, really good shape at some point before the summer gets here","Do a 20-minute bodyweight workout Mon, Wed and Fri for 4 weeks","Work out for three hours every single day starting today","Be the most in-shape person in the whole entire school by the end of June"],1,"Specific, countable, realistic and time-bound. Three hours every day isn't achievable for most teens."],
+  ["s3","\"Walk my dog for 20 minutes after dinner, 5 days a week.\" Which SMART letter is missing?",["S: it doesn't say what the activity is","T: no start or end date","M: there is no way to count it","A: nobody could do it"],1,"Add a time frame: \"for the next 4 weeks.\" Then check how it went."]],
+  function(){U7.nextBtn($("q"),"Next: habit or not?",true)});}
+
+/* ---------- 2. Habit or not? ---------- */
+var HB=[
+ {t:"Drink water with lunch every school day",b:0,why:"Something you do and can check off."},
+ {t:"Look like a fitness influencer by June",b:1,why:"Looks goals depend on edited photos and things you don't control (Day 4)."},
+ {t:"Walk the dog after dinner 5 days a week",b:0,why:"A behavior with a schedule: a habit goal."},
+ {t:"Never eat dessert again",b:1,why:"All-or-nothing food rules usually backfire. Plan what to add, not what to ban forever."},
+ {t:"Pack a vegetable in my lunch 3 days a week",b:0,why:"Specific and doable."},
+ {t:"Have a perfect diet",b:1,why:"There is no perfect diet. Balance is the pattern over days and weeks."},
+ {t:"Stretch for 10 minutes before bed, Mon to Fri",b:0,why:"Small, countable, in your control."},
+ {t:"Lose weight fast before the dance",b:1,why:"Fast weight-loss goals can lead to unhealthy dieting. Plan habits instead, and talk to a doctor or the nurse with questions."}];
+function stepHabit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 2 · Habit or not?</div><h2>Plan what you do, not how you look</h2><p>Tap each goal, then tap where it belongs. A habit goal is something you <b>do</b> and can check off.</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"hab",["Habit goal: I do it","Not a habit goal"],HB,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: plan a food day",true).id="sn"});}
+
+/* ---------- 3. Food day ---------- */
+var ML=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snack"]];
+var TG=[["veg","Vegetables",3],["fruit","Fruit",2],["dairy","Dairy",3],["grain","Whole grains",2]];
+var FD=[
+ ["egg","prot","🥚","Eggs"],["bean","prot","🫘","Beans"],["chk","prot","🍗","Chicken"],["fish","prot","🐟","Fish"],["pb","prot","🥜","Peanut butter"],["tofu","prot","🧈","Tofu"],
+ ["broc","veg","🥦","Broccoli"],["carr","veg","🥕","Carrots"],["sal","veg","🥗","Salad"],["corn","veg","🌽","Corn"],["pep","veg","🫑","Peppers"],
+ ["ban","fruit","🍌","Banana"],["app","fruit","🍎","Apple"],["ber","fruit","🫐","Berries"],["org","fruit","🍊","Orange"],
+ ["milk","dairy","🥛","Milk"],["yog","dairy","🍦","Plain yogurt"],["chz","dairy","🧀","Cheese"],
+ ["oat","grain","🥣","Oatmeal"],["rice","grain","🍚","Brown rice"],["wwb","grain","🍞","Whole-wheat bread"],["tor","grain","🌮","Corn tortillas"],
+ ["h2o","drink","💧","Water"]];
+var GN={prot:"Protein",veg:"Vegetables",fruit:"Fruit",dairy:"Dairy",grain:"Whole grains",drink:"Drinks"};
+function stepFood(app){
+ var st=S(),day=st.answers.day=st.answers.day||{b:[],l:[],d:[],s:[]},cur="b";
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 3 · My food day</div><h2>Plan one school day</h2><p>Pick a meal, then tap foods to add them. Tap a food in the planner to take it out. Hit the pyramid targets: <b>3 vegetables, 2 fruits, 3 dairy, 2 whole grains, and protein at breakfast, lunch and dinner.</b> Choose foods you actually like.</p><div class="fd"><div><div class="mtabs" id="mt"></div><div class="shelf" id="shelf"></div></div><div class="pl"><h3>My day</h3><div id="meals"></div><div id="meters"></div></div></div></div><div id="q"></div>';
+ ML.forEach(function(m){var b=document.createElement("button");b.className="mtab";b.dataset.m=m[0];b.textContent=T(m[1]);b.onclick=function(){cur=m[0];draw()};$("mt").appendChild(b)});
+ Object.keys(GN).forEach(function(g){var d=document.createElement("div");d.className="grp";d.innerHTML='<h4>'+esc(T(GN[g]))+'</h4>';FD.filter(function(f){return f[1]===g}).forEach(function(f){var b=document.createElement("button");b.className="fi";b.dataset.k=f[0];b.innerHTML=f[2]+' <span>'+esc(T(f[3]))+'</span>';b.onclick=function(){if(st.answers.foodDone)return;if(day[cur].length>=6){U7.alert("That meal is full. Try another meal.");return}day[cur].push(f[0]);U7.save();draw()};d.appendChild(b)});$("shelf").appendChild(d)});
+ function F(k){return FD.filter(function(f){return f[0]===k})[0]}
+ function draw(){var ok=true,c={};
+  document.querySelectorAll(".mtab").forEach(function(b){b.classList.toggle("on",b.dataset.m===cur)});
+  $("meals").innerHTML="";ML.forEach(function(m){var r=document.createElement("div");r.className="meal"+(m[0]===cur?" on":"");r.innerHTML='<b>'+esc(T(m[1]))+'</b>';var w=document.createElement("div");w.className="mi";
+   day[m[0]].forEach(function(k,i){var f=F(k);c[f[1]]=(c[f[1]]||0)+1;var x=document.createElement("button");x.className="ci";x.innerHTML=f[2]+' <span>'+esc(T(f[3]))+'</span>';x.onclick=function(){if(st.answers.foodDone)return;day[m[0]].splice(i,1);U7.save();draw()};w.appendChild(x)});
+   r.appendChild(w);r.onclick=function(e){if(e.target===r||e.target.tagName==="B"){cur=m[0];draw()}};$("meals").appendChild(r)});
+  var pm=["b","l","d"].filter(function(m){return day[m].some(function(k){return F(k)[1]==="prot"})}).length;
+  var h=TG.map(function(g){var n=c[g[0]]||0,m=n>=g[2];if(!m)ok=false;return '<div class="mt'+(m?' ok':'')+'"><span>'+esc(T(g[1]))+'</span><b>'+n+' / '+g[2]+'</b></div>'}).join("");
+  if(pm<3)ok=false;h+='<div class="mt'+(pm>=3?' ok':'')+'"><span>'+esc(T("Protein at each meal"))+'</span><b>'+pm+' / 3</b></div>';
+  $("meters").innerHTML=h;st.answers.foodN=c;
+  if(ok&&!st.answers.foodDone&&!$("lock")){var b=document.createElement("button");b.className="btn";b.id="lock";b.textContent=T("Lock in my food day");b.onclick=function(){st.answers.foodDone=1;U7.save();b.remove();after()};$("q").appendChild(b)}
+  if(!ok&&$("lock"))$("lock").remove();}
+ function after(){U7.chain($("q"),[
+  ["f1","Why does the plan have no calorie counts?",["Because calories are not real and do not matter to the body at all","Hitting the food groups builds balance without strict counting","Because the new pyramid says teens should eat as little as possible","Because only professional athletes need to think about food"],1,"Food groups and real foods give you balance. Strict counting isn't needed for most teens and can become unhealthy."],
+  ["f2","Your family eats rice and beans most nights. How does that fit the plan?",["It doesn't fit, so you have to change to a totally different menu","Beans are protein and brown rice is a whole grain: it fits","Beans only count as a vegetable, so you still need meat at dinner","Rice is never allowed in a healthy plan"],1,"Plans should use the foods you and your family actually eat. Many traditional meals already hit the targets."]],
+  function(){U7.nextBtn($("q"),"Next: plan a move week",true)});}
+ draw();if(st.answers.foodDone)after();}
+
+/* ---------- 4. Move week ---------- */
+var AC=[["","Pick an activity…",""],["walk","Brisk walk or bike ride","mod"],["team","Basketball or soccer practice","VB"],["run","Running or sprints","VB"],["body","Push-ups, squats, planks + a walk","M"],["wts","Weight room","M"],["rope","Jump rope + bodyweight circuit","VMB"],["dance","Dance session","VB"],["swim","Swimming laps","V"],["yoga","Yoga + a walk","M"]];
+var DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function stepMove(app){
+ var st=S(),wk=st.answers.wk=st.answers.wk||["","","","","","",""];
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 4 · My move week</div><h2>Plan 60 minutes a day</h2><p>Pick a main activity for each day (about 60 minutes, including walking and sports). Over the week, hit <b>vigorous on 3+ days, muscle-strengthening on 3+ days and bone-strengthening on 3+ days</b> (CDC guidelines for teens). Some activities count for more than one.</p><div class="wk" id="wk"></div><div id="meters" class="mrow"></div></div><div id="q"></div>';
+ DN.forEach(function(d,i){var c=document.createElement("div");c.className="dy";c.innerHTML='<b>'+esc(T(d))+'</b>';var s=document.createElement("select");s.className="wsel";AC.forEach(function(a){var o=document.createElement("option");o.value=a[0];o.textContent=T(a[1]);s.appendChild(o)});s.value=wk[i];s.disabled=!!st.answers.moveDone;s.onchange=function(){wk[i]=s.value;U7.save();draw()};c.appendChild(s);var tg=document.createElement("div");tg.className="tg";c.appendChild(tg);$("wk").appendChild(c)});
+ function tags(k){var a=AC.filter(function(x){return x[0]===k})[0];return a?a[2]:""}
+ function draw(){var v=0,m=0,b=0,f=0;document.querySelectorAll("#wk .dy").forEach(function(c,i){var t=tags(wk[i]);if(wk[i])f++;if(t.indexOf("V")>=0)v++;if(t.indexOf("M")>=0)m++;if(t.indexOf("B")>=0)b++;
+   c.querySelector(".tg").innerHTML=(t==="mod"?'<i class="t0">'+esc(T("Moderate"))+'</i>':"")+(t.indexOf("V")>=0?'<i class="t1">'+esc(T("Vigorous"))+'</i>':"")+(t.indexOf("M")>=0?'<i class="t2">'+esc(T("Muscle"))+'</i>':"")+(t.indexOf("B")>=0?'<i class="t3">'+esc(T("Bone"))+'</i>':"")});
+  var R=[["Days planned",f,7],["Vigorous days",v,3],["Muscle days",m,3],["Bone days",b,3]],ok=true;
+  $("meters").innerHTML=R.map(function(r){var g=r[1]>=r[2];if(!g)ok=false;return '<div class="mt'+(g?' ok':'')+'"><span>'+esc(T(r[0]))+'</span><b>'+r[1]+' / '+r[2]+'</b></div>'}).join("");
+  st.answers.moveN=[v,m,b];
+  if(ok&&!st.answers.moveDone&&!$("lock")){var bt=document.createElement("button");bt.className="btn";bt.id="lock";bt.textContent=T("Lock in my week");bt.onclick=function(){st.answers.moveDone=1;U7.save();bt.remove();document.querySelectorAll(".wsel").forEach(function(s){s.disabled=true});after()};$("q").appendChild(bt)}
+  if(!ok&&$("lock"))$("lock").remove();}
+ function after(){U7.chain($("q"),[
+  ["w1","Your Tuesday workout feels too easy now. Which change is a FITT change to Intensity?",["Do it on Thursday instead of on Tuesday this week","Add a weighted backpack or go faster","Switch to swimming instead","Do it for 10 more minutes"],1,"Intensity is how hard. Frequency is how often, Time is how long and Type is what kind."],
+  ["w2","Why plan a different activity on some days instead of the same one all week?",["Because you are only allowed to do each activity once a week","It works different parts of fitness and is less boring","Because doing the same thing twice in a row is always unsafe","There is no reason, it makes no difference at all"],1,"Mixing types covers cardio, muscle and bone, and gives tired muscles time to recover."]],
+  function(){U7.nextBtn($("q"),"Next: my backup plan",true)});}
+ draw();if(st.answers.moveDone)after();}
+
+/* ---------- 5. Backup plan ---------- */
+function stepBackup(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 5 · My backup plan</div><h2>If this happens, then I will…</h2><p>Every plan hits a barrier. An <b>if-then plan</b> decides your backup before the problem shows up. In a review of 94 studies, people with if-then plans reached their goals more often (Gollwitzer and Sheeran, 2006).</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["b1","Barrier: practice got canceled because of rain. Best if-then plan?",["If it rains, then I'll skip it and make it up some other week","If it rains, then I'll do a 20-minute video workout at home","If it rains, then I'll do twice as much the next day","If it rains, then I'll give up on the plan for good"],1,"A real backup, ready to go, that still fits the day."],
+  ["b2","Barrier: the vending machine after school. Best if-then plan?",["If I'm hungry, then I'll just ignore it and wait until dinner","If I'm hungry after school, then I'll eat the apple I packed","If I'm hungry, then I'll buy two snacks so I'm not hungry later","If I'm hungry, then I'll drink an energy drink instead"],1,"Planning the snack ahead makes the better choice the easy one."],
+  ["b3","Barrier: an ad says a supplement will \"double your gains.\" Best if-then plan?",["If I see a claim like that, then I'll buy it right away to test it out myself","If I see a big claim, then I'll check a credible source before buying","If I see a claim like that, then I'll trust it as long as it has lots of likes","If I see a big claim, then I'll share it with friends right away"],1,"Pause, question, verify, decide (Day 4). Check CDC, NIH, a doctor or a dietitian."]],
+  function(){var c=card($("q"),"");var ta=U7.writeBox(c,"ifThen","Your turn. Name your biggest barrier and write an if-then plan for it.",25,"If ..., then I will ...");U7.gate($("q"),[[ta,25]],"Next: my plan card");});}
+
+/* ---------- 6. Plan card ---------- */
+function stepCard(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 6 · My plan card</div><h2>Write your goal</h2><p>Write <b>one SMART habit goal</b> for food or movement. Check all five letters. No weight or calorie goals.</p></div><div id="q"></div>';
+ var c=card($("q"),"");var ta=U7.writeBox(c,"myGoal","My SMART goal:",50,"For the next ... weeks, I will ...");
+ U7.gate($("q"),[[ta,50]],"Next: exit check");}
+
+/* ---------- 7. Exit ---------- */
+function stepExit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Page 7 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["x1","Which is a habit goal?",["Look just as fit as all of the people I follow in my feed","Eat fruit at breakfast on school days for 3 weeks","Be perfect about food from now on","Lose weight as fast as I can before the summer starts"],1,"It's something you do, can count, and control."],
+  ["x2","You missed your plan on Wednesday. What does the research say?",["The habit is ruined, so you should start over from day one","One missed day doesn't break it; don't miss twice","Habits always take exactly 21 days to form","You should double the plan on Thursday"],1,"Lally et al. (2010): one missed day didn't materially affect habit forming. Get back on track the next day."]],
+  function(){U7.nextBtn($("q"),"See my results",true)});}
+
+function foodLine(){var a=S().answers.day||{},o=[];["b","l","d","s"].forEach(function(m){(a[m]||[]).forEach(function(k){var f=FD.filter(function(x){return x[0]===k})[0];if(f)o.push(f[2])})});return o.join("")||"–"}
+function weekLine(){var w=S().answers.wk||[];return w.map(function(k,i){var a=AC.filter(function(x){return x[0]===k})[0];return T(DN[i])+": "+(a&&k?T(a[1]):"–")}).join(" · ")}
+window.SIM={key:"myPlan.u7d6.v1",title:"My Plan",tag:"u7d6",unitDay:"Health · Unit 7 · Day 6",
+ intro:"Time to put the whole unit together. In this planner you'll fix goals until they're SMART, sort habit goals from looks goals, plan a school day of food that hits the new pyramid, plan a week of movement with FITT, write a backup plan and finish with your own goal. Your plan is private: it's about planning skills, not your body.",
+ steps:[stepFix,stepHabit,stepFood,stepMove,stepBackup,stepCard,stepExit],
+ scored:["s1","s2","s3","hab","f1","f2","w1","w2","b1","b2","b3","x1","x2"],weights:{hab:2},
+ scoreOf:{hab:function(){return U7.sortScore("hab",HB.length)}},
+ extra:function(){var a=S().answers,n=a.moveN||[0,0,0];return [[T("My food day"),foodLine()],[T("My move week"),weekLine()],[T("Vigorous / muscle / bone days"),n.join(" / ")]]},
+ written:[["My SMART goal:","myGoal"],["My if-then plan:","ifThen"]],
+ help:"Questions about weight, eating or body image? Talk with the school nurse, a counselor or a doctor. If eating or body thoughts feel out of control, the ANAD helpline is 1-888-375-7767, and you can call or text 988 any time.",
+ challenge:[
+  ["In the Lally habit study, what was the middle time for a habit to feel automatic?",["About 7 days","About 66 days","About 1 year","Exactly 21 days"],1,"About 66 days, with a range of 18 to 254. The \"21 days\" idea isn't from this research."],
+  ["How many days a week should teens do muscle-strengthening activity?",["None at all","At least 3","Exactly 7, with no rest days","Only 1 day each month"],1,"At least 3 days a week, plus bone-strengthening on at least 3 (CDC)."],
+  ["What does the T in SMART stand for?",["Tough and hard","Time-bound","Tasty food only","Totally perfect"],1,"Time-bound: a start and an end date so you can check how it went."],
+  ["Under the new pyramid, how many servings of vegetables a day?",["1","3","8","None"],1,"3 servings of vegetables and 2 of fruit a day."],
+  ["Which counts as bone-strengthening?",["Swimming laps in a pool","Jumping rope","Riding in a car","Sitting while stretching"],1,"Bone-strengthening has impact: jumping, running and many sports."],
+  ["About how much caffeine at most do pediatricians suggest for teens per day?",["About 1,000 mg","About 100 mg","About 400 mg","There is no limit"],1,"No more than about 100 mg a day for ages 12-18 (American Academy of Pediatrics)."]]};
+U7.start();
+</script>
+</body>
+</html>
