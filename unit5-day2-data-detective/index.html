@@ -6,7 +6,7 @@
 <title>Data Detective: Follow the Money</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -85,6 +85,13 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .bars2 .b2{display:grid;grid-template-columns:170px 1fr 80px;gap:10px;align-items:center;margin:8px 0}.bars2 i{display:block;height:22px;border-radius:6px;background:var(--navy)}
 .calc{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px}
 .coins{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}.coins i{font-style:normal;width:22px;height:22px;border-radius:50%;font-size:11px;display:grid;place-items:center;color:#fff;background:#14532d}.coins i.T{background:#b45309}
+
+:root{--navy:#0b3a6e;--navy-soft:#e3eefa;--bg:#f3f8fd}
+body{background:linear-gradient(rgba(31,111,178,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(31,111,178,.08) 1px,transparent 1px) 0 0/24px 24px,#f3f8fd}
+.bar{background:#0a2342;border-bottom:3px solid #ff9f1c}.brand{color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700}.who{color:#cfe3ff}.prog{background:rgba(255,255,255,.15)}.prog i{background:#ff9f1c}
+.hero h1,.card h2,.res h2{font-family:"Space Grotesk","Libre Franklin",sans-serif;font-weight:700;color:#0a2342}
+.eyebrow{display:inline-block;border:2px solid #0b3a6e;border-radius:4px;padding:1px 8px;font-family:"Space Grotesk",sans-serif}
+.btn{background:#0b3a6e}.stat b{font-family:"Space Grotesk",sans-serif}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day2-data-detective.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
@@ -93,7 +100,7 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 <div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
 <script>
 var CFG={key:"dataDetective.u5d2.v1",tag:"u5d2",eyebrow:"Health · Unit 5 · Day 1",title:"Data Detective: Follow the Money",short:"Data Detective",
- intro:"You just saw the house edge in action. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet.",
+ intro:"You just designed a game with a house edge. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet.",
  scored:["jack","hold","ev1","ev2","fall","terms","exit1"],
  parts:[["Real-world data",["jack","hold"]],["Expected value",["ev1","ev2"]],["Terms + fallacy",["fall","terms"]]],
  written:[["Why the house wins","why"],["The Delaware kiosks","kiosk"]]};
@@ -106,11 +113,11 @@ function stepJackpot(app){
   mcq($("q"),"jack","If you bought ONE ticket for every Powerball drawing, about how long would you expect to wait for one jackpot?",["About 18 years","About 1.9 million years","About 1,800 years","Around 190 million years"],1,"292,201,338 ÷ 156 drawings a year ≈ 1.87 million years. Humans have only existed for about 300,000 years.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepHold(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>A record year for sportsbooks</h2>'+
-  '<p>In 2024, Americans bet about <b>$148 billion</b> on sports with legal sportsbooks. The sportsbooks kept <b>$13.71 billion</b> of it as revenue, a record (American Gaming Association).</p>'+
-  '<div class="bars2"><div class="b2"><span>Bet (handle)</span><i style="width:100%"></i><b>$148 B</b></div><div class="b2"><span>Kept by sportsbooks</span><i style="width:9.3%;background:var(--red)"></i><b>$13.7 B</b></div></div>'+
-  '<p class="muted">All U.S. commercial gambling (casinos, sports betting and online casinos) took in a record $71.9 billion in 2024, the fourth record year in a row.</p></div><div id="q"></div>';
-  mcq($("q"),"hold","For every $100 bet on sports in 2024, about how much did the sportsbooks keep?",["About $9","About $1","About $50","Nothing; they pay out more than they take in"],0,"$13.71 B ÷ $148 B ≈ 9%. About $9 of every $100 stayed with the house. Some bettors won, but the group as a whole lost.",function(){nextBtn($("q"),"Next case",true)});
+  app.innerHTML='<div class="card"><div class="eyebrow">Case 2 · Follow the money</div><h2>Another record year for sportsbooks</h2>'+
+  '<p>In 2025, Americans bet about <b>$166.9 billion</b> on sports with legal sportsbooks. The sportsbooks kept <b>$16.96 billion</b> of it as revenue, a record (American Gaming Association).</p>'+
+  '<div class="bars2"><div class="b2"><span>Bet (handle)</span><i style="width:100%"></i><b>$166.9 B</b></div><div class="b2"><span>Kept by sportsbooks</span><i style="width:10.2%;background:var(--red)"></i><b>$17.0 B</b></div></div>'+
+  '<p class="muted">All U.S. commercial gambling (casinos, sports betting and online casinos) took in a record $78.7 billion in 2025, and states collected a record $18.1 billion in gambling taxes.</p></div><div id="q"></div>';
+  mcq($("q"),"hold","For every $100 bet on sports in 2025, about how much did the sportsbooks keep?",["About $10","About $1","About $50","Nothing; they paid out more than they took in"],0,"$16.96 B ÷ $166.9 B ≈ 10%. About $10 of every $100 stayed with the house, up from about $9 in 2024. Some bettors won, but the group as a whole lost.",function(){nextBtn($("q"),"Next case",true)});
 }
 function stepEV(app){
   app.innerHTML='<div class="card"><div class="eyebrow">Case 3 · Expected value</div><h2>What happens on average?</h2>'+

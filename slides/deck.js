@@ -53,7 +53,7 @@ R.hbars=function(s,o){s.className+=" dark";
   var d=s.querySelector(".hbd");
   s.querySelectorAll(".hbr").forEach(function(b){b.onclick=function(){s.querySelectorAll(".hbr").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var it=o.items[+b.dataset.i];d.innerHTML='<div class="hbdn" style="color:'+(it.c||"var(--amber)")+'">'+esc(it.t||it.v+(o.unit||"%"))+'</div><div class="hbdl">'+md(it.l)+'</div><p>'+md(it.d||"")+'</p>'+(it.src?'<div class="hbds">'+md(it.src)+'</div>':'');};});
   function run(){s.querySelectorAll(".hbf").forEach(function(f,i){f.style.width="0";setTimeout(function(){f.style.width=f.dataset.w+"%"},120+i*350)});
-    s.querySelectorAll(".hbv").forEach(function(v,i){var t=+v.dataset.v,st=null;setTimeout(function(){function step(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/900);v.textContent=Math.round(t*p)+(o.unit||"%");if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)},120+i*350)});}
+    s.querySelectorAll(".hbv").forEach(function(v,i){var t=+v.dataset.v,st=null;setTimeout(function(){function step(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/900);v.textContent=(t%1?(t*p).toFixed(t<1?1:t*10%1?2:1):Math.round(t*p))+(o.unit||"%");if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)},120+i*350)});}
   s._enter=function(){setTimeout(run,150)};};
 /* Cost builder: tap each consequence to add it; animated stacked bar and running total */
 R.costbuild=function(s,o){s.className+=" dark";
@@ -285,11 +285,11 @@ R.invest=function(s,o){s.className+=" dark";
   var mx=1;function Y(d){return H-B-d/mx*(H-B-Tp)}
   function nice(x){var p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
   s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="ivw">'+
-   '<div class="ivc"><label>'+esc(T("Spent on alcohol each week"))+' <b class="ivv"></b></label><input type="range" class="ivr" min="0" max="'+(o.max||150)+'" step="1" value="'+v+'">'+
+   '<div class="ivc"><label>'+esc(T(o.l1||"Spent on alcohol each week"))+' <b class="ivv"></b></label><input type="range" class="ivr" min="0" max="'+(o.max||150)+'" step="1" value="'+v+'">'+
    '<div class="ivp">'+(o.presets||[]).map(function(p,i){return '<button data-v="'+p.v+'"><b>'+esc(p.l)+'</b><small>'+md(p.d||"")+'</small></button>'}).join("")+'</div>'+
    '<button class="ivplay">▶ '+esc(T("Play"))+' '+A0+'–'+A1+'</button></div>'+
    '<div class="ivch"><svg viewBox="0 0 '+W+' '+H+'"><g class="ivgrid"></g><path class="ivinv" fill="rgba(250,204,21,.28)" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/><path class="ivsp" fill="rgba(248,113,113,.35)" stroke="#f87171" stroke-width="3"/><line class="ivcur" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="4 5"/></svg>'+
-   '<div class="ivread"><div><small>'+esc(T("Age"))+'</small><b class="ivage"></b></div><div><small>'+esc(T("Spent on alcohol"))+'</small><b class="ivs"></b></div><div><small>'+esc(T("If invested instead"))+'</small><b class="ivi"></b></div></div></div>'+
+   '<div class="ivread"><div><small>'+esc(T("Age"))+'</small><b class="ivage"></b></div><div><small>'+esc(T(o.l2||"Spent on alcohol"))+'</small><b class="ivs"></b></div><div><small>'+esc(T("If invested instead"))+'</small><b class="ivi"></b></div></div></div>'+
    '<div class="ivside"><div class="cblab">'+esc(T("Instead, it could become"))+'</div><div class="ivuse">'+(o.uses||[]).map(function(u){return '<div class="cbxi"><b>'+md(u.t)+'</b><span>'+md(u.d)+'</span></div>'}).join("")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
   var q=function(c){return s.querySelector(c)};
   function grid(){var top=Math.max(1000,fv(v,A1-A0)),stp=nice(top/4);mx=Math.ceil(top/stp)*stp;var g="";for(var k=0;k*stp<=mx+1e-6;k++){var d=k*stp;g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="rgba(255,255,255,.1)"/><text x="'+(L-8)+'" y="'+(Y(d)+5)+'" text-anchor="end" font-size="14" fill="rgba(255,255,255,.65)">'+(d>=1e6?"$"+(d/1e6).toFixed(d%1e6?1:0)+"M":d>=1000?"$"+Math.round(d/1000)+"k":"$"+d)+'</text>'}
@@ -307,6 +307,127 @@ R.invest=function(s,o){s.className+=" dark";
   s.querySelectorAll(".ivp button").forEach(function(b){b.onclick=function(e){e.stopPropagation();v=+b.dataset.v;q(".ivr").value=v;grid();play()}});
   q(".ivplay").onclick=function(e){e.stopPropagation();if(raf)stop();else play()};
   grid();draw();s._enter=function(){setTimeout(play,250)};s._leave=stop;};
+/* ===== Unit 5 Day 1 (house edge) renderers: dicegame, drift, churn ===== */
+var PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,26],[72,26],[28,50],[72,50],[28,74],[72,74]]};
+function die(n){return '<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#0b2545" stroke-width="4"/>'+PIPS[n].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#0b2545"/>'}).join("")+'</svg>'}
+/* Table dice game: pick a number, bet 1 coin, house pays o.pay to 1 on a match (fair would be 5 to 1) */
+R.dicegame=function(s,o){s.className+=" dark";var P=o.pay||4,C0=o.coins||10,coins=C0,pick=6,rolls=0,wins=0,busy=false;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Table game")+'</div><h2>'+md(o.h)+'</h2><div class="dgw"><div class="dgr"><ol>'+o.rules.map(function(r){return '<li>'+md(r)+'</li>'}).join("")+'</ol><button class="dgm">'+esc(T("Show the house math"))+'</button><div class="dgmath"></div></div>'+
+   '<div class="dgt"><div class="dgl">'+esc(T("Online table (absent? play here)"))+'</div><div class="dgpick">'+[1,2,3,4,5,6].map(function(n){return '<button data-n="'+n+'">'+n+'</button>'}).join("")+'</div>'+
+   '<div class="dgd">'+die(6)+'</div><div class="dgmsg">'+esc(T("Pick your number, then roll."))+'</div>'+
+   '<div class="dgb"><button class="dg1">'+esc(T("Roll once"))+'</button><button class="dg10">'+esc(T("Roll 10 times"))+'</button><button class="dg100">'+esc(T("Roll 100 times"))+'</button><button class="dgre">↺</button></div>'+
+   '<div class="dgs"><div><small>'+esc(T("Coins"))+'</small><b class="dgc"></b></div><div><small>'+esc(T("Rolls"))+'</small><b class="dgn"></b></div><div><small>'+esc(T("Wins"))+'</small><b class="dgw2"></b></div></div></div></div>';
+  var q=function(c){return s.querySelector(c)};
+  function upd(){q(".dgc").textContent=coins;q(".dgn").textContent=rolls;q(".dgw2").textContent=wins;s.querySelectorAll(".dgpick button").forEach(function(b){b.classList.toggle("on",+b.dataset.n===pick)})}
+  function one(){var r=1+Math.floor(Math.random()*6);rolls++;if(r===pick){coins+=P;wins++}else coins-=1;return r}
+  function roll(n){if(busy)return;if(n===1){busy=true;var k=0,iv=setInterval(function(){q(".dgd").innerHTML=die(1+Math.floor(Math.random()*6));if(++k>7){clearInterval(iv);var r=one();q(".dgd").innerHTML=die(r);q(".dgmsg").innerHTML=r===pick?'<b class="g">'+esc(T("Match! The house pays you"))+' '+P+'.</b>':esc(T("No match. The house takes your coin."));busy=false;upd()}},70);return}
+    var start=coins,last=1;for(var i=0;i<n;i++)last=one();q(".dgd").innerHTML=die(last);var d=coins-start;q(".dgmsg").innerHTML=n+' '+esc(T("rolls"))+': <b class="'+(d>=0?"g":"r")+'">'+(d>=0?"+":"")+d+' '+esc(T("coins"))+'</b>';upd()}
+  s.querySelectorAll(".dgpick button").forEach(function(b){b.onclick=function(e){e.stopPropagation();pick=+b.dataset.n;upd()}});
+  q(".dg1").onclick=function(e){e.stopPropagation();roll(1)};q(".dg10").onclick=function(e){e.stopPropagation();roll(10)};q(".dg100").onclick=function(e){e.stopPropagation();roll(100)};
+  q(".dgre").onclick=function(e){e.stopPropagation();coins=C0;rolls=0;wins=0;q(".dgmsg").textContent=T("Pick your number, then roll.");upd()};
+  q(".dgm").onclick=function(e){e.stopPropagation();q(".dgmath").innerHTML=md(o.math||"")};upd();};
+/* Roulette drift: 20 players bet $10 on red every spin; watch the group slide toward the expected-value line */
+R.drift=function(s,o){s.className+=" dark";var N=o.players||20,BET=o.bet||10,W=720,H=380,L=70,B=34,Tp=14,Rt=14,pl,n,hist,tm=null,last=null;
+  var REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live demo")+'</div><h2>'+md(o.h)+'</h2><div class="drw"><div class="drl"><svg viewBox="0 0 '+W+' '+H+'"><g class="drg"></g><g class="drp"></g><path class="drev" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="10 7"/></svg>'+
+   '<div class="drb"><button data-k="1">'+esc(T("Spin once"))+'</button><button data-k="10">+10 '+esc(T("spins"))+'</button><button data-k="100">+100 '+esc(T("spins"))+'</button><button data-k="1000" class="drgo">▶ '+esc(T("Play to 1,000 spins"))+'</button><button data-k="0">↺</button></div></div>'+
+   '<div class="drd"><div class="drpk"></div><div class="drrow"><small>'+esc(T("Spins so far"))+'</small><b class="drn">0</b></div><div class="drrow"><small>'+esc(T("Players ahead"))+'</small><b class="dra g">0</b></div><div class="drrow"><small>'+esc(T("Players behind"))+'</small><b class="drbh r">0</b></div><div class="drrow"><small>'+esc(T("Casino’s take from all 20"))+'</small><b class="drc">$0</b></div><p class="drnote">'+md(o.note||"")+'</p></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function reset(){clearInterval(tm);pl=[];hist=[];for(var i=0;i<N;i++){pl.push(0);hist.push([0])}n=0;last=null;draw()}
+  function spin(){var r=Math.floor(Math.random()*38);last=r;n++;for(var i=0;i<N;i++){var x=Math.floor(Math.random()*38),red=x<37&&x>0&&REDS.indexOf(x)>-1;pl[i]+=red?BET:-BET;hist[i].push(pl[i])}}
+  function draw(){var xm=Math.max(10,n),mn=0,mx=0;hist.forEach(function(h){h.forEach(function(v){if(v<mn)mn=v;if(v>mx)mx=v})});var ev=-BET*2/38*xm;mn=Math.min(mn,ev)*1.08;mx=Math.max(mx,BET*3)*1.08;
+    function X(i){return L+i/xm*(W-L-Rt)}function Y(v){return Tp+(mx-v)/(mx-mn)*(H-B-Tp)}
+    var g='',st=Math.pow(10,Math.floor(Math.log10((mx-mn)/4)));if((mx-mn)/st>8)st*=2.5;if((mx-mn)/st>8)st*=2;
+    for(var v=Math.ceil(mn/st)*st;v<=mx;v+=st)g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,'+(v===0?.5:.12)+')"/><text x="'+(L-8)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="14" fill="rgba(255,255,255,.7)">'+(v<0?"−$":"$")+Math.abs(Math.round(v)).toLocaleString()+'</text>';
+    g+='<text x="'+(W-Rt)+'" y="'+(H-8)+'" text-anchor="end" font-size="14" fill="rgba(255,255,255,.7)">'+xm.toLocaleString()+' '+T("spins")+'</text><text x="'+L+'" y="'+(H-8)+'" font-size="14" fill="rgba(255,255,255,.7)">0</text>';
+    q(".drg").innerHTML=g;
+    var stp=Math.max(1,Math.floor(n/300));q(".drp").innerHTML=hist.map(function(h){var d="";for(var i=0;i<h.length;i+=stp)d+=(i?"L":"M")+X(i).toFixed(1)+","+Y(h[i]).toFixed(1);if((h.length-1)%stp)d+="L"+X(h.length-1).toFixed(1)+","+Y(h[h.length-1]).toFixed(1);var c=h[h.length-1]>0?"#4ade80":h[h.length-1]<0?"#f87171":"#cbd5e1";return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-opacity=".75"/>'}).join("");
+    q(".drev").setAttribute("d","M"+X(0)+","+Y(0)+"L"+X(xm)+","+Y(ev));
+    var a=pl.filter(function(v){return v>0}).length,b=pl.filter(function(v){return v<0}).length,c=-pl.reduce(function(x,y){return x+y},0);
+    q(".drn").textContent=n.toLocaleString();q(".dra").textContent=a;q(".drbh").textContent=b;q(".drc").textContent=(c<0?"−$":"$")+Math.abs(c).toLocaleString();
+    q(".drpk").innerHTML=last===null?'<span class="pk">?</span>':'<span class="pk" style="background:'+(last===0||last===37?"#15803d":REDS.indexOf(last)>-1?"#c0392b":"#111")+'">'+(last===37?"00":last)+'</span>'}
+  function go(k){clearInterval(tm);if(k===0){reset();return}if(k===1){spin();draw();return}var tgt=k===1000?Math.max(1000,n):n+k,per=k===1000?10:Math.max(1,k/20);tm=setInterval(function(){for(var i=0;i<per&&n<tgt;i++)spin();draw();if(n>=tgt)clearInterval(tm)},40)}
+  s.querySelectorAll(".drb button").forEach(function(b){b.onclick=function(e){e.stopPropagation();go(+b.dataset.k)}});
+  reset();s._leave=function(){clearInterval(tm)};};
+/* Churn: re-betting the same chips; a small edge charged again and again */
+R.churn=function(s,o){s.className+=" dark";var E=o.edge||0.0526,S0=o.start||100,MX=o.max||15,r=0,tm=null;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="chw"><div class="chc"><label>'+esc(T("Times you re-bet your chips"))+' <b class="chv"></b></label><input type="range" class="chr" min="0" max="'+MX+'" step="1" value="0"><button class="chplay">▶ '+esc(T("Play"))+'</button>'+
+   '<div class="chout"><div><small>'+esc(T("Chips you still have (on average)"))+'</small><b class="chl"></b></div><div><small>'+esc(T("Kept by the house"))+'</small><b class="chk"></b></div></div><p class="chnote"></p></div><div class="chbars"></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  q(".chbars").innerHTML=Array.apply(null,{length:MX+1}).map(function(_,i){var v=S0*Math.pow(1-E,i);return '<div class="chb" data-i="'+i+'"><i style="height:'+(v/S0*100)+'%"></i><span>'+i+'</span></div>'}).join("");
+  function draw(){var v=S0*Math.pow(1-E,r);q(".chv").textContent=r;q(".chl").textContent="$"+v.toFixed(2);q(".chk").textContent=Math.round(100-v/S0*100)+"%";
+    s.querySelectorAll(".chb").forEach(function(b){b.classList.toggle("on",+b.dataset.i<=r)});
+    var nt=(o.marks||[]).filter(function(x){return r>=x.at}).pop();q(".chnote").innerHTML=nt?md(nt.t):""}
+  q(".chr").oninput=function(){clearInterval(tm);r=+this.value;draw()};q(".chr").onclick=function(e){e.stopPropagation()};
+  q(".chplay").onclick=function(e){e.stopPropagation();clearInterval(tm);r=0;draw();tm=setInterval(function(){if(r>=MX){clearInterval(tm);return}r++;q(".chr").value=r;draw()},450)};
+  draw();s._leave=function(){clearInterval(tm)};};
+/* Reels: a demo slot machine with near misses and losses disguised as wins */
+R.reels=function(s,o){s.className+=" dark";var BET=o.bet||5,C0=o.credits||200,cr,n,cel,ahead,nm,net,busy=false,truth=false;
+  var SY=["🍒","🍋","🔔","⭐","💎","7️⃣"];
+  /* outcome table: [type, chance, pays] -- about a 7% house edge, like Nevada slots in 2025 */
+  var OUT=o.table||[["jack",0.0005,300],["big",0.03,50],["win",0.21,10],["ldw",0.30,3],["near",0.25,0]];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live demo")+'</div><h2>'+md(o.h)+'</h2><div class="rlw"><div class="rlm"><div class="rlbulbs"></div><div class="rlr"><span>7️⃣</span><span>7️⃣</span><span>7️⃣</span></div><div class="rlmsg">'+esc(T("Press Spin. Each spin bets 5 credits."))+'</div>'+
+   '<div class="rlb"><button class="rl1">'+esc(T("Spin"))+'</button><button class="rl10">'+esc(T("Spin 10 times"))+'</button><button class="rl100">'+esc(T("Spin 1,000 times"))+'</button><button class="rlre">↺</button></div>'+
+   '<label class="rlt noadv"><input type="checkbox" class="rltc"> '+esc(T("Show the truth (net result of each spin)"))+'</label></div>'+
+   '<div class="rls"><div><small>'+esc(T("Spins"))+'</small><b class="rln"></b></div><div><small>'+esc(T("Times the machine celebrated"))+'</small><b class="rlcel g"></b></div><div><small>'+esc(T("Spins that actually made money"))+'</small><b class="rlah"></b></div><div><small>'+esc(T("Near misses (paid 0)"))+'</small><b class="rlnm r"></b></div><div><small>'+esc(T("Credits"))+'</small><b class="rlcr"></b></div><p class="rlnote">'+md(o.note||"")+'</p></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function pick(){var x=Math.random(),a=0;for(var i=0;i<OUT.length;i++){a+=OUT[i][1];if(x<a)return OUT[i]}return ["loss",1,0]}
+  function face(t){var r=function(){return SY[Math.floor(Math.random()*5)]};
+    if(t==="jack")return ["7️⃣","7️⃣","7️⃣"];if(t==="big")return ["💎","💎","💎"];
+    if(t==="win"){var a=SY[Math.floor(Math.random()*4)];return [a,a,a]}
+    if(t==="ldw"){var u=function(){return SY[1+Math.floor(Math.random()*4)]};return ["🍒",u(),u()]}
+    if(t==="near")return ["7️⃣","7️⃣",SY[Math.floor(Math.random()*5)]];
+    var f;do{f=[r(),r(),r()]}while(f[0]===f[1]&&f[1]===f[2]||f[0]==="🍒");return f}
+  function upd(){q(".rln").textContent=n;q(".rlcel").textContent=cel;q(".rlah").textContent=ahead;q(".rlnm").textContent=nm;q(".rlcr").textContent=cr}
+  function one(){var t=pick(),p=t[2];n++;cr+=p-BET;if(p>0)cel++;if(p>BET)ahead++;if(t[0]==="near")nm++;return [t[0],p]}
+  function msg(t,p){var d=p-BET,tr=truth?' <span class="'+(d>0?"g":"r")+'">('+esc(T("you bet"))+' '+BET+': '+(d>0?"+":d<0?"−":"")+Math.abs(d)+')</span>':'';
+    if(t==="near")return '<b class="rlso">'+esc(T("SO CLOSE!"))+'</b>'+(truth?' <span class="r">('+esc(T("a full loss"))+': −'+BET+')</span>':'');
+    if(p>0)return '<b class="rlwin">'+esc(T("WIN"))+' '+p+'!</b>'+tr;return esc(T("No win."))+(truth?' <span class="r">(−'+BET+')</span>':'')}
+  function flash(on){q(".rlm").classList.toggle("rlon",on)}
+  function spin(k){if(busy)return;if(k===1){busy=true;var res=one(),f=face(res[0]),c=0,sp=s.querySelectorAll(".rlr span");flash(false);
+      var iv=setInterval(function(){c++;for(var i=0;i<3;i++){if(c<8+i*5)sp[i].textContent=SY[Math.floor(Math.random()*6)];else sp[i].textContent=f[i]}
+        if(c>=18){clearInterval(iv);q(".rlmsg").innerHTML=msg(res[0],res[1]);if(res[1]>0)flash(true);busy=false;upd()}},60);return}
+    var st=cr,c0=cel,a0=ahead,last;for(var i=0;i<k;i++)last=one();var f2=face(last[0]),sp2=s.querySelectorAll(".rlr span");for(var j=0;j<3;j++)sp2[j].textContent=f2[j];
+    var d=cr-st;q(".rlmsg").innerHTML=k+' '+esc(T("spins"))+': '+esc(T("the machine celebrated"))+' <b class="g">'+(cel-c0)+'</b> '+esc(T("times"))+', '+esc(T("you made money on"))+' <b>'+(ahead-a0)+'</b>. '+esc(T("Net"))+': <b class="'+(d>=0?"g":"r")+'">'+(d>=0?"+":"−")+Math.abs(d)+'</b>';flash(false);upd()}
+  function reset(){cr=C0;n=0;cel=0;ahead=0;nm=0;flash(false);q(".rlmsg").textContent=T("Press Spin. Each spin bets 5 credits.");upd()}
+  q(".rl1").onclick=function(e){e.stopPropagation();spin(1)};q(".rl10").onclick=function(e){e.stopPropagation();spin(10)};q(".rl100").onclick=function(e){e.stopPropagation();spin(1000)};q(".rlre").onclick=function(e){e.stopPropagation();reset()};
+  q(".rlt").onclick=function(e){e.stopPropagation()};q(".rltc").onchange=function(){truth=this.checked};
+  q(".rlbulbs").innerHTML=new Array(15).join("<i></i>");reset();};
+/* Phone app: a fictional betting app; tap each part to reveal the tactic */
+R.phoneapp=function(s,o){s.className+=" dark";var it=o.items||[];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Tap the app")+'</div><h2>'+md(o.h)+'</h2><div class="paw"><div class="pph"><div class="ppn"></div><div class="ppsc">'+
+   it.map(function(x,i){return '<button class="ppi ppi-'+(x.kind||"row")+'" data-i="'+i+'">'+md(x.ui)+'</button>'}).join("")+'</div></div>'+
+   '<div class="ppd"><div class="ppc">'+esc(T("Tactics found"))+': <b class="ppf">0</b> / '+it.length+'</div><div class="ppx">'+esc(T(o.tap||"Tap any part of the app to see the tactic."))+'</div><button class="ppall">'+esc(T("Show all tactics"))+'</button></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)},seen={};
+  function show(i){var x=it[i];seen[i]=1;s.querySelectorAll(".ppi").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i);if(seen[b.dataset.i])b.classList.add("seen")});
+    q(".ppx").innerHTML='<div class="ppt">'+md(x.t)+'</div><div>'+md(x.d)+'</div>';q(".ppf").textContent=Object.keys(seen).length}
+  s.querySelectorAll(".ppi").forEach(function(b){b.onclick=function(e){e.stopPropagation();show(+b.dataset.i)}});
+  q(".ppall").onclick=function(e){e.stopPropagation();q(".ppx").innerHTML=it.map(function(x){return '<div class="ppl"><b>'+md(x.t)+'</b> '+md(x.d)+'</div>'}).join("");it.forEach(function(_,i){seen[i]=1});s.querySelectorAll(".ppi").forEach(function(b){b.classList.add("seen")});q(".ppf").textContent=it.length}};
+/* Parlay: each leg is a -110 bet; payout grows, real chance shrinks faster */
+R.parlay=function(s,o){s.className+=" dark";var BET=o.bet||10,MX=o.max||10,n=o.start||2;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Interactive")+'</div><h2>'+md(o.h)+'</h2><div class="plw"><div class="plc"><label>'+esc(T("Legs in the parlay"))+' <b class="pln"></b></label><input type="range" class="plr noadv" min="1" max="'+MX+'" value="'+n+'"><div class="pllegs"></div></div>'+
+   '<div class="pls"><div><small>'+esc(T("The app pays on a $10 bet"))+'</small><b class="plp g"></b></div><div><small>'+esc(T("Your real chance to hit"))+'</small><b class="plch"></b></div><div><small>'+esc(T("A fair payout would be"))+'</small><b class="plf"></b></div><div><small>'+esc(T("House edge"))+'</small><b class="ple r"></b></div></div></div>'+
+   '<p class="plnote">'+md(o.note||"")+'</p>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var q=function(c){return s.querySelector(c)};
+  function fmt(v){return "$"+Math.round(v).toLocaleString()}
+  function upd(){var d=Math.pow(1+100/110,n),p=Math.pow(.5,n),edge=1-d*p;q(".pln").textContent=n;
+    q(".plp").textContent=fmt(BET*d);q(".plch").textContent=(p>=.01?(Math.round(p*1000)/10)+"%":"1 "+T("in")+" "+Math.round(1/p).toLocaleString());q(".plf").textContent=fmt(BET*Math.pow(2,n));q(".ple").textContent=(Math.round(edge*1000)/10)+"%";
+    var h="";for(var i=0;i<n;i++)h+='<span>'+T("Leg")+' '+(i+1)+' · 50%</span>';q(".pllegs").innerHTML=h}
+  q(".plr").oninput=function(){n=+this.value;upd()};q(".plr").onclick=function(e){e.stopPropagation()};upd()};
+/* Beat the House: whole-class review game. Teams score when right; the House scores when nobody gets it. */
+R.gameshow=function(s,o){s.className+=" dark";var qs=o.qs,i=0,shown=false,TM=o.teams||["Team 1","Team 2","Team 3","Team 4"],sc=TM.map(function(){return 0}),hs=0;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Review game")+'</div><h2>'+md(o.h)+'</h2><div class="gsw"><div class="gsq"><div class="gsc"></div><div class="gst"></div><div class="gso"></div><div class="gsy"></div><div class="gsn"><button class="gsp">◀</button><button class="gsr">'+esc(T("Reveal the answer"))+'</button><button class="gsx">'+esc(T("Next question"))+' ▶</button></div></div>'+
+   '<div class="gsb"><h3>'+esc(T("Scoreboard"))+'</h3>'+TM.map(function(t,k){return '<div class="gst2" data-k="'+k+'"><span>'+esc(T(t))+'</span><button class="gm">−</button><b>0</b><button class="gp">+</button></div>'}).join("")+
+   '<div class="gst2 house" data-k="h"><span>🏠 '+esc(T("The House"))+'</span><button class="gm">−</button><b>0</b><button class="gp">+</button></div><div class="gsv"></div></div></div>';
+  var q=function(c){return s.querySelector(c)},L="ABCD";
+  function show(){var x=qs[i];shown=false;q(".gsc").textContent=T("Question")+" "+(i+1)+" / "+qs.length+(x.c?" · "+T(x.c):"");q(".gst").innerHTML=md(x.q);
+    q(".gso").innerHTML=x.opts.map(function(t,k){return '<div><i>'+L[k]+'</i><span>'+md(t)+'</span></div>'}).join("");q(".gsy").innerHTML="";q(".gsr").disabled=false}
+  function tally(){var tot=sc.reduce(function(a,b){return a+b},0);s.querySelectorAll(".gst2").forEach(function(r){var k=r.getAttribute("data-k");r.querySelector("b").textContent=k==="h"?hs:sc[+k]});
+    q(".gsv").innerHTML=esc(T("Class total"))+' <b>'+tot+'</b> · '+esc(T("House"))+' <b>'+hs+'</b><br>'+esc(tot>hs?T("The class is beating the house."):tot<hs?T("The house is winning. Can you come back?"):T("Tied with the house."))}
+  q(".gsr").onclick=function(){var x=qs[i];if(shown)return;shown=true;s.querySelectorAll(".gso div").forEach(function(d,k){d.className=k===x.a?"ok":"dim"});q(".gsy").innerHTML=md(x.why||"")};
+  q(".gsx").onclick=function(){if(i<qs.length-1){i++;show()}};q(".gsp").onclick=function(){if(i>0){i--;show()}};
+  s.querySelectorAll(".gst2").forEach(function(r){var k=r.getAttribute("data-k");r.querySelector(".gp").onclick=function(){if(k==="h")hs++;else sc[+k]++;tally()};r.querySelector(".gm").onclick=function(){if(k==="h")hs=Math.max(0,hs-1);else sc[+k]=Math.max(0,sc[+k]-1);tally()}});
+  show();tally()};
 /* helpers */
 /* ===== Unit 4 Day 6 (social media influence) renderers: hero, trend, payladder, algofeed, dopa, decode ===== */
 R.hero=function(s,o){s.className+=" hero";
@@ -332,7 +453,7 @@ R.hero=function(s,o){s.className+=" hero";
 /* Multi-series trend chart: tap a year for the values; chips toggle series */
 R.trend=function(s,o){s.className+=" dark";var W=780,H=380,L=62,B=40,Tp=26,Rt=24,xs=o.x,mx=o.max||100,u=o.unit||"%";
   function X(i){return L+i/(xs.length-1)*(W-L-Rt)}function Y(v){return H-B-v/mx*(H-B-Tp)}
-  var g="",st=mx/(o.ticks||5);for(var v=0;v<=mx+.001;v+=st)g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(L-10)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="15" fill="rgba(255,255,255,.7)">'+Math.round(v)+u+'</text>';
+  var g="",st=mx/(o.ticks||5);for(var v=0;v<=mx+.001;v+=st)g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.12)"/><text x="'+(L-10)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="15" fill="rgba(255,255,255,.7)">'+(o.pre||"")+Math.round(v)+u+'</text>';
   xs.forEach(function(x,i){g+='<text x="'+X(i)+'" y="'+(H-B+24)+'" text-anchor="middle" font-size="16" fill="rgba(255,255,255,.8)">'+x+'</text>'});
   var ser=o.series.map(function(r,k){var d=r.y.map(function(y,i){return (i?"L":"M")+X(i).toFixed(1)+","+Y(y).toFixed(1)}).join(" ");
     return '<g class="tser" data-k="'+k+'"><path class="tln" d="'+d+'" fill="none" stroke="'+r.c+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'+r.y.map(function(y,i){return '<circle class="tpt" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(y)+'" r="6" fill="'+r.c+'" stroke="#1b1916" stroke-width="2"/>'}).join("")+'</g>'}).join("");
@@ -340,7 +461,7 @@ R.trend=function(s,o){s.className+=" dark";var W=780,H=380,L=62,B=40,Tp=26,Rt=24
   s.innerHTML='<div class="kicker">'+esc(o.k||"The trend")+'</div><h2>'+md(o.h)+'</h2><div class="trw"><div class="trl"><svg viewBox="0 0 '+W+' '+H+'">'+g+'<line class="tcur" y1="'+Tp+'" y2="'+(H-B)+'" stroke="#fff8ea" stroke-width="2" stroke-dasharray="4 5" style="display:none"/>'+ser+hits+'</svg><div class="trchips">'+o.series.map(function(r,k){return '<button class="trchip" data-k="'+k+'" style="--cc:'+r.c+'"><i></i>'+esc(r.l)+'</button>'}).join("")+'<button class="trchip trplay">▶ '+esc(o.play||"Play the years")+'</button></div></div><div class="trd"><div class="hbdk">'+esc(o.tap||"Tap a year on the chart")+'</div></div></div>'+(o.src?'<div class="cap">'+md(o.src)+'</div>':'');
   var on=o.series.map(function(){return true}),d=s.querySelector(".trd"),cur=s.querySelector(".tcur"),tm=null;
   function pick(i){cur.style.display="";cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));s.querySelectorAll(".tpt").forEach(function(p){p.setAttribute("r",+p.dataset.i===i?10:6)});
-    d.innerHTML='<div class="hbdn" style="color:var(--gold)">'+xs[i]+'</div>'+o.series.map(function(r,k){return on[k]?'<div class="trv"><i style="background:'+r.c+'"></i><span>'+esc(r.l)+'</span><b>'+r.y[i]+u+'</b></div>':''}).join("")+((o.yn||{})[xs[i]]?'<p>'+md(o.yn[xs[i]])+'</p>':'');}
+    d.innerHTML='<div class="hbdn" style="color:var(--gold)">'+xs[i]+'</div>'+o.series.map(function(r,k){return on[k]?'<div class="trv"><i style="background:'+r.c+'"></i><span>'+esc(r.l)+'</span><b>'+(o.pre||"")+r.y[i]+u+'</b></div>':''}).join("")+((o.yn||{})[xs[i]]?'<p>'+md(o.yn[xs[i]])+'</p>':'');}
   s.querySelectorAll(".thit").forEach(function(h){h.onclick=function(e){e.stopPropagation();clearInterval(tm);pick(+h.dataset.i)};h.onmouseenter=function(){pick(+h.dataset.i)}});
   s.querySelectorAll(".trchip[data-k]").forEach(function(c){c.onclick=function(e){e.stopPropagation();var k=+c.dataset.k;on[k]=!on[k];c.classList.toggle("off",!on[k]);s.querySelector('.tser[data-k="'+k+'"]').style.display=on[k]?"":"none"}});
   s.querySelector(".trplay").onclick=function(e){e.stopPropagation();clearInterval(tm);var i=0;pick(0);tm=setInterval(function(){i++;if(i>=xs.length){clearInterval(tm);return}pick(i)},900)};
@@ -433,6 +554,6 @@ function toggleNotes(){document.getElementById("notes").classList.toggle("on")}
 function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;var k=e.key;if(k==="ArrowRight"||k===" "||k==="PageDown"){e.preventDefault();next()}else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();prev()}else if(k==="n"||k==="N")toggleNotes();else if(k==="f"||k==="F")full();else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);});
 addEventListener("resize",function(){fit()});
-document.addEventListener("click",function(e){if(e.target.closest("button,a,input,.flip,.choice,canvas"))return;if(e.clientX<innerWidth*.25)prev();else next();});
+document.addEventListener("click",function(e){if(e.target.closest("button,a,input,.flip,.choice,canvas,.noadv"))return;if(e.clientX<innerWidth*.25)prev();else next();});
 document.addEventListener("DOMContentLoaded",build);
 })();

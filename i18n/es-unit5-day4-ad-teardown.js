@@ -2,7 +2,6 @@ window.ES=Object.assign(window.ES||{},{
 "Ad Teardown": "Desarmando anuncios",
 "Health · Unit 5 · Day 3": "Salud · Unidad 5 · Día 3",
 "The Ad Break: Sports Betting Teardown": "La pausa comercial: desarmando anuncios de apuestas deportivas",
-"Sports betting ads are everywhere: during games, on podcasts, in your feed. Today you’ll learn how a sportsbook makes money, tear down five ads (all fictional brands), read the fine print on a “risk-free” bet, and make a counter-ad.": "Los anuncios de apuestas deportivas están en todos lados: durante los partidos, en los podcasts, en tu feed. Hoy aprenderás cómo gana dinero una casa de apuestas, desarmarás cinco anuncios (todas son marcas inventadas), leerás la letra pequeña de una apuesta “sin riesgo” y harás un contraanuncio.",
 "Part 1 · How a sportsbook wins": "Parte 1 · Cómo gana una casa de apuestas",
 "Bet $110 to win $100": "Apuesta $110 para ganar $100",
 "Most game bets are priced at <b>−110</b>: you risk $110 to win $100. Watch what happens when two people bet opposite sides of the same game.": "La mayoría de las apuestas a un partido tienen un precio de <b>−110</b>: arriesgas $110 para ganar $100. Mira lo que pasa cuando dos personas apuestan a lados opuestos del mismo partido.",
@@ -10,7 +9,7 @@ window.ES=Object.assign(window.ES||{},{
 "🎧 Sam bets <b>$110</b> on the Bears": "🎧 Sam apuesta <b>$110</b> a los Bears",
 "Play the game": "Jugar el partido",
 "Part 2 · The teardown": "Parte 2 · Desarmando",
-"Five ads, five tricks": "Cinco anuncios, cinco trucos",
+"Three ads, three tricks": "Tres anuncios, tres trucos",
 "All brands are made up, but each tactic is used in real ads.": "Todas las marcas son inventadas, pero cada táctica se usa en anuncios reales.",
 "NEW PLAYERS: BET $5, GET $200 IN BONUS BETS": "JUGADORES NUEVOS: APUESTA $5 Y RECIBE $200 EN APUESTAS DE BONO",
 "Sign up tonight. Terms apply.": "Regístrate esta noche. Aplican términos.",
@@ -150,5 +149,12 @@ window.ES=Object.assign(window.ES||{},{
 "“Know your limits and set a budget.”": "“Conoce tus límites y fija un presupuesto.”",
 "“Bet smarter and you’ll win.”": "“Apuesta con más inteligencia y ganarás.”",
 "“Terms and conditions apply to all offers.”": "“Se aplican términos y condiciones a todas las ofertas.”",
-"Ads that suggest skill guarantees wins hide the house edge. Required help-line and limit messages are not red flags.": "Los anuncios que sugieren que la habilidad garantiza ganar esconden la ventaja de la casa. Los mensajes obligatorios de ayuda y de límites no son señales de alerta."
+"Ads that suggest skill guarantees wins hide the house edge. Required help-line and limit messages are not red flags.": "Los anuncios que sugieren que la habilidad garantiza ganar esconden la ventaja de la casa. Los mensajes obligatorios de ayuda y de límites no son señales de alerta.",
+"Sports betting ads are everywhere: during games, on podcasts, in your feed. Today you’ll learn how a sportsbook makes money, tear down three ads (all fictional brands), read the fine print on a “risk-free” bet, and plan a counter-ad that you’ll build next.": "Los anuncios de apuestas deportivas están en todos lados: durante los partidos, en los podcasts, en tu feed. Hoy aprenderás cómo gana dinero una casa de apuestas, analizarás tres anuncios (todas las marcas son inventadas), leerás la letra pequeña de una apuesta “sin riesgo” y planearás un contraanuncio que harás después.",
+"Plan your counter-ad": "Planea tu contraanuncio",
+"Pick one tactic from today and expose it. Your ad should be honest: use a real fact, no scare tactics. Next, you’ll build it in Canva or Google Slides.": "Elige una táctica de hoy y exponla. Tu anuncio debe ser honesto: usa un dato real, sin tácticas de miedo. Después lo harás en Canva o Google Slides.",
+"That cut (the “vig” or “juice”) is about 4.5%. In 2025, U.S. sportsbooks kept a record $16.96 billion (American Gaming Association).": "Esa comisión (el “vig” o “juice”) es de cerca del 4.5%. En 2025, las casas de apuestas de EE. UU. se quedaron con un récord de $16.96 mil millones (American Gaming Association).",
+"Profit boosts": "Aumentos de ganancia",
+"Parlays": "Parlays (apuestas combinadas)",
+"Push notifications": "Notificaciones"
 });
