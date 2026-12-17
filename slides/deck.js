@@ -7,6 +7,8 @@ function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 var COLORS=["var(--navy)","var(--teal)","var(--amber)","var(--c4)","var(--c5)","var(--c6)","var(--navy)"];
 var R={};
+/* Extension hook: add-on files (e.g. u7.js) loaded after deck.js can add renderers to DECK_R. */
+window.DECK_R=R;window.DECK_H={esc:esc,md:md,el:el,countTo:countTo,timer:timer};
 R.title=function(s,o){s.className+=" dark title";s.innerHTML='<div class="kicker">Health · '+esc(D.unit)+'</div><h1>'+md(o.h)+'</h1><div class="bar"></div><div class="sub">'+md(o.sub||"")+'</div>';};
 R.question=function(s,o){s.className+=" dark";s.innerHTML='<div class="kicker">'+esc(o.k||"Big question")+'</div><div class="q">'+md(o.q)+'</div>'+(o.timer?timer(o.timer,o.tlabel||"Think, then tell a partner"):"");};
 R.points=function(s,o){var h='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2>';var ul='<ul class="pts">'+o.pts.map(function(p){return '<li class="frag">'+md(p)+'</li>'}).join("")+'</ul>';
@@ -574,6 +576,8 @@ R.herd=function(s,o){s.className+=" dark";var N=200,COLS=20,DIS=o.dis||[{l:"Flu-
   s._enter=function(){setup()};s._leave=function(){clearInterval(tm);tm=null};setup();};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
+/* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
+(window.DECK_EXT||[]).forEach(function(f){f({R:R,md:md,esc:esc,el:el,timer:timer,COLORS:COLORS,T:T})});
 function build(){stage=document.getElementById("stage");if(D.theme)document.body.className+=" th-"+D.theme;
   D.slides.forEach(function(o,i){var s=el("section","slide");(R[o.type]||R.points)(s,o);
     s.insertAdjacentHTML("beforeend",'<div class="foot"><span>Health · '+esc(D.unit)+' · '+esc(D.short||"")+'</span><span>'+(i+1)+' / '+D.slides.length+'</span></div>');
@@ -596,5 +600,7 @@ function full(){if(!document.fullscreenElement)document.documentElement.requestF
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;var k=e.key;if(k==="ArrowRight"||k===" "||k==="PageDown"){e.preventDefault();next()}else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();prev()}else if(k==="n"||k==="N")toggleNotes();else if(k==="f"||k==="F")full();else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);});
 addEventListener("resize",function(){fit()});
 document.addEventListener("click",function(e){if(e.target.closest("button,a,input,.flip,.choice,canvas,.noadv"))return;if(e.clientX<innerWidth*.25)prev();else next();});
+/* Extension point: extra renderer files (e.g. deck-u2.js) add types to R before build runs */
+window.DECKX={R:R,D:D,md:md,esc:esc,el:el,T:T,timer:timer,countTo:countTo};
 document.addEventListener("DOMContentLoaded",build);
 })();
