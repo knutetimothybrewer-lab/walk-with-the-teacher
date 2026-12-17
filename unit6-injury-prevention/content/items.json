@@ -4,7 +4,7 @@
     "title": "Mission Safe",
     "subtitle": "Unit 6: Injury Prevention and Safety",
     "contentSet": "live",
-    "version": "u6-1.0"
+    "version": "u6-2.0"
   },
   "objectives": {
     "M1-DATA": {
@@ -27,28 +27,8 @@
       "text": "Put the Chain of Survival links in order (NHES 1).",
       "basis": "standard"
     },
-    "M2-TECH": {
-      "text": "Read compression rate from a trace and judge technique (NHES 7).",
-      "basis": "standard"
-    },
-    "M2-SCOPE": {
-      "text": "Choose hands-only CPR or CPR with breaths for the situation, and know the C-A-B order (NHES 1, 7).",
-      "basis": "standard"
-    },
     "M2-AED": {
       "text": "Put the steps of AED use in order (NHES 7).",
-      "basis": "standard"
-    },
-    "M3-MYTH": {
-      "text": "Match common organ-donation myths with accurate facts (NHES 8).",
-      "basis": "standard"
-    },
-    "M3-MSG": {
-      "text": "Choose an accurate, respectful message that corrects a myth (NHES 8).",
-      "basis": "standard"
-    },
-    "M3-CHECK": {
-      "text": "Judge which statements about donation are myths (NHES 8, 3).",
       "basis": "standard"
     },
     "M4-PLAN": {
@@ -77,6 +57,30 @@
     },
     "M5-HABITS": {
       "text": "Choose phone habits that keep you safe on the road and in control of notifications (NHES 7).",
+      "basis": "standard"
+    },
+    "M2-GS": {
+      "text": "Explain Delaware’s Good Samaritan protections for calling 911 in an overdose or alcohol emergency (NHES 1, 5).",
+      "basis": "standard"
+    },
+    "M2-DONATE": {
+      "text": "Choose an accurate, respectful message that corrects an organ donation myth (NHES 8).",
+      "basis": "standard"
+    },
+    "M3-SIGNS": {
+      "text": "Match safety sign levels (DANGER, WARNING, CAUTION) to the risk of a hazard (NHES 1, 7).",
+      "basis": "standard"
+    },
+    "M3-RULES": {
+      "text": "Apply federal and Delaware rules for workers under 18: hazardous jobs and hours (NHES 1, 3).",
+      "basis": "standard"
+    },
+    "M3-RIGHTS": {
+      "text": "Explain worker rights under OSHA: safe work, training, and reporting hazards without punishment (NHES 7, 8).",
+      "basis": "standard"
+    },
+    "M4-FIRST": {
+      "text": "Choose the right first move for carbon monoxide, poisoning and burns (NHES 7).",
       "basis": "standard"
     }
   },
@@ -161,7 +165,7 @@
     {
       "id": "m1",
       "n": 1,
-      "title": "Predictable, Not Random",
+      "title": "Not an Accident",
       "theme": "lab",
       "intro": "Injuries follow patterns, and patterns can be studied. Run the crash lab, explore the belt-use data, then show what you learned.",
       "targetMinutes": 11,
@@ -508,9 +512,9 @@
     {
       "id": "m2",
       "n": 2,
-      "title": "Chain of Survival",
+      "title": "First Five Minutes",
       "theme": "medlab",
-      "intro": "Seconds matter when a heart stops. Practice a calm, correct response in three different emergencies and with an AED, then show what you know.",
+      "intro": "The first minutes of an emergency matter most. Practice calm, correct steps in three emergencies and with an AED, then show what you know about calling 911, the Good Samaritan law and organ donation.",
       "targetMinutes": 14,
       "units": [
         {
@@ -705,59 +709,12 @@
         },
         {
           "id": "m2-u3",
-          "title": "How fast are the compressions?",
-          "intro": null,
-          "stimulus": [
-            {
-              "t": "p",
-              "text": "A coach timed a bystander giving compressions to a training manikin for 10 seconds."
-            },
-            {
-              "t": "figure",
-              "id": "tap-trace",
-              "caption": "Compressions during a 10-second timer."
-            }
-          ],
-          "gate": [
-            "adult",
-            "drowning",
-            "infant",
-            "aed"
-          ],
-          "readSecs": 0,
-          "items": [
-            {
-              "id": "M2-03",
-              "type": "numeric",
-              "topic": "Compression rate from a trace",
-              "prompt": "Each bar is one compression. What was the compression rate, in compressions per minute?",
-              "points": 5,
-              "cog": "apply",
-              "obj": [
-                "M2-TECH"
-              ],
-              "secs": 70,
-              "unlockAfter": null,
-              "numeric": {
-                "unit": "compressions per minute",
-                "range": [
-                  0,
-                  240
-                ],
-                "decimals": 0,
-                "label": "Rate"
-              }
-            }
-          ]
-        },
-        {
-          "id": "m2-u4",
-          "title": "A child at the pool",
+          "title": "Scared to call?",
           "intro": null,
           "stimulus": [
             {
               "t": "note",
-              "tone": "info",
+              "tone": "fiction",
               "text": "Fictional scenario for practice."
             }
           ],
@@ -770,41 +727,101 @@
           "readSecs": 0,
           "items": [
             {
-              "id": "M2-04",
+              "id": "M2-08",
               "type": "single",
-              "topic": "Hands-only CPR or CPR with breaths",
-              "prompt": "Which plan fits this situation best?",
+              "topic": "Delaware Good Samaritan law",
+              "prompt": "What does Delaware law mean for Jordan?",
               "points": 5,
-              "cog": "evaluate",
+              "cog": "apply",
               "obj": [
-                "M2-SCOPE"
+                "M2-GS"
               ],
               "secs": 80,
               "unlockAfter": null,
               "scene": [
-                "A lifeguard pulls a 3-year-old girl out of the pool. She does not respond and is not breathing. Another lifeguard calls 911 and sends someone for the AED. You are the next trained person to help."
+                "At a party, Jordan (17) has been drinking. A friend took some pills, is breathing very slowly and will not wake up. Jordan is scared of getting in trouble."
               ],
-              "sceneTitle": "At the community pool",
+              "sceneTitle": "At a party",
               "options": [
                 {
-                  "id": "ob76fe",
-                  "text": "Wait for the AED to arrive before touching her so nothing is done out of order."
+                  "id": "o6c8b3",
+                  "text": "Jordan should drive the friend to the hospital instead, because calling 911 always brings the police."
                 },
                 {
-                  "id": "obbd29",
-                  "text": "Give only rescue breaths and check her pulse every minute until EMS takes over."
+                  "id": "ofa80f",
+                  "text": "Calling 911 in good faith protects Jordan and the friend from minor drug and alcohol charges."
                 },
                 {
-                  "id": "oe2269",
-                  "text": "Press on her belly to push the water out, then start compressions."
+                  "id": "o3d9b5",
+                  "text": "Jordan should let the friend sleep it off and check every hour, which keeps everyone out of trouble."
                 },
                 {
-                  "id": "o84359",
-                  "text": "Give CPR with rescue breaths and compressions, because her breathing stopped first."
+                  "id": "o3c73c",
+                  "text": "Jordan will be charged with underage drinking as soon as the police arrive at the party."
                 },
                 {
-                  "id": "obad23",
-                  "text": "Give hands-only compressions at a steady pace and skip the breaths, as for a sudden adult collapse."
+                  "id": "oc0540",
+                  "text": "The law protects only adults over 21, so Jordan should get someone older to make the call."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m2-u4",
+          "title": "Organ donation: reply with the facts",
+          "intro": null,
+          "stimulus": [
+            {
+              "t": "note",
+              "tone": "fiction",
+              "text": "Fictional post for practice."
+            }
+          ],
+          "gate": [
+            "adult",
+            "drowning",
+            "infant",
+            "aed"
+          ],
+          "readSecs": 0,
+          "items": [
+            {
+              "id": "M2-09",
+              "type": "single",
+              "topic": "An accurate, respectful reply",
+              "prompt": "Which reply corrects the myth best?",
+              "points": 5,
+              "cog": "evaluate",
+              "obj": [
+                "M2-DONATE"
+              ],
+              "secs": 80,
+              "unlockAfter": null,
+              "scene": [
+                "A classmate posts on the class group chat: “No way I’m signing up as a donor. Then I couldn’t even have an open casket.” You decide to reply."
+              ],
+              "sceneTitle": "A classmate’s post",
+              "options": [
+                {
+                  "id": "o63822",
+                  "text": "That’s false, and honestly it’s a pretty selfish way to think. You should register today so you can help people."
+                },
+                {
+                  "id": "obcad4",
+                  "text": "That’s true for organs, but if someone donates only their eyes they can still have an open casket at the funeral."
+                },
+                {
+                  "id": "ocaeb9",
+                  "text": "Funeral homes can fix almost anything, so it never really matters. Everyone should just register, no questions asked."
+                },
+                {
+                  "id": "oed8d0",
+                  "text": "Don’t worry about it. Registered donors always get to choose exactly how their funeral is done, no matter what their family wants."
+                },
+                {
+                  "id": "o30550",
+                  "text": "Donation doesn’t rule that out. The body is dressed for the service, so it isn’t visible. It’s your family’s call."
                 }
               ]
             }
@@ -905,55 +922,55 @@
     {
       "id": "m3",
       "n": 3,
-      "title": "Myth vs. Fact: Organ Donation",
+      "title": "Safe at Work and in the Shop",
       "theme": "studio",
-      "intro": "People share claims about organ donation all the time, and some are wrong. Practice checking claims in a fictional social feed, then show you can correct a myth accurately and respectfully.",
-      "targetMinutes": 9,
+      "intro": "Teens get hurt at work more often than adults, mostly because they are new. Walk through a practice shop, read the signs, check the rules for workers under 18, then show what you know.",
+      "targetMinutes": 10,
       "units": [
         {
           "id": "m3-u1",
-          "title": "Three myths, three facts",
+          "title": "Read the signs",
           "intro": null,
           "stimulus": [
             {
               "t": "sim",
-              "id": "feed",
-              "title": "Check the feed",
-              "lead": "Read the posts in a fictional app, tag each one, and see what the facts say. Then walk through a practice registry screen.",
+              "id": "shop",
+              "title": "Shop safety walk-through",
+              "lead": "Hang the right sign on each hazard in a practice shop, check a few work schedules, and see what your rights are on the job.",
               "chips": [
                 {
-                  "id": "tag6",
-                  "label": "Tag at least six posts"
+                  "id": "signs",
+                  "label": "Hang a sign on every hazard"
                 },
                 {
-                  "id": "register",
-                  "label": "Finish the registry walk-through"
+                  "id": "rules",
+                  "label": "Check every work schedule"
+                },
+                {
+                  "id": "rights",
+                  "label": "Read all four worker rights"
                 }
               ]
-            },
-            {
-              "t": "note",
-              "tone": "info",
-              "text": "Teacher note: this is information, not a request to register. Registration decisions belong to families."
             }
           ],
           "gate": [
-            "tag6",
-            "register"
+            "signs",
+            "rules",
+            "rights"
           ],
           "readSecs": 300,
           "items": [
             {
-              "id": "M3-01",
+              "id": "M3-04",
               "type": "assign",
-              "topic": "Three donation myths",
-              "prompt": "Match each myth to the fact that corrects it. Two facts are not used.",
+              "topic": "Safety sign levels",
+              "prompt": "Match each hazard to the sign it needs. Two signs are not used.",
               "points": 5,
-              "cog": "remember",
+              "cog": "understand",
               "obj": [
-                "M3-MYTH"
+                "M3-SIGNS"
               ],
-              "secs": 60,
+              "secs": 80,
               "unlockAfter": null,
               "assign": {
                 "mode": "match",
@@ -963,38 +980,38 @@
                 "pick": null,
                 "cards": [
                   {
-                    "id": "cc6db4",
-                    "text": "A donor’s family has to pay the hospital for the donation, which is why many people skip it."
+                    "id": "c0166f",
+                    "text": "Blue NOTICE"
                   },
                   {
-                    "id": "ce6469",
-                    "text": "Registered donors are matched to the first patient who asks, so the decision comes down to timing."
+                    "id": "c323c5",
+                    "text": "Orange WARNING"
                   },
                   {
-                    "id": "ce05b4",
-                    "text": "Your doctors work to save your life first, and donation is only considered after death is declared."
+                    "id": "c8bd90",
+                    "text": "Yellow CAUTION"
                   },
                   {
-                    "id": "c4f8dc",
-                    "text": "Age and health conditions do not automatically rule you out; the transplant team decides what can be used."
+                    "id": "c0e569",
+                    "text": "Red DANGER"
                   },
                   {
-                    "id": "c83bf1",
-                    "text": "The body is treated with care and dressed for the service, so donation does not show at an open casket."
+                    "id": "cfee80",
+                    "text": "Green SAFETY INSTRUCTIONS"
                   }
                 ],
                 "targets": [
                   {
-                    "id": "gd06f6",
-                    "label": "“I’m too old, or I have a health condition, so I can’t be a donor.”"
+                    "id": "ge3ff6",
+                    "label": "A spinning saw blade that could cut off a finger if the guard is taken off"
                   },
                   {
-                    "id": "g40894",
-                    "label": "“Donating organs means I can’t have an open-casket funeral.”"
+                    "id": "g4ee83",
+                    "label": "Bare electrical parts in an open panel that will kill anyone who touches them"
                   },
                   {
-                    "id": "g16a2a",
-                    "label": "“Doctors won’t try as hard to save me if I’m a registered donor.”"
+                    "id": "g68a2a",
+                    "label": "A low pipe in the storage room where someone could bump their head"
                   }
                 ]
               }
@@ -1003,57 +1020,58 @@
         },
         {
           "id": "m3-u2",
-          "title": "Reply with the facts",
+          "title": "Legal or not?",
           "intro": null,
           "stimulus": [
             {
               "t": "note",
               "tone": "fiction",
-              "text": "Fictional post for practice."
+              "text": "Fictional workers. Use federal and Delaware rules for workers under 18."
             }
           ],
           "gate": [
-            "tag6",
-            "register"
+            "signs",
+            "rules",
+            "rights"
           ],
           "readSecs": 0,
           "items": [
             {
-              "id": "M3-02",
-              "type": "single",
-              "topic": "An accurate, respectful reply",
-              "prompt": "Which reply corrects the myth best?",
+              "id": "M3-05",
+              "type": "multi",
+              "topic": "Rules for workers under 18",
+              "prompt": "Select every job that breaks the law for the worker described.",
               "points": 5,
-              "cog": "evaluate",
+              "cog": "apply",
               "obj": [
-                "M3-MSG"
+                "M3-RULES"
               ],
-              "secs": 80,
+              "secs": 100,
               "unlockAfter": null,
-              "scene": [
-                "A classmate posts on the class group chat: “No way I’m signing up as a donor. Then I couldn’t even have an open casket.” You decide to reply."
-              ],
-              "sceneTitle": "A classmate’s post",
               "options": [
                 {
-                  "id": "o63822",
-                  "text": "That’s false, and honestly it’s a pretty selfish way to think. You should register today so you can help people."
+                  "id": "o7d8bf",
+                  "text": "A 17-year-old works as a cashier at a grocery store."
                 },
                 {
-                  "id": "obcad4",
-                  "text": "That’s true for organs, but if someone donates only their eyes they can still have an open casket at the funeral."
+                  "id": "o34ee1",
+                  "text": "A 17-year-old runs the power meat slicer at a deli."
                 },
                 {
-                  "id": "ocaeb9",
-                  "text": "Funeral homes can fix almost anything, so it never really matters. Everyone should just register, no questions asked."
+                  "id": "oa0430",
+                  "text": "A 15-year-old works until 8:30 p.m. on a July evening."
                 },
                 {
-                  "id": "oed8d0",
-                  "text": "Don’t worry about it. Registered donors always get to choose exactly how their funeral is done, whatever the family wants."
+                  "id": "o24166",
+                  "text": "A 16-year-old works a Saturday shift with a 30-minute break after 5 hours."
                 },
                 {
-                  "id": "o30550",
-                  "text": "Donation doesn’t rule that out. The body is dressed for the service, so it isn’t visible. It’s your family’s call, but those are the facts."
+                  "id": "o295c2",
+                  "text": "A 16-year-old drives a forklift at a warehouse."
+                },
+                {
+                  "id": "o11928",
+                  "text": "A 15-year-old works until 9 p.m. on a school night in October."
                 }
               ]
             }
@@ -1061,57 +1079,58 @@
         },
         {
           "id": "m3-u3",
-          "title": "Spot the myths",
+          "title": "First week on the job",
           "intro": null,
           "stimulus": [
             {
               "t": "note",
               "tone": "fiction",
-              "text": "Fictional statements for practice. Each could appear in a social post."
+              "text": "Fictional scenario for practice."
             }
           ],
           "gate": [
-            "tag6",
-            "register"
+            "signs",
+            "rules",
+            "rights"
           ],
           "readSecs": 0,
           "items": [
             {
-              "id": "M3-03",
-              "type": "multi",
-              "topic": "Which statements are myths?",
-              "prompt": "Select every statement that is a myth.",
+              "id": "M3-06",
+              "type": "single",
+              "topic": "Your rights at work",
+              "prompt": "What are Sam’s rights here?",
               "points": 5,
-              "cog": "analyze",
+              "cog": "apply",
               "obj": [
-                "M3-CHECK"
+                "M3-RIGHTS"
               ],
-              "secs": 90,
+              "secs": 80,
               "unlockAfter": null,
+              "scene": [
+                "Sam, 16, started at a bakery last week. The manager says: “The dough mixer is jammed. Reach in and clear it, but leave it running so we don’t lose time.” No one has shown Sam how to use the mixer."
+              ],
+              "sceneTitle": "First week on the job",
               "options": [
                 {
-                  "id": "o391fe",
-                  "text": "More than 100,000 people in the U.S. are waiting for an organ transplant."
+                  "id": "o06c76",
+                  "text": "Only workers who are 18 or older are allowed to report a safety problem to OSHA."
                 },
                 {
-                  "id": "o47681",
-                  "text": "Corneas and heart valves cannot be donated, only whole organs like hearts."
+                  "id": "oad97f",
+                  "text": "Sam should clear the jam quickly with a long tool so that no hands go into the bowl."
                 },
                 {
-                  "id": "o2c580",
-                  "text": "A transplant patient can be matched with a donor who is not a relative."
+                  "id": "o79d8b",
+                  "text": "New workers have to follow every order from a manager, or they can be fired for saying no to it on the spot."
                 },
                 {
-                  "id": "o5ee1d",
-                  "text": "Celebrities are moved to the top of the transplant list because of their fame."
+                  "id": "o90055",
+                  "text": "Sam can ask for the mixer to be shut off and for training, and can report it without punishment."
                 },
                 {
-                  "id": "o599fc",
-                  "text": "Blood type is one of the medical factors used to match an organ."
-                },
-                {
-                  "id": "o4cbc1",
-                  "text": "A donor’s family has to pay the surgeon’s fee for removing the organs."
+                  "id": "o227c9",
+                  "text": "Sam can report the hazard only after someone has actually been hurt by the mixer."
                 }
               ]
             }
@@ -1122,7 +1141,7 @@
     {
       "id": "m4",
       "n": 4,
-      "title": "Home and School Safety",
+      "title": "Home Base",
       "theme": "ember",
       "intro": "You may have only a minute or two to get out of a burning building, and a few simple steps make a big difference. Build an escape plan, run two fires, and treat some injuries, then show what you learned.",
       "targetMinutes": 15,
@@ -1287,12 +1306,12 @@
         },
         {
           "id": "m4-u3",
-          "title": "Which extinguisher?",
+          "title": "The first move",
           "intro": null,
           "stimulus": [
             {
               "t": "p",
-              "text": "A school hallway has fire extinguishers on the wall. Each is marked with a class letter that says what kind of fire it is made for."
+              "text": "Three emergencies at home. Each one has one best first move."
             }
           ],
           "gate": [
@@ -1303,16 +1322,16 @@
           "readSecs": 0,
           "items": [
             {
-              "id": "M4-03",
+              "id": "M4-05",
               "type": "assign",
-              "topic": "Extinguisher classes",
-              "prompt": "Match each extinguisher class to the kind of fire it is made for. Two choices are not used.",
+              "topic": "First moves at home",
+              "prompt": "Match each emergency to the best first move. Two moves are not used.",
               "points": 5,
-              "cog": "remember",
+              "cog": "apply",
               "obj": [
-                "M4-FIRE"
+                "M4-FIRST"
               ],
-              "secs": 60,
+              "secs": 80,
               "unlockAfter": null,
               "assign": {
                 "mode": "match",
@@ -1322,38 +1341,38 @@
                 "pick": null,
                 "cards": [
                   {
-                    "id": "c97936",
-                    "text": "Any fire, even one spreading across the room"
+                    "id": "c4fc5f",
+                    "text": "Call Poison Control at 1-800-222-1222"
                   },
                   {
-                    "id": "ca7b0a",
-                    "text": "A fire that is blocking the only way out"
+                    "id": "cbc18c",
+                    "text": "Get everyone outside, then call 911"
                   },
                   {
-                    "id": "c4ecb3",
-                    "text": "Burning wood, paper, cloth or trash"
+                    "id": "c68508",
+                    "text": "Open a window and go back to bed"
                   },
                   {
-                    "id": "cc9be2",
-                    "text": "Burning liquids such as gasoline, oil or paint"
+                    "id": "cc94d5",
+                    "text": "Put ice or butter on it right away"
                   },
                   {
-                    "id": "c84db6",
-                    "text": "Live electrical equipment that is plugged in"
+                    "id": "c6931d",
+                    "text": "Hold it under cool running water for several minutes"
                   }
                 ],
                 "targets": [
                   {
-                    "id": "gff7ef",
-                    "label": "Class B"
+                    "id": "g2ede6",
+                    "label": "A 3-year-old swallowed some pills from a purse and is awake and acting normal"
                   },
                   {
-                    "id": "g7f303",
-                    "label": "Class A"
+                    "id": "g03dd5",
+                    "label": "Boiling water splashed on a teen’s arm while making noodles"
                   },
                   {
-                    "id": "gf1419",
-                    "label": "Class C"
+                    "id": "g03ebf",
+                    "label": "The CO alarm sounds at night and two people in the house have headaches"
                   }
                 ]
               }
@@ -1444,7 +1463,7 @@
     {
       "id": "m5",
       "n": 5,
-      "title": "Digital and Road Safety",
+      "title": "Eyes Up",
       "theme": "case",
       "intro": "A buzz on your phone can pull your attention off the road for far longer than it feels. Try driving, biking and walking with a phone, test your own reaction time, then show what you learned.",
       "targetMinutes": 13,
@@ -1773,6 +1792,6 @@
       ]
     }
   ],
-  "structureHash": "dbeea342afb0c6747f2966e6b527de4e9efecbd5c6cd152f8e412fd91d32757c",
+  "structureHash": "6cea1764e6ae89984921adaa0fb04d4664765474f3002b09513741938f9a8ffb",
   "points": 100
 }

@@ -2,6 +2,8 @@
 
 A mission-based, auto-graded summative for High School Health. Five missions, each with an interactive simulation that unlocks its scored questions. 100 points over 20 questions when finished, a 90-minute server-enforced limit (designed to take about 70), three attempts per question scoring 100% / 85% / 75%. A static front end (GitHub Pages) talks to a Google Apps Script web app bound to a Google Sheet you own.
 
+> **Dec 17 2026: realigned to the v2 unit (see the end of `docs/BLUEPRINT.md`). Missions are now Not an Accident, First Five Minutes, Safe at Work and in the Shop, Home Base, and Eyes Up; 22 questions, 100 points.**
+>
 > **Build status: all five missions are built** (20 questions, 100 points) (Predictable, Not Random: crash lab, 4 questions, 20 points; Chain of Survival: rescue scene and AED trainer, 5 questions, 25 points; Myth vs. Fact: a fictional feed and registry screen, 3 questions, 15 points; Home and School Safety: escape-plan editor, two fire runs and a first-aid bench, 4 questions, 20 points). Mission 5: Digital and Road Safety: phone-and-road scenes plus a ruler-drop test, 4 questions, 20 points. Each mission was checked in a headless browser. The live Google deployment has not been tested. Everything is built from your topic summary plus the Day 3 plan and Day 4 slides; read `docs/DISCREPANCIES.md` first.
 
 The hands-on CPR skills check (Day 6) stays in person. This test covers knowledge and decisions only.
