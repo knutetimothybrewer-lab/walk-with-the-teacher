@@ -101,3 +101,12 @@ body.th-sunrise .slide .q,body.th-sunrise .slide .quote{font-family:"Fraunces",G
 body.th-sunrise .simcard .go{background:#be123c}
 body.th-sunrise table.dt th{background:#9a3412}
 body.th-sunrise .card b{font-weight:700;font-size:26px;white-space:nowrap}
+/* ops: public health operations center (Unit 3 Day 2) */
+body.th-ops{--fd:"Rajdhani","Libre Franklin",Arial,sans-serif;--bg:#0b1620;--glow:#12324a;--navy:#0f2a3d;--teal:#0e7490;--teal2:#67e8f9;--amber:#22d3ee;--gold:#fbbf24;--s1:#0f2a3d;--s2:#0e7490;--s3:#15803d;--c4:#b45309;--c5:#b91c1c;--c6:#0369a1;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 0H80V80' fill='none' stroke='%2322d3ee' stroke-opacity='.08' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='1.6' fill='%2322d3ee' fill-opacity='.18'/%3E%3C/svg%3E")}
+body.th-ops .slide h1,body.th-ops .slide h2{font-weight:700;letter-spacing:.01em}
+body.th-ops .kicker{font-family:"JetBrains Mono",monospace;letter-spacing:.08em}
+body.th-ops .kicker::before{content:"● ";color:#22c55e}
+body.th-ops .slide:not(.dark):not(.teal)::before{height:10px;background:repeating-linear-gradient(90deg,#22d3ee 0 60px,#0b1620 60px 66px)}
+body.th-ops .title .bar{background:linear-gradient(90deg,#22c55e,#fbbf24,#ef4444)}
+body.th-ops table.dt th{background:#0b1620;color:#67e8f9;font-family:"JetBrains Mono",monospace}
