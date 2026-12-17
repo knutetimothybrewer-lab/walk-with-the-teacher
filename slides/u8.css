@@ -1,0 +1,42 @@
+/* Unit 8 day themes and renderers (u8.js). Loaded after themes.css. */
+/* Day 1: clean clinic infographic (white, teal, soft green) */
+body.th-clinic{--bg:#052c33;--glow:#0f7f88;--navy:#0b3c49;--teal:#0f9fa8;--teal2:#9fe3e6;--amber:#f6b93b;--gold:#ffd27a;--s1:#0b6e75;--s2:#0f9fa8;--s3:#1f8a5b;--c4:#e05a47;--c5:#1f8a5b;--c6:#3b82c4;--fd:"Space Grotesk","Libre Franklin",Arial,sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='10'%3E%3Ccircle cx='40' cy='50' r='22'/%3E%3Ccircle cx='150' cy='140' r='30'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-clinic .slide h2,body.th-clinic .title h1,body.th-clinic .q{font-weight:700;letter-spacing:-.01em}
+body.th-clinic .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#0f9fa8 0 40%,#7bd389 40% 65%,#f6b93b 65% 85%,#dfe9ec 85%)}
+body.th-clinic .title::after{content:"";position:absolute;right:70px;top:90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#052c33 0 46%,transparent 47%),conic-gradient(#0f9fa8 0 40%,#7bd389 0 65%,#f6b93b 0 85%,rgba(255,255,255,.18) 0);opacity:.9}
+
+/* anat */
+.u8an{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;flex:1;min-height:0;align-items:center}
+.u8fig{position:relative;max-height:100%;aspect-ratio:420/380;height:460px;justify-self:center}
+.u8fig img{width:100%;height:100%;border-radius:18px;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.u8m{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--amber);color:#111;font:800 22px var(--fb);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;z-index:2}
+.u8m.sel{background:var(--teal);color:#fff}
+.u8lab{position:absolute;transform:translate(-50%,24px);background:var(--navy);color:#fff;font:700 17px var(--fb);padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.u8lab.on{opacity:1}
+.u8side{display:flex;flex-direction:column;gap:16px}
+.u8card{background:var(--soft);border-left:10px solid var(--teal);border-radius:16px;padding:24px 26px;min-height:200px}
+.u8card b{display:block;font:700 32px var(--fd);color:var(--navy);margin-bottom:8px}
+.u8card p{font-size:24px;line-height:1.35;margin:0}
+.u8all{align-self:flex-start;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 19px var(--fb);cursor:pointer}
+/* ranges */
+.u8rg{display:grid;gap:22px;margin-top:20px}
+.u8rr{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center}
+.u8rl{font-size:24px;font-weight:700;color:var(--navy)}
+.u8rt{position:relative;height:58px;background:#eef3f5;border-radius:14px}
+.u8rb{position:absolute;top:0;bottom:0;border-radius:14px;color:#fff;font:800 22px var(--fb);display:flex;align-items:center;padding-left:16px}
+.u8ax{position:relative;height:28px}.u8ax span{position:absolute;transform:translateX(-50%);font-size:18px;color:var(--muted)}
+/* trimesters */
+.u8tri{display:flex;height:110px;border-radius:18px;overflow:hidden;margin:10px 0 24px}
+.u8seg{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 20px;border-right:3px solid #fff}
+.u8seg b{font:700 26px var(--fd)}.u8seg span{font-size:18px;opacity:.9}
+.u8trd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.u8trd div{background:var(--soft);border-radius:16px;padding:18px 20px;font-size:21px;line-height:1.35}
+.u8trd b{display:block;font:700 24px var(--fd);color:var(--teal);margin-bottom:4px}
+/* path */
+.u8path{display:grid;gap:16px;flex:1;align-content:center}
+.u8st{background:var(--soft);border-radius:18px;padding:18px 20px;border-top:8px solid var(--teal);display:flex;flex-direction:column;gap:6px}
+.u8st i{font:700 34px var(--fd);color:var(--teal);font-style:normal}
+.u8st b{font-size:22px;line-height:1.2;color:var(--navy)}
+.u8st span{font-size:18px;line-height:1.3;color:var(--muted)}
+.dark .u8st{background:rgba(255,255,255,.08)}.dark .u8st b{color:#fff}.dark .u8st span{color:rgba(255,255,255,.75)}

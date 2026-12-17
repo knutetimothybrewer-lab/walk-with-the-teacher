@@ -412,6 +412,8 @@ R.decode=function(s,o){s.className+=" dark";var P=o.post,H=o.spots;
   s._enter=function(){};};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
+/* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
+(window.DECK_EXT||[]).forEach(function(f){f({R:R,md:md,esc:esc,el:el,timer:timer,COLORS:COLORS,T:T})});
 function build(){stage=document.getElementById("stage");if(D.theme)document.body.className+=" th-"+D.theme;
   D.slides.forEach(function(o,i){var s=el("section","slide");(R[o.type]||R.points)(s,o);
     s.insertAdjacentHTML("beforeend",'<div class="foot"><span>Health · '+esc(D.unit)+' · '+esc(D.short||"")+'</span><span>'+(i+1)+' / '+D.slides.length+'</span></div>');
