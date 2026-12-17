@@ -53,11 +53,11 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
       await goStage(m, st.id);
       if (st.kind === 'sort') {
         const cards = await page.evaluate(() => WWQ.ITEMS.filter(i => i.st === '1.1').map(i => ({ id: i.id, text: WWQ.Policy.currentVariant(i, WWQ.App.state.items[i.id] || WWQ.Policy.newRec()).ctx, key: WWQ.Policy.currentVariant(i, WWQ.App.state.items[i.id] || WWQ.Policy.newRec()).key })));
-        const DN = { phys: 'Physical', ment: 'Mental', emo: 'Emotional', soc: 'Social', env: 'Environmental' }, WR = { phys: 'env', ment: 'phys', emo: 'soc', soc: 'ment', env: 'emo' };
+        const DN = { bp: 'Blood pressure', hr: 'Resting heart rate', sug: 'Blood sugar', chol: 'Cholesterol', sleep: 'Sleep' }, WR = { bp: 'sleep', hr: 'bp', sug: 'chol', chol: 'hr', sleep: 'sug' };
         for (let round = 0; round < 3; round++) {
           const draft = await page.evaluate(() => WWQ.ITEMS.filter(i => i.st === '1.1').filter(i => WWQ.Policy.mode(i, WWQ.App.state.items[i.id] || WWQ.Policy.newRec()) === 'draft').map(i => ({ id: i.id, text: WWQ.Policy.currentVariant(i, WWQ.App.state.items[i.id] || WWQ.Policy.newRec()).ctx, key: WWQ.Policy.currentVariant(i, WWQ.App.state.items[i.id] || WWQ.Policy.newRec()).key, att: (WWQ.App.state.items[i.id] || { attempts: [] }).attempts.length })));
           if (!draft.length) { const rev = await page.locator('#rc-sort').count(); if (rev) { await page.check('#rc-sort'); await page.click('button:has-text("Retry")'); continue; } break; }
-          for (const c of draft) { const dom = MODE === 'wrongfirst' && c.att === 0 ? WR[c.key] : c.key; await page.locator('.tray .sortcard', { hasText: c.text.slice(0, 30) }).first().click(); await page.locator(`.bin[aria-label="${DN[dom]} dimension"] button:has-text("Place here")`).click(); }
+          for (const c of draft) { const dom = MODE === 'wrongfirst' && c.att === 0 ? WR[c.key] : c.key; await page.locator('.tray .sortcard', { hasText: c.text.slice(0, 30) }).first().click(); await page.locator(`.bin[aria-label="${DN[dom]} number"] button:has-text("Place here")`).click(); }
           await page.click('#btn-submit'); submitsClicked++;
         }
       } else if (st.kind === 'overlap') { const lens = page.locator('.card button.btn.sm'); for (let i = 0; i < 3; i++) await lens.nth(i).click(); await page.click('button:has-text("I explored the overlaps")'); }

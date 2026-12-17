@@ -37,7 +37,7 @@
     },
     // Display text and pacing for the missions whose content changed.
     missions: {
-      1: { est: 4 }, 2: { est: 6 }, 5: { est: 6 }, 4: { est: 5, intro: 'Open every tab on three fictional posts, rate each, and pick the strongest evidence. Some are credible.' },
+      1: { est: 4 }, 2: { est: 6 }, 5: { est: 6 }, 4: { est: 5, intro: 'Open every tab on three fictional posts (steps, a fat-burner ad, a workout claim), rate each, and pick the strongest evidence. Some are credible.' },
       6: { est: 8, intro: 'Play Jordan’s week (not scored), then answer questions about fixed case weeks.' }, 7: { est: 8 }
     },
     timeGuidance: { targetMinutes: 45, rangeMinutes: [40, 50] }

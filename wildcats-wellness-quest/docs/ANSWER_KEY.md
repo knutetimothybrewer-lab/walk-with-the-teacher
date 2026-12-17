@@ -9,491 +9,491 @@
 - Credit is per option (0 to 1). **Multi-select** parts: credit = sum of chosen options' credit / best possible sum. **Compatibility (dependent) parts**: the credit of an option depends on the student's earlier selection (matrix below). `depCap`: if the anchor part earned 0, dependent parts are multiplied by that factor.
 - Variants are equivalent transfer versions with the same part structure and point maximum; attempt 1 uses variant A, attempt 2 variant B, attempt 3 variant C (short items have two variants).
 
-## Mission 1: Whole-Health Hub (12 points)
+## Mission 1: Inside the Numbers (12 points)
 
-### m1.c01: Five dimensions: primary dimension in context
+### m1.c01: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 1/0/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Ask what part of the person is being cared for most directly: body function, thinking, feelings, relationships, or surroundings.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Two numbers in mmHg, the squeeze and the rest between beats, describe the push of blood on artery walls.
 
 #### Variant A (`m1.c01.a`, used on attempt 1)
 
-Prompt: Lena eats fruit, protein and whole grains at lunch so her energy stays steady in the afternoon.
+Prompt: A cuff squeezes Ana’s arm and reports two numbers, like 118 over 76.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Ask what part of the person is being cared for most directly: body function, thinking, feelings, relationships, or surroundings.
+Part hint: Two numbers in mmHg, the squeeze and the rest between beats, describe the push of blood on artery walls.
 
 #### Variant B (`m1.c01.b`, used on attempt 2)
 
-Prompt: Priya’s annual check-up records her resting heart rate and blood pressure.
+Prompt: The nurse explains that the top number is the push while the heart squeezes and the bottom number is the push between beats.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Ask what part of the person is being cared for most directly: body function, thinking, feelings, relationships, or surroundings.
+Part hint: Two numbers in mmHg, the squeeze and the rest between beats, describe the push of blood on artery walls.
 
-### m1.c02: Five dimensions: primary dimension in context
+### m1.c02: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 1/0/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Look for the skill being used: focus, memory, problem-solving, or thinking.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Counting beats per minute while calm and still measures how hard the pump works at rest.
 
 #### Variant A (`m1.c02.a`, used on attempt 1)
 
-Prompt: Noor breaks a hard problem set into short, focused blocks so she can think it through.
+Prompt: Kai sits still for 5 minutes, counts his pulse for 30 seconds and doubles it: 68 beats a minute.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental |
-| 0 | Physical |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Resting heart rate |
+| 0 | Blood pressure |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Look for the skill being used: focus, memory, problem-solving, or thinking.
+Part hint: Counting beats per minute while calm and still measures how hard the pump works at rest.
 
 #### Variant B (`m1.c02.b`, used on attempt 2)
 
-Prompt: Theo uses a flash-card routine to remember vocabulary for Friday’s quiz.
+Prompt: Before getting out of bed, Zoe counts her heartbeats for one full minute.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental |
-| 0 | Physical |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Resting heart rate |
+| 0 | Blood pressure |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Look for the skill being used: focus, memory, problem-solving, or thinking.
+Part hint: Counting beats per minute while calm and still measures how hard the pump works at rest.
 
-### m1.c03: Five dimensions: primary dimension in context
+### m1.c03: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 1/0/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Naming a feeling and the self-talk that follows are about emotions, not the grade itself.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Glucose is sugar. Fasting tests show how well the body keeps it in range.
 
 #### Variant A (`m1.c03.a`, used on attempt 1)
 
-Prompt: After a low grade, Kai names feeling disappointed and tells himself, “This is hard, not hopeless.”
+Prompt: After an overnight fast, a finger-stick test checks how much glucose is in Jada’s blood.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Emotional |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood sugar |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Naming a feeling and the self-talk that follows are about emotions, not the grade itself.
+Part hint: Glucose is sugar. Fasting tests show how well the body keeps it in range.
 
 #### Variant B (`m1.c03.b`, used on attempt 2)
 
-Prompt: Zoe writes down that she feels nervous and why before a tryout.
+Prompt: A blood test taken after not eating for 8 hours reports glucose in mg/dL.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Emotional |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood sugar |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Naming a feeling and the self-talk that follows are about emotions, not the grade itself.
+Part hint: Glucose is sugar. Fasting tests show how well the body keeps it in range.
 
-### m1.c04: Five dimensions: primary dimension in context
+### m1.c04: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 1/0/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): The key action happens between people: listening, communicating, or handling peer pressure.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): LDL and HDL are the two kinds of cholesterol carriers in the blood.
 
 #### Variant A (`m1.c04.a`, used on attempt 1)
 
-Prompt: Jada listens without interrupting while a teammate explains a disagreement, and they agree on a plan.
+Prompt: A blood test reports Ben’s LDL and HDL.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Social |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Environmental |
+| 1 | Cholesterol |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Sleep |
 
-Part hint: The key action happens between people: listening, communicating, or handling peer pressure.
+Part hint: LDL and HDL are the two kinds of cholesterol carriers in the blood.
 
 #### Variant B (`m1.c04.b`, used on attempt 2)
 
-Prompt: Luis tells friends he does not want to join something he is uncomfortable with, and they accept it.
+Prompt: Nia’s lab report shows the “lousy” and “helpful” fats carried in her blood.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Social |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Environmental |
+| 1 | Cholesterol |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Sleep |
 
-Part hint: The key action happens between people: listening, communicating, or handling peer pressure.
+Part hint: LDL and HDL are the two kinds of cholesterol carriers in the blood.
 
-### m1.c05: Five dimensions: primary dimension in context
+### m1.c05: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 1/0/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): The change is to the space around the person.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Hours per night, most nights, is the number being tracked.
 
 #### Variant A (`m1.c05.a`, used on attempt 1)
 
-Prompt: Ren clears clutter, opens a window and sets up good light before studying.
+Prompt: Lena’s tracker shows she got about 6 hours a night this school week.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Environmental |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
+| 1 | Sleep |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
 
-Part hint: The change is to the space around the person.
+Part hint: Hours per night, most nights, is the number being tracked.
 
 #### Variant B (`m1.c05.b`, used on attempt 2)
 
-Prompt: Sage sets up a quiet corner with a lamp for homework.
+Prompt: Theo writes down when he fell asleep and when he woke up each night for a week.
 
-**Primary dimension** (radio, weight 1, F)
+**Which number is this mostly about?** (radio, weight 1, F)
 
 | Credit | Option |
 |---|---|
-| 1 | Environmental |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
+| 1 | Sleep |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
 
-Part hint: The change is to the space around the person.
+Part hint: Hours per night, most nights, is the number being tracked.
 
-### m1.c06: Five dimensions: primary dimension in context
+### m1.c06: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 0/1/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Ask what the main benefit is. Other dimensions may also be touched, but pick the one most directly involved.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): A narrower, stiffer pipe or extra fluid inside it changes the push on the artery walls.
 
 #### Variant A (`m1.c06.a`, used on attempt 1)
 
-Prompt: Marcus does a 20-minute bodyweight workout in his room.
+Prompt: Plaque has made Leo’s arteries narrower and stiffer, so his heart has to push harder.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Ask what the main benefit is. Other dimensions may also be touched, but pick the one most directly involved.
+Part hint: A narrower, stiffer pipe or extra fluid inside it changes the push on the artery walls.
 
 #### Variant B (`m1.c06.b`, used on attempt 2)
 
-Prompt: Dev walks the long way home and drinks water instead of soda.
+Prompt: Mia’s doctor says the salt in her packaged snacks makes her body hold extra water, which raises the push on her artery walls.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Ask what the main benefit is. Other dimensions may also be touched, but pick the one most directly involved.
+Part hint: A narrower, stiffer pipe or extra fluid inside it changes the push on the artery walls.
 
-### m1.c07: Five dimensions: primary dimension in context
+### m1.c07: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 0/1/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): The stated goal is thinking clearly and managing workload pressure.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Fitness lowers it; caffeine, short sleep and stress push it up. Ask which number counts beats at rest.
 
 #### Variant A (`m1.c07.a`, used on attempt 1)
 
-Prompt: Ava takes three slow breaths and a 5-minute break so she can keep thinking clearly about her deadline.
+Prompt: After 8 weeks of running, Dev’s stronger heart pushes more blood per beat, so it needs fewer beats when he is still.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental |
-| 0 | Physical |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Resting heart rate |
+| 0 | Blood pressure |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: The stated goal is thinking clearly and managing workload pressure.
+Part hint: Fitness lowers it; caffeine, short sleep and stress push it up. Ask which number counts beats at rest.
 
 #### Variant B (`m1.c07.b`, used on attempt 2)
 
-Prompt: Ben splits a big project into smaller steps so the deadline feels manageable and he can keep working.
+Prompt: Sam had two energy drinks and slept 5 hours. His calm, seated beats per minute are higher than usual.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental |
-| 0 | Physical |
-| 0 | Emotional |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Resting heart rate |
+| 0 | Blood pressure |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: The stated goal is thinking clearly and managing workload pressure.
+Part hint: Fitness lowers it; caffeine, short sleep and stress push it up. Ask which number counts beats at rest.
 
-### m1.c08: Five dimensions: primary dimension in context
+### m1.c08: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 0/1/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Gratitude and perspective after a setback are about emotional well-being.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Insulin and working muscles both move glucose out of the blood.
 
 #### Variant A (`m1.c08.a`, used on attempt 1)
 
-Prompt: Mia writes three things she is grateful for after a rough day.
+Prompt: Insulin unlocks Omar’s cells so glucose can move out of his blood and into his cells.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Emotional |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood sugar |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Gratitude and perspective after a setback are about emotional well-being.
+Part hint: Insulin and working muscles both move glucose out of the blood.
 
 #### Variant B (`m1.c08.b`, used on attempt 2)
 
-Prompt: Omar reminds himself that one lost game does not define the season.
+Prompt: A 5-minute walk after lunch helps Ari’s working muscles pull glucose out of his blood.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Emotional |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Social |
-| 0 | Environmental |
+| 1 | Blood sugar |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Cholesterol |
+| 0 | Sleep |
 
-Part hint: Gratitude and perspective after a setback are about emotional well-being.
+Part hint: Insulin and working muscles both move glucose out of the blood.
 
-### m1.c09: Five dimensions: primary dimension in context
+### m1.c09: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 0/1/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Belonging and supportive relationships point to one dimension.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): LDL drops cholesterol off in artery walls; HDL carries it back to the liver.
 
 #### Variant A (`m1.c09.a`, used on attempt 1)
 
-Prompt: A new student joins the lunch table, and the group makes space and asks about her interests.
+Prompt: Extra LDL slips into the lining of an artery and starts to build a fatty plaque.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Social |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Environmental |
+| 1 | Cholesterol |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Sleep |
 
-Part hint: Belonging and supportive relationships point to one dimension.
+Part hint: LDL drops cholesterol off in artery walls; HDL carries it back to the liver.
 
 #### Variant B (`m1.c09.b`, used on attempt 2)
 
-Prompt: Ari checks in with a classmate who seems left out and invites them to a project group.
+Prompt: HDL carries extra cholesterol away from the arteries and back to the liver.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Social |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Environmental |
+| 1 | Cholesterol |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Sleep |
 
-Part hint: Belonging and supportive relationships point to one dimension.
+Part hint: LDL drops cholesterol off in artery walls; HDL carries it back to the liver.
 
-### m1.c10: Five dimensions: primary dimension in context
+### m1.c10: What each health number measures
 
 - Stage 1.1 | **1 pt** | class `short` (2 attempts by default) | demand F/A/D = 0/1/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Five dimensions)
-- Rationale shown after finalization: Many situations touch more than one dimension. The question asks which dimension is MOST directly involved in the action described.
-- General hint (no answer revealed): Look for sustainable choices and care for shared spaces or nature.
+- Source: Unit 1 Day 2 deck (Inside the Numbers) + Day 4 deck
+- Rationale shown after finalization: Every number describes one part of the same system: the push (blood pressure), the pace (resting heart rate), what is in the blood (cholesterol and blood sugar), and the rest that keeps it all running (sleep). Knowing what a number measures tells you which habits can move it.
+- General hint (no answer revealed): Teens need 8 to 10 hours a night. Ask which number the habit is protecting.
 
 #### Variant A (`m1.c10.a`, used on attempt 1)
 
-Prompt: Cam sorts recycling and uses a refillable bottle at school.
+Prompt: Cam aims for 8 to 10 hours a night because his body repairs itself and his memory builds while he rests.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Environmental |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
+| 1 | Sleep |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
 
-Part hint: Look for sustainable choices and care for shared spaces or nature.
+Part hint: Teens need 8 to 10 hours a night. Ask which number the habit is protecting.
 
 #### Variant B (`m1.c10.b`, used on attempt 2)
 
-Prompt: Dana helps weed the school courtyard garden and then eats lunch there.
+Prompt: Dana puts her phone on the kitchen charger at 10 p.m. so she gets more hours of rest each night.
 
-**Primary dimension** (radio, weight 1, A)
+**Which number is this mostly about?** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Environmental |
-| 0 | Physical |
-| 0 | Mental |
-| 0 | Emotional |
-| 0 | Social |
+| 1 | Sleep |
+| 0 | Blood pressure |
+| 0 | Resting heart rate |
+| 0 | Blood sugar |
+| 0 | Cholesterol |
 
-Part hint: Look for sustainable choices and care for shared spaces or nature.
+Part hint: Teens need 8 to 10 hours a night. Ask which number the habit is protecting.
 
-### m1.ripple: Dimensions overlap (ripple effects)
+### m1.ripple: How habits move the numbers (mechanism)
 
 - Stage 1.3 | **2 pts** | class `complex` (3 attempts by default) | demand F/A/D = 0/2/0
-- Source: Dimensions_of_Wellness deck + curriculum spec (Dimensions overlap)
-- Rationale shown after finalization: Dimensions overlap. A strong answer names a different dimension and the mechanism that links them. Several connections can be valid; the explanation must fit the one you chose.
-- General hint (no answer revealed): Start from the main dimension in the story. Ask: what else gets harder or easier when that changes, and why?
+- Source: Unit 1 Day 2 habit table + Day 4 deck (what changes inside)
+- Rationale shown after finalization: Habits move numbers through real body changes. A strong answer names a number the habit actually affects and the mechanism behind it. Several numbers can be right; the explanation must fit the one you chose.
+- General hint (no answer revealed): Pick a number the habit really moves, then the body change that explains it.
 
 #### Variant A (`m1.ripple.a`, used on attempt 1)
 
-Prompt: Jordan games until 2 a.m. before a test and sleeps a few hours. (Main dimension: Physical)
+Prompt: Jordan (fictional) starts a 25-minute brisk walk every day and keeps it up for 8 weeks.
 
-**Part 1 · Pick a valid connection to ANOTHER dimension** (radio, weight 1, A)
+**Part 1 · Pick a number this habit is likely to change** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental: focus and memory get harder |
-| 1 | Emotional: mood is harder to manage |
-| 1 | Social: patience with friends drops |
-| 0 | Environmental: school recycling changes |
-| 0 | None: sleep only affects the body |
+| 1 | Resting heart rate goes down |
+| 1 | Blood pressure goes down a few points |
+| 1 | Blood sugar stays in range more easily |
+| 0 | Body temperature rises for good |
+| 0 | None: walking only changes the leg muscles you use while you walk |
 
-Part hint: The connection must be to a different dimension and must be plausible for this situation.
+Part hint: Use the habit table from Day 2: which numbers does this habit really move?
 
-**Part 2 · Pick the explanation that supports your connection** (radio, weight 1, A, depends on `conn`, depCap none)
+**Part 2 · Pick the explanation for the number you chose** (radio, weight 1, A, depends on `conn`, depCap none)
 
 Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Mental: focus and memory get harder | Sleep supports attention and memory, so studying and recall get harder. = 1 |
-| Emotional: mood is harder to manage | Tired people react more strongly to stress and manage feelings less well. = 1 |
-| Social: patience with friends drops | Tired people have less patience, so listening and resolving conflict get harder. = 1 |
-| (any other anchor selection: Environmental: school recycling changes / None: sleep only affects the body) | (none: 0 credit) |
+| Resting heart rate goes down | A stronger heart pushes more blood per beat, so it needs fewer beats at rest. = 1 |
+| Blood pressure goes down a few points | Regular aerobic exercise lowers the push on artery walls (about 4 points on the top number, on average). = 1 |
+| Blood sugar stays in range more easily | Working muscles pull sugar out of the blood, and insulin works better into the next day. = 1 |
+| (any other anchor selection: Body temperature rises for good / None: walking only changes the leg muscles you use while you walk) | (none: 0 credit) |
 
-Part hint: The explanation has to match the connection you chose in Part 1. A true statement about a different dimension does not support it.
+Part hint: The explanation has to match the number you chose in Part 1. A true statement about a different number does not support it.
 
 #### Variant B (`m1.ripple.b`, used on attempt 2)
 
-Prompt: Maya skips lunch and has a headache and low energy all afternoon. (Main dimension: Physical)
+Prompt: Maya (fictional) drinks two large sodas every day and sits for most of the afternoon and evening.
 
-**Part 1 · Pick a valid connection to ANOTHER dimension** (radio, weight 1, A)
+**Part 1 · Pick a number this habit is likely to change** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental: concentrating gets harder |
-| 1 | Emotional: irritability is more likely |
-| 1 | Social: she may withdraw from group work |
-| 0 | Environmental: classroom temperature changes |
-| 0 | None: food only affects the stomach |
+| 1 | Blood sugar climbs higher after meals |
+| 1 | Cholesterol moves the wrong way |
+| 1 | Blood pressure creeps up |
+| 0 | Her height changes |
+| 0 | None: what you drink only affects your teeth, not the numbers inside your body |
 
-Part hint: The connection must be to a different dimension and must be plausible for this situation.
+Part hint: Use the habit table from Day 2: which numbers does this habit really move?
 
-**Part 2 · Pick the explanation that supports your connection** (radio, weight 1, A, depends on `conn`, depCap none)
+**Part 2 · Pick the explanation for the number you chose** (radio, weight 1, A, depends on `conn`, depCap none)
 
 Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Mental: concentrating gets harder | The brain needs steady fuel, so focus and problem-solving suffer. = 1 |
-| Emotional: irritability is more likely | Hunger and fatigue make small frustrations feel bigger. = 1 |
-| Social: she may withdraw from group work | Low energy makes it harder to join in and share the work. = 1 |
-| (any other anchor selection: Environmental: classroom temperature changes / None: food only affects the stomach) | (none: 0 credit) |
+| Blood sugar climbs higher after meals | Quick sugar floods the blood, and sitting muscles pull in less of it, so insulin has to work harder. = 1 |
+| Cholesterol moves the wrong way | Sugar the body cannot use right away is turned into fat that travels in the blood. = 1 |
+| Blood pressure creeps up | Long sitting and sugary drinks both strain the blood vessels, so the push on artery walls rises over time. = 1 |
+| (any other anchor selection: Her height changes / None: what you drink only affects your teeth, not the numbers inside your body) | (none: 0 credit) |
 
-Part hint: The explanation has to match the connection you chose in Part 1. A true statement about a different dimension does not support it.
+Part hint: The explanation has to match the number you chose in Part 1. A true statement about a different number does not support it.
 
 #### Variant C (`m1.ripple.c`, used on attempt 3)
 
-Prompt: Dev argues with a close friend and cannot stop thinking about it during homework. (Main dimension: Social)
+Prompt: Dev (fictional) vapes and sleeps about 5 hours on most school nights.
 
-**Part 1 · Pick a valid connection to ANOTHER dimension** (radio, weight 1, A)
+**Part 1 · Pick a number this habit is likely to change** (radio, weight 1, A)
 
 | Credit | Option |
 |---|---|
-| 1 | Mental: concentration drops |
-| 1 | Emotional: anger or worry builds |
-| 1 | Physical: sleep or appetite can slip |
-| 0 | Environmental: the room’s air quality changes |
-| 0 | None: arguments only affect friendships |
+| 1 | Resting heart rate goes up |
+| 1 | Blood pressure goes up |
+| 1 | Blood sugar control gets worse |
+| 0 | Eye color changes |
+| 0 | None: vaping and short sleep only affect mood and energy, not any body numbers |
 
-Part hint: The connection must be to a different dimension and must be plausible for this situation.
+Part hint: Use the habit table from Day 2: which numbers does this habit really move?
 
-**Part 2 · Pick the explanation that supports your connection** (radio, weight 1, A, depends on `conn`, depCap none)
+**Part 2 · Pick the explanation for the number you chose** (radio, weight 1, A, depends on `conn`, depCap none)
 
 Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Mental: concentration drops | Replaying the argument uses attention, so schoolwork gets harder. = 1 |
-| Emotional: anger or worry builds | Unresolved conflict triggers strong feelings that are hard to manage. = 1 |
-| Physical: sleep or appetite can slip | Conflict stress can interfere with sleep and eating. = 1 |
-| (any other anchor selection: Environmental: the room’s air quality changes / None: arguments only affect friendships) | (none: 0 credit) |
+| Resting heart rate goes up | Nicotine and short sleep both speed up the heart, even when he is sitting still. = 1 |
+| Blood pressure goes up | Nicotine squeezes blood vessels narrower, so the push on artery walls rises. = 1 |
+| Blood sugar control gets worse | Short sleep makes insulin work less well, so sugar stays in the blood longer. = 1 |
+| (any other anchor selection: Eye color changes / None: vaping and short sleep only affect mood and energy, not any body numbers) | (none: 0 credit) |
 
-Part hint: The explanation has to match the connection you chose in Part 1. A true statement about a different dimension does not support it.
+Part hint: The explanation has to match the number you chose in Part 1. A true statement about a different number does not support it.
 
 ## Mission 2: Know Your Numbers (16 points)
 
@@ -1869,9 +1869,9 @@ Part hint: The purpose should connect to what the action helps with.
 
 Part hint: A clear time frame with a review point.
 
-## Mission 4: Fact or Fiction Media Lab (18 points)
+## Mission 4: Claim Check Lab (18 points)
 
-### m4.c1: Media literacy: fad diet claim
+### m4.c1: Claim check: step-count claim
 
 - Stage 4.1 | **3 pts** | class `complex` (3 attempts by default) | demand F/A/D = 0/3/0
 - Source: Wildcats_Health_Media_Literacy deck + NCCIH / NLM MedlinePlus evaluation frameworks
@@ -1880,7 +1880,7 @@ Part hint: A clear time frame with a review point.
 
 #### Variant A (`m4.c1.a`, used on attempt 1)
 
-Post: @PureGlowDetox - "“5-Day Lemon Flush: toxins GONE, fatigue cured, GUARANTEED! Drink only lemon-maple juice. 10,000 happy people!”" | Author: Account opened 3 weeks ago. No name or credentials. | Evidence: Cites “a big study” with no title or link; six testimonial screenshots. | Purpose: Links to an $89 kit with a code and a countdown: “Only 3 left!” | Independent: No health group backs it. Fictional Public Health Library: juice-only cleanses are not shown to remove toxins or cure fatigue.
+Post: @StepQueenFit - "“Under 10,000 steps = a WASTED day! My SmartStep band is the ONLY way to hit it. Doctors agree! Code STEP50, ends tonight.”" | Author: Account opened last month. No name or credentials. | Evidence: No study named; “doctors agree” with no names or links. | Purpose: Sells a $79 band with a code and a countdown. | Independent: Fictional public health library: the 10,000 goal came from a 1960s pedometer ad, and benefits start far below it.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -1899,14 +1899,14 @@ Compatibility matrix (credit per option, given the anchor selection):
 | Anchor selection | Credited options |
 |---|---|
 | Credible | (none) |
-| Questionable | Promises guaranteed results and cures: a miracle claim. = 0.5; Only testimonials and an unnamed study with no link. = 0.5; No independent source supports it; a health library disagrees. = 0.5; Sells a kit with a code (a motive to scrutinize). = 0.5 |
-| Not Credible | Promises guaranteed results and cures: a miracle claim. = 1; Only testimonials and an unnamed study with no link. = 1; No independent source supports it; a health library disagrees. = 1; Sells a kit with a code (a motive to scrutinize). = 0.5 |
+| Questionable | Calls a day “wasted” under 10,000, but benefits start far below. = 0.5; “Doctors agree,” yet no doctors or studies are named at all. = 0.5; An independent source says 10,000 came from a 1960s ad. = 0.5; Sells a band with a code and a countdown timer. = 0.5 |
+| Not Credible | Calls a day “wasted” under 10,000, but benefits start far below. = 1; “Doctors agree,” yet no doctors or studies are named at all. = 1; An independent source says 10,000 came from a 1960s ad. = 1; Sells a band with a code and a countdown timer. = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant B (`m4.c1.b`, used on attempt 2)
 
-Post: @jess.eats.well - "“A protein-rich breakfast can help you feel more alert. A small study found it did! My 21-day plan is $29.”" | Author: “Jess R., RDN” (fictional) lists credentials; no license number shown. | Evidence: Fictional study: 24 adults, 3 weeks, self-reported alertness. Funded by a breakfast brand (disclosed). | Purpose: Sells a $29 plan; also posts free tips. | Independent: Two fictional articles describe similar small studies and say larger trials are needed.
+Post: @walkwithjay - "“Walking 12,000 steps a day dropped my resting heart rate from 78 to 64! A small study agrees. #ad StrideShoes”" | Author: Jay (fictional) says he is a personal trainer; no certification listed. | Evidence: His own tracker screenshots, plus a fictional study of 30 adults for 6 weeks. | Purpose: Sponsored by a shoe brand (disclosed) with a promo code. | Independent: Larger reviews agree that more walking can lower resting heart rate, but not that everyone gets his exact numbers.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -1924,15 +1924,15 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | Small, short study with a self-reported measure. = 0.5; Funded by a breakfast-food brand. = 0.5; Independent articles say larger trials are needed. = 0.5; Lists credentials, but no license to check. = 0.5; Sells a $29 plan (a motive worth noting). = 0.5 |
-| Questionable | Small, short study with a self-reported measure. = 1; Funded by a breakfast-food brand. = 1; Independent articles say larger trials are needed. = 1; Lists credentials, but no license to check. = 0.5; Sells a $29 plan (a motive worth noting). = 0.5 |
-| Not Credible | Small, short study with a self-reported measure. = 0.5; Funded by a breakfast-food brand. = 0.5; Independent articles say larger trials are needed. = 0.5; Lists credentials, but no license to check. = 0.5; Sells a $29 plan (a motive worth noting). = 0.5 |
+| Credible | One person’s tracker data is a story, not a controlled study. = 0.5; The study is small and short: 30 adults for only 6 weeks. = 0.5; Bigger reviews back the idea but not his exact numbers. = 0.5; A shoe brand sponsors the post (disclosed, still a motive). = 0.5; He calls himself a trainer but lists no certification. = 0.5 |
+| Questionable | One person’s tracker data is a story, not a controlled study. = 1; The study is small and short: 30 adults for only 6 weeks. = 1; Bigger reviews back the idea but not his exact numbers. = 1; A shoe brand sponsors the post (disclosed, still a motive). = 0.5; He calls himself a trainer but lists no certification. = 0.5 |
+| Not Credible | One person’s tracker data is a story, not a controlled study. = 0.5; The study is small and short: 30 adults for only 6 weeks. = 0.5; Bigger reviews back the idea but not his exact numbers. = 0.5; A shoe brand sponsors the post (disclosed, still a motive). = 0.5; He calls himself a trainer but lists no certification. = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant C (`m4.c1.c`, used on attempt 3)
 
-Post: @HillcrestRD - "“Do juice cleanses “detox” you? Your liver and kidneys already do. A review of 12 studies found no benefit; guidance linked below.”" | Author: Dr. Amara Lee, RD (fictional): hospital clinic; license number listed and checkable. | Evidence: Links fictional national nutrition guidance and a 12-study review; explains the limits. | Purpose: No product sold; educational account run by the clinic. | Independent: A university health service and a public health library (fictional) give the same advice.
+Post: @RiversideHealthDept - "“Good news: you don’t need 10,000. A 2025 review of 57 studies linked about 7,000 steps a day to a 47% lower risk of early death than 2,000. Teens: aim for 60 active minutes a day.”" | Author: Fictional county health department; a named epidemiologist wrote it. | Evidence: Links the real review (Lancet Public Health, 2025) and notes it studied adults. | Purpose: Public education; nothing is sold. | Independent: University summaries and the CDC teen guideline say the same things.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -1950,13 +1950,13 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | Cites a many-study review and public guidance, not testimonials. = 1; Independent organizations give the same advice. = 1; No product is sold; the purpose is education. = 1; The author is a registered dietitian (still needs checking). = 0.5 |
-| Questionable | Cites a many-study review and public guidance, not testimonials. = 0.5; Independent organizations give the same advice. = 0.5; No product is sold; the purpose is education. = 0.5; The author is a registered dietitian (still needs checking). = 0.5 |
+| Credible | Links the original review and states its limits (adults). = 1; Independent sources and the CDC say the same thing. = 1; Nothing is sold; the purpose is public education. = 1; A named expert wrote it (still worth checking). = 0.5 |
+| Questionable | Links the original review and states its limits (adults). = 0.5; Independent sources and the CDC say the same thing. = 0.5; Nothing is sold; the purpose is public education. = 0.5; A named expert wrote it (still worth checking). = 0.5 |
 | Not Credible | (none) |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
-### m4.c2: Media literacy: supplement ad
+### m4.c2: Claim check: fat-burner supplement ad
 
 - Stage 4.2 | **3 pts** | class `complex` (3 attempts by default) | demand F/A/D = 0/3/0
 - Source: Wildcats_Health_Media_Literacy deck + NCCIH / NLM MedlinePlus evaluation frameworks
@@ -1965,7 +1965,7 @@ Part hint: Strong evidence is specific and checkable. Confidence, polish, popula
 
 #### Variant A (`m4.c2.a`, used on attempt 1)
 
-Post: NutraPeak (ad) - "“FocusPlus capsules: studied ingredient X may support attention. Try it for 30 days. AD”" | Author: Brand account for a fictional supplement company; labeled “AD.” | Evidence: Fictional 8-week study, 40 adults, tested a higher dose than the capsules contain; modest results. | Purpose: Sells capsules; subscription discount. | Independent: A fictional university review calls the evidence limited and mixed.
+Post: ThermoLean (ad) - "“ThermoLean capsules: our green tea extract may slightly raise the calories you burn. Try it for 30 days. AD”" | Author: Brand account for a fictional supplement company; labeled “AD.” | Evidence: Fictional 8-week study, 40 adults, tested a higher dose than the capsules contain; tiny effect. | Purpose: Sells capsules with a subscription discount. | Independent: A fictional university review calls the effect small and says it is no substitute for movement.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -1983,15 +1983,15 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | The study used a higher dose than the product. = 0.5; An independent review calls the evidence limited and mixed. = 0.5; The study’s results were modest. = 0.5; Labeled ad with cautious wording (“may support”). = 0.5; Sells capsules (motive to scrutinize). = 0.5 |
-| Questionable | The study used a higher dose than the product. = 1; An independent review calls the evidence limited and mixed. = 1; The study’s results were modest. = 1; Labeled ad with cautious wording (“may support”). = 0.5; Sells capsules (motive to scrutinize). = 0.5 |
-| Not Credible | The study used a higher dose than the product. = 0.5; An independent review calls the evidence limited and mixed. = 0.5; The study’s results were modest. = 0.5; Labeled ad with cautious wording (“may support”). = 0.5; Sells capsules (motive to scrutinize). = 0.5 |
+| Credible | The study used a higher dose than the capsules contain. = 0.5; An independent review says the effect is small at best. = 0.5; The study’s result was tiny, even at the higher dose. = 0.5; It is a labeled ad with careful wording (“may”). = 0.5; The company sells capsules (a motive to scrutinize). = 0.5 |
+| Questionable | The study used a higher dose than the capsules contain. = 1; An independent review says the effect is small at best. = 1; The study’s result was tiny, even at the higher dose. = 1; It is a labeled ad with careful wording (“may”). = 0.5; The company sells capsules (a motive to scrutinize). = 0.5 |
+| Not Credible | The study used a higher dose than the capsules contain. = 0.5; An independent review says the effect is small at best. = 0.5; The study’s result was tiny, even at the higher dose. = 0.5; It is a labeled ad with careful wording (“may”). = 0.5; The company sells capsules (a motive to scrutinize). = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant B (`m4.c2.b`, used on attempt 2)
 
-Post: NeuroBoost Gummies - "“Instantly boost IQ by 300%! Cures anxiety. ZERO side effects! Buy 2 get 1 free: ends in 10 minutes!”" | Author: Seller page; no address, staff or credentials. | Evidence: Only near-identical five-star reviews; no research. | Purpose: Time-limited offer to rush a purchase. | Independent: No outside tests or reviews. A fictional consumer-safety site lists it as “unverified.”
+Post: MeltAway Pills - "“MeltAway melts BELLY fat while you sleep! No exercise needed. ZERO side effects! Buy 2 get 1 free: ends in 10 minutes!”" | Author: Seller page; no address, staff or credentials. | Evidence: Only near-identical five-star reviews; no research. | Purpose: A 10-minute deadline to rush a purchase. | Independent: A fictional consumer-safety site lists it as “unverified.” The FDA has found hidden drugs in some weight-loss supplements.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -2010,14 +2010,14 @@ Compatibility matrix (credit per option, given the anchor selection):
 | Anchor selection | Credited options |
 |---|---|
 | Credible | (none) |
-| Questionable | Impossible claims: +300% IQ, a cure, zero side effects. = 0.5; Only similar-sounding reviews; no research. = 0.5; Pressures buyers with a 10-minute deadline. = 0.5; The seller lists no address or staff. = 0.5 |
-| Not Credible | Impossible claims: +300% IQ, a cure, zero side effects. = 1; Only similar-sounding reviews; no research. = 1; Pressures buyers with a 10-minute deadline. = 1; The seller lists no address or staff. = 0.5 |
+| Questionable | Claims to melt fat from one spot, which no pill can do. = 0.5; Only similar-sounding reviews and no research at all. = 0.5; Pressures buyers with a 10-minute deadline. = 0.5; The seller lists no address, staff or credentials. = 0.5 |
+| Not Credible | Claims to melt fat from one spot, which no pill can do. = 1; Only similar-sounding reviews and no research at all. = 1; Pressures buyers with a 10-minute deadline. = 1; The seller lists no address, staff or credentials. = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant C (`m4.c2.c`, used on attempt 3)
 
-Post: Hillcrest Pharmacy (ad) - "“People whose clinician finds low iron may be advised to take iron. Ask your clinician or pharmacist first. AD”" | Author: A fictional pharmacy chain; a licensed pharmacist’s name and number are listed. | Evidence: Links public guidance from a fictional health agency; modest claim; says ask a clinician first. | Purpose: Sells supplements but sends readers to a clinician first. | Independent: The fictional agency and a clinic site give consistent advice.
+Post: Hillcrest Pharmacy - "“No pill melts fat from one spot. Thinking about a weight-loss supplement? Talk with a pharmacist first: the FDA has found hidden drugs in some.”" | Author: A fictional pharmacy chain; a licensed pharmacist’s name and license number are listed. | Evidence: Links an FDA warning page and a public health article on spot reduction. | Purpose: The pharmacy sells supplements but tells readers to ask first. | Independent: The FDA page and a university clinic site give the same advice.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -2035,13 +2035,13 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | Links public guidance; keeps the claim modest. = 1; Tells readers to ask a clinician first. = 1; Independent agencies give consistent advice. = 1; It is an ad, so keep the sales motive in mind. = 0.5 |
-| Questionable | Links public guidance; keeps the claim modest. = 0.5; Tells readers to ask a clinician first. = 0.5; Independent agencies give consistent advice. = 0.5; It is an ad, so keep the sales motive in mind. = 0.5 |
+| Credible | Links the FDA warning; the claim is modest and checkable. = 1; Tells readers to ask a pharmacist before buying anything. = 1; Independent sources give the same advice. = 1; The pharmacy sells supplements, so keep that in mind. = 0.5 |
+| Questionable | Links the FDA warning; the claim is modest and checkable. = 0.5; Tells readers to ask a pharmacist before buying anything. = 0.5; Independent sources give the same advice. = 0.5; The pharmacy sells supplements, so keep that in mind. = 0.5 |
 | Not Credible | (none) |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
-### m4.c3: Media literacy: influencer claim
+### m4.c3: Claim check: workout intensity claim
 
 - Stage 4.3 | **3 pts** | class `complex` (3 attempts by default) | demand F/A/D = 0/3/0
 - Source: Wildcats_Health_Media_Literacy deck + NCCIH / NLM MedlinePlus evaluation frameworks
@@ -2050,7 +2050,7 @@ Part hint: Strong evidence is specific and checkable. Confidence, polish, popula
 
 #### Variant A (`m4.c3.a`, used on attempt 1)
 
-Post: @CoachDani - "“Teens need about 8–10 hours of sleep, says the CDC. Link below. Try phone-off at 10:30 this week.”" | Author: Coach Dani (fictional): certified athletic trainer; certification number can be verified. | Evidence: Links the CDC sleep page and summarizes the teen range accurately. | Purpose: Free education; no products or codes. | Independent: The CDC and pediatric guidance give the same range.
+Post: @CoachDani - "“Brisk walking counts! If you can talk but not sing, you’re in the moderate zone. Teens need 60 active minutes a day, says the CDC. Link below.”" | Author: Coach Dani (fictional): certified athletic trainer; certification number can be verified. | Evidence: Links the CDC activity guidelines and explains the talk test accurately. | Purpose: Free education; no products or codes. | Independent: The CDC and the American Heart Association describe the talk test the same way.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -2068,15 +2068,15 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | Links the original CDC guidance and summarizes it accurately. = 1; Independent sources give the same range. = 1; No product sold; the purpose is education. = 1; The certification can be verified. = 0.5 |
-| Questionable | Links the original CDC guidance and summarizes it accurately. = 0.5; Independent sources give the same range. = 0.5; No product sold; the purpose is education. = 0.5; The certification can be verified. = 0.5 |
+| Credible | Links the CDC guidelines and summarizes them correctly. = 1; Independent sources describe the talk test the same way. = 1; Nothing is sold; the purpose is education. = 1; The certification can be verified. = 0.5 |
+| Questionable | Links the CDC guidelines and summarizes them correctly. = 0.5; Independent sources describe the talk test the same way. = 0.5; Nothing is sold; the purpose is education. = 0.5; The certification can be verified. = 0.5 |
 | Not Credible | (none) |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant B (`m4.c3.b`, used on attempt 2)
 
-Post: @TeenFitTyler - "“Straight A’s after Mega Greens every morning! I also sleep 9 hours and eat breakfast. #sponsored”" | Author: Tyler (fictional): teen creator, 200,000 followers, no health training. | Evidence: One personal story; he also changed sleep and breakfast, so the drink’s effect can’t be separated. | Purpose: Sponsored by the brand (disclosed); promo code. | Independent: No independent source links greens drinks to grades.
+Post: @TeenFitTyler - "“1,000 crunches a day flattened my stomach in 3 weeks! I also started running and quit soda. #sponsored by AbRoller”" | Author: Tyler (fictional): teen creator, 200,000 followers, no fitness training. | Evidence: One personal story; he changed three habits at once, so the crunches’ effect can’t be separated. | Purpose: Sponsored by an ab-roller brand (disclosed); promo code. | Independent: Crunches do build stomach muscle, but independent sources say you can’t pick where fat comes off.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -2094,15 +2094,15 @@ Compatibility matrix (credit per option, given the anchor selection):
 
 | Anchor selection | Credited options |
 |---|---|
-| Credible | Changed several habits at once; the drink’s effect can’t be separated. = 0.5; No independent source links the drink to grades. = 0.5; One personal story, not research. = 0.5; Sponsorship is disclosed: honest, but still a motive. = 0.5; He is not a trained expert. = 0.5 |
-| Questionable | Changed several habits at once; the drink’s effect can’t be separated. = 1; No independent source links the drink to grades. = 1; One personal story, not research. = 1; Sponsorship is disclosed: honest, but still a motive. = 0.5; He is not a trained expert. = 0.5 |
-| Not Credible | Changed several habits at once; the drink’s effect can’t be separated. = 0.5; No independent source links the drink to grades. = 0.5; One personal story, not research. = 0.5; Sponsorship is disclosed: honest, but still a motive. = 0.5; He is not a trained expert. = 0.5 |
+| Credible | He changed three habits at once, so crunches can’t get the credit. = 0.5; Independent sources say there is no spot reduction. = 0.5; One personal story, not research. = 0.5; Sponsorship is disclosed: honest, but still a motive. = 0.5; Crunches really do build stomach muscle. = 0.5 |
+| Questionable | He changed three habits at once, so crunches can’t get the credit. = 1; Independent sources say there is no spot reduction. = 1; One personal story, not research. = 1; Sponsorship is disclosed: honest, but still a motive. = 0.5; Crunches really do build stomach muscle. = 0.5 |
+| Not Credible | He changed three habits at once, so crunches can’t get the credit. = 0.5; Independent sources say there is no spot reduction. = 0.5; One personal story, not research. = 0.5; Sponsorship is disclosed: honest, but still a motive. = 0.5; Crunches really do build stomach muscle. = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
 #### Variant C (`m4.c3.c`, used on attempt 3)
 
-Post: @HealthTruthHank - "“Cold showers cure anxiety better than ANY treatment. Experts hide this. Don’t ask your doctor!”" | Author: Anonymous; bio says “I read a lot.” | Evidence: One personal story and “studies prove it,” none named. | Purpose: Sells a $49 cold-plunge course; says “doctors are lying.” | Independent: No independent source agrees. A fictional medical library says cold exposure doesn’t replace professional care.
+Post: @NoPainNoGainNate - "“If you can still TALK, you’re wasting your workout. Go all-out every single day or don’t bother. Walking is useless. Coaches hide this!”" | Author: Anonymous; bio says “I train hard.” | Evidence: “Science proves it,” but no study is named. | Purpose: Sells a $49 “max effort” program. | Independent: The CDC counts moderate activity like brisk walking, and health groups warn that all-out training every day raises injury risk.
 
 **Credibility rating** (radio, weight 1, A)
 
@@ -2121,8 +2121,8 @@ Compatibility matrix (credit per option, given the anchor selection):
 | Anchor selection | Credited options |
 |---|---|
 | Credible | (none) |
-| Questionable | Tells people not to ask a doctor. = 0.5; “Studies prove it,” but none named. = 0.5; No independent source agrees; a medical library disagrees. = 0.5; Sells a $49 course. = 0.5 |
-| Not Credible | Tells people not to ask a doctor. = 1; “Studies prove it,” but none named. = 1; No independent source agrees; a medical library disagrees. = 1; Sells a $49 course. = 0.5 |
+| Questionable | Calls walking useless, but the CDC counts moderate activity. = 0.5; “Science proves it,” but no study is named. = 0.5; Independent sources disagree and warn about injury risk. = 0.5; Sells a $49 program. = 0.5 |
+| Not Credible | Calls walking useless, but the CDC counts moderate activity. = 1; “Science proves it,” but no study is named. = 1; Independent sources disagree and warn about injury risk. = 1; Sells a $49 program. = 0.5 |
 
 Part hint: Strong evidence is specific and checkable. Confidence, polish, popularity and a sales motive alone do not decide credibility.
 
@@ -3890,50 +3890,50 @@ Model checks (verified by `tests/content-tests.js`): all-A week = +245, all-B = 
 
 Each checkpoint is required for completion but never changes the score. Same engine as scored items: hint after a miss, one retry with a similar question, explanation at the end. Credited options shown (1 = full fit, 0.5 = partial).
 
-### ck.m1.chain: Follow a ripple chain two links deep
+### ck.m1.chain: Follow a habit two links deep
 
-- Mission 1, stage 1.4 | **0 pts** | 2 tries | Source: Dimensions_of_Wellness deck + curriculum spec (Dimensions overlap)
-- Why: Dimensions overlap, and a ripple can keep travelling: one change affects another dimension, which affects a third. Ripples can help or strain. A strong answer names a different dimension, follows the link one step at a time, and adds a small, feasible action that keeps the chain helpful.
+- Mission 1, stage 1.4 | **0 pts** | 2 tries | Source: Unit 1 Day 2 and Day 4 decks
+- Why: A habit changes a number, and that number change leads to something you can feel or that matters later. A small, planned action keeps the chain going.
 
 #### Variant A (`ck.m1.chain.a`)
 
-Prompt: Priya (fictional) joins the school band. Rehearsals are Tuesday and Thursday, 3:30 to 5:30 p.m., and she makes two new friends there. Her main dimension is Social. Follow the ripple one link at a time.
+Prompt: Priya (fictional) starts taking a 5-minute walk after every 30 minutes of homework. Follow the change one link at a time.
 
-**Step 1 · Pick a first ripple into a DIFFERENT dimension**
+**Step 1 · Pick a number this change moves**
 
-- 1: Emotional: belonging and pride make her mood steadier
-- 1: Mental: learning new music builds focus and memory
-- 1: Physical: late rehearsals push dinner and homework later, so sleep can shrink
+- 1: Blood sugar spikes after meals get smaller
+- 1: Blood pressure dips a little
+- 1: She sleeps better at night
 
-**Step 2 · Pick the next link that follows from Step 1**
+**Step 2 · Pick what follows from Step 1**
 
-- If `Emotional: belonging and pride make her mood steadier`: Because she feels she belongs, she is more willing to ask a teacher for help, which eases school stress. = 1
-- If `Mental: learning new music builds focus and memory`: Sharper focus from practicing music carries over to homework, so she finishes sooner and can wind down earlier. = 1
-- If `Physical: late rehearsals push dinner and homework later, so sleep can shrink`: Less sleep makes her more irritable, which can strain the new friendships. = 1
+- If `Blood sugar spikes after meals get smaller`: Steadier blood sugar means steadier energy, so she stays focused longer. = 1
+- If `Blood pressure dips a little`: Less push on her artery walls, day after day, protects her blood vessels. = 1
+- If `She sleeps better at night`: Better sleep lowers her resting heart rate and helps memory. = 1
 
-**Step 3 · Which small action best keeps the chain helpful?**
+**Step 3 · Which small action best keeps the change going?**
 
-- 1: On rehearsal days, set a dinner time and a lights-out time, and start homework in a free period.
+- 1: Set a 30-minute timer during homework and walk one lap of the house each time it rings.
 
 #### Variant B (`ck.m1.chain.b`)
 
-Prompt: Marcus (fictional) starts walking the 15 minutes to school with a neighbor each morning instead of getting a ride. His main dimension is Physical. Follow the ripple one link at a time.
+Prompt: Marcus (fictional) starts walking the 15 minutes to school each morning instead of getting a ride. Follow the change one link at a time.
 
-**Step 1 · Pick a first ripple into a DIFFERENT dimension**
+**Step 1 · Pick a number this change moves**
 
-- 1: Mental: the morning movement helps him feel alert and ready to focus
-- 1: Emotional: fresh air and a steady routine lift his mood
-- 1: Social: the daily conversation builds a friendship
+- 1: His resting heart rate slowly drops
+- 1: His blood pressure stays healthier
+- 1: His blood sugar stays in range more easily
 
-**Step 2 · Pick the next link that follows from Step 1**
+**Step 2 · Pick what follows from Step 1**
 
-- If `Mental: the morning movement helps him feel alert and ready to focus`: Feeling alert in first period helps him follow lessons, so homework takes less time. = 1
-- If `Emotional: fresh air and a steady routine lift his mood`: A steadier mood makes it easier to stay patient with his family in the morning. = 1
-- If `Social: the daily conversation builds a friendship`: A closer friendship gives him someone to talk with when school feels stressful. = 1
+- If `His resting heart rate slowly drops`: A stronger heart does the same work with fewer beats, so everyday activity feels easier. = 1
+- If `His blood pressure stays healthier`: Flexible arteries mean less strain on the heart over the years. = 1
+- If `His blood sugar stays in range more easily`: Muscles that move every day use sugar better, which lowers type 2 diabetes risk. = 1
 
-**Step 3 · Which small action best keeps the chain helpful?**
+**Step 3 · Which small action best keeps the change going?**
 
-- 1: Pick a regular leave-by time, keep the walking partner, and plan a rainy-day backup such as the bus.
+- 1: Pick a leave-by time, walk with a neighbor, and plan the bus as a rainy-day backup.
 
 ### ck.m5.c: STOP: setting limits and speaking up
 

@@ -55,16 +55,16 @@ const S = (page, js, arg) => page.evaluate(js, arg);
   const cards = await page.locator('.tray .sortcard').count(); ok(cards === 10, '10 cards to sort');
   // place first three cards: wrong on purpose for first, using click+Place here, keyboard for second
   const keyMap = await S(page, () => WWQ.ITEMS.filter(i => i.st === '1.1').map(i => ({ id: i.id, text: WWQ.Policy.variantAt(i, 0).ctx, key: WWQ.Policy.variantAt(i, 0).key })));
-  const DN = { phys: 'Physical', ment: 'Mental', emo: 'Emotional', soc: 'Social', env: 'Environmental' };
-  async function placeCard(text, dom) { await page.locator('.tray .sortcard', { hasText: text.slice(0, 30) }).first().click(); await page.locator(`.bin[aria-label="${DN[dom]} dimension"] button:has-text("Place here")`).click(); }
-  await placeCard(keyMap[0].text, 'env'); // wrong on purpose
+  const DN = { bp: 'Blood pressure', hr: 'Resting heart rate', sug: 'Blood sugar', chol: 'Cholesterol', sleep: 'Sleep' };
+  async function placeCard(text, dom) { await page.locator('.tray .sortcard', { hasText: text.slice(0, 30) }).first().click(); await page.locator(`.bin[aria-label="${DN[dom]} number"] button:has-text("Place here")`).click(); }
+  await placeCard(keyMap[0].text, keyMap[0].key === 'sleep' ? 'bp' : 'sleep'); // wrong on purpose
   // keyboard path for the second card
   await page.locator('.tray .sortcard', { hasText: keyMap[1].text.slice(0, 30) }).focus(); await page.keyboard.press('Enter');
-  await page.locator(`.bin[aria-label="${DN[keyMap[1].key]} dimension"] button:has-text("Place here")`).focus(); await page.keyboard.press('Enter');
-  ok(await page.locator(`.bin[aria-label="${DN[keyMap[1].key]} dimension"] .sortcard`).count() === 1, 'keyboard-only placement works');
+  await page.locator(`.bin[aria-label="${DN[keyMap[1].key]} number"] button:has-text("Place here")`).focus(); await page.keyboard.press('Enter');
+  ok(await page.locator(`.bin[aria-label="${DN[keyMap[1].key]} number"] .sortcard`).count() === 1, 'keyboard-only placement works');
   // drag and drop for the third card
-  await page.evaluate(([t, bin]) => { const card = [...document.querySelectorAll('.tray .sortcard')].find(c => c.textContent.indexOf(t) === 0); const target = document.querySelector('.bin[aria-label="' + bin + ' dimension"]'); const dt = new DataTransfer(); card.dispatchEvent(new DragEvent('dragstart', { dataTransfer: dt, bubbles: true })); target.dispatchEvent(new DragEvent('dragover', { dataTransfer: dt, bubbles: true, cancelable: true })); target.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true })); }, [keyMap[2].text.slice(0, 30), DN[keyMap[2].key]]);
-  ok(await page.locator(`.bin[aria-label="${DN[keyMap[2].key]} dimension"] .sortcard`).count() === 1, 'drag and drop placement works');
+  await page.evaluate(([t, bin]) => { const card = [...document.querySelectorAll('.tray .sortcard')].find(c => c.textContent.indexOf(t) === 0); const target = document.querySelector('.bin[aria-label="' + bin + ' number"]'); const dt = new DataTransfer(); card.dispatchEvent(new DragEvent('dragstart', { dataTransfer: dt, bubbles: true })); target.dispatchEvent(new DragEvent('dragover', { dataTransfer: dt, bubbles: true, cancelable: true })); target.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true })); }, [keyMap[2].text.slice(0, 30), DN[keyMap[2].key]]);
+  ok(await page.locator(`.bin[aria-label="${DN[keyMap[2].key]} number"] .sortcard`).count() === 1, 'drag and drop placement works');
   ok((await page.locator('#btn-submit').innerText()).includes('Submit 3'), 'submit counts only placed cards (3)');
   await page.click('#btn-submit'); await page.waitForSelector('.result.partial');
   const attemptsNow = await S(page, () => WWQ.ITEMS.filter(i => i.st === '1.1').map(i => (WWQ.App.state.items[i.id] || { attempts: [] }).attempts.length));
@@ -84,17 +84,17 @@ const S = (page, js, arg) => page.evaluate(js, arg);
   ok(await page.locator('button:has-text("I explored the overlaps")').isDisabled(), 'overlap completion needs 3 lenses');
   const lens = page.locator('.card button.btn.sm'); for (let i = 0; i < 3; i++) await lens.nth(i).click();
   await page.click('button:has-text("I explored the overlaps")'); ok(await S(page, () => WWQ.App.state.progress.activities.overlap === true), 'overlap activity recorded without points');
-  await page.click('.step >> text=Ripple effect'); await page.waitForSelector('.item');
+  await page.click('.step >> text=Habit to number'); await page.waitForSelector('.item');
   const rbest = await S(page, () => { const v = WWQ.ITEM_BY_ID['m1.ripple'].variants[0]; return { conn: 'a', mech: 'm1' }; });
-  await page.locator('fieldset.part').nth(0).locator('label.opt', { hasText: 'focus and memory' }).click();
-  await page.locator('fieldset.part').nth(1).locator('label.opt', { hasText: 'Sleep supports attention' }).click(); await page.click('#btn-submit'); await page.waitForSelector('.explain');
+  await page.locator('fieldset.part').nth(0).locator('label.opt', { hasText: 'Resting heart rate goes down' }).click();
+  await page.locator('fieldset.part').nth(1).locator('label.opt', { hasText: 'A stronger heart pushes more blood' }).click(); await page.click('#btn-submit'); await page.waitForSelector('.explain');
   ok(await S(page, () => Math.abs(WWQ.App.state.items['m1.ripple'].best - 2) < 1e-9), 'ripple full credit 2/2'); 
   ok(await page.locator('.celebrate').count() === 0, 'no completion badge until the required checkpoint is done');
-  await page.click('.step >> text=Ripple chain'); await page.waitForSelector('.item');
+  await page.click('.step >> text=Habit chain'); await page.waitForSelector('.item');
   ok(await page.locator('.item-meta >> text=Checkpoint · not scored').count() === 1, 'checkpoint is labelled as not scored');
-  await page.locator('fieldset.part').nth(0).locator('label.opt', { hasText: 'Emotional: belonging' }).click();
-  await page.locator('fieldset.part').nth(1).locator('label.opt', { hasText: 'ask a teacher for help' }).click();
-  await page.locator('fieldset.part').nth(2).locator('label.opt', { hasText: 'set a dinner time' }).click(); await page.click('#btn-submit'); await page.waitForSelector('.explain');
+  await page.locator('fieldset.part').nth(0).locator('label.opt', { hasText: 'Blood sugar spikes after meals' }).click();
+  await page.locator('fieldset.part').nth(1).locator('label.opt', { hasText: 'Steadier blood sugar means' }).click();
+  await page.locator('fieldset.part').nth(2).locator('label.opt', { hasText: 'Set a 30-minute timer' }).click(); await page.click('#btn-submit'); await page.waitForSelector('.explain');
   ok(await S(page, () => { const r = WWQ.App.state.checks['ck.m1.chain']; return r.finalized && r.best === 0 && r.attempts[0].raw === 1; }), 'checkpoint finishes on a full-fit answer and earns 0 points');
   ok(await S(page, () => Math.abs(WWQ.Policy.totals(WWQ.App.state).earned - WWQ.Policy.totals(WWQ.App.state).byMission[1].earned) < 1e-9), 'checkpoint leaves the Mission 1 score unchanged');
   ok(await page.locator('.celebrate').count() === 1, 'mission 1 completion badge shown (completion, not grade)');
@@ -143,7 +143,7 @@ const S = (page, js, arg) => page.evaluate(js, arg);
   await page.screenshot({ path: '/tmp/claude-0/shots/e2e_results.png', fullPage: true });
   await page.reload(); await page.waitForSelector('.score-hero'); ok(true, 'reload reopens the locked final report');
   ok(await page.locator('#btn-submit').count() === 0, 'no submit controls on the read-only report');
-  await page.click('text=Review my answers'); await page.waitForSelector('.board'); await page.click('.step >> text=Ripple effect'); await page.waitForSelector('.item .explain');
+  await page.click('text=Review my answers'); await page.waitForSelector('.board'); await page.click('.step >> text=Habit to number'); await page.waitForSelector('.item .explain');
   ok((await page.locator('#btn-submit').isDisabled()) || (await page.locator('#btn-submit').count() === 0), 'explanations viewable but submit disabled');
   ok(await page.locator('.item input:not([disabled])').count() === 0, 'no editable inputs in review mode');
   // clearing active record cannot bypass the marker; new alias cannot either

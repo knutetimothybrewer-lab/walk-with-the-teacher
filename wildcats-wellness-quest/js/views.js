@@ -173,7 +173,7 @@
   /* ---------- 1.1 sort board ---------- */
   Views.sort = function (m, stage, env) {
     var items = W.itemsForStage(stage.id), ro = env.readOnly, wrap = h('div.stack');
-    var DOM = S.DOMAINS;
+    var SB = W.SORT || {}, DOM = SB.bins || S.DOMAINS, BY = SB.by || S.DOM, NOUN = SB.noun || 'dimension';
     var cardData = items.map(function (it) {
       var rec = St.ensureItem(env.state, it.id), mode = P.mode(it, rec), v = P.currentVariant(it, rec), last = rec.attempts[rec.attempts.length - 1];
       var dom = mode === 'draft' ? rec.draft.dom : last && last.response.dom;
@@ -181,14 +181,14 @@
     });
     var selCard = cardData.filter(function (c) { return c.it.id === Views.sel && c.mode === 'draft'; })[0];
     if (!selCard) Views.sel = null;
-    var live = h('div.sr-only', { 'aria-live': 'polite', id: 'sort-live' }, selCard ? 'Selected: ' + selCard.v.ctx + '. Now choose a dimension.' : '');
-    function place(c, dom) { c.rec.draft.dom = dom; Views.sel = null; env.save(); env.rerender(); UI.announce('Placed in ' + S.DOM[dom].n + '.'); }
+    var live = h('div.sr-only', { 'aria-live': 'polite', id: 'sort-live' }, selCard ? 'Selected: ' + selCard.v.ctx + '. Now choose a ' + NOUN + '.' : '');
+    function place(c, dom) { c.rec.draft.dom = dom; Views.sel = null; env.save(); env.rerender(); UI.announce('Placed in ' + BY[dom].n + '.'); }
     function cardEl(c, inTray) {
       var cls = 'sortcard' + (c.it.id === Views.sel ? '.sel' : '') + (c.mode === 'final' ? '.final' : '') + (c.last && c.mode !== 'draft' ? (c.last.raw >= 1 ? '.ok' : '.bad') : '');
       var status = null;
-      if (c.mode !== 'draft' && c.last) status = c.last.raw >= 1 - 1e-9 ? h('span.st', A.iconEl('check'), 'Correct · ' + U.fmt2(c.last.awarded) + ' pt') : c.mode === 'final' ? h('span.st', A.iconEl('x'), 'Not matched · ' + U.fmt2(c.rec.best) + ' pt · answer: ' + S.DOM[c.v.key].n) : h('span.st', A.iconEl('x'), 'Try again after the hint');
+      if (c.mode !== 'draft' && c.last) status = c.last.raw >= 1 - 1e-9 ? h('span.st', A.iconEl('check'), 'Correct · ' + U.fmt2(c.last.awarded) + ' pt') : c.mode === 'final' ? h('span.st', A.iconEl('x'), 'Not matched · ' + U.fmt2(c.rec.best) + ' pt · answer: ' + BY[c.v.key].n) : h('span.st', A.iconEl('x'), 'Try again after the hint');
       var b = h('button.' + cls.replace('sortcard', 'sortcard'), { type: 'button', 'data-fk': 'card-' + c.it.id, draggable: c.mode === 'draft' && !ro ? 'true' : null, 'aria-pressed': c.mode === 'draft' ? String(c.it.id === Views.sel) : null, disabled: (c.mode !== 'draft' || ro) ? true : null,
-        'aria-label': c.v.ctx + (c.mode === 'draft' ? (inTray ? ' (unplaced)' : ' (placed in ' + S.DOM[c.dom].n + ', press to move back)') : ''),
+        'aria-label': c.v.ctx + (c.mode === 'draft' ? (inTray ? ' (unplaced)' : ' (placed in ' + BY[c.dom].n + ', press to move back)') : ''),
         onclick: function () { if (c.mode !== 'draft') return; if (!inTray) { delete c.rec.draft.dom; Views.sel = c.it.id; env.save(); env.rerender(); return; } Views.sel = Views.sel === c.it.id ? null : c.it.id; env.rerender(); },
         ondragstart: function (e) { e.dataTransfer.setData('text/plain', c.it.id); e.dataTransfer.effectAllowed = 'move'; b.classList.add('dragging'); }, ondragend: function () { b.classList.remove('dragging'); } }, c.v.ctx, status);
       return b;
@@ -197,7 +197,7 @@
     DOM.forEach(function (d) {
       var drop = h('div.bin-drop'); cardData.filter(function (c) { return c.dom === d.id; }).forEach(function (c) { drop.appendChild(cardEl(c, false)); });
       var place_ = h('div.place', UI.btn('Place here', { cls: 'sm', icon: 'right', disabled: !selCard || ro, 'aria-label': 'Place selected card in ' + d.n, fk: 'bin-' + d.id, onclick: function () { if (selCard) place(selCard, d.id); } }));
-      var bin = h('div.bin.dom-' + d.id, { role: 'group', 'aria-label': d.n + ' dimension', ondragover: function (e) { if (!ro) { e.preventDefault(); bin.classList.add('over'); } }, ondragleave: function () { bin.classList.remove('over'); },
+      var bin = h('div.bin.dom-' + (d.cls || d.id), { role: 'group', 'aria-label': d.n + ' ' + NOUN, ondragover: function (e) { if (!ro) { e.preventDefault(); bin.classList.add('over'); } }, ondragleave: function () { bin.classList.remove('over'); },
         ondrop: function (e) { e.preventDefault(); bin.classList.remove('over'); var id = e.dataTransfer.getData('text/plain'); var c = cardData.filter(function (x) { return x.it.id === id && x.mode === 'draft'; })[0]; if (c) place(c, d.id); } },
         h('div.bin-head', A.iconEl(d.ico), d.n), drop, place_);
       bins.appendChild(bin);
@@ -205,9 +205,9 @@
     var tray = h('div.tray', { 'aria-label': 'Situations to sort' }), grid = h('div.tray-grid');
     var unplaced = cardData.filter(function (c) { return c.mode === 'draft' && !c.dom; });
     unplaced.forEach(function (c) { grid.appendChild(cardEl(c, true)); });
-    tray.appendChild(h('div.row.between', h('b', unplaced.length ? 'Situations to sort (' + unplaced.length + ')' : 'All situations are placed or submitted'), h('span.hint-line', ro ? '' : 'Click a card, then “Place here” (or drag it). Keyboard: Tab to a card, Enter, then Tab to a dimension and Enter.')));
+    tray.appendChild(h('div.row.between', h('b', unplaced.length ? 'Situations to sort (' + unplaced.length + ')' : 'All situations are placed or submitted'), h('span.hint-line', ro ? '' : 'Click a card, then “Place here” (or drag it). Keyboard: Tab to a card, Enter, then Tab to a ' + NOUN + ' and Enter.')));
     tray.appendChild(grid);
-    wrap.appendChild(h('div.callout.info', A.iconEl('info'), h('div', 'Pick the dimension that is ', h('b', 'MOST directly involved'), ' in what the person is doing. Other dimensions may also be touched. ', h('b', 'Only cards you place are submitted. '), 'Untouched cards never use an attempt. Each card is its own 1-point question with 2 attempts.')));
+    wrap.appendChild(h('div.callout.info', A.iconEl('info'), h('div', SB.callout || 'Pick the dimension that is ', SB.callout ? null : h('b', 'MOST directly involved'), SB.callout ? ' ' : ' in what the person is doing. Other dimensions may also be touched. ', h('b', 'Only cards you place are submitted. '), 'Untouched cards never use an attempt. Each card is its own 1-point question with 2 attempts.')));
     wrap.appendChild(live); wrap.appendChild(h('div.board', tray, bins));
     // review panel for submitted-but-not-final cards
     var review = cardData.filter(function (c) { return c.mode === 'review'; });
@@ -219,30 +219,31 @@
         ro ? null : h('div.stack-sm', { style: { marginTop: '12px' } }, h('label', { 'for': rid, style: { display: 'flex', gap: '8px', fontWeight: '600' } }, cb, h('span', 'I re-read these situations and the hints and I am ready to reconsider.')),
           h('div.row', UI.btn('Retry ' + review.length + ' card' + (review.length === 1 ? '' : 's') + ' with similar new situations (up to ' + Math.round(nextCap * 100) + '%)', { cls: 'primary', disabled: !IU.reconsider.sort, onclick: function () { review.forEach(function (c) { P.startRetry(c.it, c.rec); }); IU.reconsider.sort = false; env.save(true); env.rerender(); UI.announce('Retry started with similar new situations.'); } }),
             UI.btn('Keep these scores and move on', { onclick: function () { review.forEach(function (c) { P.keep(c.it, c.rec); }); env.save(true); env.rerender(); } })),
-          h('p.hint-line', 'Retries use similar new situations in the same dimensions. Your best score for each card is kept.'))));
+          h('p.hint-line', 'Retries use similar new situations in the same ' + NOUN + 's. Your best score for each card is kept.'))));
     }
     var fin = cardData.filter(function (c) { return c.mode === 'final'; });
-    if (fin.length === items.length) wrap.appendChild(h('div.explain', h('h4', 'Why classification asks for the primary dimension'), U.rich(items[0].why), h('p.small', h('b', 'Cards: '), fin.map(function (c) { return U.fmt2(c.rec.best) + '/1'; }).join(' · '))));
+    if (fin.length === items.length) wrap.appendChild(h('div.explain', h('h4', SB.whyHead || 'Why classification asks for the primary dimension'), U.rich(items[0].why), h('p.small', h('b', 'Cards: '), fin.map(function (c) { return U.fmt2(c.rec.best) + '/1'; }).join(' · '))));
     wrap.appendChild(IU.actionBar(items, env));
     return wrap;
   };
 
   /* ---------- 1.2 overlap lab (unscored, required) ---------- */
   Views.overlap = function (m, stage, env) {
+    var SB = W.SORT || {}, DOM = SB.bins || S.DOMAINS;
     var done = !!env.state.progress.activities.overlap, seenN = Object.keys(Views.overlapSeen).length, wrap = h('div.stack');
-    wrap.appendChild(h('div.callout.info', A.iconEl('info'), h('div', h('b', 'Unscored exploration. '), 'Pick a situation, then open the five “lenses” to see how one choice can touch several dimensions. There are no points here; it just helps with the next question.')));
+    wrap.appendChild(h('div.callout.info', A.iconEl('info'), h('div', h('b', 'Unscored exploration. '), (SB.overlapIntro || 'Pick a situation, then open the five “lenses” to see how one choice can touch several dimensions. There are no points here; it just helps with the next question.'))));
     W.OVERLAP.forEach(function (ex) {
-      var lenses = h('div.opts.chips', { role: 'group', 'aria-label': 'Dimensions for ' + ex.card });
+      var lenses = h('div.opts.chips', { role: 'group', 'aria-label': (SB.overlapIntro ? 'Numbers for ' : 'Dimensions for ') + ex.card });
       var shown = h('div.stack-sm', { 'aria-live': 'polite' });
-      S.DOMAINS.forEach(function (d) {
+      DOM.forEach(function (d) {
         var key = ex.id + ':' + d.id, on = !!Views.overlapSeen[key];
         lenses.appendChild(h('button.btn.sm' + (on ? '.primary' : ''), { type: 'button', 'aria-pressed': String(on), 'data-fk': 'lens-' + key, onclick: function () { if (Views.overlapSeen[key]) delete Views.overlapSeen[key]; else Views.overlapSeen[key] = true; env.rerender(); } }, A.iconEl(d.ico), d.n + (d.id === ex.main ? ' (main)' : '')));
-        if (on) shown.appendChild(h('div.callout.dom-' + d.id, { style: { background: 'var(--ds)', borderColor: 'var(--dc)' } }, A.iconEl(d.ico), h('div', h('b', d.n + ': '), ex.lenses[d.id])));
+        if (on) shown.appendChild(h('div.callout.dom-' + (d.cls || d.id), { style: { background: 'var(--ds)', borderColor: 'var(--dc)' } }, A.iconEl(d.ico), h('div', h('b', d.n + ': '), ex.lenses[d.id])));
       });
       wrap.appendChild(h('div.card', h('h2', ex.card), lenses, shown));
     });
     var ok = seenN >= 3 || done;
-    wrap.appendChild(h('div.actionbar', h('div.info', done ? 'Overlap Lab complete. Wellness dimensions connect, so strength in one can sit beside difficulty in another.' : 'Open at least 3 lenses to continue (' + Math.min(seenN, 3) + ' of 3). No points are involved.'), UI.btn(done ? 'Overlap Lab complete' : 'I explored the overlaps', { cls: 'primary big', disabled: !ok || done || env.readOnly, icon: 'check', onclick: function () { env.state.progress.activities.overlap = true; env.save(true); env.rerender(); UI.announce('Overlap Lab complete.'); } })));
+    wrap.appendChild(h('div.actionbar', h('div.info', done ? (SB.overlapDone || 'Overlap Lab complete. Wellness dimensions connect, so strength in one can sit beside difficulty in another.') : 'Open at least 3 lenses to continue (' + Math.min(seenN, 3) + ' of 3). No points are involved.'), UI.btn(done ? 'Overlap Lab complete' : 'I explored the overlaps', { cls: 'primary big', disabled: !ok || done || env.readOnly, icon: 'check', onclick: function () { env.state.progress.activities.overlap = true; env.save(true); env.rerender(); UI.announce('Overlap Lab complete.'); } })));
     return wrap;
   };
 

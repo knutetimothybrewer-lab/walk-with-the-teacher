@@ -10,8 +10,8 @@
   var R = W.Report = {};
 
   R.GROUPS = [
-    { re: /^m1\.c/, g: 'Primary dimension in context', step: 'Revisit the five dimensions and ask which one is MOST directly involved in an action.' },
-    { re: /^m1\.ripple/, g: 'Connections between dimensions', step: 'Practice naming a second dimension and the mechanism that links it, such as sleep affecting focus and mood.' },
+    { re: /^m1\.c/, g: 'What each number measures', step: 'Review Day 2: blood pressure is the push, resting heart rate is the pace, cholesterol and blood sugar are what is in the blood, and sleep is hours per night.' },
+    { re: /^m1\.ripple/, g: 'How habits move the numbers', step: 'Use the Day 2 habit table and Day 4 body changes: name a number a habit moves and the body change behind it.' },
     { re: /^m2\.match/, g: 'What each metric measures', step: 'Review what blood pressure, resting heart rate, BMI, fasting glucose and total cholesterol each measure.' },
     { re: /^m2\.read/, g: 'Interpreting readings in context', step: 'Re-read the reference panel: compare to the range, check the conditions, and treat unusual readings as a reason for follow-up, not a diagnosis.' },
     { re: /^m2\.life/, g: 'Habits and health measures', step: 'Practice stating habit-to-outcome links with supported, non-guaranteed language.' },
@@ -19,7 +19,7 @@
     { re: /^m3\.ratings/, g: 'Self-assessment', step: 'Practice using both a rating and the notes to choose a strength and one realistic next step.' },
     { re: /^m3\.(loop|strat)/, g: 'Habit loop and roadblocks', step: 'Review cue → routine → reward, habit stacking, environment design and why a missed day does not erase progress.' },
     { re: /^m3\.smart/, g: 'SMART goals', step: 'Check each SMART letter separately and make sure tracking, amount and purpose fit the action and the case limits.' },
-    { re: /^m4\.c/, g: 'Evaluating health claims', step: 'Use author, evidence, purpose and independent verification. Remember polish and sales motive alone do not decide credibility.' },
+    { re: /^m4\.c/, g: 'Checking step and exercise claims', step: 'Use author, evidence, purpose and independent sources. Remember the 10,000-step origin, the talk test, and that no pill or crunch picks where fat comes off.' },
     { re: /^m4\.check/, g: 'Credibility checklist', step: 'Apply each checklist question using only what the post actually shows.' },
     { re: /^m5\.(a|b)/, g: 'STOP decision-making', step: 'Practice State, Think, Observe (right away and repeated), Pick for a new situation.' },
     { re: /^m5\.j/, g: 'Justifying a choice', step: 'Practice choosing the case fact that most directly supports a choice and explaining the link.' },

@@ -8,16 +8,16 @@
 
 | Mission | Title | Items | Points | Blueprint | Pacing target (min) |
 |---|---|---|---|---|---|
-| 1 | Whole-Health Hub | 11 | 12 | 12 (match) | 6 |
+| 1 | Inside the Numbers | 11 | 12 | 12 (match) | 6 |
 | 2 | Know Your Numbers | 13 | 16 | 16 (match) | 7 |
 | 3 | Habit Workshop | 7 | 18 | 18 (match) | 6 |
-| 4 | Fact or Fiction Media Lab | 6 | 18 | 18 (match) | 7 |
+| 4 | Claim Check Lab | 6 | 18 | 18 (match) | 7 |
 | 5 | STOP Crossroads | 3 | 14 | 14 (match) | 8 |
 | 6 | Thousand Choices Simulator | 5 | 16 | 16 (match) | 13 |
 | 7 | Final Transfer Challenge | 4 | 6 | 6 (match) | 8 |
 | | **Total** | 49 | **100** | 100 | 57 (incl. 2 min launch) |
 
-Manual-review points: **0**. Teacher-graded points: **0**. Required unscored checkpoints (0 points, count toward completion only): ck.m1.chain (Follow a ripple chain two links deep); ck.m5.c (STOP: setting limits and speaking up); ck.m6.cmp (Compare two weeks: totals versus domain balance); ck.m7.plan (Second case: claim, evidence, reasoning and a SMART plan). Required unscored activities (count toward completion only): Overlap Lab exploration (unscored); Play Jordan’s week (unscored); Play Maya’s week, the second pass (unscored); My 7-day plan and self-check (unscored); Launch practice (unscored).
+Manual-review points: **0**. Teacher-graded points: **0**. Required unscored checkpoints (0 points, count toward completion only): ck.m1.chain (Follow a habit two links deep); ck.m5.c (STOP: setting limits and speaking up); ck.m6.cmp (Compare two weeks: totals versus domain balance); ck.m7.plan (Second case: claim, evidence, reasoning and a SMART plan). Required unscored activities (count toward completion only): Overlap Lab exploration (unscored); Play Jordan’s week (unscored); Play Maya’s week, the second pass (unscored); My 7-day plan and self-check (unscored); Launch practice (unscored).
 
 ## 2. Coverage matrix
 
@@ -71,17 +71,17 @@ Design targets (not empirical difficulty): about 25 F (foundational), 55 A (appl
 
 | Item | Pts | Class | F | A | D | Topic |
 |---|---|---|---|---|---|---|
-| m1.c01 | 1 | short | 1 | 0 | 0 | Five dimensions: primary dimension in context |
-| m1.c02 | 1 | short | 1 | 0 | 0 | Five dimensions: primary dimension in context |
-| m1.c03 | 1 | short | 1 | 0 | 0 | Five dimensions: primary dimension in context |
-| m1.c04 | 1 | short | 1 | 0 | 0 | Five dimensions: primary dimension in context |
-| m1.c05 | 1 | short | 1 | 0 | 0 | Five dimensions: primary dimension in context |
-| m1.c06 | 1 | short | 0 | 1 | 0 | Five dimensions: primary dimension in context |
-| m1.c07 | 1 | short | 0 | 1 | 0 | Five dimensions: primary dimension in context |
-| m1.c08 | 1 | short | 0 | 1 | 0 | Five dimensions: primary dimension in context |
-| m1.c09 | 1 | short | 0 | 1 | 0 | Five dimensions: primary dimension in context |
-| m1.c10 | 1 | short | 0 | 1 | 0 | Five dimensions: primary dimension in context |
-| m1.ripple | 2 | complex | 0 | 2 | 0 | Dimensions overlap (ripple effects) |
+| m1.c01 | 1 | short | 1 | 0 | 0 | What each health number measures |
+| m1.c02 | 1 | short | 1 | 0 | 0 | What each health number measures |
+| m1.c03 | 1 | short | 1 | 0 | 0 | What each health number measures |
+| m1.c04 | 1 | short | 1 | 0 | 0 | What each health number measures |
+| m1.c05 | 1 | short | 1 | 0 | 0 | What each health number measures |
+| m1.c06 | 1 | short | 0 | 1 | 0 | What each health number measures |
+| m1.c07 | 1 | short | 0 | 1 | 0 | What each health number measures |
+| m1.c08 | 1 | short | 0 | 1 | 0 | What each health number measures |
+| m1.c09 | 1 | short | 0 | 1 | 0 | What each health number measures |
+| m1.c10 | 1 | short | 0 | 1 | 0 | What each health number measures |
+| m1.ripple | 2 | complex | 0 | 2 | 0 | How habits move the numbers (mechanism) |
 | m2.match.bp | 1 | short | 1 | 0 | 0 | What the five main metrics measure |
 | m2.match.hr | 1 | short | 1 | 0 | 0 | What the five main metrics measure |
 | m2.match.bmi | 1 | short | 1 | 0 | 0 | What the five main metrics measure |
@@ -102,9 +102,9 @@ Design targets (not empirical difficulty): about 25 F (foundational), 55 A (appl
 | m3.strat.3 | 1 | short | 1 | 0 | 0 | Variation in habit formation; challenging the “21 days” claim |
 | m3.smartfix | 5 | complex | 0 | 0 | 5 | SMART: identify which criteria are missing and repair them |
 | m3.smartbuild | 5 | complex | 0 | 0 | 5 | SMART goal construction with compatible components |
-| m4.c1 | 3 | complex | 0 | 3 | 0 | Media literacy: fad diet claim |
-| m4.c2 | 3 | complex | 0 | 3 | 0 | Media literacy: supplement ad |
-| m4.c3 | 3 | complex | 0 | 3 | 0 | Media literacy: influencer claim |
+| m4.c1 | 3 | complex | 0 | 3 | 0 | Claim check: step-count claim |
+| m4.c2 | 3 | complex | 0 | 3 | 0 | Claim check: fat-burner supplement ad |
+| m4.c3 | 3 | complex | 0 | 3 | 0 | Claim check: workout intensity claim |
 | m4.c4 | 3 | complex | 0 | 3 | 0 | Media literacy: manipulated before/after photo |
 | m4.c5 | 3 | complex | 0 | 3 | 0 | Media literacy: AI-generated or deepfake advice |
 | m4.check | 3 | complex | 0 | 3 | 0 | Applying a credibility checklist |
