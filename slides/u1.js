@@ -52,3 +52,39 @@ R.stepcurve=function(s,o){s.className+=" dark";var W=900,Hh=360,L=70,B=50,Tp=20,
     var m="";(o.zones||[]).forEach(function(z){if(v>=z.from)m=z.t});s.querySelector(".scread").innerHTML='<b>'+v.toLocaleString()+' steps</b> · '+md(m)}
   r.oninput=upd;r.onclick=function(e){e.stopPropagation()};upd();};
 });
+(window.DECK_EXT=window.DECK_EXT||[]).push(function(H){var R=H.R,md=H.md,esc=H.esc,T=H.T||function(x){return x};
+/* Heart-rate zones: age slider sets estimated max (220 - age); type a pulse or tap a sample to drop a marker.
+   Zones follow CDC: moderate 64-76% of max, vigorous 77-93%. o.reads=[{l,v}], o.z=[{l,t}] x4 */
+var ZC=["#3b82f6","#22c55e","#facc15","#ef4444"];
+R.hrzones=function(s,o){s.className+=" dark";var lo=60,age=o.age||15;
+  var Z=o.z||[{l:"Light",t:"You could sing."},{l:"Moderate",t:"You can talk, but not sing."},{l:"Vigorous",t:"Only a few words at a time."},{l:"Peak",t:"Can't talk. Short bursts only."}];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="hzw"><div class="hzt"><label>'+esc(o.al||"Age")+' <b class="hza">'+age+'</b></label><input type="range" class="hzr" min="13" max="19" value="'+age+'"><label>'+esc(o.ml||"Estimated max")+' <b class="hzx"></b> bpm</label><label>'+esc(o.pl||"Your pulse")+' <input class="hzin" type="number" min="40" max="230" placeholder="bpm"></label></div><div class="hzbar"></div><div class="hzq">'+(o.reads||[]).map(function(r,i){return '<button data-i="'+i+'">'+esc(r.l)+'</button>'}).join("")+'</div><div class="hzmsg"></div><div class="hznote">'+md(o.note||"")+'</div></div>';
+  var bar=s.querySelector(".hzbar"),cur=null;
+  function mx(){return 220-age}
+  function cuts(){var m=mx();return [lo,Math.round(m*.64),Math.round(m*.77),Math.round(m*.93),m]}
+  function P(v){var m=mx();return Math.max(0,Math.min(100,(v-lo)/(m-lo)*100))}
+  function zone(v){var c=cuts();return v<c[1]?0:v<c[2]?1:v<c[3]?2:3}
+  function draw(){var c=cuts();s.querySelector(".hzx").textContent=mx();s.querySelector(".hza").textContent=age;
+    bar.innerHTML=Z.map(function(z,i){var a=i===0?c[0]:c[i],b=i===3?c[4]:c[i+1]-1;return '<div class="hzb" style="width:'+(P(c[i+1])-P(c[i]))+'%;background:'+ZC[i]+'">'+esc(z.l)+'<small>'+(i===0?"&lt; "+c[1]:a+"–"+b)+'</small></div>'}).join("")+'<div class="hzm" style="display:none"><b></b></div>';
+    if(cur!=null)mark(cur)}
+  function mark(v){cur=v;var m=bar.querySelector(".hzm");m.style.display="block";m.style.left=P(v)+"%";m.querySelector("b").textContent=v;var k=zone(v);
+    s.querySelector(".hzmsg").innerHTML='<b>'+v+' bpm</b> · '+esc(Z[k].l)+'. '+md(Z[k].t)}
+  var r=s.querySelector(".hzr");r.oninput=function(){age=+r.value;draw()};r.onclick=function(e){e.stopPropagation()};
+  var inp=s.querySelector(".hzin");inp.onclick=function(e){e.stopPropagation()};inp.onkeydown=function(e){e.stopPropagation()};inp.oninput=function(){var v=+inp.value;if(v>=40&&v<=230){s.querySelectorAll(".hzq button").forEach(function(x){x.classList.remove("on")});mark(v)}};
+  s.querySelectorAll(".hzq button").forEach(function(b){b.onclick=function(e){e.stopPropagation();s.querySelectorAll(".hzq button").forEach(function(x){x.classList.toggle("on",x===b)});mark(o.reads[+b.dataset.i].v)}});
+  draw();};
+/* Time scrubber: pick a workout and a moment; four organ cards + heart-rate tile update.
+   o.ws=[{l}] o.ts=[{l,hl}] o.base[t]={heart,lungs,muscles,brain} o.ov[w][t]={...} o.hr[w][t]=bpm o.org=[labels] */
+R.timescrub=function(s,o){s.className+=" dark";var w=0,t=0,OC=["#ef4444","#3b82f6","#22c55e","#facc15"],K=["heart","lungs","muscles","brain"];
+  var ORG=o.org||["Heart","Lungs","Muscles","Brain"];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="tsw"><div class="tsr tw"><span>'+esc(o.wl||"Workout")+'</span>'+o.ws.map(function(x,i){return '<button data-i="'+i+'">'+esc(x.l)+'</button>'}).join("")+'</div><div class="tsr tt"><span>'+esc(o.tl||"When")+'</span>'+o.ts.map(function(x,i){return '<button data-i="'+i+'">'+esc(x.l)+'</button>'}).join("")+'</div><div class="tsg"><div class="tshr"><span class="tsl"></span><b class="tsb"></b><span>bpm</span><i class="tsz"></i></div>'+K.map(function(k,i){return '<div class="tsc" style="--oc:'+OC[i]+'"><h4>'+esc(ORG[i])+'</h4><div class="tsx" data-k="'+k+'"></div></div>'}).join("")+'</div></div>';
+  function zone(v){var m=205;return v<m*.64?0:v<m*.77?1:v<m*.93?2:3}
+  var ZN=o.zn||["Light","Moderate","Vigorous","Peak"];
+  function upd(){s.querySelectorAll(".tw button").forEach(function(b,i){b.classList.toggle("on",i===w)});s.querySelectorAll(".tt button").forEach(function(b,i){b.classList.toggle("on",i===t)});
+    var d=Object.assign({},o.base[t],(o.ov[w]||{})[t]||{}),v=o.hr[w][t],z=zone(v),rest=o.ts[t].rest;
+    s.querySelector(".tsg").style.setProperty("--zc",rest?"#9ca3af":ZC[z]);s.querySelector(".tsb").textContent=v;s.querySelector(".tsl").textContent=o.ts[t].hl||"";s.querySelector(".tsz").textContent=rest?(o.rl||"Resting"):ZN[z];
+    s.querySelectorAll(".tsx").forEach(function(e){e.innerHTML=md(d[e.dataset.k]||"")})}
+  s.querySelectorAll(".tw button").forEach(function(b){b.onclick=function(e){e.stopPropagation();w=+b.dataset.i;upd()}});
+  s.querySelectorAll(".tt button").forEach(function(b){b.onclick=function(e){e.stopPropagation();t=+b.dataset.i;upd()}});
+  upd();};
+});

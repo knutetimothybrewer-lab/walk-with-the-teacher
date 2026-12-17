@@ -156,3 +156,37 @@ body.th-label .flip .fa{border-radius:6px}
 .gds{background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25);border-radius:14px;color:#fff;padding:18px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:300px;font-family:var(--fb)}
 .gds b{font:400 76px/1 "Archivo Black",var(--fb);color:#e8590c}.gds span{font-weight:800;font-size:20px}.gds em{font-style:normal;font-size:15px;opacity:0;transition:opacity .3s;line-height:1.35}
 .gds.on{border-color:#e8590c;background:rgba(232,89,12,.15)}.gds.on em{opacity:.9}
+/* field: field guide, old paper, ink sketches, margin notes (Unit 2 Day 4) */
+body.th-field{--fd:"Crimson Pro",Georgia,serif;--bg:#efe6cf;--glow:#3d6b47;--navy:#2d2418;--teal:#3d6b47;--teal2:#cfe0c3;--amber:#a4452c;--gold:#d9a441;--s1:#2d2418;--s2:#3d6b47;--s3:#a4452c;--c4:#3d6b47;--c5:#a4452c;--c6:#6b5a3a;--soft:#f6f0df;--muted:#5b4e3a}
+body.th-field .slide:not(.dark):not(.teal){background:radial-gradient(ellipse at 30% 20%,#f8f1dc,#ece0c0 70%,#e2d2aa);color:#2d2418}
+body.th-field .slide:not(.dark):not(.teal)::before{height:8px;background:repeating-linear-gradient(90deg,#3d6b47 0 30px,#2d2418 30px 34px)}
+body.th-field .slide.dark{background:radial-gradient(circle at 70% 0,#33402c,#1d2219 70%)}
+body.th-field .slide.teal{background:linear-gradient(135deg,#24331f,#3d6b47 70%,#6f8f55)}
+body.th-field .slide h2,body.th-field .title h1{font-weight:800;letter-spacing:-.01em}
+body.th-field .slide .kicker{font-family:"Caveat",cursive;font-size:30px;letter-spacing:0;text-transform:none;color:#a4452c;font-weight:700}
+body.th-field .title h1{font-size:92px}
+body.th-field .title .sub,body.th-field .title p{font-family:"Caveat",cursive;font-size:36px}
+body.th-field .simcard .go{background:#3d6b47}
+body.th-field table.dt th{background:#3d6b47}
+/* specimens */
+.spw{display:grid;grid-template-columns:560px 1fr;gap:30px;margin-top:10px;align-items:start}
+.spg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.spc{background:#fbf6e6;border:2px solid #2d2418;border-radius:4px;box-shadow:3px 4px 0 rgba(45,36,24,.25);padding:14px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--fb);color:#2d2418;transform:rotate(-1deg)}
+.spc:nth-child(even){transform:rotate(1.2deg)}
+.spc i{font-style:normal;font-size:52px}.spc b{font:800 24px "Crimson Pro",Georgia,serif}.spc em{font:700 18px "Caveat",cursive;color:#a4452c}
+.spc.on{background:#e4eedb;border-color:#3d6b47;box-shadow:3px 4px 0 #3d6b47}
+.spd{background:#fbf6e6;border:2px dashed #6b5a3a;padding:16px 24px;min-height:340px;font-size:19px;line-height:1.45;color:#2d2418}
+.spn{font:800 36px "Crimson Pro",Georgia,serif;margin-bottom:4px}.spk{font:700 24px "Caveat",cursive;color:#a4452c;margin-top:6px}
+.spclue{font-weight:700;color:#3d6b47}.sph{color:#6b5a3a;font:700 26px "Caveat",cursive}
+/* D.I.I.S. */
+.dsw{display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:8px}
+.dscase{align-self:start;background:#fbf6e6;border:2px solid #2d2418;padding:16px 18px;font-size:18px;line-height:1.45;box-shadow:3px 4px 0 rgba(45,36,24,.25);transform:rotate(-.8deg);color:#2d2418}
+.dsr{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;border-bottom:1px dashed #6b5a3a;padding:7px 0}
+.dsL{font:800 48px/1 "Crimson Pro",Georgia,serif;color:#3d6b47;text-align:center}
+.dsr b{font-size:20px}.dsr span{color:#5b4e3a;font-size:16px}
+.dsb{display:flex;gap:8px;margin-top:5px;flex-wrap:wrap}.dsb button{font:600 15px var(--fb);background:#fbf6e6;border:2px solid #6b5a3a;border-radius:20px;padding:5px 12px;cursor:pointer;color:#2d2418}
+.dsb button.on{background:#3d6b47;border-color:#3d6b47;color:#fff}
+.dsv{margin-top:12px;padding:12px 16px;border:3px solid #6b5a3a;border-radius:8px;font-size:20px;background:#fbf6e6}.dsv span{font:700 26px "Caveat",cursive;color:#5b4e3a}.dsv b{font-size:24px}
+.dsv.g{border-color:#3d6b47;background:#e4eedb}.dsv.y{border-color:#d9a441;background:#fbefcf}.dsv.o{border-color:#c46a1f;background:#fadfc4}.dsv.r{border-color:#a4452c;background:#f6d3c8}.dsv.r b{color:#a4452c}
+body.th-field .trw{grid-template-columns:1fr 300px;grid-template-rows:none;gap:22px;margin-top:10px}
+body.th-field .trl svg{height:400px;flex:none}
