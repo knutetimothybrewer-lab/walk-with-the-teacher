@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Microscope Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit8-shared/sim8.css">
+<style>
+/* Day 4 look: microscope lab (dark bench, glowing specimen rings) */
+:root{--bg:#07131c;--surface:#0f1f2b;--ink:#e6f4f1;--muted:#9fb8b4;--line:#1f3a44;--brand:#14b8a6;--brand-soft:#0d2f33;--accent:#a3e635;--ok:#a3e635;--ok-soft:#1d3312;--warn:#fbbf24;--warn-soft:#3a2a12;--bad-soft:#3b1520;--hero:radial-gradient(circle at 80% 30%,#14b8a6 0,#0d3b3a 30%,#07131c 70%)}
+body{background:radial-gradient(circle at 20% 10%,#0d2a33,#07131c 60%)}
+.bar::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#14b8a6,#a3e635)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;border:10px solid #1e293b;box-shadow:0 0 0 3px #14b8a6,0 0 40px rgba(20,184,166,.5);background:radial-gradient(circle at 40% 40%,#a3e635 0 8%,transparent 9%),radial-gradient(circle at 62% 60%,#14b8a6 0 12%,transparent 13%),#0d3b3a}
+.card{box-shadow:0 0 0 1px #1f3a44,0 0 24px rgba(20,184,166,.12)}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fam div{background:#132a35;border-radius:14px;padding:10px 14px;border-left:6px solid var(--c)}
+.fam b{display:block;font-family:var(--fd);color:var(--c)}
+.ladder{display:grid;gap:6px;margin:12px 0}
+.ladder div{background:#132a35;border-radius:10px;padding:8px 12px;font-size:14px}
+.ladder b{color:#a3e635}
+@media (max-width:600px){.fam{grid-template-columns:1fr}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit8-sim.js"></script><script src="../i18n/es-unit8-day4-microscope-lab.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Under the Microscope Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Questions about your own health? Talk to the school nurse, a school-based health center, your doctor or a trusted adult. In Delaware, teens 12 and older can get tested and treated for STIs confidentially (a provider may still choose to tell parents).</div>
+<script>
+var BV=["Bacterial: can be cured","Viral: treatable, not curable"],HV=["Yes, it can spread HIV","No, it can’t spread HIV"],MF=["Myth","Fact"];
+window.SIM={key:"microscope.u8d4.v1",tag:"u8d4",unitLine:"Health · Unit 8 · Day 4",title:"Under the Microscope Lab",
+intro:"Five short parts: bacterial or viral, how HIV does and doesn’t spread, myth or fact, protection, and testing and help. This is facts only; nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
+parts:[
+{name:"Bacterial or viral",h:"Sort the specimens",
+ lead:'<p>STIs come in two big families. Which family a germ belongs to changes how it’s treated.</p><div class="fam"><div style="--c:#a3e635"><b>Bacterial</b>Chlamydia, gonorrhea, syphilis. Antibiotics cure them, but damage can stay and you can get them again.</div><div style="--c:#22d3ee"><b>Viral</b>HPV, herpes, hepatitis B, HIV. Medicine controls them; vaccines prevent HPV and hepatitis B.</div></div>',
+ qs:[["Chlamydia",BV,0,"Bacterial. Antibiotics cure it. Most people who have it have no symptoms.",1],
+     ["HPV (human papillomavirus)",BV,1,"Viral. Most infections clear on their own, and a vaccine prevents the types that cause cancer.",1],
+     ["Syphilis",BV,0,"Bacterial. Penicillin cures it.",1],
+     ["Herpes",BV,1,"Viral. It stays in the body; medicine can reduce outbreaks.",1],
+     ["Gonorrhea",BV,0,"Bacterial. Antibiotics cure it, though some strains resist many antibiotics.",1],
+     ["HIV",BV,1,"Viral. There’s no cure yet, but daily medicine keeps people healthy.",1]]},
+{name:"How HIV spreads",h:"Does HIV spread this way?",
+ lead:'<p>HIV spreads only through certain body fluids: <b>blood, semen, vaginal and rectal fluids, and breast milk</b>. It does <b>not</b> spread through casual contact, saliva, sweat or tears.</p>',
+ qs:[["Hugging a friend who has HIV",HV,1,"No. Casual contact doesn’t spread HIV.",1],
+     ["Sharing needles for drugs, tattoos or piercings",HV,0,"Yes. Blood in shared needles can carry HIV.",1],
+     ["A mosquito bite",HV,1,"No. Insects don’t spread HIV.",1],
+     ["Sharing a water bottle",HV,1,"No. Saliva doesn’t spread HIV.",1],
+     ["Sexual contact",HV,0,"Yes. Abstinence removes this risk.",1],
+     ["From a parent to a baby during pregnancy or birth",HV,0,"Yes, but with treatment the risk drops to about 1% or less.",1]]},
+{name:"Myth or fact",h:"Myth or fact?",
+ lead:'<p>Myths about STIs and HIV keep people from getting tested and make people living with HIV feel judged. Facts fight stigma.</p>',
+ qs:[["If you feel fine, you don’t have an STI.",MF,0,"Myth. Many STIs have no symptoms; only a test can tell.",1],
+     ["With treatment, people with HIV can live long, healthy lives.",MF,1,"Fact. Daily medicine controls HIV.",1],
+     ["Once a bacterial STI is cured, you can’t get it again.",MF,0,"Myth. You can get it again.",1],
+     ["Birth control pills protect against STIs.",MF,0,"Myth. They prevent pregnancy, not STIs.",1],
+     ["About half of new STIs each year are in people ages 15 to 24.",MF,1,"Fact, according to CDC estimates.",1]]},
+{name:"Protection",h:"Ways to stay safe",
+ lead:'<div class="ladder"><div><b>Abstinence:</b> removes the risk of sexually spread STIs and pregnancy completely.</div><div><b>Vaccines:</b> HPV (ages 11 to 12) and hepatitis B.</div><div><b>Testing and treatment:</b> finds infections early.</div><div><b>Condoms:</b> lower the risk of many STIs when used correctly every time, but don’t remove it.</div></div>',
+ qs:[["Which method removes the risk of sexually spread STIs completely?",["Abstinence","Getting tested regularly","Using condoms every time","Taking birth control pills daily"],0,"Abstinence is the only method with no risk. The others reduce risk or find infections."],
+     ["What does the HPV vaccine do?",["Prevents the HPV types that cause most HPV cancers","Cures HPV after someone already has it, in one dose for life","Protects against every single STI","Works only for adults over 30 years old"],0,"It prevents infection; it doesn’t cure it. It’s recommended at ages 11 to 12."],
+     ["What does “undetectable = untransmittable” (U = U) mean?",["Medicine can keep HIV so low it doesn’t spread through sex","HIV can’t be found by any kind of blood test at all anymore, ever","HIV goes away for good after one pill","People with HIV no longer need any medicine"],0,"When medicine keeps the virus undetectable, HIV doesn’t spread through sex. People still take medicine every day."]]},
+{name:"Testing and help",h:"Getting tested",
+ lead:'<p>The only way to know is to <b>get tested</b>. In Delaware, teens <b>12 and older</b> can get tested and treated for STIs without a parent’s permission (13 Del. C. § 710). Places to start: the <b>school nurse</b> or school-based health center, a <b>doctor</b>, or a <b>public health clinic</b>.</p>',
+ qs:[["Why is testing important even if someone feels fine?",["Many STIs have no symptoms","Tests make the infection go away","Feeling fine means it’s already cured","Testing is only for people with symptoms"],0,"Many STIs have no symptoms, and untreated ones can cause lasting harm like infertility."],
+     ["A friend is worried about an STI but scared to ask. What’s the best advice?",["Talk to the school nurse or a doctor; it’s okay to ask","Wait and see if any symptoms show up later on, then decide what to do","Look it up on a random forum and decide alone","Don’t tell anyone, ever, because it’s embarrassing"],0,"A nurse or doctor gives accurate, confidential help. Asking is a healthy choice."]],
+ write:{id:"w1",label:"Myth, corrected",prompt:"Pick one common STI or HIV myth. Write the myth, then correct it with an accurate fact.",hint:"Example frame: “Some people think … but actually …”",min:50}}
+],
+challenge:[
+ ["Which STI is the most commonly reported in the U.S.?",["Chlamydia","Syphilis","Genital herpes","HIV (human immunodeficiency virus)"],0,"Chlamydia is the most commonly reported STI."],
+ ["What is PrEP?",["Medicine that lowers the chance of getting HIV","A vaccine that prevents every single kind of STI","A test that finds HIV instantly","A cure for HIV"],0,"PrEP is daily or long-acting medicine for people at risk; it greatly lowers the chance of getting HIV."],
+ ["About what share of young people with HIV don’t know they have it?",["About 1 in 10","About 4 in 10","About 9 in every 10","Almost none of them"],1,"About 44%, according to NIH HIVinfo."],
+ ["Untreated chlamydia or gonorrhea can lead to what?",["Trouble having children later","Stronger immunity against STIs","No problems at all","A cold that goes away"],0,"Untreated infections can damage reproductive organs and cause infertility."]
+]};
+</script>
+<script src="../unit8-shared/sim8.js"></script>
+</body>
+</html>
