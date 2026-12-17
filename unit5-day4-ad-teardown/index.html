@@ -6,7 +6,7 @@
 <title>The Ad Break: Sports Betting Teardown</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@500;700;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -87,6 +87,17 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .vig{background:var(--bg);border-radius:12px;padding:12px 14px}.vig .pl{margin:6px 0}
 .fine{font-size:14px;background:#fffbe6;border:1px dashed #b45309;border-radius:8px;padding:10px 12px}
 .psa{background:#111827;color:#fff;border-radius:14px;padding:18px;margin:14px 0;text-align:left}.psa .ph{font-family:var(--font-display);font-size:24px;margin:6px 0;color:#fbbf24}
+
+/* betapp look (matches the Day 3 deck): dark app chrome, bet-slip green, white cards kept */
+body{background:radial-gradient(circle at 85% 0%,rgba(0,230,118,.16),transparent 40%) fixed,linear-gradient(180deg,#0b1220,#05070a) fixed;font-family:"Inter","Libre Franklin",sans-serif}
+.bar{background:#05070a;border-bottom:2px solid #00e676}.brand{font-family:"Inter",sans-serif;font-weight:900;color:#fff}.who{color:#a7f3d0}
+.prog{background:rgba(255,255,255,.12)}.prog i{background:#00e676}
+.hero h1,.card h2,.res h2{font-family:"Inter","Libre Franklin",sans-serif;font-weight:800;letter-spacing:-.02em}
+.hero h1{color:#fff}.hero p,.hero .muted{color:#d1fae5}
+.eyebrow{color:#047857}.hero .eyebrow{display:inline-block;background:rgba(0,230,118,.14);color:#00e676;border-radius:999px;padding:2px 12px}
+.card{border-radius:20px;border:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn{background:#00c853;color:#03140a;border-radius:999px}.btn.alt{background:#fff;color:#047857;border-color:#00c853}
+html{background:#05070a}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day4-ad-teardown.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
@@ -95,7 +106,7 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 <div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
 <script>
 var CFG={key:"adTeardown.u5d4.v1",tag:"u5d4",eyebrow:"Health · Unit 5 · Day 3",title:"The Ad Break: Sports Betting Teardown",short:"Ad Teardown",
- intro:"Sports betting ads are everywhere: during games, on podcasts, in your feed. Today you’ll learn how a sportsbook makes money, tear down five ads (all fictional brands), read the fine print on a “risk-free” bet, and make a counter-ad.",
+ intro:"Sports betting ads are everywhere: during games, on podcasts, in your feed. Today you’ll learn how a sportsbook makes money, tear down three ads (all fictional brands), read the fine print on a “risk-free” bet, and plan a counter-ad that you’ll build next.",
  scored:["vig","ads","tech","aud","rf","norm"],
  parts:[["How books win",["vig"]],["Ad teardown",["ads","tech"]],["Audience + fine print",["aud","rf"]],["Normalizing",["norm"]]],
  written:[["My counter-ad headline","psaH"],["My counter-ad message","psaM"],["The fact behind it","psaF"]],
@@ -105,19 +116,18 @@ function stepBook(app){
   '<p>Most game bets are priced at <b>−110</b>: you risk $110 to win $100. Watch what happens when two people bet opposite sides of the same game.</p>'+
   '<div class="vig"><div class="pl">🧢 Alex bets <b>$110</b> on the Hawks</div><div class="pl">🎧 Sam bets <b>$110</b> on the Bears</div><button class="btn" id="play">Play the game</button><div id="vo"></div></div></div><div id="q"></div>';
   $("play").onclick=function(){var h=Math.random()<.5,w=h?"Alex":"Sam";
-    $("vo").innerHTML='<p>Final: the '+(h?"Hawks":"Bears")+' win. '+w+' gets back <b>$210</b> ($110 + $100 winnings).</p><div class="stat"><div><b>$220</b>the book took in</div><div><b>$210</b>the book paid out</div><div><b>+$10</b>the book kept, no matter who won</div></div><p class="muted">That cut (the “vig” or “juice”) is about 4.5%. In 2024, U.S. sportsbooks kept $13.71 billion (American Gaming Association).</p>';
+    $("vo").innerHTML='<p>Final: the '+(h?"Hawks":"Bears")+' win. '+w+' gets back <b>$210</b> ($110 + $100 winnings).</p><div class="stat"><div><b>$220</b>the book took in</div><div><b>$210</b>the book paid out</div><div><b>+$10</b>the book kept, no matter who won</div></div><p class="muted">That cut (the “vig” or “juice”) is about 4.5%. In 2025, U.S. sportsbooks kept a record $16.96 billion (American Gaming Association).</p>';
     if(!$("q").children.length)mcq($("q"),"vig","Why does the sportsbook make money even though it doesn’t know who will win?",["It pays winners a bit less than fair odds and keeps the cut","It secretly decides who wins by working with the players","It only takes bets on favorites, which win most of the time anyway","It doesn’t; sportsbooks usually lose money on big games"],0,"The book builds its edge into the price. That’s the house edge for sports.",function(){nextBtn($("q"),"Tear down the ads",true)});};
   if(S.scores.vig!==undefined)$("play").click();
 }
 var ADS=[
  {b:"LOCKSHOT",bg:"#0b3b8c",h:"NEW PLAYERS: BET $5, GET $200 IN BONUS BETS",s:"Sign up tonight. Terms apply.",t:0},
  {b:"PARLAYPAL",bg:"#7c3aed",h:"Your first bet is RISK-FREE",s:"Lose it? We’ll give it back in bonus bets.",t:1},
- {b:"GRIDIRON GO",bg:"#065f46",h:"“I bet every Sunday. Join me.” — your favorite NFL legend",s:"Official betting partner.",t:2},
- {b:"STREAKZ",bg:"#be185d",h:"🔥 Hit 3 days in a row → unlock LEGEND level 🏆",s:"Daily rewards. Don’t break your streak!",t:3},
- {b:"BETBRO",bg:"#c2410c",h:"Everybody’s got action on tonight’s game. Do you? 👀",s:"Join 2 million fans.",t:4}];
-var TECH=["Sign-up bonus","“Risk-free” wording","Celebrity / influencer","Streaks + game-style rewards","Everyone’s doing it"];
+ {b:"STREAKZ",bg:"#be185d",h:"🔥 Hit 3 days in a row → unlock LEGEND level 🏆",s:"Daily rewards. Don’t break your streak!",t:2}];
+var TECH=["Sign-up bonus","“Risk-free” wording","Streaks + game-style rewards"];
+var MORE=["Celebrity / influencer","Everyone’s doing it","Profit boosts","Parlays","Push notifications"];
 function stepAds(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The teardown</div><h2>Five ads, five tricks</h2><p>All brands are made up, but each tactic is used in real ads.</p><div class="ads">'+
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · The teardown</div><h2>Three ads, three tricks</h2><p>All brands are made up, but each tactic is used in real ads.</p><div class="ads">'+
   ADS.map(function(a,i){return '<div class="ad" style="background:'+a.bg+'"><div class="ab">'+a.b+'</div><div class="ah">'+esc(a.h)+'</div><div class="as">'+esc(a.s)+'</div><div class="an">AD '+(i+1)+' · 21+ only</div></div>'}).join("")+'</div></div><div id="q"></div>';
   sortQ($("q"),"ads","Which main technique does each ad use?",ADS.map(function(a,i){return ["Ad "+(i+1)+" ("+a.b+")",a.t,""]}),TECH,"",function(){
     if($("t2"))return;var d=document.createElement("div");d.id="t2";$("q").appendChild(d);
@@ -141,8 +151,8 @@ function stepNorm(app){
   mcq($("q"),"norm","How can constant betting ads during games normalize gambling for young people?",["They teach people the real odds of winning a bet","They reduce how many people bet by showing the risks","They only reach adults who already gamble a lot","They make betting seem like a normal part of sports"],3,"Seeing something everywhere makes it feel normal and safe. That’s the same strategy you saw in vape ads in Unit 4.",function(){nextBtn($("q"),"Make a counter-ad",true)});
 }
 function stepPSA(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Fight back</div><h2>Make a counter-ad</h2><p>Pick one tactic from today and expose it. Your ad should be honest: use a real fact, no scare tactics.</p>'+
-  '<p><b>Tactic I’m exposing:</b> <select id="tac"><option value="">Choose…</option>'+TECH.map(function(t){return '<option>'+esc(t)+'</option>'}).join("")+'<option>The house edge / vig</option><option>Near misses</option></select></p></div><div id="q"></div>'+
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Fight back</div><h2>Plan your counter-ad</h2><p>Pick one tactic from today and expose it. Your ad should be honest: use a real fact, no scare tactics. Next, you’ll build it in Canva or Google Slides.</p>'+
+  '<p><b>Tactic I’m exposing:</b> <select id="tac"><option value="">Choose…</option>'+TECH.map(function(t){return '<option>'+esc(t)+'</option>'}).join("")+MORE.map(function(t){return '<option>'+esc(t)+'</option>'}).join("")+'<option>The house edge / vig</option><option>Near misses</option></select></p></div><div id="q"></div>'+
   '<div class="psa" id="prev"><div class="small">PREVIEW</div><div class="ph" id="ph"></div><div id="pm"></div><div class="muted" id="pf" style="font-size:14px;margin-top:6px"></div></div>';
   $("tac").value=S.answers.psaT||"";$("tac").onchange=function(){S.answers.psaT=$("tac").value;save();if(window.__gate)window.__gate();};
   var h=$("q");

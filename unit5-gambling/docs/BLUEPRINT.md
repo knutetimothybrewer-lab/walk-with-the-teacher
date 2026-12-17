@@ -7,23 +7,23 @@
 | Item | Value |
 |---|---|
 | Scored items (graded activities) | **23** |
-| Individually checked responses (parts) | **36** |
+| Individually checked responses (parts) | **37** |
 | Total points | **100** |
-| Estimated working time, typical student | **45 min** |
-| Estimated working time, slower reader | **63 min** |
+| Estimated working time, typical student | **46 min** |
+| Estimated working time, slower reader | **64 min** |
 | Hard limit (enforced by the server) | **90 min** from the moment the student presses Begin |
 | Attempts per item | 3, with credit 100% / 85% / 75% / 0% |
 
 ### Honest note on timing and item count
-The time figures are computed by `tools/timing.js` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has 23 items (36 checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
+The time figures are computed by `tools/timing.js` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has 23 items (37 checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
 
 ### Cognitive-level distribution (share of the 100 points)
 
 | Level | Target | This bank |
 |---|---:|---:|
 | Remember / Understand | 15 | 13.3 |
-| Apply | 30 | 31.2 |
-| Analyze | 35 | 32 |
+| Apply | 30 | 29.2 |
+| Analyze | 35 | 34 |
 | Evaluate | 20 | 23.5 |
 
 Each part of each item is tagged with a level. An item's points are split among its parts by weight (`w`), and the table is the weighted sum. A test (`tests/bank.test.js`) fails if any level drifts more than 3 points from its target.
@@ -76,15 +76,15 @@ Visual identity: `purple-lab` | points: **16** | target 8 min | estimate (typica
 ### Chapter 4: Sports Betting and Parlays
 *The Sports Analytics Desk: odds, the break-even trap, parlays and the lottery*
 
-Visual identity: `green-desk` | points: **20** | target 7 min | estimate (typical / slower reader): **6.6 / 9.3 min**
+Visual identity: `green-desk` | points: **20** | target 7 min | estimate (typical / slower reader): **7.6 / 10.6 min**
 
 | Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
 |---|---|---|---:|---|---|---|---|
 | c4-intro | *Chapter opening* | reading | 0 | | 0.3 / 0.4 | |  |
 | c4-implied | Implied probability and the break-even trap | calculation (2 fields) + multiple choice | 6 | P 3, N 3 | 1.8 / 2.6 | L4.1, L4.2 |  |
 | c4-brief | *Briefing* | reading | 0 | | 0.5 / 0.6 | |  |
+| c4-parlay-table | What happens as you add legs? | calculation (2 fields) + multiple choice | 4 | P 2, N 2 | 2.1 / 2.9 | L4.3 |  |
 | c4-eval | Has she proven she’s skilled? | calculation (1 field) + select all | 5 | N 0.8, E 4.2 | 2 / 2.9 | L4.5, L4.1 |  |
-| c4-lottery | Lottery odds | calculation (2 fields) | 4 | P 4 | 1.1 / 1.6 | L4.6 |  |
 | c4-regress | Who spends the most on tickets? | multiple choice | 5 | N 5 | 0.9 / 1.2 | L4.7 |  |
 
 ### Chapter 5: Advertising and Marketing

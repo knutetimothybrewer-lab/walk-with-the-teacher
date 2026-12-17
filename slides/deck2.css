@@ -275,3 +275,107 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .ivside{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}.ivuse{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .flip .ba>span>b:first-child{display:block;margin-bottom:4px}
 .flips.fsm .flip .ba{font-size:16.5px;padding:14px 18px}.flips.fsm .flip .ba b{font-size:15px}.flips.fsm .flip .ba>span>b:first-child{font-size:19px}
+/* ===== Unit 5 Day 1: dicegame, drift, churn ===== */
+.dgw{display:grid;grid-template-columns:1fr 470px;gap:26px;align-items:start}
+.dgr ol{margin:0;padding-left:26px;font-size:20px;line-height:1.4}.dgr li{margin:0 0 8px}
+.dgm{margin-top:8px;font:700 17px var(--fb);padding:10px 18px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.dgmath{margin-top:10px;font-size:18px;line-height:1.4}
+.dgt{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;text-align:center}
+.dgl{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.dgpick{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dgpick button,.dgb button,.drb button{font:700 17px var(--fb);color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 13px;cursor:pointer}
+.dgpick button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.dgd svg{width:120px;height:120px;margin:4px auto;display:block}
+.dgmsg{min-height:28px;font-size:18px}.dgmsg .g,.g{color:#4ade80}.dgmsg .r,.r{color:#f87171}
+.dgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.dgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dgs small,.drrow small,.chout small{display:block;font-size:13px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.dgs b{font-size:32px}
+.drw{display:grid;grid-template-columns:1fr 290px;gap:22px;flex:1;min-height:0}
+.drl svg{width:100%;display:block}.drb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.drb .drgo{background:var(--gold);color:#111;border-color:var(--gold)}
+.drd{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 18px}
+.drrow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.12);padding:7px 0}.drrow b{font-size:28px}
+.drpk{text-align:center}.pk{display:inline-flex;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;font:800 26px var(--fb);color:#fff;background:#334155;border:4px solid #fff}
+.drnote{font-size:15.5px;line-height:1.35;margin:10px 0 0;opacity:.9}
+.chw{display:grid;grid-template-columns:360px 1fr;gap:28px;flex:1;min-height:0;align-items:stretch}
+.chc label{display:block;font-size:19px;font-weight:700}.chc label b{color:var(--gold);font-size:28px;margin-left:6px}.chc input{width:100%;accent-color:var(--gold);margin:8px 0}
+.chplay{font:700 17px var(--fb);padding:9px 18px;border-radius:10px;border:0;background:var(--gold);color:#111;cursor:pointer}
+.chout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.chout b{font-size:40px;font-weight:800}.chout .chk{color:#f87171}
+.chnote{font-size:17px;line-height:1.4;margin-top:14px;min-height:72px}
+.chbars{display:flex;align-items:flex-end;gap:6px;height:380px;border-bottom:2px solid rgba(255,255,255,.5)}
+.chb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.chb i{display:block;width:100%;background:rgba(255,255,255,.12);border-radius:6px 6px 0 0;transition:background .3s}.chb.on i{background:var(--gold)}
+.chb span{position:absolute;bottom:-24px;font-size:14px;opacity:.75}
+.chw+.cap,.drw+.cap{color:rgba(255,255,255,.72);font-size:15px;margin-top:30px}
+/* reels: slot machine demo (near misses, losses disguised as wins) */
+.rlw{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:10px;align-items:start}
+.rlm{position:relative;background:linear-gradient(180deg,#2e1065,#170630);border:3px solid #f5c542;border-radius:22px;padding:30px 22px 18px;box-shadow:0 0 0 6px #4c1d95,0 0 40px rgba(192,38,211,.45)}
+.rlbulbs{position:absolute;left:16px;right:16px;top:9px;display:flex;justify-content:space-between}
+.rlbulbs i{width:11px;height:11px;border-radius:50%;background:#6b4f00;box-shadow:none;transition:.2s}
+.rlm.rlon .rlbulbs i{background:#fde047;box-shadow:0 0 10px #fde047;animation:rlb .35s steps(2) infinite}
+.rlm.rlon .rlbulbs i:nth-child(odd){animation-delay:.17s}
+@keyframes rlb{50%{background:#f472b6;box-shadow:0 0 10px #f472b6}}
+.rlr{display:flex;justify-content:center;gap:14px}
+.rlr span{width:118px;height:118px;display:grid;place-items:center;font-size:66px;background:#fff;border-radius:14px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.18),0 0 0 4px #f5c542}
+.rlmsg{min-height:56px;text-align:center;color:#fff;font-size:22px;margin:14px 0 8px}
+.rlmsg .g{color:#86efac}.rlmsg .r{color:#fca5a5}
+.rlwin{font-family:"Monoton","Tilt Neon",sans-serif;font-weight:400;font-size:34px;color:#fde047;text-shadow:0 0 8px #fde047,0 0 22px #f59e0b}
+.rlso{font-size:30px;color:#f9a8d4;text-shadow:0 0 10px #ec4899}
+.rlb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rlb button{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:999px;padding:9px 16px;background:#c026d3;color:#fff;cursor:pointer}
+.rlb .rl1{background:#e11d48;font-size:20px;padding:10px 26px;box-shadow:0 0 14px rgba(225,29,72,.7)}
+.rlb .rlre{background:rgba(255,255,255,.18)}
+.rlt{display:block;text-align:center;color:#f5d0fe;font-size:16px;margin-top:12px;cursor:pointer}
+.rlt input{width:18px;height:18px;vertical-align:-3px}
+.rls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rls div{background:rgba(255,255,255,.08);border:1px solid rgba(245,208,254,.25);border-radius:12px;padding:8px 12px}
+.rls small{display:block;color:#f5d0fe;font-size:14px}
+.rls b{font-size:34px;color:#fff}.rls b.g{color:#86efac}.rls b.r{color:#fca5a5}
+.rlnote{grid-column:1/-1;color:#ede9fe;font-size:17px;margin:4px 0 0;line-height:1.4}
+.rls .rlnote b{font-size:inherit;color:#fde047}
+/* phoneapp: fictional betting app with tappable tactics */
+.paw{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:start;margin-top:4px}
+.pph{width:300px;height:478px;border-radius:44px;background:#05070a;border:10px solid #1f2937;box-shadow:0 0 0 2px #374151,0 20px 50px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.ppn{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:24px;border-radius:14px;background:#000;z-index:2}
+.ppsc{position:absolute;inset:0;padding:38px 10px 8px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#0b1220,#0f172a)}
+.ppi{font:inherit;text-align:left;color:#e5e7eb;background:#111827;border:2px solid #1f2937;border-radius:14px;padding:7px 11px;font-size:14px;line-height:1.25;cursor:pointer;position:relative}
+.ppi b{color:#fff}
+.ppi-push{background:rgba(255,255,255,.92);color:#111;border-color:#fff;font-size:14px}.ppi-push b{color:#111}
+.ppi-boost{background:linear-gradient(90deg,#16a34a,#22c55e);color:#04210f;border-color:#22c55e;font-weight:800}.ppi-boost b{color:#04210f}
+.ppi-btn{background:#00e676;color:#03140a;text-align:center;font-weight:900;font-size:18px;border-color:#00e676}
+.ppi-fine{background:none;border:none;color:#6b7280;font-size:10px;text-align:center;padding:2px;margin-top:auto}
+.ppi-odds{border-color:#ef4444}
+.ppi.on{outline:4px solid #fde047;outline-offset:1px}
+.ppi.seen::after{content:"✓";position:absolute;right:-6px;top:-8px;background:#fde047;color:#111;border-radius:50%;width:20px;height:20px;font-size:13px;display:grid;place-items:center;font-weight:900}
+.ppd{color:#fff}.ppc{font-size:20px;color:#a7f3d0;margin-bottom:12px}.ppc b{color:#00e676;font-size:28px}
+.ppx{font-size:23px;line-height:1.4;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 22px;min-height:200px;max-height:430px;overflow:auto}
+.ppt{font-size:30px;font-weight:800;color:#00e676;margin-bottom:6px}.ppl{font-size:16px;margin:0 0 7px}.ppl b{color:#00e676}
+.ppall{font:inherit;margin-top:12px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+/* parlay */
+.plw{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px;align-items:start}
+.plc label{font-size:24px;color:#fff;display:block}.plc label b{font-size:44px;color:#00e676;margin-left:8px}
+.plr{width:100%;accent-color:#00e676;height:30px}
+.pllegs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pllegs span{background:#111827;border:2px solid #00e676;color:#d1fae5;border-radius:10px;padding:6px 10px;font-size:16px}
+.pls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pls div{background:rgba(255,255,255,.07);border-radius:16px;padding:12px 16px}
+.pls small{display:block;color:#a7f3d0;font-size:16px}.pls b{font-size:40px;color:#fff}.pls b.g{color:#00e676}.pls b.r{color:#fca5a5}
+.plnote{color:#e5e7eb;font-size:20px;margin-top:16px;line-height:1.4}
+/* gameshow (Beat the House review) */
+.gsw{display:grid;grid-template-columns:1fr 330px;gap:22px;margin-top:4px;height:520px}
+.gsq{background:rgba(255,247,237,.97);color:#3b1d0c;border-radius:20px;padding:22px 26px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gsc{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c2410c}
+.gst{font-family:var(--fd);font-size:30px;line-height:1.2;margin:8px 0 14px}
+.gso{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gso div{border:2px solid #fdba74;background:#fff;border-radius:14px;padding:12px 14px;font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center;min-height:62px}
+.gso div i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:#fed7aa;color:#9a3412;display:grid;place-items:center;font-weight:800}
+.gso div.ok{border-color:#15803d;background:#dcfce7}.gso div.ok i{background:#15803d;color:#fff}
+.gso div.dim{opacity:.45}
+.gsy{margin-top:12px;font-size:18px;color:#7c2d12;min-height:48px}
+.gsn{margin-top:auto;display:flex;gap:10px;align-items:center}
+.gsn button,.gsb button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+.gsn .gsr{background:#be123c;color:#fff}.gsn .gsp,.gsn .gsx{background:#ffedd5;color:#9a3412}
+.gsb{background:rgba(43,16,54,.55);border:1px solid rgba(254,215,170,.4);border-radius:20px;padding:16px;color:#fff7ed;display:flex;flex-direction:column;gap:8px}
+.gsb h3{margin:0 0 4px;font-family:var(--fd);font-size:22px}
+.gst2{display:flex;align-items:center;gap:8px;background:rgba(255,247,237,.1);border-radius:12px;padding:7px 10px}
+.gst2 span{flex:1;font-weight:700;font-size:18px}.gst2 b{font-family:var(--fd);font-size:28px;min-width:38px;text-align:right}
+.gst2 button{width:34px;height:34px;padding:0;background:#fed7aa;color:#7c2d12}
+.gst2.house{background:rgba(190,18,60,.35)}
+.gsv{margin-top:auto;font-size:16px;line-height:1.35;background:rgba(255,247,237,.12);border-radius:12px;padding:10px}
+.gsv b{color:#fde68a}

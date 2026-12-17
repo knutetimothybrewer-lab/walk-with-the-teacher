@@ -1,5 +1,5 @@
 /* Unit 6 (Injury Prevention) slide renderers. Load before deck.js. */
-(window.DECK_PLUGINS=window.DECK_PLUGINS||[]).push(function(R,h){
+(window.DECK_EXT=window.DECK_EXT||[]).push(function(h){var R=h.R;
 var esc=h.esc,md=h.md;
 function stop(e){e.stopPropagation()}
 

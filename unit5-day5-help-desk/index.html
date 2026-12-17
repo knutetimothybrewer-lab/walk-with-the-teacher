@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Help Desk</title>
+<title>The Case Walk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -83,59 +83,81 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
 :root{--navy:#0e7490;--navy-soft:#cffafe;--bg:#ecf6f8}
 .helpcard{display:grid;gap:8px;margin:10px 0}.helpcard div{background:var(--bg);border-left:5px solid var(--navy);border-radius:8px;padding:10px 12px}.helpcard b{font-size:20px;display:block;color:var(--navy)}
+/* sunrise look (Unit 5 Day 4) */
+:root{--navy:#9a3412;--navy-soft:#ffedd5;--teal:#15803d;--teal-soft:#dcfce7;--bg:#fff7ed;--line:#fed7aa;--font-display:"Fraunces",Georgia,serif}
+html{background:#fff7ed}
+body{background:radial-gradient(ellipse at 50% -20%,rgba(251,146,60,.35),transparent 55%),linear-gradient(180deg,#ffedd5 0,#fff7ed 380px)}
+.bar{background:linear-gradient(90deg,#2b1036,#6b2147 40%,#c2410c 80%,#f59e0b);border-bottom:0}
+.brand{color:#fff7ed;font-weight:800}.who{color:#fed7aa}.prog{background:rgba(255,255,255,.2)}.prog i{background:#fde68a}
+.hero h1,.res h2,h2{font-family:var(--font-display);font-weight:700}
+.btn{background:#c2410c}.btn.alt{color:#9a3412;border-color:#c2410c}
+.eyebrow{color:#c2410c}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.tile{position:relative;text-align:left;background:linear-gradient(160deg,#fff,#fff7ed);border:2px solid #fdba74;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(194,65,12,.18)}
+.tile .ti{font-size:30px}.tile b{font-family:var(--font-display);font-size:20px;color:#7c2d12}.tile small{color:var(--muted)}
+.tile.done{border-color:#15803d;background:linear-gradient(160deg,#fff,#f0fdf4)}.tile em{position:absolute;top:10px;right:14px;font-style:normal;font-weight:800;color:#15803d;font-size:20px}
+.story{border-left:6px solid #f97316}
+.res{border-color:#c2410c}.stamp{border-color:#15803d;color:#15803d}
+.helpcard div{border-left-color:#c2410c}.helpcard b{color:#9a3412}
 </style>
 <script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day5-help-desk.js"></script><script src="../i18n/i18n.js"></script></head>
 <body>
-<div class="bar"><div class="bar-in"><span class="brand">The Help Desk</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<div class="bar"><div class="bar-in"><span class="brand">The Case Walk</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
 <div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
 <script>
-var CFG={key:"helpDesk.u5d5.v1",tag:"u5d5",eyebrow:"Health · Unit 5 · Day 4",title:"The Help Desk",short:"Help Desk",
- intro:"You work the help desk for a teen gambling hotline (fictional). Spot the warning signs, sort the damage, walk a caller through a decision, and practice saying no. Then you’ll take the Unit 5 test.",
- scored:["signs","cons","steps","refuse","help"],
- parts:[["Warning signs",["signs"]],["Consequences",["cons"]],["Decision steps",["steps"]],["Refusal + help",["refuse","help"]]],
+var CFG={key:"helpDesk.u5d5.v2",tag:"u5d5",eyebrow:"Health · Unit 5 · Day 4",title:"The Case Walk",short:"Case Walk",
+ intro:"Walk through six stories from teens (fictional, based on real situations). Open each one in any order, spot what’s going on and pick the best help. Then help Chris decide, practice saying no and write your own refusal line.",
+ scored:["case1","case2","case3","case4","case5","case6","steps","refuse","help"],
+ parts:[["Six cases",["case1","case2","case3","case4","case5","case6"]],["Decision steps",["steps"]],["Refusal + help",["refuse","help"]]],
  written:[["My refusal line","myno"]]};
-function stepSigns(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Call 1 · A worried sister</div><h2>“Is my brother in trouble?”</h2><p>Riley (fictional) describes her brother. Which of these are warning signs of problem gambling?</p></div><div id="q"></div>';
-  sortQ($("q"),"signs","Sort each one.",[
-   ["Lies about how much he bets",0,"Hiding it is a key sign."],
-   ["Borrows or takes money to bet",0,"Money problems that lead to more betting."],
-   ["Bets more to win back what he lost",0,"Chasing losses."],
-   ["Gets angry or restless when he can’t bet",0,"Like withdrawal."],
-   ["Watches football with friends on Sundays",1,"Watching sports isn’t a sign."],
-   ["Plays a board game for fun with family",1,"No money, no problem."]],
-   ["Warning sign","Not a sign"],"",function(){nextBtn($("q"),"Next call",true)});
-}
-function stepCons(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Call 2 · The damage report</div><h2>What gambling costs</h2></div><div id="q"></div>';
-  sortQ($("q"),"cons","Is each consequence mostly financial or social?",[
-   ["Spends the money saved for a car",0,""],["Owes friends money",0,""],["Can’t pay for prom tickets",0,""],
-   ["Lies to parents and loses their trust",1,""],["Skips practice to watch bets",1,""],["Fights with a girlfriend about betting",1,""]],
-   ["Financial","Social"],"Problem gambling hurts both your wallet and your relationships.",function(){nextBtn($("q"),"Next call",true)});
+var CASES=[
+ {n:"Marcus, 17",tag:"Parlays on a borrowed login",ic:"🏈",story:"Marcus bets parlays on his older cousin’s sportsbook login. After a bad weekend he was down $180, so he borrowed $200 from his little sister to “win it back” on Monday night. He told his mom the money went to gas.",
+  q:"Which warning signs show up in Marcus’s story?",o:["He just likes football more than most people", "Only that he’s under 21; the rest is normal", "Chasing losses, borrowing money and lying", "Nothing yet, since he hasn’t lost very much"],a:2,x:"Betting to win back losses (chasing), borrowing to bet and hiding it are three classic warning signs."},
+ {n:"Aaliyah, 15",tag:"Loot boxes and skins",ic:"🎮",story:"Aaliyah spent her $150 birthday money on loot boxes, chasing one rare skin. She hides the receipts and keeps saying “next pack for sure.” Now she trades skins on a site that lets you bet them on coin flips.",
+  q:"Why is this gambling-like?",o:["Because every video game counts as gambling", "She pays real money for a random prize", "Because she plays online games with strangers", "It isn’t, because skins aren’t real money"],a:1,x:"Paying for a random reward and chasing the next one is the same hook as a slot machine. Betting skins is gambling with things that have real value."},
+ {n:"Diego, 16",tag:"“Free coins” casino app",ic:"🪙",story:"Diego found a casino app that gives “free coins.” Now he buys coin packs, plays until 2 a.m. and fell asleep in two classes this week. His grades dropped from B’s to D’s.",
+  q:"What kind of consequences is Diego facing?",o:["None, because the coins on the app are free", "Legal trouble, because police track the app", "Only money problems and nothing else at all", "Health and school: lost sleep, lower grades"],a:3,x:"Gambling problems hurt more than your wallet: sleep, grades, mood and relationships too."},
+ {n:"Jess, 17",tag:"The team betting pool",ic:"💬",story:"The team group chat starts a $20 playoff pool. Jess writes, “I’m out, but I’ll do a free pick’em.” Two teammates join her free bracket instead.",
+  q:"Which skill did Jess use?",o:["A clear no plus an alternative", "Avoiding the chat for a week", "Lying about having no money", "Joining so she wouldn’t be left out"],a:0,x:"Two moves: say no clearly, then offer something else. Short answers end the pressure."},
+ {n:"Tyler, 18",tag:"A “trading” app",ic:"📈",story:"Tyler just turned 18. He can’t use sportsbooks in Delaware (21+), so he signed up for a prediction app that calls bets “trading.” Two weeks in a row he put his whole paycheck from his part-time job into game “contracts.”",
+  q:"What should Tyler understand?",o:["Trading apps are investing, so the risk is low", "At 18 he’s an adult, so it can’t be a problem", "It’s still betting money on an unsure outcome", "He will win it back if he picks better games"],a:2,x:"A new label doesn’t change the math or the hooks. Betting a whole paycheck, twice, is a warning sign."},
+ {n:"Nia, 16",tag:"Worried about her dad",ic:"🏠",story:"Nia’s dad bets online every night. Bills are late, her parents argue about money and Nia skips lunch to save. She’s scared and doesn’t know who to tell.",
+  q:"What is the best help for Nia?",o:["Keep it a secret so her family won’t get in trouble", "Talk to a counselor or call a helpline", "Try to win the bill money back for her dad", "Wait until things get much worse before telling"],a:1,x:"Helplines and school counselors help family members too, and it’s free and confidential. Nia doesn’t have to carry this alone."}];
+function stepCases(app){
+  var ids=CASES.map(function(c,i){return "case"+(i+1)});
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · The case walk</div><h2>Six teens, six stories</h2><p>Open each story in any order. Read it, then answer the question. A ✓ means you finished that case. Jot notes on your worksheet as you go.</p><div class="tiles" id="tiles"></div></div><div id="cv"></div><div id="cn"></div>';
+  function tiles(){$("tiles").innerHTML=CASES.map(function(c,i){var d=S.scores["case"+(i+1)]!==undefined;return '<button class="tile'+(d?' done':'')+'" data-i="'+i+'"><span class="ti">'+c.ic+'</span><b>'+esc(c.n)+'</b><small>'+esc(c.tag)+'</small>'+(d?'<em>✓</em>':'')+'</button>'}).join("");
+    $("tiles").querySelectorAll(".tile").forEach(function(t){t.onclick=function(){open(+t.getAttribute("data-i"))}});
+    if(ids.every(function(k){return S.scores[k]!==undefined})&&!$("cn").firstChild)nextBtn($("cn"),"Next: help Chris decide",true);}
+  function open(i){var c=CASES[i];$("cv").innerHTML='<div class="card story"><div class="eyebrow">Case '+(i+1)+' of 6</div><h2>'+c.ic+' '+esc(c.n)+'</h2><p>'+esc(c.story)+'</p></div><div id="cq"></div>';
+    mcq($("cq"),"case"+(i+1),c.q,c.o,c.a,c.x,function(){tiles()});$("cv").scrollIntoView({behavior:"smooth",block:"start"});}
+  tiles();
 }
 function stepSteps(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Call 3 · Chris needs to decide</div><h2>The betting pool</h2><p>Chris (fictional, 16) is invited into a $20 group-chat betting pool on the playoffs. Help Chris use the decision steps.</p></div><div id="q"></div>';
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Chris needs to decide</div><h2>The betting pool</h2><p>Chris (fictional, 16) is invited into a $20 group-chat betting pool on the playoffs. Help Chris use the decision steps.</p></div><div id="q"></div>';
   sortQ($("q"),"steps","Match each thing Chris says to the decision-making step.",[
    ["“My friends want me to put $20 into a betting pool.”",0,""],
    ["“I could join, say no, or suggest a free pick’em with no money.”",1,""],
    ["“I could lose $20, it’s illegal under 21, and it could become a habit.”",2,""],
    ["“I’ll do the free pick’em instead.”",3,""],
    ["“Saying no was awkward for a minute, but nobody cared after.”",4,""]],
-   ["Define the problem","List options","Weigh consequences","Decide","Reflect"],"",function(){nextBtn($("q"),"Next call",true)});
+   ["Define the problem","List options","Weigh consequences","Decide","Reflect"],"",function(){nextBtn($("q"),"Next: say no",true)});
 }
 function stepRefuse(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Call 4 · Say no</div><h2>The group chat</h2><div class="txt"><p class="t">Dev: “cmon just put in $20, everybody’s in 💰”</p></div></div><div id="q"></div>';
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Say no</div><h2>The group chat</h2><div class="txt"><p class="t">Dev: “cmon just put in $20, everybody’s in 💰”</p></div></div><div id="q"></div>';
   mcq($("q"),"refuse","Which is the clearest refusal?",["“No thanks, I’m out. Free pick’em instead?”","“Um, maybe, I don’t know… let me think about it…”","“You’re dumb for betting and I’m telling everyone.”","Ignore the group chat for a week and hope it stops"],0,"Clear no + an alternative. Same moves as the Unit 4 group chat.",function(){
     if($("w"))return;var d=document.createElement("div");d.id="w";$("q").appendChild(d);
     writeQ(d,"myno","Now write your own refusal in your own words (use at least one move: clear no, reason, alternative, humor, leave).",30);
-    gateNext(d,function(){return (S.answers.myno||"").trim().length>=30},"Last call");});
+    gateNext(d,function(){return (S.answers.myno||"").trim().length>=30},"Next: real help");});
 }
 function stepHelp(app){
-  app.innerHTML='<div class="card"><div class="eyebrow">Call 5 · Where to send them</div><h2>Real help</h2>'+
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Where to send them</div><h2>Real help</h2>'+
   '<div class="helpcard"><div><b>1-800-GAMBLER</b> National problem gambling helpline, free and confidential, 24/7</div><div><b>(888) 850-8888</b> Delaware Gambling Helpline, free, 24/7</div><div><b>Your school counselor</b> or another trusted adult</div><div><b>988</b> Call or text if you feel hopeless or unsafe</div></div></div><div id="q"></div>';
   mcq($("q"),"help","Riley’s brother is 17 and scared to tell his parents. What is the BEST first step?",["Talk to a counselor or call 1-800-GAMBLER together","Wait until he turns 18 so he can handle it all by himself","Win the money back first, then tell his parents","Post about it online to get advice from strangers"],0,"Help is free, confidential and works better early. You don’t have to fix it alone.",function(){nextBtn($("q"),"See my results",true)});
 }
-var STEPS=[stepStart,stepSigns,stepCons,stepSteps,stepRefuse,stepHelp,stepResults];
+var STEPS=[stepStart,stepCases,stepSteps,stepRefuse,stepHelp,stepResults];
 
 "use strict";
 var $=function(id){return document.getElementById(id)};

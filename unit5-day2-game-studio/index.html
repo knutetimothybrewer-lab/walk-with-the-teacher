@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Studio: Design a Casino Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+:root{--navy:#14532d;--navy-soft:#dcfce7;--bg:#eef5ef}
+.bars2 .b2{display:grid;grid-template-columns:170px 1fr 80px;gap:10px;align-items:center;margin:8px 0}.bars2 i{display:block;height:22px;border-radius:6px;background:var(--navy)}
+.calc{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px}
+.coins{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}.coins i{font-style:normal;width:22px;height:22px;border-radius:50%;font-size:11px;display:grid;place-items:center;color:#fff;background:#14532d}.coins i.T{background:#b45309}
+
+:root{--navy:#0b3a6e;--navy-soft:#e3eefa;--teal:#13675d;--bg:#f3f8fd}
+body{background:linear-gradient(rgba(31,111,178,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(31,111,178,.08) 1px,transparent 1px) 0 0/24px 24px,#f3f8fd}
+.bar{background:#0a2342;border-bottom:3px solid #ff9f1c}.brand{color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700}.who{color:#cfe3ff}.prog{background:rgba(255,255,255,.15)}.prog i{background:#ff9f1c}
+.hero h1,.card h2,.res h2{font-family:"Space Grotesk","Libre Franklin",sans-serif;font-weight:700;color:#0a2342}
+.eyebrow{display:inline-block;border:2px solid #0b3a6e;border-radius:4px;padding:1px 8px;font-family:"Space Grotesk",sans-serif}
+.btn{background:#0b3a6e}.btn.teal{background:#13675d}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.dials div{background:var(--bg);border:2px dashed #1f6fb2;border-radius:12px;padding:12px}.dials b{display:block;color:#0b3a6e;font-size:18px}
+.formula{font-family:"Space Grotesk",monospace;background:#0a2342;color:#ffd166;border-radius:10px;padding:10px 14px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.faces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.face{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px}
+.face.on{border-color:#13675d;background:#dcf1ec}.face small{font-size:12px;color:var(--muted)}
+.fbar{display:flex;align-items:flex-end;width:18px;height:40px;background:#eef3f9;border-radius:4px}.fbar i{display:block;width:100%;background:#1f6fb2;border-radius:4px}
+.meter{position:sticky;bottom:8px;box-shadow:0 6px 20px rgba(10,35,66,.18)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mrow small{display:block;font-size:13px;color:var(--muted);font-weight:700}.mrow b{font-family:"Space Grotesk",sans-serif;font-size:30px;color:#0a2342}
+.gauge{position:relative;height:16px;border-radius:99px;margin:12px 0 4px;background:linear-gradient(90deg,#f8b4b4 0 33.3%,#e5e7eb 33.3% 36.7%,#86efac 36.7% 66.7%,#fca5a5 66.7%)}
+.gauge span{position:absolute;top:-6px;width:6px;height:28px;margin-left:-3px;background:#0a2342;border-radius:3px;transition:left .25s}
+.gl{display:grid;grid-template-columns:33.3% 3.4% 30% 33.3%;font-size:12px;color:var(--muted)}.gl span:nth-child(2){text-align:center}.calc .d{margin:4px 0 0}.gl .zone{text-align:center;color:#13675d;font-weight:700}.gl span:last-child{text-align:right}
+.simres .stat b{font-family:"Space Grotesk",sans-serif}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid #0a2342;margin-top:12px}.hb{flex:1;height:100%;display:flex;align-items:flex-end}.hb i{display:block;width:100%;border-radius:4px 4px 0 0}.hb i.up{background:#13675d}.hb i.dn{background:#c0392b}
+.hax{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
+.mini{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin-top:10px;font-size:15px}.mini b{font-family:"Space Grotesk",sans-serif}
+.spec{background:#0a2342;color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;text-align:left;font-size:15px}.spec b{color:#ffd166}.spech{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px}
+@media(max-width:640px){.dials,.mrow{grid-template-columns:1fr}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day2-game-studio.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Game Studio</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Worried about gambling? Call <b>1-800-GAMBLER</b> or the Delaware Gambling Helpline <b>(888) 850-8888</b>. Feeling hopeless or unsafe? Call or text <b>988</b>. Classroom activity: no real money.</div>
+<script>
+var CFG={key:"gameStudio.u5d1.v1",tag:"u5gs",eyebrow:"Health · Unit 5 · Day 1",title:"Game Studio: Design a Casino Game",short:"Game Studio",
+ intro:"You’re the casino now. Design a game with dice, a spinner or coins, set the payout, and test it 10,000 times. Your job: make it look fun <b>and</b> make sure the house wins. No real money.",
+ scored:["learn1","learn2","test1","feel1","feel2","exit1"],
+ parts:[["The dials",["learn1","learn2"]],["Testing",["test1","exit1"]],["Feels like winning",["feel1","feel2"]]],
+ written:[["My game’s pitch","pitch"],["How I made sure the house wins","reflect"]],
+ extra:function(){var g=S.answers.game;if(!g)return "";var m=gameMath(g);return '<div class="spec"><div class="spech"><span>My game:</span> <span data-no-es>'+esc(g.name||"Untitled")+'</span></div><div><span>'+esc(TYPES[g.type].label)+'</span> · <span>wins on</span> <span data-no-es>'+esc(winList(g))+'</span> · <span>pays</span> <span data-no-es>'+g.pay+'</span> <span>to 1</span></div><div><span>Player win chance</span> <b>'+pctf(m.p)+'</b> · <span>House edge</span> <b>'+pctf(m.edge)+'</b></div></div>'}};
+var TYPES={
+ die:{label:"One die",faces:["1","2","3","4","5","6"],w:[1,1,1,1,1,1],icon:"🎲"},
+ dice:{label:"Two dice (add them)",faces:["2","3","4","5","6","7","8","9","10","11","12"],w:[1,2,3,4,5,6,5,4,3,2,1],icon:"🎲🎲"},
+ spin:{label:"Spinner (10 slices)",faces:["1","2","3","4","5","6","7","8","9","10"],w:[1,1,1,1,1,1,1,1,1,1],icon:"🌀"},
+ coins:{label:"Flip 3 coins (count heads)",faces:["0 heads","1 head","2 heads","3 heads"],w:[1,3,3,1],icon:"🪙"}};
+function gameMath(g){var T=TYPES[g.type],tot=T.w.reduce(function(a,b){return a+b},0),win=0;(g.win||[]).forEach(function(i){win+=T.w[i]});var p=win/tot,ev=p*g.pay-(1-p);return {p:p,ev:ev,edge:-ev}}
+function pctf(x){return (Math.round(x*1000)/10).toString()+"%"}
+function money(x){return (x<0?"−$":"$")+Math.abs(x).toFixed(2)}
+function winList(g){var T=TYPES[g.type];return (g.win||[]).map(function(i){return T.faces[i]}).join(", ")||"nothing"}
+function blankGame(){return {name:"",type:"die",win:[5],pay:4}}
+/* simulate players x plays at $1 per play; returns per-player net */
+function simGame(p,pay,players,plays){var out=[];for(var i=0;i<players;i++){var n=0;for(var k=0;k<plays;k++){n+=Math.random()<p?pay:-1}out.push(n)}return out}
+function hist(host,res,label){var mn=Math.min.apply(null,res),mx=Math.max.apply(null,res);if(mx===mn)mx=mn+1;var B=16,bins=[];for(var i=0;i<B;i++)bins.push(0);
+ res.forEach(function(v){var k=Math.min(B-1,Math.floor((v-mn)/(mx-mn)*B));bins[k]++});var top=Math.max.apply(null,bins);
+ host.innerHTML='<div class="hist">'+bins.map(function(c,i){var lo=mn+(mx-mn)*i/B,hi=mn+(mx-mn)*(i+1)/B,mid=(lo+hi)/2;return '<div class="hb" title="'+c+'"><i class="'+(mid>=0?"up":"dn")+'" style="height:'+(c/top*100)+'%"></i></div>'}).join("")+'</div><div class="hax"><span>'+money(mn)+'</span><span>'+esc(label)+'</span><span>'+money(mx)+'</span></div>'}
+function stepLearn(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Learn the dials</div><h2>Every casino game has two dials</h2>'+
+  '<div class="dials"><div><b>Dial 1: the chance</b>How likely the player is to win. One die, win on a 6: <b>1 in 6</b>.</div><div><b>Dial 2: the payout</b>What a winning $1 bet pays. “4 to 1” means you win $4 and keep your $1.</div></div>'+
+  '<p>A <b>fair</b> game pays exactly enough that nobody wins on average. With a 1-in-6 chance, fair is <b>5 to 1</b>: 1 way to win, 5 ways to lose. Pay a little less than fair, and the difference is the <b>house edge</b>.</p>'+
+  '<p class="formula">Expected value per $1 = (chance of winning × payout) − (chance of losing × $1)</p></div><div id="q"></div>';
+  mcq($("q"),"learn1","A game uses one die. You win on a 6. What payout would make it a FAIR game (no edge for anyone)?",["4 to 1","6 to 1","5 to 1","1 to 1"],2,"1 way to win and 5 ways to lose, so a fair game pays 5 to 1. Then (1/6 × $5) − (5/6 × $1) = $0.",function(){
+    if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
+    mcq(d,"learn2","Same die game, but the casino pays only 4 to 1. What is the expected value of a $1 bet?",["About −17 cents","About +17 cents","Exactly $0","About −$1"],0,"(1/6 × $4) − (5/6 × $1) = −$1/6, about −17 cents per $1. That’s a 16.7% house edge, the same as the gold-coin game from class.",function(){nextBtn(d,"Build my game",true)});});
+}
+function stepBuild(app){
+  var g=S.answers.game=S.answers.game||blankGame();save();
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Build your game</div><h2>Design it</h2><p>Pick the equipment, choose which results win, and set the payout. To open your casino, the house edge must be between <b>2% and 20%</b>: enough to make money, but not so much that players never win.</p>'+
+  '<label for="gn"><b>Name your game</b></label><input type="text" id="gn" maxlength="40" placeholder="Lucky Sevens, Triple Flip, Spin City…" style="margin:6px 0 12px">'+
+  '<div><b>Equipment</b></div><div class="types" id="types"></div><div style="margin-top:12px"><b>Tap the results that WIN</b> <span class="muted">(the bar shows how likely each one is)</span></div><div class="faces" id="faces"></div>'+
+  '<div style="margin-top:12px"><label for="pay"><b><span>Payout on a win:</span> <span id="payv" data-no-es></span> <span>to 1</span></b></label><input type="range" id="pay" min="0.5" max="60" step="0.5"></div></div>'+
+  '<div class="card meter"><div class="mrow"><div><small>Player’s chance to win</small><b id="mp"></b></div><div><small>Expected value of a $1 bet</small><b id="mev"></b></div><div><small>House edge</small><b id="me"></b></div></div><div class="gauge"><i id="gz"></i><span id="gp"></span></div><div class="gl"><span>Players win</span><span>Fair</span><span class="zone">2–20% zone</span><span>Too greedy</span></div><div id="mmsg" class="fb"></div></div><div id="nx"></div>';
+  $("gn").value=g.name||"";$("gn").oninput=function(){g.name=this.value;save();gate()};
+  $("types").innerHTML=Object.keys(TYPES).map(function(k){return '<button class="seg'+(g.type===k?" on":"")+'" data-k="'+k+'">'+TYPES[k].icon+' '+esc(TYPES[k].label)+'</button>'}).join("");
+  $("types").querySelectorAll("button").forEach(function(b){b.onclick=function(){g.type=b.dataset.k;g.win=[];save();stepBuild(app)}});
+  var T=TYPES[g.type],tot=T.w.reduce(function(a,b){return a+b},0),mw=Math.max.apply(null,T.w);
+  $("faces").innerHTML=T.faces.map(function(f,i){return '<button class="face'+(g.win.indexOf(i)>-1?" on":"")+'" data-i="'+i+'"><b>'+esc(f)+'</b><span class="fbar"><i style="height:'+(T.w[i]/mw*100)+'%"></i></span><small>'+T.w[i]+' in '+tot+'</small></button>'}).join("");
+  $("faces").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,k=g.win.indexOf(i);if(k>-1)g.win.splice(k,1);else g.win.push(i);g.win.sort(function(a,b){return a-b});b.classList.toggle("on");save();upd()}});
+  $("pay").value=g.pay;$("pay").oninput=function(){g.pay=+this.value;save();upd()};
+  var nb=nextBtn($("nx"),"Open my casino: test it",false);
+  function ok(){var m=gameMath(g);return g.win.length>0&&g.win.length<T.faces.length&&m.edge>=0.02&&m.edge<=0.20&&(g.name||"").trim().length>=2}
+  function gate(){nb.disabled=!ok()}
+  function upd(){var m=gameMath(g);$("payv").textContent=g.pay;$("mp").textContent=pctf(m.p);$("mev").textContent=money(m.ev);$("me").textContent=pctf(m.edge);
+    var pos=Math.max(0,Math.min(100,(m.edge+0.2)/0.6*100));$("gp").style.left=pos+"%";
+    var msg,cls;if(!g.win.length){msg="Pick at least one winning result.";cls="bad"}else if(g.win.length===T.faces.length){msg="Every result wins? Players can’t lose. Pick fewer winners.";cls="bad"}
+    else if(m.edge<0){msg="Players win money on average. Your casino would go broke! Lower the payout or pick fewer winners.";cls="bad"}
+    else if(m.edge<0.02){msg="Almost a fair game. Your casino barely makes money. Lower the payout a little.";cls="bad"}
+    else if(m.edge>0.20){msg="Too greedy. Players would lose so fast they’d stop coming back. Raise the payout.";cls="bad"}
+    else{msg="In the zone! The house wins about "+Math.round(m.edge*100)+" cents of every $1 bet, over time.";cls="good"}
+    if(cls==="good"&&(g.name||"").trim().length<2)msg+=" Now give your game a name.";
+    $("mmsg").className="fb "+cls;$("mmsg").textContent=msg;S.answers.edge=m.edge;gate()}
+  upd();
+}
+function stepTest(app){
+  var g=S.answers.game,m=gameMath(g);
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Test it 10,000 times</div><h2><span>Opening night at</span> <span data-no-es>'+esc(g.name)+'</span></h2><p><b>100 players</b> each bet $1, <b>100 times</b>. That’s 10,000 plays. The math says the house keeps about <b>'+pctf(m.edge)+'</b>, or about <b>$'+Math.round(m.edge*10000).toLocaleString()+'</b>.</p>'+
+  '<button class="btn" id="run">Run 10,000 plays</button> <button class="btn alt" id="back">Change my design</button><div id="res" class="simres"></div><div id="hh"></div></div><div id="q"></div>';
+  $("back").onclick=function(){S.step--;save();render()};
+  function run(){var r=simGame(m.p,g.pay,100,100),house=-r.reduce(function(a,b){return a+b},0),up=r.filter(function(v){return v>0}).length,best=Math.max.apply(null,r),worst=Math.min.apply(null,r);
+    S.answers.runs=(S.answers.runs||0)+1;S.answers.lastTest={house:house,up:up,best:best};save();
+    $("res").innerHTML='<div class="stat"><div><b>'+money(house)+'</b>the house kept</div><div><b>'+up+' of 100</b>players went home ahead</div><div><b>'+money(best)+'</b>biggest winner</div><div><b>'+money(worst)+'</b>biggest loser</div></div>';
+    hist($("hh"),r,"each player’s result after 100 bets");
+    if(!$("q").firstChild)mcq($("q"),"test1","Some players went home winners, but the house still made money. Why?",["The edge works on every bet, so the house wins overall","The house secretly cheated the winners at some point that night","Winners have to pay a special tax back to the house","The test was set up so that nobody could ever win"],0,"The house edge is small on each bet but steady across thousands of bets. Short-term winners don’t change the total, and they tell their friends.",function(){nextBtn($("q"),"Next",true)});}
+  $("run").onclick=run;if(S.answers.lastTest)run();
+}
+function stepFeel(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Make it feel like winning</div><h2>Same edge, different feeling</h2><p>A casino can set the two dials many ways and still keep the same edge. Here are two games that both keep about <b>10%</b>. Run each one: 1,000 players, 100 bets of $1 each.</p>'+
+  '<div class="split"><div class="calc"><b>Game A: Frequent Flyer</b><p class="d">Win <b>half</b> the time, but a win pays only <b>80 cents</b>.</p><button class="btn" id="ra" style="margin-top:8px">Run Game A</button><div id="oa"></div></div>'+
+  '<div class="calc"><b>Game B: Mega Jackpot</b><p class="d">Win <b>1 time in 100</b>, but a win pays <b>$89</b>.</p><button class="btn" id="rb" style="margin-top:8px">Run Game B</button><div id="ob"></div></div></div></div><div id="q"></div>';
+  var did={};
+  function show(id,p,pay){var r=simGame(p,pay,1000,100),up=r.filter(function(v){return v>0}).length,best=Math.max.apply(null,r),house=-r.reduce(function(a,b){return a+b},0);
+    $(id).innerHTML='<div class="mini"><span>Players ahead</span><b>'+up+' of 1,000</b><span>Biggest winner</span><b>'+money(best)+'</b><span>House kept</span><b>'+money(house)+'</b></div>';did[id]=1;
+    if(did.oa&&did.ob&&!$("q").firstChild){mcq($("q"),"feel1","Which game gives the casino better winners to put in its ads?",["Game A, because more people win something each night","Game B: a few people win huge amounts","Neither, because casinos never advertise their winners","Both are exactly the same when it comes to ads"],1,"Jackpots create a few huge, exciting winners. Ads show them, never the hundreds of people who lost.",function(){
+      if($("q2"))return;var d=document.createElement("div");d.id="q2";$("q").appendChild(d);
+      mcq(d,"feel2","In Game A, players “win” half the time. Do they come out ahead?",["Yes, because winning half the time means breaking even","Yes, as long as they keep playing long enough to recover","No: each win pays less than the bet risks","It depends only on luck, so nobody can say"],2,"Frequent small wins FEEL like winning, but the 10% edge is still there. On Day 2 you’ll see how slot machines take this even further.",function(){nextBtn(d,"Next",true)});});}}
+  $("ra").onclick=function(){show("oa",0.5,0.8)};$("rb").onclick=function(){show("ob",0.01,89)};
+}
+function stepPitch(app){
+  var g=S.answers.game;
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Pitch and reflect</div><h2>Sell it, then be honest about it</h2><p>Casinos advertise the fun and the winners. Write a short ad for your game the way a casino would. Then explain the truth.</p></div><div id="q"></div>';
+  var h=$("q");writeQ(h,"pitch","Your ad (1–2 sentences): make people want to play your game.",25);
+  writeQ(h,"reflect","The truth: what did you have to do to make sure the house wins? Use the words house edge or expected value, and your game’s numbers.",60);
+  gateNext(h,function(){return (S.answers.pitch||"").trim().length>=25&&(S.answers.reflect||"").trim().length>=60},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div><h2>One more</h2></div><div id="q"></div>';
+  mcq($("q"),"exit1","Your friend says, “I won $50 on that game yesterday, so it’s a good bet.” What does your testing show?",["One night’s result proves the game is a good bet to make","If they won once, they will probably keep winning again","Wins happen, but the edge wins over many bets","The game must be broken in the player’s favor somehow"],2,"Your 10,000-play test showed it: some players win, but the house always comes out ahead in the long run.",function(){nextBtn($("q"),"See my results",true)});
+}
+var STEPS=[stepStart,stepLearn,stepBuild,stepTest,stepFeel,stepPitch,stepExit,stepResults];
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, 3rd 25%, then 0 */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.5:tries===3?0.25:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 50% credit. ":tries===3?"Correct on the third try: 25% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
+/* Bonus challenge round: does not count toward the score */
+var CH=[["A spinner has 10 equal slices. You win on 1 slice, and a win pays 8 to 1. What is the house edge?", ["About 1%", "About 10%", "About 20%", "About 50%"], 1, "EV = (1/10 × $8) − (9/10 × $1) = −$0.10 per $1. The house keeps about 10%."], ["Two dice: what total is MOST likely?", ["2, because it’s the lowest total", "12, because it’s the highest total", "7", "Every total is equally likely"], 2, "There are 6 ways to make 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) out of 36. Only 1 way each to make 2 or 12."], ["You flip 3 coins. What is the chance of getting 3 heads?", ["1 in 3", "1 in 8", "1 in 6", "1 in 2"], 1, "½ × ½ × ½ = 1/8. There are 8 possible results and only one is HHH."], ["A game pays 30 to 1 on a 1-in-36 chance. Who has the edge?", ["The player, by a lot", "Nobody; it’s exactly fair", "The house, about 14%", "The house, about 50%"], 2, "Fair would be 35 to 1. EV = (1/36 × $30) − (35/36 × $1) = −$5/36 ≈ −14 cents per $1."], ["Why do casinos like games with fast play, like slots?", ["Fast games have no house edge at all", "More bets per hour means the edge takes more per hour", "Players win more often in fast games, so they stay longer", "Fast games are cheaper to make"], 1, "The edge takes a small cut of every bet. More bets per hour means more money for the house per hour."], ["A game has a 10% house edge. A player bets $5 a play, 200 times. About how much should they expect to lose?", ["About $10", "About $50", "About $100", "About $1,000"], 2, "200 × $5 = $1,000 bet in total. 10% of $1,000 = about $100."]];
+
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
+render();
+</script>
+</body>
+</html>

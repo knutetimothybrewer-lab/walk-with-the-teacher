@@ -316,9 +316,12 @@ Student link once GitHub Pages is on: `https://YOUR-USER.github.io/walk-with-the
 
 ## Unit 5, Days 1-4 activities
 
+Day 1 deck (`slides/unit5-day2.html`, blueprint theme) includes a gold-coin dice table game ("Beat the House": pays 4 to 1 on a 1-in-6 roll, 16.7% edge) with an online table for absent students, a 20-player roulette drift demo, house edge by game (Nevada 2025), a re-betting (churn) slider and the 2019-2025 sports betting trend.
+
 Self-paced pages with locked steps, auto-checked questions (full credit first try, half credit second try), written answers and a Download screenshot results card.
 
-- Day 1, Data Detective (`unit5-day2-data-detective/`): lottery odds, house hold, expected value, gambler's fallacy, Delaware kiosks. Use after `house-edge/`. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day2-data-detective/`
+- Day 1, Game Studio (`unit5-day2-game-studio/`): students design a casino game (dice, two dice, a 10-slice spinner or 3 coins), set which results win and the payout, keep the house edge between 2% and 20%, test it 10,000 times, compare a frequent-small-win game with a jackpot game, then write an ad and the truth. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day2-game-studio/`
+- Day 1, Data Detective (`unit5-day2-data-detective/`): lottery odds, 2025 sportsbook hold, expected value, gambler's fallacy, Delaware kiosks. Use after Game Studio (about 15 minutes). The older `house-edge/` lab is still available as an optional extra. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day2-data-detective/`
 - Day 2, Jordan's Case File (`unit5-day3-near-miss/`): near-miss lab, chasing losses, tolerance, variable reward, teen risk data. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day3-near-miss/`
 - Day 3, Ad Teardown (`unit5-day4-ad-teardown/`): the vig, five fictional ads, "risk-free" fine print, build a counter-PSA. `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day4-ad-teardown/`
 - Day 4, Help Desk (`unit5-day5-help-desk/`): warning signs, consequences, decision steps, refusal, where to get help. Then the unit summative (`unit5-gambling/`). `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-day5-help-desk/`
