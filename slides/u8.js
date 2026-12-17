@@ -22,4 +22,17 @@ R.trimesters=function(s,o){var T=o.total||40;
 /* path: numbered steps that light up one at a time, in rows of 4 */
 R.path=function(s,o){if(o.dark)s.className+=" dark";
   s.innerHTML='<div class="kicker">'+esc(o.k||"Step by step")+'</div><h2>'+md(o.h)+'</h2><div class="u8path" style="grid-template-columns:repeat('+(o.cols||4)+',1fr)">'+o.steps.map(function(x,i){return '<div class="u8st frag"><i>'+(i+1)+'</i><b>'+md(x.t)+'</b><span>'+md(x.d||"")+'</span></div>'}).join("")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');};
+/* spectrum: a green-to-red bar; tap each chip to place it (shows zone + why) */
+R.spectrum=function(s,o){s.className+=" dark";var Z={h:["Healthy","#16a34a"],u:["Unhealthy","#eab308"],a:["Abusive","#dc2626"]};
+  var zones=o.zones?'<div class="u8zones">'+o.zones.map(function(z){return '<div class="u8zone frag" style="--zc:'+Z[z.z][1]+'"><b>'+esc(Z[z.z][0])+'</b><p>'+md(z.d)+'</p></div>'}).join("")+'</div>':'';
+  var chips=o.items?'<div class="u8chips" style="grid-template-columns:repeat('+(o.cols||2)+',1fr)">'+o.items.map(function(it,i){return '<button class="u8chip" data-i="'+i+'" style="--zc:'+Z[it.z][1]+'"><i>'+(i+1)+'</i><span>'+md(it.t)+'<small style="display:none"></small></span></button>'}).join("")+'</div>':'';
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The relationship spectrum")+'</div><h2>'+md(o.h)+'</h2><div class="u8sp"><div class="u8bar"><span style="left:3%">HEALTHY</span><span style="left:40%">UNHEALTHY</span><span style="right:3%">ABUSIVE</span>'+(o.items||[]).map(function(it,i){return '<b class="u8pin" data-i="'+i+'" style="left:'+it.x+'%"></b>'}).join("")+'</div>'+zones+chips+'</div>'+(o.cap?'<div class="cap" style="color:rgba(255,255,255,.7)">'+md(o.cap)+'</div>':'');
+  s.querySelectorAll(".u8chip").forEach(function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.i,it=o.items[i];b.classList.add("done");
+    var sm=b.querySelector("small");sm.style.display="block";sm.innerHTML='<b>'+esc(Z[it.z][0])+'.</b> '+md(it.why||"");
+    s.querySelectorAll(".u8pin").forEach(function(p){p.classList.toggle("on",+p.dataset.i===i)})}});};
+/* say3: a situation and its passive, aggressive and assertive versions, revealed in order */
+R.say3=function(s,o){s.className+=" dark";var C3=[["Passive","#60a5fa"],["Aggressive","#ef4444"],["Assertive","#22c55e"]];
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Say it three ways")+'</div><h2>'+md(o.h)+'</h2><div class="u8sit">'+md(o.sit)+'</div><div class="u8s3">'+o.lines.map(function(l,i){return '<div class="frag" style="--zc:'+C3[i][1]+'"><b>'+C3[i][0]+'</b><q>'+md(l.q)+'</q><span>'+md(l.d)+'</span></div>'}).join("")+'</div>'+(o.cap?'<div class="cap" style="color:rgba(255,255,255,.7)">'+md(o.cap)+'</div>':'');};
+/* spectrum theme: every slide is dark */
+Object.keys(R).forEach(function(k){var f=R[k];R[k]=function(s,o){f(s,o);if(/\bth-spectrum\b/.test(document.body.className)&&!/\bdark\b/.test(s.className))s.className+=" dark";};});
 }]);

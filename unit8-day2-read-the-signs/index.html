@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the Signs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit8-shared/sim8.css">
+<style>
+/* Day 2 look: the spectrum (dark, with a green-yellow-red bar) */
+:root{--bg:#0e1117;--surface:#171c25;--ink:#e8edf3;--muted:#a9b4c2;--line:#2a3342;--brand:#22c55e;--brand-soft:#1f2a37;--accent:#facc15;--ok:#22c55e;--ok-soft:#12321f;--warn:#fbbf24;--warn-soft:#3a2a12;--bad-soft:#3b1518;--hero:linear-gradient(135deg,#14532d 0%,#1f2937 55%,#7f1d1d 100%)}
+.bar{border-bottom:0;box-shadow:0 4px 0 0 transparent}
+.bar::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#16a34a,#84cc16 25%,#facc15 50%,#f97316 72%,#dc2626)}
+.hero::after{content:"HEALTHY · UNHEALTHY · ABUSIVE";position:absolute;left:26px;right:26px;bottom:12px;padding-top:14px;font:700 12px var(--fb);letter-spacing:.18em;opacity:.8;background:linear-gradient(90deg,#16a34a,#facc15 50%,#dc2626) top/100% 7px no-repeat;border-radius:3px}
+.hero{padding-bottom:58px}
+.tl div{background:#202838}
+.wk{display:grid;gap:8px;margin:12px 0}
+.wk div{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;background:#202838;border-radius:12px;padding:10px 14px;border-left:6px solid var(--c)}
+.wk b{font-family:var(--fd);color:var(--c)}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.styles div{background:#202838;border-radius:10px;padding:10px 12px;font-size:14px;border-top:5px solid var(--c)}
+.styles b{display:block;font-family:var(--fd);font-size:16px;color:var(--c)}
+@media (max-width:600px){.styles{grid-template-columns:1fr}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit8-sim.js"></script><script src="../i18n/es-unit8-day2-read-the-signs.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Read the Signs</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">If something in your own life feels wrong, talk to a trusted adult or the school counselor. loveisrespect: call 1-866-331-9474 or text LOVEIS to 22522, 24/7. In danger right now: call 911.</div>
+<script>
+var Z=["Healthy","Unhealthy","Abusive"],ST=["Passive","Aggressive","Assertive"];
+window.SIM={key:"readSigns.u8d2.v1",tag:"u8d2",unitLine:"Health · Unit 8 · Day 2",title:"Read the Signs",
+intro:"Five short parts: what healthy looks like, placing moments on the spectrum, one story over six weeks, saying it three ways, and where to get help. Everyone in these stories is fictional. Keep trying until each answer is right; your first try counts most.",
+parts:[
+{name:"Healthy basics",h:"What healthy looks like",
+ lead:'<p>Healthy relationships, with family, friends or a partner, share the same things: <b>respect, trust, honesty, support, communication</b>, and each person keeps <b>their own life</b>.</p><div class="tl"><div><b>Healthy</b>Equal say. You can disagree safely.</div><div><b>Unhealthy</b>Jealousy, guilt trips, pressure, ignoring boundaries.</div><div><b>Abusive</b>Power and control: threats, isolation, monitoring, violence.</div></div>',
+ qs:[["Which is a sign of a healthy relationship?",["You can disagree without being afraid","They check your phone to show they care","They choose which friends you can see","They need an answer to every text right away"],0,"Being able to disagree safely is a key healthy sign. The others are about control."],
+     ["Which family moment shows healthy communication?",["They agree on a curfew together after a calm talk","Nobody talks about the curfew, and everyone just stays mad","A parent yells and takes the phone away with no explanation at all","The teen sneaks out instead of bringing up the problem"],0,"Talking calmly and finding an answer together is healthy. Silence, yelling and sneaking out all make the problem bigger."],
+     ["Families come in many shapes. What matters most for a healthy family?",["How the people in it treat each other","Having exactly two parents in one house","Never having any arguments at all, ever","Having a lot of money for nice things"],0,"Any family shape can be healthy. What matters is respect, support and how conflict gets handled."]]},
+{name:"Spectrum",h:"Place it on the spectrum",
+ lead:'<p>Read each moment. Is it <b>healthy</b>, <b>unhealthy</b> or <b>abusive</b>? Think about respect, pressure, and who has power and control.</p>',
+ qs:[["Your friend asks before posting a photo of you.",Z,0,"Healthy. Asking first respects your privacy and your choice.",1],
+     ["Your partner gets jealous and sulks every time you go to practice.",Z,1,"Unhealthy. Jealousy and guilt trips are warning signs. Talk about it, and notice if it keeps happening.",1],
+     ["Someone you are dating shoves you during an argument.",Z,2,"Abusive. Physical violence is never okay and never your fault. Tell a trusted adult.",1],
+     ["Your brother calls you names when he loses a game, then laughs it off.",Z,1,"Unhealthy. Put-downs hurt even as a “joke.” An I-statement can help: tell him how it makes you feel.",1],
+     ["Your partner tracks your location and gets angry if you turn it off.",Z,2,"Abusive. Monitoring someone is a form of control, also called digital abuse.",1],
+     ["Your parent says no to a party, but explains why and listens to you.",Z,0,"Healthy. You might not like the answer, but explaining and listening is respectful.",1],
+     ["A friend keeps pressuring you to skip class after you already said no.",Z,1,"Unhealthy. Ignoring your “no” is a boundary problem. A real friend accepts it.",1],
+     ["Your partner says they will hurt themselves if you break up.",Z,2,"Abusive. This is a way to control you. Their safety matters too: tell a trusted adult, and anyone can call or text 988.",1]]},
+{name:"Six weeks",h:"One story over six weeks",
+ lead:'<p>Jordan and Sam (fictional) started dating this fall. Read what happens each week.</p><div class="wk"><div style="--c:#22c55e"><b>Week 1</b>Sam texts good luck before Jordan’s game and comes to watch.</div><div style="--c:#a3e635"><b>Week 2</b>Sam gets upset when Jordan hangs out with friends and doesn’t text back for an hour.</div><div style="--c:#facc15"><b>Week 3</b>Sam asks for Jordan’s phone password “to prove you have nothing to hide.”</div><div style="--c:#fb923c"><b>Week 4</b>Sam tells Jordan to stop following certain friends online.</div><div style="--c:#f97316"><b>Week 5</b>Sam turns on location sharing and gets angry when Jordan turns it off.</div><div style="--c:#dc2626"><b>Week 6</b>During an argument, Sam grabs Jordan’s arm hard and won’t let go.</div></div>',
+ qs:[["Which week shows the first unhealthy warning sign?",["Week 1","Week 2","Week 4","Week 6"],1,"Week 2: getting upset about time with friends and slow replies is the first warning sign.",1],
+     ["Weeks 3 to 5 have something in common. What is it?",["Sam is controlling Jordan’s phone, friends and location","Sam is just showing how much they really care about Jordan","Jordan must be doing something wrong to cause all of it","These are normal steps that happen in every relationship"],0,"Passwords, who you follow and where you are: Sam is taking more and more control. That is a pattern, not caring."],
+     ["What happened in week 6 is:",["Abusive. Grabbing someone is never okay","Unhealthy, but a normal part of arguing","Healthy, because they were both upset","Jordan’s fault for starting the argument"],0,"Grabbing and holding someone is physical abuse. It is never the victim’s fault."],
+     ["Jordan’s friend notices all this. What is the most helpful first step?",["Listen, believe Jordan, and help find a trusted adult","Post about Sam online so that everybody at school knows","Tell Jordan it is their own fault for staying with Sam","Stay out of it completely because it is not your business"],0,"Listen without judging, believe them, and help them reach a trusted adult or a helpline like loveisrespect."]]},
+{name:"Say it three ways",h:"Passive, aggressive, assertive",
+ lead:'<div class="styles"><div style="--c:#60a5fa"><b>Passive</b>Hides what you need. “It’s fine, whatever.”</div><div style="--c:#ef4444"><b>Aggressive</b>Attacks: yelling, insults, blame.</div><div style="--c:#22c55e"><b>Assertive</b>Clear and respectful. Says what you feel and need.</div></div><p><b>I-statement:</b> I feel … when … because … I need … (or Can we …)</p><p>Which style is each line?</p>',
+ qs:[["“Whatever, it doesn’t matter.” (Your brother took your charger again.)",ST,0,"Passive. You hide what you need, and the problem keeps happening.",1],
+     ["“You never let me do anything! You’re the worst!” (An argument about curfew.)",ST,1,"Aggressive. Blame and insults start a fight instead of solving the problem.",1],
+     ["“I feel left out when I’m the only one home by 10. Can we try 11 on weekends if I text you at 10?”",ST,2,"Assertive. It names a feeling, explains why, and offers a fair plan.",1],
+     ["“Fine. I’ll stay home.” (You are upset but say nothing else.)",ST,0,"Passive. Going along while upset keeps your real feelings hidden.",1],
+     ["Which shows the parts of an I-statement?",["I feel… when… because… I need…","You always… you never… so you need to…","I’m sorry… but… whatever…","Fine… forget it… never mind…"],0,"I feel (the feeling), when (what happened), because (why it matters), I need (your request)."]],
+ write:{id:"w1",label:"My assertive I-statement",prompt:"Conflict card: your parent says you have to babysit your younger cousin on the night of a friend’s birthday party. Write an assertive I-statement you could say.",hint:"Use I feel… when… because… and end with a request or a compromise.",min:50}},
+{name:"Getting help",h:"Where to get help",
+ lead:'<p>If a relationship feels wrong, you don’t have to handle it alone. It is never the victim’s fault.</p><div class="tl"><div><b>Trusted adult</b>Parent or guardian, counselor, nurse, coach, teacher</div><div><b>loveisrespect</b>1-866-331-9474 · text LOVEIS to 22522 · 24/7</div><div><b>In danger</b>Call 911. In a crisis, call or text 988.</div></div>',
+ qs:[["Which is a free, confidential, 24/7 helpline about dating relationships?",["loveisrespect: text LOVEIS to 22522","A comment section on a video","A group chat with your partner’s friends","The partner who is causing the problem"],0,"loveisrespect is a national helpline for teens and young adults, by phone, text or chat."],
+     ["In Delaware, what must every school district have?",["A teen dating violence policy","A rule that bans all dating","A class on how to pick a partner","Nothing; schools stay out of it"],0,"Delaware law (14 Del. C. § 4166) requires every district to have a teen dating violence policy. A counselor or administrator can help."],
+     ["If someone is in danger right now, what should you do?",["Call 911","Wait to see if it gets worse","Post about it first","Text the person causing it"],0,"Danger right now means call 911."]]}
+],
+challenge:[
+ ["What is the main difference between unhealthy and abusive?",["Abuse is a pattern of power and control","Abuse only counts if someone is hit hard","Unhealthy relationships are always worse","There is no difference between them at all"],0,"Abuse is about one person gaining power and control over the other, through threats, monitoring, isolation or violence."],
+ ["Why can controlling behavior be hard to spot at first?",["It can look like caring or attention","It always starts with physical violence","Only adults experience controlling partners","Controlling people always tell you upfront"],0,"Checking in constantly or wanting you all to themselves can feel flattering at first."],
+ ["About what share of high school students reported physical dating violence in the past year (CDC, 2023)?",["About 1 in 100","About 1 in 10","About 1 in 2","Almost none"],1,"About 1 in 10, according to the CDC’s 2023 Youth Risk Behavior Survey."],
+ ["Which response to a friend with a controlling partner is assertive?",["I’m worried about you. Can we talk to the counselor together?","You’re so dumb for dating them","Nothing; it’s not my problem","I’m going to go yell at them for you right now in front of everyone"],0,"It names your feeling and offers a clear, respectful next step."]
+]};
+</script>
+<script src="../unit8-shared/sim8.js"></script>
+</body>
+</html>
