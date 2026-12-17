@@ -606,6 +606,9 @@ R.forecast=function(s,o){s.className+=" dark";var LAT=o.lat||39.74,LON=o.lon||-7
     .then(function(d){var a=Math.round(d[0].current.us_aqi),u=Math.round(d[0].current.uv_index*10)/10,h=Math.round(d[1].current.apparent_temperature);if(isNaN(a)||isNaN(h))throw 0;put("a",a,aqiCat(a));put("u",u,uvCat(u));put("h",h,hiCat(h));})
     .catch(sample);}
   s._enter=load;};
+/* Newsroom fact-check: tap a claim to stamp it TRUE / FALSE / MISLEADING (Unit 3 Day 4). */
+R.stamps=function(s,o){s.innerHTML='<div class="kicker">'+esc(o.k||"Fact check")+'</div><h2>'+md(o.h)+'</h2><div class="stw" style="grid-template-columns:repeat('+(o.cols||3)+',1fr)">'+o.items.map(function(c){var v=c.v.toLowerCase();return '<div class="stc noadv" data-v="'+esc(v)+'"><div class="stq">'+md(c.c)+'</div><div class="stn"><span>'+md(c.n)+'</span></div><div class="stp st-'+esc(v)+'"><span>'+esc(c.v)+'</span></div><div class="sth"><span>'+esc(o.hint||"Tap to check")+'</span></div></div>'}).join("")+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  s.querySelectorAll(".stc").forEach(function(c){c.onclick=function(e){e.stopPropagation();c.classList.toggle("on")}});};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+(sec<60?sec+' sec':Math.round(sec/60*10)/10+' min')+'</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 /* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
