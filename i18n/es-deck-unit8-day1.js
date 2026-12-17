@@ -174,7 +174,7 @@ window.ES=Object.assign(window.ES||{},{
 "Body Systems Lab": "Laboratorio de sistemas del cuerpo",
 "Puberty myth or fact": "Mito o hecho de la pubertad",
 "Label both systems": "Etiqueta los dos sistemas",
-"Ovulation to birth, in order": "De la ovulación al nacimiento, en orden",
+"Ovulation to birth: what comes next": "De la ovulación al nacimiento: qué sigue",
 "Trusted answers + a note to a cousin": "Respuestas confiables + una nota a un primo",
 "Worksheet, then talk": "Hoja de trabajo, luego conversación",
 "Wrap it up": "Para cerrar",
