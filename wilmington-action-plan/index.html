@@ -139,6 +139,7 @@ table.dt input,table.dt select{padding:7px 8px;font-size:.92rem}
 .ready ul{list-style:none;margin:0;padding:0}
 .ready li{padding:3px 0 3px 26px;position:relative;font-size:.93rem}
 .ready li::before{content:"";position:absolute;left:4px;top:8px;width:11px;height:11px;border:1.5px solid var(--muted)}
+.ready li.opt{color:var(--muted)} .ready li.opt::before{border-style:dashed}
 .ready li.ok{color:var(--ok)} .ready li.ok::before{content:"✓";border-color:var(--ok);font-size:10px;line-height:10px;text-align:center;font-weight:700}
 .navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .note{border-left:4px solid var(--lookline);background:var(--warnbg);padding:10px 14px;margin:14px 0;font-size:.93rem}
@@ -301,6 +302,7 @@ table.rub th{background:var(--soft);text-align:left}
   .rpt table,.rpt .pitch{break-inside:avoid}
 }
 </style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-wilmington-action-plan.js"></script><script src="../i18n/i18n.js"></script>
 </head>
 <body>
 <header class="top">
@@ -323,7 +325,7 @@ table.rub th{background:var(--soft);text-align:left}
   <div class="db" id="rubricBody"></div>
 </dialog>
 
-<div id="printArea"></div>
+<div id="printArea" data-no-es></div>
 <input type="file" id="loadFile" accept=".json,application/json" hidden>
 
 <script>
@@ -334,24 +336,22 @@ var CONFIG = {
   courseName: 'Health · Unit 3: Community and Environmental Health',
   teacherName: 'Mr. Brewer',
   submitWhere: 'Schoology',          // where students turn in the PDF report + PNG poster
-  minSources: 2,                      // minimum credible sources
+  minSources: 1,                      // minimum credible sources (a second one is optional)
   flagPastes: true,                   // report lists fields where large blocks of text were pasted
   blocks: ['Block 1/2', 'Block 3/4', 'Block 5/6', 'Block 8/9'],
   storageKey: 'wilmActionPlan.90min'
 };
 
-/* Rubric: 10 criteria x 4 points = 40. Edit freely. */
+/* Rubric: the advocacy chain, 8 criteria x 4 points = 32. Edit freely. */
 var RUBRIC = [
-  { c: 'Problem & population', d: 'A specific Wilmington problem, the place, and who is affected most, in the student’s own words.' },
-  { c: 'Public health lens', d: 'Explains why this is a population-level (public health) problem and not only treatment (healthcare); sort completed.' },
-  { c: 'Credible evidence', d: 'Two sources, at least one local, each with a fact in the student’s own words and an honest STOP check and trust rating.' },
-  { c: 'Local number', d: 'A real Wilmington or New Castle County number with year, units and source, plus what it cannot prove.' },
-  { c: 'Influences & root cause', d: 'Three influences that fit Wilmington, and one root cause chosen with a reason.' },
-  { c: 'Who has power', d: 'A real, named decision-maker who can make the change, confirmed with a link.' },
-  { c: 'Action plan', d: 'Specific, realistic, aimed at the root cause, with evidence that a similar solution has worked.' },
+  { c: 'Problem & who is affected', d: 'A specific Wilmington problem, the place, and who is affected most, in the student’s own words.' },
+  { c: 'Credible evidence', d: 'At least one credible source about Wilmington or Delaware, with a fact in the student’s own words and an honest source check.' },
+  { c: 'Local number', d: 'A real Wilmington or New Castle County number with year, units and source.' },
+  { c: 'Root cause', d: 'One root cause the plan targets, with a reason that fits Wilmington.' },
+  { c: 'Who has the power', d: 'A real, named decision-maker who can make the change, confirmed with a link, and what they can do.' },
+  { c: 'Realistic fix', d: 'Specific and realistic for Wilmington, aimed at the root cause; the strongest plans change a rule, a place or a service.' },
   { c: 'Measuring success', d: 'A measure, a target and a date that would show whether the plan worked.' },
-  { c: 'Advocacy message & poster', d: 'Accurate, persuasive without exaggerating, a clear call to action, and numbers that match the sources.' },
-  { c: 'Reflection', d: 'Thoughtful, individual answers that show how the student’s thinking changed.' }
+  { c: 'The ask (one-sentence pitch)', d: 'Names the decision-maker, one specific action and the strongest evidence, without exaggerating.' }
 ];
 
 var LEVELS = [
@@ -473,7 +473,7 @@ function blank() {
     student: { name:'', block:'', group:'', date:'' },
     issue: { topic:'', custom:'', approved:false, hood:'', where:'', problem:'', whyLocal:'', question:'' },
     lens: { sort:{}, checked:false, firstScore:null, why:'', population:'', disparity:'', cantTell:'' },
-    sources: [srcBlank(), srcBlank()],
+    sources: [srcBlank()],
     data: { measure:'', rows:[rowBlank('Wilmington or New Castle County'), rowBlank('Delaware'), rowBlank('United States')], shows:'', cantProve:'' },
     infl: { individual:{t:'',src:''}, social:{t:'',src:''}, environmental:{t:'',src:''}, media:{t:'',src:''}, policy:{t:'',src:''}, root:'', rootWhy:'' },
     power: { efforts:[effBlank()], existing:'', decider:'', deciderRole:'', level:'', powerHow:'', foundAt:'', canAct:'', allies:'' },
@@ -567,8 +567,8 @@ var F = {
   }
 };
 function look(title, inner){ return '<div class="look"><h4>'+title+'</h4>'+inner+'</div>'; }
-function linkChips(keys){ return '<div class="chips">'+keys.map(function(k){ var L = LINKS[k]; return L ? '<a class="chip" href="'+L[1]+'" target="_blank" rel="noopener">'+esc(L[0])+' ↗</a>' : ''; }).join('')+'</div>'; }
-function searches(list){ if (!list || !list.length) return ''; return '<div class="srch">'+list.map(function(q){ return '<a href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">'+esc(q)+'</a>'; }).join('')+'</div>'; }
+function linkChips(keys){ return '<div class="chips" data-no-es>'+keys.map(function(k){ var L = LINKS[k]; return L ? '<a class="chip" href="'+L[1]+'" target="_blank" rel="noopener">'+esc(L[0])+' ↗</a>' : ''; }).join('')+'</div>'; }
+function searches(list){ if (!list || !list.length) return ''; return '<div class="srch" data-no-es>'+list.map(function(q){ return '<a href="https://www.google.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">'+esc(q)+'</a>'; }).join('')+'</div>'; }
 
 /* =====================================================================
    ANIMATED SCENES (inline SVG + CSS; still images when reduced motion is on)
@@ -624,10 +624,10 @@ var SCENES = {
         '<g transform="rotate('+(i-1)*3+' 55 65)"><rect x="14" y="16" width="60" height="8" fill="'+C.ink+'"/>'+[36,50,64,78,92,106].map(function(y){ return '<rect x="14" y="'+y+'" width="'+(y%28?82:58)+'" height="4" fill="'+C.muted+'"/>'; }).join('')+'</g></g></g>';
     });
     body += '<g transform="translate(150,60)"><g class="sweep"><circle r="34" fill="rgba(255,255,255,.35)" stroke="'+C.ink+'" stroke-width="5"/><path d="M24 24 L52 52" stroke="'+C.ink+'" stroke-width="9" stroke-linecap="round"/></g></g>';
-    ['S','T','O','P'].forEach(function(ch,i){ var x = 560+i*54;
+    ['✓','✓','✓','✓'].forEach(function(ch,i){ var x = 560+i*54;
       body += '<g transform="translate('+x+',62)"><g class="stamp"'+dd(1.0+i*0.35)+'><rect x="-22" y="-22" width="44" height="44" fill="'+C.brick+'" transform="rotate('+(i%2?-4:4)+')"/><text y="10" text-anchor="middle" class="sbig" fill="'+C.cream+'">'+ch+'</text></g></g>';
     });
-    return svg(170, body + label(640,130,'Source · Timeliness',2.4,C.ink,'middle') + label(640,150,'Objective · Proof',2.5,C.ink,'middle'), 'Documents checked with a magnifying glass and stamped S, T, O, P');
+    return svg(170, body + label(640,130,'Who made it · When',2.4,C.ink,'middle') + label(640,150,'Selling? · Who agrees',2.5,C.ink,'middle'), 'Documents checked with a magnifying glass and stamped with check marks');
   },
   data: function(){
     var body = ln('M90 20 V140 H560','draw',0) ;
@@ -765,12 +765,12 @@ var lastRendered = null, topicChanged = false, lastOk = {};
    STEPS
    ===================================================================== */
 var STEPS = [
- { id:'start', t:'Start here', s:'Name and the plan', m:2,
+ { id:'start', t:'Start here', s:'Name and the plan', m:1,
    render: function(){
-     return '<div class="card"><div class="kicker">'+esc(CONFIG.courseName)+' · about 2 minutes</div><h2>Community Health Action Plan: Wilmington</h2>'+
-     '<p class="lead">In one class period you will pick a real health problem in Wilmington, find evidence, figure out who can fix it, and write a plan. This page then builds a <b>report</b> and a <b>poster</b> from your work. You turn in both.</p>'+
+     return '<div class="card"><div class="kicker">'+esc(CONFIG.courseName)+' · about 1 minute</div><h2>Community Health Action Plan: Wilmington</h2>'+
+     '<p class="lead">In about 30 minutes you will follow the advocacy chain: pick a real health problem in Wilmington, find evidence, name who has the power to fix it, design a realistic fix, and write a one-sentence pitch for Pitch Day. This page then builds a <b>report</b> (and a <b>poster</b>, if your teacher asks) from your work.</p>'+
      '<div class="why"><b>This page is a guide, not an answer key.</b> It tells you what to look up. You do the research, the thinking and the writing. Blank boxes show up as <b>[missing]</b> on your report.</div>'+
-     '<h3>Your 90 minutes</h3><table class="dt"><tbody>'+STEPS.slice(1).map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td style="width:90px">'+x.m+' min</td></tr>'; }).join('')+'</tbody></table>'+
+     '<h3>Your time</h3><table class="dt"><tbody>'+STEPS.slice(1).map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td style="width:90px">'+(x.m?x.m+' min':'optional')+'</td></tr>'; }).join('')+'</tbody></table>'+
      '<p class="help">Watch the clock in each step. If you are stuck on one box for more than 3 minutes, write your best answer and move on.</p>'+
      '<div class="row">'+F.line('student.name','Your first and last name',{ph:'First Last'})+
      F.select('student.block','Your block',[['','Choose']].concat(CONFIG.blocks.map(function(b){return [b,b];})))+'</div>'+
@@ -780,10 +780,10 @@ var STEPS = [
    },
    checks: function(){ return [[has(S.student.name,2),'Write your first and last name'],[!!S.student.block,'Choose your block']]; }
  },
- { id:'issue', t:'1. Problem & public health lens', s:'Pick it, frame it', m:12,
+ { id:'issue', t:'1. Problem & who is affected', s:'Pick it, frame it', m:6,
    render: function(){
      var t = topic();
-     var html = '<div class="card"><div class="kicker">Step 1 · about 12 minutes</div><h2>Pick a real problem in Wilmington</h2>'+
+     var html = '<div class="card"><div class="kicker">Step 1 · about 6 minutes</div><h2>Pick a real problem in Wilmington</h2>'+
        '<p class="lead">Choose one. Pick something you have seen, heard about, or care about.</p><div class="topics">'+
        TOPICS.map(function(x){ return '<button type="button" class="topic'+(S.issue.topic===x.id?' on':'')+'" data-topic="'+x.id+'"><span class="em">'+('0'+(TOPICS.indexOf(x)+1)).slice(-2)+'</span><b>'+esc(x.name)+'</b><span>'+esc(x.q)+'</span></button>'; }).join('')+'</div></div>';
      if (!t) return html;
@@ -801,7 +801,7 @@ var STEPS = [
          '<label><input type="radio" name="sort_'+it[0]+'" data-sort="'+it[0]+'" value="hc"'+(v==='hc'?' checked':'')+'>Healthcare</label>'+
          '<label><input type="radio" name="sort_'+it[0]+'" data-sort="'+it[0]+'" value="ph"'+(v==='ph'?' checked':'')+'>Public health</label></div>'+fb+'</div>';
      }).join('');
-     html += sceneInline('lens') + '<div class="card"><h3 style="margin-top:0">Healthcare or public health?</h3>'+
+     html += sceneInline('lens') + '<div class="card"><h3 style="margin-top:0">Healthcare or public health? <small>(optional review from Day 2)</small></h3>'+
        '<p class="help"><b>Healthcare</b> treats one person who is already sick or hurt. <b>Public health</b> protects a whole population by changing conditions, rules and services before people get sick. Sort these, then press Check.</p>'+
        '<div class="sort">'+rows+'</div><div class="exportbar"><button class="btn small" type="button" data-act="checksort">Check my sort</button>'+
        (S.lens.checked?'<span style="align-self:center">You got <b>'+sortScore()+' of '+SORT_ITEMS.length+'</b>.'+(S.lens.firstScore!=null?' (First try: '+S.lens.firstScore+')':'')+'</span>':'')+'</div>'+
@@ -811,10 +811,10 @@ var STEPS = [
    checks: function(){ var t = topic(); return [
      [!!t,'Pick an issue'], [!t || t.id!=='other' || (has(S.issue.custom) && S.issue.approved),'Name your issue and get teacher approval'],
      [has(S.issue.hood) && has(S.lens.population,2),'Say where, and who is affected most'], [has(S.issue.problem,20),'Describe the problem (20+ words)'],
-     [S.lens.checked && sortedCount()===SORT_ITEMS.length,'Sort all '+SORT_ITEMS.length+' and press Check'],
-     [has(S.lens.why,20),'Explain the public health lens (20+ words)']]; }
+     [S.lens.checked && sortedCount()===SORT_ITEMS.length,'Sort all '+SORT_ITEMS.length+' and press Check',1],
+     [has(S.lens.why,20),'Explain the public health lens (20+ words)',1]]; }
  },
- { id:'evidence', t:'2. Evidence & one local number', s:'2 sources + STOP', m:20,
+ { id:'evidence', t:'2. Evidence & one local number', s:'1 source + a number', m:8,
    render: function(){
      var t = topic()||{s:[],l:[]};
      var cards = S.sources.map(function(s,i){
@@ -823,17 +823,17 @@ var STEPS = [
          '<div class="row">'+F.line(p+'title','Title of the page or article')+F.line(p+'org','Who published it?',{ph:'Agency, university, news outlet…'})+'</div>'+
          '<div class="row">'+F.line(p+'url','Link',{type:'url',ph:'https://'})+F.select(p+'local','About Wilmington or Delaware?',[['','Choose'],['wilm','Yes, Wilmington or New Castle County'],['de','Yes, Delaware'],['us','No, national']])+'</div>'+
          F.text(p+'fact','Most useful fact, in your own words',{min:10,rows:2,ph:'According to ___, ___.'})+
-         '<p class="help" style="margin:10px 0 4px"><b>STOP check:</b> tick each one this source passes.</p><div class="checks">'+
-         [['S','Source: experts publish it'],['T','Timely: from the last 5 years'],['O','Objective: informing, not selling'],['P','Proof: shows data or cites sources']].map(function(q){
+         '<p class="help" style="margin:10px 0 4px"><b>Source check:</b> tick each one this source passes.</p><div class="checks">'+
+         [['S','Investigated: experts or a trusted agency made it'],['T','Timely: from the last 5 years'],['O','Not selling anything'],['P','Better coverage: other trusted sources agree']].map(function(q){
            return '<label><input type="checkbox" data-path="'+p+q[0]+'"'+(s[q[0]]?' checked':'')+'> '+q[1]+'</label>'; }).join('')+'</div>'+
          F.select(p+'trust','So how much do you trust it?',[['','Choose'],['high','A lot'],['medium','Some'],['low','Not much, I should find a better one']])+'</div>';
      }).join('');
      var so = [['','Which source?']].concat(S.sources.map(function(s,i){return [String(i),(i+1)+'. '+(s.org||s.title||'Source '+(i+1))];}));
      var r0 = S.data.rows[0], r1 = S.data.rows[1];
-     return '<div class="card"><div class="kicker">Step 2 · about 20 minutes</div><h2>Find two credible sources</h2>'+
-       '<p class="lead">You need <b>2 sources</b>. At least one must be about <b>Wilmington or Delaware</b>. Spend about 8 minutes on each.</p>'+
+     return '<div class="card"><div class="kicker">Step 2 · about 8 minutes</div><h2>Find a credible source</h2>'+
+       '<p class="lead">You need <b>1 source</b> about <b>Wilmington or Delaware</b> (a second source is optional). Spend about 5 minutes on it.</p>'+
        look('Look it up','<p>Start with these searches for your issue, or the sites below. Add <i>"Wilmington Delaware"</i> to any search. Skip ads, AI summaries and sites selling something.</p>'+searches(t.s)+linkChips(['whyy','spotlight','chr','places'].concat(t.l||[]).filter(function(v,i,a){return a.indexOf(v)===i;}).slice(0,6)))+
-       cards+(S.sources.length<4?'<button class="btn alt small" type="button" data-act="addsrc">+ Add a third source (optional)</button>':'')+'</div>'+
+       cards+(S.sources.length<4?'<button class="btn alt small" type="button" data-act="addsrc">+ Add another source (optional)</button>':'')+'</div>'+
        sceneInline('data')+'<div class="card"><h3 style="margin-top:0">One local number (about 4 minutes)</h3>'+
        '<p class="help">Find one number for your issue in Wilmington or New Castle County. If you can, find the same kind of number for Delaware or the US to compare. One of your sources may already have it.</p>'+
        look('Quick places for numbers',linkChips(['chr','places','chd','ship']))+
@@ -845,39 +845,39 @@ var STEPS = [
    },
    checks: function(){
      var full = S.sources.filter(srcDone), r0 = S.data.rows[0];
-     return [[full.length>=CONFIG.minSources,'Complete '+CONFIG.minSources+' sources (title, publisher, link, fact, trust rating)'],
+     return [[full.length>=CONFIG.minSources,'Complete '+CONFIG.minSources+' source'+(CONFIG.minSources>1?'s':'')+' (title, publisher, link, fact, trust rating)'],
        [full.some(function(s){return s.local==='wilm'||s.local==='de';}),'At least one source is about Wilmington or Delaware'],
        [has(r0.value) && r0.src!=='' && has(S.data.measure,2),'Enter your local number, what it measures and its source'],
-       [has(S.data.cantProve,10),'Say what the number cannot prove']];
+       [has(S.data.cantProve,10),'Say what the number cannot prove',1]];
    }
  },
- { id:'infl', t:'3. Causes & who decides', s:'Root cause + decision-maker', m:12,
+ { id:'infl', t:'3. Root cause & who has power', s:'Root cause + decision-maker', m:6,
    render: function(){
      var rootOpts = [['','Choose']].concat(INFL.map(function(x){return [x[0],x[1]];}));
-     return '<div class="card"><div class="kicker">Step 3 · about 12 minutes</div><h2>Why does it happen here?</h2>'+
-       '<p class="lead">Fill in <b>any 3</b> of these 5 levels with one sentence each. Use what you read in Step 2.</p>'+
+     return '<div class="card"><div class="kicker">Step 3 · about 6 minutes</div><h2>Why does it happen here?</h2>'+
+       '<p class="lead">Pick the <b>one root cause</b> your plan will target and say why. Writing a sentence for the other levels is optional, but it helps you choose.</p>'+
        INFL.map(function(x){ return F.line('infl.'+x[0]+'.t', x[1]+' <span class="help" style="font-weight:400">· '+x[2]+'</span>', {ph:'In Wilmington, ___ makes this problem worse/better because ___.'}); }).join('')+
        '<div class="row">'+F.select('infl.root','Which ONE will your plan target?',rootOpts)+F.line('infl.rootWhy','Why that one?',{ph:'Changing this would help the most people because ___.'})+'</div></div>'+
-       sceneInline('power')+'<div class="card"><h3 style="margin-top:0">Who has the power to change it? (about 5 minutes)</h3>'+
+       sceneInline('power')+'<div class="card"><h3 style="margin-top:0">Who has the power to change it? (about 4 minutes)</h3>'+
        look('Look it up','<p><b>City:</b> Mayor, your City Council member, city departments. <b>County:</b> County Executive, County Council. <b>State:</b> your state senator or representative, Public Health, DNREC, DelDOT. <b>Schools:</b> school board, principal. Find a <b>real name</b>.</p>'+linkChips(['council','legis','city','county']))+
        '<div class="row">'+F.line('power.decider','Person or group',{ph:'A real name or body'})+F.line('power.deciderRole','Their title or role')+'</div>'+
        F.line('power.powerHow','What can they do about your problem?',{ph:'They can pass / fund / run / enforce ___.'})+
        '<div class="row">'+F.line('power.foundAt','Link where you confirmed who they are',{type:'url',ph:'https://'})+F.line('power.existing','Something already being done (optional)',{ph:'A program, law or group'})+'</div></div>';
    },
    checks: function(){ var n = INFL.filter(function(x){ return has(S.infl[x[0]].t,8); }).length;
-     return [[n>=3,'Fill in 3 influences, 8+ words each ('+n+' of 3)'],[!!S.infl.root && has(S.infl.rootWhy,6),'Choose the influence to target and say why'],
+     return [[n>=3,'Fill in 3 influences, 8+ words each ('+n+' of 3)',1],[!!S.infl.root && has(S.infl.rootWhy,6),'Choose the influence to target and say why'],
        [has(S.power.decider)&&has(S.power.deciderRole),'Name a real decision-maker and their role'],[has(S.power.powerHow,6),'Say what they can do'],[isUrl(S.power.foundAt),'Link where you confirmed who they are']]; }
  },
- { id:'plan', t:'4. Plan & how to measure it', s:'The solution', m:15,
+ { id:'plan', t:'4. A realistic fix & how to measure it', s:'The solution', m:6,
    render: function(){
      var r0 = S.data.rows[0];
-     return '<div class="card"><div class="kicker">Step 4 · about 15 minutes</div><h2>Design your action plan</h2>'+
+     return '<div class="card"><div class="kicker">Step 4 · about 6 minutes</div><h2>Design your action plan</h2>'+
        '<p class="lead">Make it <b>specific</b>, <b>realistic</b> for Wilmington, aimed at your root cause (<b>'+esc(rootName()||'choose one in Step 3')+'</b>), and something <b>'+esc(S.power.decider||'your decision-maker')+'</b> could actually do.</p>'+
        F.line('plan.name','Short name for your plan',{max:60,ph:'A name people would remember'})+
        F.checks('plan.types','What kind of action is it?',[['education','Education or awareness'],['policy','New rule or law'],['environment','Change a place'],['service','New or bigger program'],['enforcement','Enforce an existing rule']],{help:'Awareness alone is rarely enough. The strongest plans change a rule, a place or a service.'})+
        F.text('plan.what','What exactly will happen?',{min:25,rows:3,ph:'___ will ___ in ___. This will help because ___.'})+
        '<div class="row">'+F.line('plan.who','Who carries it out?')+F.line('plan.where','Where in Wilmington?')+'</div>'+
-       look('Look it up (4 minutes): has something like this worked?','<p>Search for your kind of solution on one of these. Look for a rating like <i>scientifically supported</i>, or a city that tried it.</p>'+linkChips(['wwfh','guide']))+
+       look('Look it up (optional): has something like this worked?','<p>Search for your kind of solution on one of these. Look for a rating like <i>scientifically supported</i>, or a city that tried it.</p>'+linkChips(['wwfh','guide']))+
        '<div class="row">'+F.line('plan.evTitle','Name of that evidence')+F.line('plan.evUrl','Link',{type:'url',ph:'https://'})+'</div>'+
        F.line('plan.evSays','What worked, and how is your plan similar?',{ph:'It found ___. My plan is similar because ___.'})+'</div>'+
        sceneInline('measure')+'<div class="card"><h3 style="margin-top:0">How will anyone know it worked? (about 3 minutes)</h3>'+
@@ -886,17 +886,17 @@ var STEPS = [
    },
    checks: function(){ var p = S.plan, m = S.measure; return [
      [has(p.name) && p.types.length>0,'Name your plan and choose the kind of action'],[has(p.what,25),'Describe what will happen (25+ words)'],
-     [has(p.who)&&has(p.where),'Say who carries it out and where'],[has(p.evTitle)&&isUrl(p.evUrl)&&has(p.evSays,8),'Find evidence a similar solution worked'],
+     [has(p.who)&&has(p.where),'Say who carries it out and where'],[has(p.evTitle)&&isUrl(p.evUrl)&&has(p.evSays,8),'Find evidence a similar solution worked',1],
      [has(m.outcome,2)&&has(m.target)&&has(m.byWhen),'Set a measure, target and date']]; }
  },
- { id:'msg', t:'5. Message & poster', s:'Call to action', m:15,
+ { id:'msg', t:'5. The ask & poster', s:'One-sentence pitch', m:5,
    render: function(){
      if (!S.msg.audience && S.power.decider) S.msg.audience = S.power.decider;
      if (!S.msg.statBig && S.data.rows[0].value) { S.msg.statBig = S.data.rows[0].value; if (S.msg.statSrc==='') S.msg.statSrc = S.data.rows[0].src; }
-     return '<div class="card"><div class="kicker">Step 5 · about 15 minutes</div><h2>Write your advocacy message</h2>'+
+     return '<div class="card"><div class="kicker">Step 5 · about 5 minutes</div><h2>Write your ask</h2>'+
        '<p class="lead"><b>Awareness</b> tells people a problem exists. <b>Advocacy</b> asks a specific person to take a specific action. Your poster has to do the second one, without exaggerating.</p>'+
-       '<h3>Your pitch</h3><div class="row3">'+F.line('msg.audience','We want…',{ph:'decision-maker'})+F.line('msg.want','to…',{ph:'specific action'})+F.line('msg.because','because…',{ph:'your strongest evidence'})+'</div>'+
-       '<h3>Poster text</h3><p class="help">The poster only fits what you write here. Short is powerful.</p>'+
+       '<h3>Your one-sentence pitch (for Pitch Day)</h3><div class="row3">'+F.line('msg.audience','We want…',{ph:'decision-maker'})+F.line('msg.want','to…',{ph:'specific action'})+F.line('msg.because','because…',{ph:'your strongest evidence'})+'</div>'+
+       pitchLine()+'<h3>Poster text <small>(optional today)</small></h3><p class="help">Finish the poster if your teacher asks. The poster only fits what you write here. Short is powerful.</p>'+
        F.line('msg.headline','Headline',{max:70,ph:'A few words that grab attention'})+
        '<div class="row">'+F.line('msg.statBig','Key number',{max:16})+F.line('msg.statLabel','What the number means',{max:90})+'</div>'+
        srcOpts('msg.statSrc','Source for that number','It must match your source exactly.')+
@@ -908,25 +908,25 @@ var STEPS = [
        F.box('msg.accurate','Every number on my poster matches my sources, and my message does not exaggerate or blame people who live there.')+
        '<div class="exportbar"><button class="btn alt small" type="button" data-go="out">Preview my poster</button></div></div>';
    },
-   checks: function(){ var m = S.msg; return [[has(m.audience)&&has(m.want,3)&&has(m.because,3),'Complete your pitch'],[has(m.headline,2),'Write a headline'],
-     [has(m.statBig)&&has(m.statLabel,2)&&m.statSrc!==''&&m.statSrc!=='none','Key number, its meaning and its source'],[has(m.problemShort,8)&&has(m.planShort,8),'Poster problem and plan text'],
-     [has(m.f1,3)&&m.f1s!=='','One supporting fact with a source'],[has(m.cta,6),'Write a specific call to action'],[m.tech.length>0,'Name the techniques you used'],[!!m.accurate,'Check the accuracy box']]; }
+   checks: function(){ var m = S.msg; return [[has(m.audience)&&has(m.want,3)&&has(m.because,3),'Complete your pitch'],[!!m.accurate,'Check the accuracy box'],[has(m.headline,2),'Write a headline',1],
+     [has(m.statBig)&&has(m.statLabel,2)&&m.statSrc!==''&&m.statSrc!=='none','Key number, its meaning and its source',1],[has(m.problemShort,8)&&has(m.planShort,8),'Poster problem and plan text',1],
+     [has(m.f1,3)&&m.f1s!=='','One supporting fact with a source',1],[has(m.cta,6),'Write a specific call to action',1],[m.tech.length>0,'Name the techniques you used',1]]; }
  },
- { id:'reflect', t:'6. Reflect', s:'Your own thinking', m:6,
+ { id:'reflect', t:'6. Reflect', s:'Your own thinking', m:0,
    render: function(){
-     return '<div class="card"><div class="kicker">Step 6 · about 6 minutes</div><h2>Reflect on your own</h2>'+
+     return '<div class="card"><div class="kicker">Step 6 · optional</div><h2>Reflect on your own</h2>'+
        '<p class="lead">This part is yours alone, even if you worked with a partner.</p>'+
        F.text('reflect.q1','How has your understanding of community health in Wilmington changed?',{min:25,rows:3,ph:'Before this, I thought ___. Now I see that ___.'})+
        F.text('reflect.q3','What is one realistic thing a teen could do this year to improve community health in Wilmington?',{min:20,rows:3})+'</div>';
    },
-   checks: function(){ var r = S.reflect; return [[has(r.q1,25),'Question 1 (25+ words)'],[has(r.q3,20),'Question 2 (20+ words)']]; }
+   checks: function(){ var r = S.reflect; return [[has(r.q1,25),'Question 1 (25+ words)',1],[has(r.q3,20),'Question 2 (20+ words)',1]]; }
  },
- { id:'out', t:'7. Report & poster', s:'Download and submit', m:8,
+ { id:'out', t:'7. Report & poster', s:'Download and submit', m:2,
    render: function(){
      var miss = allMissing();
      var themeOpts = Object.keys(THEMES).map(function(k){return [k,THEMES[k].name];});
-     var h = '<div class="card"><div class="kicker">Step 7 · about 8 minutes</div><h2>Your report and poster</h2>'+
-       '<p class="lead">Turn in <b>both</b> on '+esc(CONFIG.submitWhere)+': the report as a PDF and the poster as a PNG image.</p>'+
+     var h = '<div class="card"><div class="kicker">Step 7 · about 2 minutes</div><h2>Your report and poster</h2>'+
+       '<p class="lead">Turn in the report as a PDF on '+esc(CONFIG.submitWhere)+'. If your teacher asks for the poster, turn it in as a PNG image too.</p>'+
        (miss.length?'<div class="missing"><b>Not finished yet ('+miss.length+'):</b> these will show as missing on your report.<ul>'+miss.slice(0,10).map(function(m){return '<li><a href="#" data-go="'+m[0]+'">'+esc(m[1])+'</a>: '+esc(m[2])+'</li>';}).join('')+(miss.length>10?'<li>…and '+(miss.length-10)+' more</li>':'')+'</ul></div>':'<div class="okmsg"><b>Everything is filled in.</b> Read your report once before you submit.</div>')+
        '<div class="tabs" role="tablist"><button type="button" class="'+(S.ui.out==='report'?'on':'')+'" data-out="report">Report</button><button type="button" class="'+(S.ui.out==='poster'?'on':'')+'" data-out="poster">Poster</button></div>';
      if (S.ui.out === 'poster') {
@@ -936,7 +936,7 @@ var STEPS = [
      } else {
        h += '<div class="exportbar"><button class="btn green" type="button" data-act="printreport">Print / Save report as PDF</button><button class="btn alt" type="button" data-act="copyreport">Copy report (paste into Google Docs)</button><button class="btn alt" type="button" data-act="dlreport">Download report (.html)</button></div>'+
          '<p class="help">To save a PDF: press <b>Print / Save report as PDF</b>, then set Destination to <b>Save as PDF</b>.</p>'+
-         '<div class="paper"><div class="rpt">'+reportHTML()+'</div></div>';
+         '<div class="paper" data-no-es><div class="rpt">'+reportHTML()+'</div></div>';
      }
      h += '<div class="exportbar" style="margin-top:16px"><button class="btn alt small" type="button" data-act="backup">Download backup</button><button class="btn alt small" type="button" data-act="loadbackup">Load a backup</button></div></div>';
      return h;
@@ -957,8 +957,10 @@ function stopSel(path, name, q){
 function srcDone(s){ return has(s.title) && has(s.org) && isUrl(s.url) && has(s.fact,10) && !!s.local && !!s.trust; }
 function sortScore(){ var n=0; SORT_ITEMS.forEach(function(it){ if (S.lens.sort[it[0]]===it[2]) n++; }); return n; }
 function rootName(){ for (var i=0;i<INFL.length;i++) if (INFL[i][0]===S.infl.root) return INFL[i][1]; return ''; }
-function stepDone(i){ var c = STEPS[i].checks(); return c.length>0 && c.every(function(x){return x[0];}); }
-function allMissing(){ var out=[]; STEPS.forEach(function(st,i){ st.checks().forEach(function(c){ if(!c[0]) out.push([st.id, st.t, c[1]]); }); }); return out; }
+function stepDone(i){ var c = STEPS[i].checks(); return c.length>0 && c.every(function(x){return x[0]||x[2];}); }
+function allMissing(){ var out=[]; STEPS.forEach(function(st,i){ st.checks().forEach(function(c){ if(!c[0] && !c[2]) out.push([st.id, st.t, c[1]]); }); }); return out; }
+function pitchLine(){ var m = S.msg; if (!has(m.audience) || !has(m.want)) return '<p class="help">Your pitch will appear here as one sentence.</p>';
+  return '<div class="okmsg"><b>Your pitch:</b> <span>We want '+esc(m.audience)+' to '+esc(m.want)+(has(m.because)?' because '+esc(m.because):'')+'.</span></div><p class="help">Practice saying it out loud. On Pitch Day you get 90 seconds: the problem, your number, who has the power, your fix, and this ask.</p>'; }
 
 /* =====================================================================
    RENDER
@@ -966,7 +968,7 @@ function allMissing(){ var out=[]; STEPS.forEach(function(st,i){ st.checks().for
 function renderNav(){
   $('#stepNav').innerHTML = STEPS.map(function(st,i){
     var done = i < STEPS.length-1 && stepDone(i);
-    return '<button type="button" class="'+(i===S.ui.step?'on ':'')+(done?'done':'')+'" data-step="'+i+'"><span class="dot">'+(done?'✓':i)+'</span><span class="lbl">'+esc(st.t)+'<small>'+esc(st.s)+' · '+st.m+' min</small></span></button>';
+    return '<button type="button" class="'+(i===S.ui.step?'on ':'')+(done?'done':'')+'" data-step="'+i+'"><span class="dot">'+(done?'✓':i)+'</span><span class="lbl">'+esc(st.t)+'<small>'+esc(st.s)+' · '+(st.m?st.m+' min':'optional')+'</small></span></button>';
   }).join('');
   $('#stepJump').innerHTML = STEPS.map(function(st,i){ return '<option value="'+i+'"'+(i===S.ui.step?' selected':'')+'>'+(i<STEPS.length-1&&stepDone(i)?'✓ ':'')+st.t+'</option>'; }).join('');
   var n=0; for (var i=0;i<STEPS.length-1;i++) if (stepDone(i)) n++;
@@ -977,7 +979,7 @@ function readyHTML(){
   var st = STEPS[S.ui.step], c = st.checks();
   if (!c.length) return '';
   var prev = lastOk[S.ui.step] || [];
-  var out = '<h4>Before you move on</h4><ul>'+c.map(function(x,i){ return '<li class="'+(x[0]?'ok':'')+(x[0]&&prev[i]===false?' justok':'')+'">'+esc(x[1])+'</li>'; }).join('')+'</ul>';
+  var out = '<h4>Before you move on</h4><ul>'+c.map(function(x,i){ return '<li class="'+(x[0]?'ok':'')+(x[2]?' opt':'')+(x[0]&&prev[i]===false?' justok':'')+'">'+esc(x[1])+(x[2]?' <small>(optional)</small>':'')+'</li>'; }).join('')+'</ul>';
   lastOk[S.ui.step] = c.map(function(x){ return !!x[0]; });
   return out;
 }
@@ -1101,7 +1103,7 @@ function reportHTML(){
   if (S.msg.audience && S.msg.want) h += '<h2>Our pitch</h2><p class="pitch">We want <b>'+esc(S.msg.audience)+'</b> to <b>'+esc(S.msg.want)+'</b> because '+I(S.msg.because)+'.</p>';
   h += '<h2>1. Problem and public health lens</h2>'+L('The problem')+P(S.issue.problem)+L('Why this is a public health problem')+P(S.lens.why)+
     '<p class="meta">Healthcare vs. public health sort: '+(S.lens.firstScore!=null?S.lens.firstScore+'/'+SORT_ITEMS.length+' on first check':'not checked')+'.</p>';
-  h += '<h2>2. Evidence</h2><table><thead><tr><th>#</th><th>Source</th><th>Scope</th><th>STOP passed</th><th>Trust</th><th>Key fact (student’s words)</th></tr></thead><tbody>'+
+  h += '<h2>2. Evidence</h2><table><thead><tr><th>#</th><th>Source</th><th>Scope</th><th>Source check</th><th>Trust</th><th>Key fact (student’s words)</th></tr></thead><tbody>'+
     S.sources.map(function(s,i){ var passed = ['S','T','O','P'].filter(function(k){ return s[k]; }).join(' ');
       return '<tr><td>'+(i+1)+'</td><td>'+I(s.title)+'<br><small>'+I(s.org)+'</small></td><td>'+esc(LOCAL[s.local]||'')+'</td><td>'+(passed?esc(passed):'none')+'</td><td>'+esc(TRUST[s.trust]||'')+'</td><td>'+I(s.fact)+'</td></tr>'; }).join('')+'</tbody></table>'+
     L('Local number')+'<table><thead><tr><th>Place</th><th>Value</th><th>Year</th><th>Source</th></tr></thead><tbody>'+
