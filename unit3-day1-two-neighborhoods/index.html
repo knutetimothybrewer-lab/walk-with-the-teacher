@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Neighborhoods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+:root{--navy:#1d4f91;--navy-soft:#e1ebf7;--bg:#f2f4f7;--teal:#2a7a4b;--teal-soft:#dff2e6}
+.bar{border-top:6px solid;border-image:linear-gradient(90deg,#e63946 0 25%,#1d70b8 25% 50%,#2a9d5c 50% 75%,#f08c00 75%) 1}
+.nb{border-radius:12px;padding:14px;position:relative}.nb .small{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}.nb1{background:#e1ebf7}.nb2{background:#fde4e6}.nb .dl{font-family:var(--font-display);font-size:26px;margin-top:6px}.nb1 .dl{color:#1d4f91}.nb2 .dl{color:#b4232f}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day1-two-neighborhoods.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Two Neighborhoods</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Maple Hill, Harbor View and Maya are made up. The conditions are real ones found in many towns. Data: Delaware Division of Public Health; County Health Rankings; Healthy People 2030.</div>
+<script>
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+var CFG={key:"twoNeighborhoods.u3d1.v1",tag:"u3d1",eyebrow:"Health · Unit 3 · Day 1",title:"Two Neighborhoods",short:"Two Neighborhoods",
+ intro:"Maya is a fictional 15-year-old. You will live one school day as Maya twice: once in Maple Hill and once in Harbor View. Both neighborhoods are made up, but every condition in them is common in real towns, including ours. Maya makes the same healthy choices in both places. Watch what happens.",
+ scored:["map","domains","indiv","disp","chr","exit1"],
+ parts:[["Map It",["map"]],["Name the line",["domains"]],["Choice or condition",["indiv"]],["Read the data",["disp","chr"]],["Exit question",["exit1"]]],
+ written:[["My $1 million plan","grant"],["Choice or condition","exit"]],
+ extra:function(){var g=S.answers.picks;if(!g||!g.length)return "";return '<div class="mycard" style="text-align:left"><div class="small">MY $1 MILLION FOR HARBOR VIEW</div>'+g.map(function(i){return "• "+esc(FIX[i][0])}).join("<br>")+'</div>'}};
+var SPOTS=[
+ [1,"A highway with heavy truck traffic next to apartments",0,"Exhaust raises asthma and heart and lung disease."],
+ [2,"A corner store that sells mostly chips, candy and soda",0,"Healthy food is harder to get."],
+ [3,"A community health center",1,"Care close to home, often on a sliding fee."],
+ [4,"A bus stop with a route straight to the high school",1,"Gets students to school and jobs."],
+ [5,"A park whose lights have been broken for months",0,"Kids stay inside after dark, so they move less."],
+ [6,"A church with a youth group and free dinners",1,"Belonging, mentors and food."],
+ [7,"A vacant lot full of trash and broken glass",0,"Injuries, pests and stress."],
+ [8,"A library with free Wi-Fi and homework help",1,"Learning and a safe place to go."],
+ [9,"An old apartment building with mold and leaky windows",0,"Mold triggers asthma attacks."],
+ [10,"A community garden run by neighbors",1,"Fresh food, activity and neighbors who know each other."]];
+var MAPXY={1:[90,38],2:[300,120],3:[520,120],4:[200,215],5:[420,215],6:[620,215],7:[110,300],8:[330,300],9:[540,300],10:[650,120]};
+function mapSVG(){var s='<svg viewBox="0 0 720 360" style="width:100%;height:auto;border-radius:12px;background:#eef3e8" role="img" aria-label="Map of Harbor View with 10 numbered places">'+
+ '<rect x="0" y="0" width="720" height="70" fill="#9aa3ad"/><path d="M0 35H720" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/><text x="560" y="58" font-size="15" fill="#fff" font-weight="700">I-95 (truck route)</text>'+
+ '<g fill="#d8dee6"><rect x="0" y="160" width="720" height="22"/><rect x="0" y="250" width="720" height="22"/><rect x="240" y="70" width="22" height="290"/><rect x="470" y="70" width="22" height="290"/></g>'+
+ '<rect x="380" y="185" width="80" height="60" rx="8" fill="#9fd29b"/><rect x="610" y="95" width="90" height="55" rx="8" fill="#b9e0a5"/><rect x="70" y="280" width="90" height="60" fill="#c9b8a0"/>'+
+ '<text x="20" y="355" font-size="13" fill="#44505c">Harbor View (made-up neighborhood)</text>';
+ Object.keys(MAPXY).forEach(function(k){var p=MAPXY[k],a=S.answers.map||{},c=a[k-1]===0?"#e63946":a[k-1]===1?"#2a9d5c":"#14171c";s+='<g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="'+c+'" stroke="#fff" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">'+k+'</text></g>'});
+ return s+'</svg>';}
+function stepMap(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Map It</div><h2>Harbor View, from above</h2><p>This is Maya’s neighborhood in the second half of the story. Look at the 10 numbered places. Is each one a <b style="color:#e63946">risk factor</b> (makes health problems more likely) or a <b style="color:#2a9d5c">protective factor</b> (makes them less likely)?</p><div id="mp">'+mapSVG()+'</div></div><div id="q"></div>';
+  var items=SPOTS.map(function(s){return [s[0]+". "+s[1],s[2],s[3]]});
+  sortQ($("q"),"map","Sort all 10 places.",items,["Risk factor","Protective factor"],"Harbor View has real strengths: a health center, a library, a church, a garden and a bus line. Good public health builds on those.",function(){if($("mp"))$("mp").innerHTML=mapSVG();nextBtn($("q"),"Start Maya’s day",true)});
+  $("q").addEventListener("click",function(){setTimeout(function(){if($("mp"))$("mp").innerHTML=mapSVG()},0)});
+}
+var DAY=[
+ ["7:10 a.m. · Getting to school","Maya walks to school.","Sidewalks the whole way, a crossing guard at the busy corner. 12 minutes.",1,"No sidewalk along a four-lane truck route and a dark underpass. She walks anyway, breathing diesel exhaust the whole way.",-1],
+ ["12:00 p.m. · Food","Maya wants fruit and something filling.","A full grocery store is a 5-minute walk from home, so the fridge has fruit and leftovers.",1,"The nearest full grocery store is 2.5 miles away. The corner store has chips, soda and a few bruised bananas for $1 each.",-1],
+ ["3:30 p.m. · Exercise","Maya plays basketball after school.","Lit park, nets on the hoops, lots of kids.",1,"The court’s lights have been out for months. Her mom wants her home before dark, so she gets 20 minutes.",-1],
+ ["6:00 p.m. · Bad-air day","Maya has asthma. The air quality index is 130 today, unhealthy for sensitive groups.","Central air with a filter. Her inhaler was refilled last week.",0,"Old apartment with mold and a leaky window. The inhaler refill costs $40 this month, so she is rationing it.",-2],
+ ["Next morning · Feeling sick","Maya wakes up wheezing and needs to see a doctor.","Her dad has paid sick days and a car. The pediatrician is 10 minutes away.",1,"Her mom works hourly with no paid sick days. The clinic is two buses away, 75 minutes each way, and closes at 5.",-2],
+ ["That night · Who has her back","Maya talks about a hard day.","Her parents both work late, but she texts a friend.",0,"Her grandmother lives with them, the neighbors watch out for each other and the youth group leader checks in.",1]];
+function meters(a,b){function m(v,c){return '<div style="height:14px;background:#e5e9ef;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(4,Math.min(100,v*6.25))+'%;background:'+c+';transition:width .6s"></i></div>'}
+ return '<div class="split"><div><b>Maple Hill health meter: '+a+'</b>'+m(a,"#1d70b8")+'</div><div><b>Harbor View health meter: '+b+'</b>'+m(b,"#e63946")+'</div></div>';}
+function stepDay(app){
+  var i=S.answers.dayi||0,a=10,b=10;for(var k=0;k<i;k++){a+=DAY[k][3];b+=DAY[k][5];}
+  if(i>=DAY.length){app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · End of the day</div><h2>Same choices. Different results.</h2>'+meters(a,b)+'<p>Maya made the healthy choice every single time. In Maple Hill the healthy choice was the <b>easy</b> choice. In Harbor View it was the <b>hard</b> one, and sometimes not possible. That is what the <b>social determinants of health</b> do.</p><p>Notice the last moment: Harbor View’s family and neighbors were a real <b>protective factor</b>. Conditions are not destiny.</p></div><div id="n"></div>';nextBtn($("n"),"Next",true);return;}
+  var d=DAY[i];
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · A day in two places · moment '+(i+1)+' of '+DAY.length+'</div><h2>'+esc(d[0])+'</h2><p><b>Maya:</b> '+esc(d[1])+'</p>'+
+  '<div class="split"><div class="nb nb1"><div class="small">MAPLE HILL</div>'+esc(d[2])+'<div class="dl">'+(d[3]>0?"+":"")+d[3]+'</div></div><div class="nb nb2"><div class="small">HARBOR VIEW</div>'+esc(d[4])+'<div class="dl">'+(d[5]>0?"+":"")+d[5]+'</div></div></div>'+meters(a+d[3],b+d[5])+'</div><div id="n"></div>';
+  var bt=document.createElement("button");bt.className="btn";bt.textContent=i<DAY.length-1?"Next moment":"See the end of the day";bt.onclick=function(){S.answers.dayi=i+1;save();render();window.scrollTo(0,0)};$("n").appendChild(bt);
+}
+function stepDomains(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Name the line</div><h2>Five lines on the map</h2><p>Healthy People 2030 sorts social determinants into five groups: <b>economic stability</b>, <b>education</b>, <b>health care access</b>, <b>neighborhood and built environment</b>, and <b>social and community context</b>. Which group does each condition from Maya’s day belong to?</p></div><div id="q"></div>';
+  sortQ($("q"),"domains","Sort each condition.",[
+   ["No sidewalk along a truck route",3,"Streets, sidewalks and traffic are the built environment."],
+   ["Mom has no paid sick days",0,"Jobs and income are economic stability."],
+   ["The clinic is two buses away and closes at 5",2,"Being able to reach care when it’s open is health care access."],
+   ["Grandma and neighbors look out for Maya",4,"Family and community ties are social and community context."],
+   ["The school has a nurse and free after-school tutoring",1,"Schools and learning support are education."],
+   ["The nearest full grocery store is 2.5 miles away",3,"Where stores are located is the built environment."]],
+   ["Economic stability","Education","Health care access","Neighborhood and built environment","Social and community context"],"",function(){nextBtn($("q"),"Next",true)});
+}
+function stepIndiv(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Choice or condition?</div><h2>Who controls it?</h2><p>An <b>individual behavior</b> is something a person does. A <b>community or environmental condition</b> is something around the person that makes behaviors easier or harder.</p></div><div id="q"></div>';
+  sortQ($("q"),"indiv","Sort each one.",[
+   ["Maya drinks water instead of soda",0,"Her own choice."],
+   ["The school has free water-bottle refill stations",1,"A condition that makes the water choice easier."],
+   ["Harbor View has no sidewalks on the main road",1,"A built-environment condition."],
+   ["Maya wears her seat belt every ride",0,"Her own choice."],
+   ["The city adds a bus route to the clinic",1,"A community change that helps everyone."],
+   ["Maya goes to bed by 10:30 on school nights",0,"Her own choice."],
+   ["A factory upwind releases air pollution",1,"An environmental condition no one person controls."]],
+   ["Individual behavior","Community or environmental condition"],"Both matter. Conditions shape how hard each choice is.",function(){nextBtn($("q"),"Next",true)});
+}
+function stepData(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Read the data</div><h2>The gap is real</h2><div class="stat"><div><b>About 16 years</b>difference in life expectancy across Wilmington neighborhoods</div><div><b>About 8 years</b>difference across Dover neighborhoods</div></div><p class="muted" style="font-size:14px">Source: Delaware Division of Public Health, health-equity brief based on CDC small-area life expectancy estimates.</p><p>A <b>health disparity</b> is a measurable difference in health between groups. It tells you <b>where to look</b>, but the number alone doesn’t tell you <b>why</b>.</p></div><div id="q"></div>';
+  mcq($("q"),"disp","Harbor View’s asthma rate is twice Maple Hill’s. What can that number ALONE tell us?",["People in Harbor View make worse health choices","There is a real gap, and we need more facts to know why","The highway is proven to be the only cause of the asthma there","The gap is too small to matter for public health"],1,"Data shows the gap. To explain it, you’d look at air, housing, health care, smoking and more.",function(){
+    if($("c2"))return;var d=document.createElement("div");d.id="c2";$("q").appendChild(d);
+    d.insertAdjacentHTML("beforeend",'<div class="card"><p>The County Health Rankings model estimates what shapes health: <b>social and economic factors 40%</b>, <b>health behaviors 30%</b>, <b>clinical care 20%</b>, <b>physical environment 10%</b>.</p></div>');
+    mcq(d,"chr","According to that model, which group shapes health the MOST?",["Clinical care from doctors and hospitals","Social and economic factors like jobs and schools","The physical environment, such as the air and the water","Health behaviors like eating and exercise"],1,"Social and economic factors are estimated at 40%, more than doctors and hospitals (20%).",function(){nextBtn(d,"Next",true)});});
+}
+var FIX=[["A new bus route from Harbor View to the clinic and grocery store","transportation, health care, food"],["Fix the park lights and the basketball court","safety, physical activity"],["Keep the health center open until 8 p.m.","health care access"],["A farmers’ market at the library that takes SNAP benefits","food access"],["Inspect and repair moldy apartments","housing, asthma"],["Move the truck route away from homes and plant trees","air quality, asthma"]];
+function stepGrant(app){
+  var P=S.answers.picks=S.answers.picks||[];
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Spend $1 million</div><h2>You get $1 million for Harbor View</h2><p>Each fix costs about $500,000, so you can fund <b>two</b>. Pick the two that would help the most people the most.</p><div id="fx"></div></div><div id="q"></div>';
+  FIX.forEach(function(f,i){var b=document.createElement("button");b.className="opt"+(P.indexOf(i)>-1?" right":"");b.innerHTML="<b>"+esc(f[0])+"</b><br><span class='muted' style='font-size:14px'>Helps: "+esc(f[1])+"</span>";
+    b.onclick=function(){var k=P.indexOf(i);if(k>-1)P.splice(k,1);else{if(P.length>=2){alertBox("You can only fund two. Tap one to remove it first.");return}P.push(i)}save();render()};$("fx").appendChild(b);});
+  writeQ($("q"),"grant","Explain your two choices. Who would benefit, and which determinant does each one fix?",60);
+  gateNext($("q"),function(){return P.length===2&&(S.answers.grant||"").trim().length>=60},"Exit question");
+}
+function stepExit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Exit question</div></div><div id="q"></div>';
+  mcq($("q"),"exit1","Kayla’s family has no car, and no bus runs to the grocery store or clinic 3 miles away. What is the best COMMUNITY-level fix?",["Remind Kayla’s family to plan healthy meals each week","Add a bus or ride program to the store and clinic","Open a new clinic in a richer town across the county","Hand out flyers about why fresh food matters"],1,"Transportation is the barrier, so the fix changes the condition, not just the person.",function(){
+    if($("w2"))return;var d=document.createElement("div");d.id="w2";$("q").appendChild(d);
+    writeQ(d,"exit","Pick one behavior people usually call a “personal choice” (like eating, sleep, exercise or vaping). Explain one condition in a community that could make it easier or harder.",50);
+    gateNext(d,function(){return (S.answers.exit||"").trim().length>=50},"See my results");});
+}
+var STEPS=[stepStart,stepMap,stepDay,stepDomains,stepIndiv,stepData,stepGrant,stepExit,stepResults];
+
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, 3rd 25%, then 0 */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.5:tries===3?0.25:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 50% credit. ":tries===3?"Correct on the third try: 25% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;S.maxStep=Math.max(S.maxStep||0,S.step);save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+  var last=STEPS.length-1;S.maxStep=Math.max(S.maxStep||0,S.step);
+  if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
+    var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:12px 0";
+    var bk=document.createElement("button");bk.className="btn alt";bk.textContent="← Back";bk.style.visibility=S.step>=2&&S.step<last?"visible":"hidden";
+    bk.onclick=function(){S.step--;save();render();window.scrollTo(0,0)};
+    var fw=document.createElement("button");fw.className="btn alt";fw.textContent="Forward →";fw.style.visibility=S.step<S.maxStep?"visible":"hidden";
+    fw.onclick=function(){if(S.step<S.maxStep){S.step++;save();render();window.scrollTo(0,0)}};
+    nv.appendChild(bk);nv.appendChild(fw);app.insertBefore(nv,app.firstChild);}
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
+/* Bonus challenge round: does not count toward the score */
+var CH=[["Which of these is a PROTECTIVE factor for teen health?",["A highway with heavy truck traffic beside a school","A coach who checks in on players after practice","A corner store that sells mostly chips and soda","An apartment with mold and leaky old windows"],1,"Caring adults are one of the strongest protective factors for teens."],
+["What does “health disparity” mean?",["Any disease that spreads from person to person","A measurable gap in health between two groups","A health problem caused only by bad choices","The cost of seeing a doctor without insurance"],1,"A disparity is a difference you can measure. Finding the cause takes more investigation."],
+["Which condition belongs to ECONOMIC STABILITY?",["Whether a parent gets paid sick days at work","How far the nearest park is from your family’s home","Whether your school offers free tutoring","How often neighbors check on each other"],0,"Jobs, income and benefits like sick days are economic stability."],
+["A town near a highway has high asthma rates. What is the BEST conclusion?",["The highway is proven to cause all of the town’s asthma","People there must smoke more than everyone else","It’s worth checking air quality, housing and smoking","Asthma rates can never be compared between towns"],2,"A pattern points you where to look. You check several possible causes before deciding."],
+["Which change would likely help the MOST people at once?",["One student decides to eat more vegetables","A city makes all public housing smoke-free","A teen joins a gym across town with a friend","A family buys an air purifier for one room"],1,"Policy and community changes reach everyone who lives there. That is the power of public health."],
+["In the County Health Rankings model, about what share of health comes from CLINICAL CARE?",["About 10 percent","About 40 percent","About 20 percent","About 70 percent"],2,"Clinical care is about 20%. Social and economic factors are about 40%."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
+render();
+</script>
+</body>
+</html>

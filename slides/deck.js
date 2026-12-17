@@ -410,6 +410,12 @@ R.decode=function(s,o){s.className+=" dark";var P=o.post,H=o.spots;
   s.querySelectorAll(".dcs").forEach(function(e){e.onclick=function(ev){ev.stopPropagation();reveal(+e.dataset.i)}});
   s.querySelector(".dcall").onclick=function(e){e.stopPropagation();H.forEach(function(h,i){reveal(i,true)});s.querySelector(".dcd").innerHTML='<p>'+md(o.all||"")+'</p>'};
   s._enter=function(){};};
+/* Transit line: stations on a colored line; tap a station for its card (Unit 3 Day 1) */
+R.metro=function(s,o){if(o.dark)s.className+=" dark";var n=o.stops.length;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="mtw"><div class="mtl"><span class="mtr" style="--c:'+(o.c||"var(--amber)")+'"></span>'+o.stops.map(function(st,i){return '<button class="mts" data-i="'+i+'" style="left:'+(n>1?(4+i*92/(n-1)):50)+'%;--sc:'+(st.c||o.c||"var(--amber)")+'"><i></i><span>'+md(st.t)+'</span></button>'}).join("")+'</div><div class="mtd"><div class="mtk">'+esc(o.tap||"Tap a stop")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".mtd");
+  s.querySelectorAll(".mts").forEach(function(b){b.onclick=function(e){e.stopPropagation();s.querySelectorAll(".mts").forEach(function(x){x.classList.remove("on")});b.classList.add("on");b.classList.add("seen");var st=o.stops[+b.dataset.i];d.innerHTML='<div class="mtn" style="color:'+(st.c||o.c||"var(--amber)")+'">'+md(st.t)+'</div><p>'+md(st.d)+'</p>'+(st.ex?'<div class="mtx">'+md(st.ex)+'</div>':'');};});
+  s._enter=function(){var r=s.querySelector(".mtr");r.style.width="0";setTimeout(function(){r.style.width="100%"},120);s.querySelectorAll(".mts").forEach(function(b,i){b.classList.remove("in");setTimeout(function(){b.classList.add("in")},300+i*260)})};};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+Math.round(sec/60*10)/10+' min</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 function build(){stage=document.getElementById("stage");if(D.theme)document.body.className+=" th-"+D.theme;

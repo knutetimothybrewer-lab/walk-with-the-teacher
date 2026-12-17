@@ -275,3 +275,17 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .ivside{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}.ivuse{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .flip .ba>span>b:first-child{display:block;margin-bottom:4px}
 .flips.fsm .flip .ba{font-size:16.5px;padding:14px 18px}.flips.fsm .flip .ba b{font-size:15px}.flips.fsm .flip .ba>span>b:first-child{font-size:19px}
+/* metro renderer (Unit 3 Day 1) */
+.mtw{flex:1;display:flex;flex-direction:column;gap:26px;min-height:0}
+.mtl{position:relative;height:150px;margin:10px 30px 0}
+.mtr{position:absolute;left:0;top:44px;height:16px;border-radius:8px;background:var(--c);width:0;transition:width 1.2s ease}
+.mts{position:absolute;top:22px;transform:translateX(-50%) scale(.6);opacity:0;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;width:200px;transition:all .4s;color:inherit;font:inherit}
+.mts.in{opacity:1;transform:translateX(-50%) scale(1)}
+.mts i{display:block;width:60px;height:60px;border-radius:50%;background:#fff;border:9px solid var(--sc);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .2s}
+.mts.seen i{background:var(--sc)}.mts.on i{transform:scale(1.18)}
+.mts span{font-weight:800;font-size:21px;line-height:1.15;text-align:center}
+.mtd{flex:1;background:var(--soft);border-radius:20px;padding:24px 32px;font-size:25px;line-height:1.35}
+.dark .mtd{background:rgba(255,255,255,.08)}
+.mtd p{margin:6px 0 0}.mtk{opacity:.6;font-size:22px}
+.mtn{font-family:var(--fd);font-size:34px}
+.mtx{margin-top:12px;font-size:21px;opacity:.85;border-left:6px solid currentColor;padding-left:14px}
