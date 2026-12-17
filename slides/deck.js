@@ -557,5 +557,7 @@ function full(){if(!document.fullscreenElement)document.documentElement.requestF
 addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;var k=e.key;if(k==="ArrowRight"||k===" "||k==="PageDown"){e.preventDefault();next()}else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();prev()}else if(k==="n"||k==="N")toggleNotes();else if(k==="f"||k==="F")full();else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);});
 addEventListener("resize",function(){fit()});
 document.addEventListener("click",function(e){if(e.target.closest("button,a,input,.flip,.choice,canvas,.noadv"))return;if(e.clientX<innerWidth*.25)prev();else next();});
+/* Extension point: extra renderer files (e.g. deck-u2.js) add types to R before build runs */
+window.DECKX={R:R,D:D,md:md,esc:esc,el:el,T:T,timer:timer,countTo:countTo};
 document.addEventListener("DOMContentLoaded",build);
 })();

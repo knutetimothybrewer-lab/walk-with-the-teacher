@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Continuum Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 1 look: inner weather */
+:root{--bg:#eef5fb;--deep:#1f3b57;--accent:#2f7d8c;--accent2:#ffd36b;--soft:#e3f0f8}
+body{background:radial-gradient(circle at 92% 0,rgba(255,211,107,.45),transparent 260px),linear-gradient(180deg,#cfe6f5 0,#eef5fb 420px)}
+.bar{background:linear-gradient(100deg,#27313d,#34506b 45%,#3f7aa6)}
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-radius:14px;overflow:hidden;margin:12px 0}
+.band div{color:#fff;text-align:center;padding:12px 6px;font-weight:800;font-size:15px}.band span{display:block;font-size:28px}
+.teen{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+.av{flex:none;width:48px;height:48px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.later{border-left:5px solid var(--accent2);background:#fffaf0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;font-size:14px;text-align:center}
+.quad div{border-radius:10px;padding:10px}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day1-continuum-lab.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">The Continuum Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+var ZONES=[["☀️","Thriving","#e39a2d"],["⛅","Coping","#4f95c4"],["🌧️","Struggling","#5b7a95"],["⛈️","Unwell","#3d4652"]];
+var TEENS=[
+ {n:"Dev",c:"#e39a2d",t:"Sleeps about 8 hours, laughs with friends at lunch, gets nervous before games but plays fine.",z:0,
+  why:"Nervous before a game is normal stress. He's sleeping, connected and doing what he loves.",
+  l:"He breaks his wrist and can't play the rest of the season. He stops sitting with the team at lunch.",d:2,
+  lw:"An injury and losing his team connection are risk factors. Even a thriving person can move toward struggling."},
+ {n:"Rosa",c:"#4f95c4",t:"Moved to a new school a month ago. She misses her old friends and feels a little lonely, but she joined the art club and talks with her mom every night.",z:1,
+  why:"A big change brings stress, but she's still functioning and using supports (art club, her mom).",
+  l:"A classmate invites her to a birthday party, and she finds a group to sit with at lunch.",d:0,
+  lw:"New friendships and belonging are protective factors. She moves toward thriving."},
+ {n:"Tyler",c:"#5b7a95",t:"For three weeks he has slept 4 or 5 hours a night, snaps at people and has stopped going to practice.",z:2,
+  why:"It has lasted weeks and is getting in the way of sleep, friends and practice. That's struggling, and it's time for support.",
+  l:"His coach notices and asks what's going on. Tyler admits he's stressed, the coach walks him to the counselor, and he starts going to bed earlier.",d:0,
+  lw:"One trusted adult noticing and asking made the difference. Support plus better sleep moves him toward thriving."},
+ {n:"Amaya",c:"#3d4652",t:"For more than a month she can barely get out of bed for school, has stopped eating lunch, and told a friend she feels like nothing will ever get better.",z:3,
+  why:"Weeks of not functioning and hopeless words are signs to get help right away. This is treatable, and it's not something a friend should handle alone.",
+  l:"Her friend tells the school counselor. Amaya meets with the counselor, and her mom sets up a visit with a doctor.",d:0,
+  lw:"Getting help is how people move. Recovery takes time, but with treatment and support she can move toward thriving. Her friend did exactly the right thing."}];
+var DIRS=["Toward thriving","Stays about the same","Toward struggling"];
+function teenBox(p,txt,cls){return '<div class="teen'+(cls?" "+cls:"")+'"><div class="av" style="background:'+p.c+'">'+p.n.charAt(0)+'</div><div><b>'+U2.esc(p.n)+'</b> <span class="tag">fictional</span><br>'+U2.esc(txt)+'</div></div>';}
+
+function stepWeather(app){
+  U2.head(app,"Part 1 · Inner weather","Where are they today?",'<p>Everyone has mental health: how you think, feel, act and connect. It isn\u2019t \u201cfine\u201d or \u201cbroken.\u201d It moves along a <b>continuum</b>, like weather.</p><div class="band">'+ZONES.map(function(z){return '<div style="background:'+z[2]+'"><span>'+z[0]+'</span>'+U2.T(z[1])+'</div>'}).join("")+'</div><p class="note">The zones are a teaching model, not a diagnosis. Everyone moves along it.</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.mcq(h,"def1","Which statement about mental health is true?",["Only people with a diagnosis have mental health","Everyone has mental health, and it changes over time","Mental health stays the same once you're a teenager","Mental health only means how happy you are each day"],1,"Everyone has mental health, the same way everyone has physical health, and it moves over time.",function(){
+    var q=TEENS.map(function(p,i){return ["z"+i,p.n+": "+p.t+" Which zone fits best today?",ZONES.map(function(z){return z[0]+" "+z[1]}),p.z,p.why]});
+    var d=document.createElement("div");h.appendChild(d);
+    U2.chain(d,q,function(){U2.nextBtn(app,U2.T("Next: two weeks later"),true)});});
+}
+function stepLater(app){
+  U2.head(app,"Part 2 · Two weeks later","Same teens, new weather",'<p>Life happens. Read what changed for each teen, then decide which way they move on the continuum.</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  var q=TEENS.map(function(p,i){return ["l"+i,p.n+": "+p.l,DIRS,p.d,p.lw]});
+  var i=0;function nx(){if(i>=TEENS.length){U2.nextBtn(app,U2.T("Next: risk or protective?"),true);return}var p=TEENS[i],d=document.createElement("div");d.innerHTML=teenBox(p,p.l,"later");h.appendChild(d);U2.mcq(d,"l"+i,"Which way does "+p.n+" move?",DIRS,p.d,p.lw,nx);i++;}nx();
+}
+var FACT=[["Getting 8 to 10 hours of sleep",1],["Being bullied online",0],["A coach or teacher you can talk to",1],["Ongoing family conflict",0],["Feeling like you belong at school",1],["Using alcohol or vaping to cope",0],["A sense of purpose, like a job or a team",1],["Losing someone close to you",0],["Regular exercise",1],["Feeling isolated with no one to talk to",0]];
+function stepFactors(app){
+  U2.head(app,"Part 3 · Risk or protective?","Sort the factors",'<p><b>Risk factors</b> make struggling more likely. <b>Protective factors</b> make it less likely, and they can outweigh risks. Tap a factor, then tap its group.</p>');
+  U2.sorter(app,"sortRP",FACT.map(function(f){return {t:f[0],g:f[1]?1:0}}),[{t:"Risk factor",h:"Raises the chance of struggling"},{t:"Protective factor",h:"Helps people cope and bounce back"}],function(){
+    var d=document.createElement("div");app.appendChild(d);
+    U2.mcq(d,"rp2","Tyler and Dev both had risk factors. What helped Tyler move back toward thriving?",["The problem went away on its own","A trusted adult noticed and connected him to help","He kept it a secret so no one would worry","He stopped sleeping so he could get more done"],1,"Protective factors, like one trusted adult and getting support, can outweigh risks.",function(){U2.nextBtn(app,U2.T("Next: two different scales"),true)});});
+}
+var QUAD=["Flourishing, no illness","Flourishing with a diagnosis","Struggling, no illness","Struggling with a diagnosis"];
+var DUAL=[
+ ["Jordan has ADHD. He takes his medicine, loves robotics club and sleeps well.",1,"A diagnosis and doing well. Treatment, routines and support work."],
+ ["Ava has no diagnosis. Since her parents split up she hasn't slept well for weeks and she quit band.",2,"No diagnosis, but struggling. You don't need a label to deserve support."],
+ ["Luis has no diagnosis. He's busy, close with his grandma and plays soccer.",0,"No illness and flourishing: the goal for everyone."],
+ ["Kayla has depression. She stopped her treatment and is missing a lot of school.",3,"Illness and struggling. With treatment and support, she can move up."]];
+function stepScales(app){
+  U2.head(app,"Part 4 · Two different scales","Mental health is not the same as mental illness",'<p>Researchers describe <b>two scales</b>: how well you\u2019re doing (struggling to flourishing) and whether you have a diagnosed mental illness. A person can have a diagnosis and be doing well, or have no diagnosis and be struggling.</p><div class="quad"><div style="background:#d8ecf8">Flourishing, no illness</div><div style="background:#fff1cf">Flourishing with a diagnosis</div><div style="background:#e4e8ec">Struggling, no illness</div><div style="background:#f6dfd4">Struggling with a diagnosis</div></div>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,DUAL.map(function(d,i){return ["d"+i,d[0]+" Where does this person fit?",QUAD,d[1],d[2]]}),function(){U2.nextBtn(app,U2.T("Next: myth or fact"),true)});
+}
+var MYTHS=[
+ ["People with a mental illness are usually violent.",0,"Myth. People with mental illness are much more likely to be victims of violence than to cause it."],
+ ["Most mental health conditions are treatable.",1,"Fact. Therapy, medicine, support and healthy routines help most people get better."],
+ ["Teens just go through phases. It isn't real.",0,"Myth. About half of lifelong mental health conditions start by age 14. Real symptoms deserve real attention."],
+ ["Asking for help is a sign of weakness.",0,"Myth. Asking for help is a skill. Athletes have coaches, and minds can have them too."],
+ ["Some stress can actually help you perform.",1,"Fact. A little stress can sharpen focus. Stress that lasts with no recovery is what harms. (More on Day 2.)"],
+ ["Your mental health can change over your life.",1,"Fact. It moves, like weather. Hard stretches can get better."]];
+function stepMyths(app){
+  U2.head(app,"Part 5 · Myth or fact?","Check what you've heard",'<p>Stigma grows from myths. Decide if each statement is a myth or a fact.</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,MYTHS.map(function(m,i){return ["m"+i,m[0],["Myth","Fact"],m[1],m[2]]}),function(){U2.nextBtn(app,U2.T("Next: words matter"),true)});
+}
+var WORDS=[
+ ["Someone says: \u201cShe's so bipolar today.\u201d Which is the respectful way to say it?",["She's acting kind of crazy today","Her mood seems up and down today","She's being psycho again today","She's so bipolar today"],1,"Describe what you see. Using a diagnosis as an insult makes people with that condition less likely to get help."],
+ ["Which is the respectful way to say it?",["He's going through a lot right now","He's totally lost his mind lately","He's a total mental case these days now","He's gone completely nuts lately"],0,"\u201cGoing through a lot\u201d describes a person having a hard time without a label or a joke."],
+ ["Which phrase do safe-messaging experts recommend?",["Committed suicide","Successful suicide","Died by suicide","Failed suicide"],2,"\u201cDied by suicide.\u201d \u201cCommitted\u201d makes it sound like a crime, which adds shame for families."],
+ ["A friend says, \u201cI'm so OCD about my desk.\u201d What's a better way to say it?",["I'm so psycho about my desk","I like my desk really neat","I'm insane about my desk","My desk makes me OCD"],1,"OCD is a real condition that can take hours out of someone's day. Saying what you mean avoids making it a joke."]];
+function stepWords(app){
+  U2.head(app,"Part 6 · Words matter","Stigma lives in everyday language",'<p><b>Stigma</b> is shame and negative labels attached to mental health problems. It keeps people quiet: research finds people often wait <b>years</b> between first symptoms and getting help.</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,WORDS.map(function(w,i){return ["w"+i,w[0],w[1],w[2],w[3]]}),function(){U2.nextBtn(app,U2.T("Next: exit ticket"),true)});
+}
+function stepExit(app){
+  U2.head(app,"Part 7 · Exit ticket","Show what you know","<p>Answer on your own.</p>");
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[
+   ["exit1","Which is a protective factor for teen mental health?",["Staying up past 2 a.m. most nights","Feeling connected to school and family","Keeping every problem to yourself","Scrolling on your phone for hours after a bad day"],1,"Connection to school and family is one of the strongest protective factors (CDC)."],
+   ["exit2","Why does stigma matter for health?",["It makes people wait longer to ask for help","It helps people take their problems seriously","It only affects adults, not teenagers","It makes treatment work faster for people"],0,"Shame and labels keep people quiet, so they wait longer for help."]],function(){
+    var c=document.createElement("div");c.className="card";h.appendChild(c);
+    var a=U2.writeBox(c,"ex1","In your own words, what's the difference between mental health and mental illness?",40);
+    var b=U2.writeBox(c,"ex2","Pick one fictional teen from today. Name one protective factor that could help them and explain how.",40);
+    var nb=U2.nextBtn(h,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,40],[b,40]]);});
+}
+window.SIM={key:"u2d1.continuum.v1",title:"The Continuum Lab",unit:"Unit 2 · Day 1",tag:"u2d1",
+ intro:"Mental health is brain health, and everyone has it. In this lab you'll place fictional teens on the mental health continuum, follow them two weeks later, sort risk and protective factors, see why mental health and mental illness are two different scales, bust myths, and swap stigmatizing words for better ones. About 20 to 35 minutes.",
+ steps:[stepWeather,stepLater,stepFactors,stepScales,stepMyths,stepWords,stepExit],
+ scoreIds:["def1","z0","z1","z2","z3","l0","l1","l2","l3","sortRP","rp2","d0","d1","d2","d3","m0","m1","m2","m3","m4","m5","w0","w1","w2","w3","exit1","exit2"],
+ written:[["ex1","Mental health vs. mental illness:"],["ex2","A protective factor that could help:"]],
+ challenge:[
+  ["In the CDC's 2025 survey, 33% of high schoolers felt persistently sad or hopeless. What was it in 2021?",["28%","33%","42%","60%"],2,"42% in 2021, the peak. It fell to 33% in 2025 (CDC Youth Risk Behavior Survey)."],
+  ["About half of all lifelong mental health conditions begin by what age?",["8","14","21","30"],1,"About half start by 14 and three-quarters by 24, which is why teen years matter so much."],
+  ["Teens who felt connected at school and home were up to how much less likely to have health risks as adults?",["10%","25%","66%","95%"],2,"Up to 66% less likely (CDC study in Pediatrics, 2019). Connection protects for decades."],
+  ["In 2024, about what share of U.S. adults had a mental illness in the past year?",["About 1 in 50","About 1 in 20","About 1 in 4","About 3 in 4"],2,"23.4%, about 1 in 4 (SAMHSA, 2024 National Survey on Drug Use and Health). Common, and treatable."],
+  ["What does the \u201cdual continuum\u201d model say?",["Mental illness and mental health are really the same scale","Mental health and mental illness are separate scales","Only people without an illness can ever flourish","Everyone is either healthy or ill"],1,"They're separate scales: you can have a diagnosis and flourish, or no diagnosis and struggle."],
+  ["Teen major depressive episodes went from 20.8% in 2021 to what in 2024?",["15.4%","20.8%","24.0%","30.1%"],0,"15.4% in 2024 (SAMHSA). Still common, but improving."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>
