@@ -275,6 +275,20 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .ivside{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}.ivuse{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .flip .ba>span>b:first-child{display:block;margin-bottom:4px}
 .flips.fsm .flip .ba{font-size:16.5px;padding:14px 18px}.flips.fsm .flip .ba b{font-size:15px}.flips.fsm .flip .ba>span>b:first-child{font-size:19px}
+/* metro renderer (Unit 3 Day 1) */
+.mtw{flex:1;display:flex;flex-direction:column;gap:26px;min-height:0}
+.mtl{position:relative;height:150px;margin:10px 30px 0}
+.mtr{position:absolute;left:0;top:44px;height:16px;border-radius:8px;background:var(--c);width:0;transition:width 1.2s ease}
+.mts{position:absolute;top:22px;transform:translateX(-50%) scale(.6);opacity:0;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;width:200px;transition:all .4s;color:inherit;font:inherit}
+.mts.in{opacity:1;transform:translateX(-50%) scale(1)}
+.mts i{display:block;width:60px;height:60px;border-radius:50%;background:#fff;border:9px solid var(--sc);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .2s}
+.mts.seen i{background:var(--sc)}.mts.on i{transform:scale(1.18)}
+.mts span{font-weight:800;font-size:21px;line-height:1.15;text-align:center}
+.mtd{flex:1;background:var(--soft);border-radius:20px;padding:24px 32px;font-size:25px;line-height:1.35}
+.dark .mtd{background:rgba(255,255,255,.08)}
+.mtd p{margin:6px 0 0}.mtk{opacity:.6;font-size:22px}
+.mtn{font-family:var(--fd);font-size:34px}
+.mtx{margin-top:12px;font-size:21px;opacity:.85;border-left:6px solid currentColor;padding-left:14px}
 /* ===== Unit 5 Day 1: dicegame, drift, churn ===== */
 .dgw{display:grid;grid-template-columns:1fr 470px;gap:26px;align-items:start}
 .dgr ol{margin:0;padding-left:26px;font-size:20px;line-height:1.4}.dgr li{margin:0 0 8px}
@@ -400,3 +414,22 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .rbr{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.rbr button{font:700 21px var(--fb);background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:14px;padding:10px 16px;cursor:pointer;text-align:left}
 .rbr button.on{background:var(--navy);color:#fff}
 .rbmsg{font-size:23px;line-height:1.35;margin-top:18px;min-height:64px}
+/* tracer + herd (Unit 3 Day 2) */
+.trw{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto auto;gap:10px 18px;margin-top:6px}
+.trb{display:flex;flex-direction:column;gap:8px;grid-row:span 2}
+.trb .cbtn.on,.hdis .cbtn.on{background:#38bdf8;color:#0b1620;border-color:#38bdf8}
+.trc span{font-size:15px;line-height:1.2}
+.trc{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.5);border-radius:12px;padding:8px 12px;display:flex;align-items:baseline;gap:8px}
+.trc b{font-size:34px;color:#ef4444;font-family:var(--fd)}.trc.q{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.5)}.trc.q b{color:#38bdf8}
+.trsvg{width:100%;height:280px;background:rgba(255,255,255,.03);border-radius:14px}
+.trsvg line{stroke:rgba(255,255,255,.18);stroke-width:2;transition:stroke .4s}.trsvg line.hot{stroke:rgba(239,68,68,.7)}
+.trsvg circle{transition:fill .4s}
+.trcap{font-size:20px;line-height:1.35;min-height:54px;color:#e2e8f0}
+.trkey{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px;font-size:16px;color:rgba(255,255,255,.8)}
+.trkey i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.hdw{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:8px;align-items:start}
+.hdside{display:flex;flex-direction:column;gap:10px;font-size:19px}.hdside input{width:100%}
+.hdis{display:flex;flex-direction:column;gap:6px}.hdis .cbtn{text-align:left}
+.hres{font-size:19px;line-height:1.35;min-height:60px}.hres .hn{font-size:40px;color:#ef4444;font-family:var(--fd);margin-right:6px}
+.hgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;padding:12px;background:rgba(255,255,255,.04);border-radius:14px}
+.hgrid i{display:block;aspect-ratio:1;border-radius:50%;transition:background .3s}
