@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 4 look: influencer feed (white, gradient story ring) */
+:root{--accent:#dd2a7b}
+body{background:#fafafa;color:#1a1a2e}
+.bar{background:#fff;color:#1a1a2e;border-bottom:1px solid #eee}.bar::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#feda75,#f58529,#dd2a7b,#8134af,#515bd4)}
+.card{background:#fff;border-color:#eee;border-radius:18px}
+.card h2,.card h3{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800}
+.eyebrow{color:#dd2a7b}
+.brand{color:#1a1a2e}.who{color:#868e96}
+.opt:hover{border-color:#dd2a7b}
+.feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.post{border:1px solid #e5e5e5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.post .ph{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:14px}
+.post .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 2px #fff,0 0 0 4px #dd2a7b}
+.post .pi{height:90px;display:grid;place-items:center;font-size:46px}
+.post .pc{padding:8px 10px;font-size:14px;line-height:1.35}
+.fb2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.front{background:linear-gradient(160deg,#ff922b,#e8590c);border-radius:14px;padding:14px;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.front .bn{width:100%;font:900 26px "Libre Franklin",sans-serif}.front .be{width:100%;font-size:48px;text-align:center}
+.front .cl{background:#2f9e44;border:2px solid #fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px}
+.back{border:2px solid #000;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.45;background:#fff;color:#000}
+.back hr{border:0;border-top:4px solid #000;margin:6px 0}
+@media(max-width:700px){.fb2{grid-template-columns:1fr}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day4-feed-check.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+function post(u,e,bg,cap,likes){return '<div class="post"><div class="ph"><span class="av" style="background:'+bg+'">'+esc(u.charAt(1).toUpperCase())+'</span><b>'+esc(u)+'</b></div><div class="pi" style="background:'+bg+'">'+e+'</div><div class="pc"><b>♥ '+esc(likes)+'</b> '+esc(T(cap))+'</div></div>';}
+
+/* ---------- 1. Who paid? ---------- */
+function stepPaid(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Who paid?</div><h2>Scroll the feed</h2><p>Every post below is selling something. Answer one question about each post.</p><div class="feed">'+
+  post("@hydrate.harper","💧✨","linear-gradient(135deg,#74c0fc,#4c6ef5)","Obsessed with my new Glow Water. Use code HARPER15 for 15% off!","92K")+
+  post("@gymrat.leo","💪🥤","linear-gradient(135deg,#ff922b,#e03131)","#gifted Thanks @TitanWhey for the PR fuel 🙏","240K")+
+  post("@SnackCo","🍟😂","linear-gradient(135deg,#ffd43b,#f76707)","when the teacher says \"quick quiz\" 💀","1.8M")+
+  post("@shred.daily","🔥💊","linear-gradient(135deg,#da77f2,#ae3ec9)","This fat burner works OVERNIGHT 😱 link in bio","310K")+'</div></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["p1","@hydrate.harper: what is the best clue that her post is paid?",["The water emoji in the photo","The discount code","She has a lot of followers and likes","The word \"obsessed\""],1,"A discount code usually means the creator earns money on each sale."],
+  ["p2","Leo got the protein powder for free. Does he have to disclose it?",["No, only cash payments count","Yes, free products count as payment","Only if he has over a million followers","Only on YouTube, not on Instagram"],1,"The FTC says free products are a material connection, so creators must disclose them clearly."],
+  ["p3","Why does @SnackCo, a brand account, post memes instead of regular ads?",["Memes are required by law","To feel like a friend and get shared","Memes cost more, so they look rich and successful","Brands are not allowed to run normal ads online"],1,"A meme feels like a friend's post, and every share is free advertising."],
+  ["p4","@shred.daily has an affiliate link to the fat burner. What is the most accurate statement?",["Supplements are FDA-tested, so it's safe to try","The creator earns money if you buy it","Working overnight is normal for supplements","Affiliate links mean the product is free to you"],1,"Affiliate links pay the creator a cut. Supplements are not approved for safety or results before they are sold."]],
+  function(){U7.nextBtn($("q"),"Next: name the trick",true)});}
+
+/* ---------- 2. Name the trick ---------- */
+var TK=[
+ {t:"\"1 million sold this month!\"",b:2,why:"Everyone's buying it: bandwagon."},
+ {t:"\"Made with real fruit!\" on gummy candy",b:0,why:"One healthy-sounding phrase on candy: health halo."},
+ {t:"\"Seed oils are poisoning you\" to sell a cookbook",b:3,why:"Scare first, then sell the fix: fear."},
+ {t:"A pro quarterback drinking a sports drink on the sideline",b:1,why:"A famous athlete paid to hold it: celebrity or athlete."},
+ {t:"\"Only 3 left at this price!\"",b:2,why:"Rushing you before you think: scarcity."},
+ {t:"\"Get abs in 7 days\" ad for a supplement",b:3,why:"Selling by making you feel bad about your body: body promise."},
+ {t:"\"Protein!\" on a bar with as much sugar as a candy bar",b:0,why:"Protein makes it sound healthy: health halo."},
+ {t:"Your favorite singer's name on a fast-food meal",b:1,why:"Fans trust the star: celebrity."}];
+function stepTrick(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Name the trick</div><h2>Eight ads, four groups</h2><p>Tap an ad, then tap the trick it uses most.</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"trick",["Health halo","Celebrity or athlete","Bandwagon or scarcity","Fear or body promise"],TK,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: front vs. back",true).id="sn"});}
+
+/* ---------- 3. Front vs. back ---------- */
+function stepBox(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Front vs. back</div><h2>Power Crunch Granola</h2><div class="fb2"><div class="front"><div class="bn">POWER CRUNCH</div><div class="be">🥣💪</div><span class="cl">High protein!</span><span class="cl">Made with whole grains</span><span class="cl">All natural</span></div><div class="back"><b>Nutrition Facts</b><br>Serving size 1/3 cup (30g)<br>About 10 servings per container<hr>Calories 140<br>Includes <b>12g Added Sugars</b> 24%<br>Protein 4g<hr><b>INGREDIENTS:</b> Sugar, rolled oats, rice crisps, honey, canola oil, soy protein isolate, natural flavor, salt.</div></div></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["f1","What is the first ingredient (the one there is the most of)?",["Rolled oats","Sugar","Soy protein","Honey"],1,"Ingredients are listed by weight. Sugar is first, and honey is another sugar."],
+  ["f2","The front says \"High protein!\" The label says 4 g per serving. Which is true?",["4 g is a lot for such a small serving size","Protein is the biggest ingredient in this food","The front claim oversells it","Labels are never required to list protein"],2,"4 g is not much. The protein claim is a health halo."],
+  ["f3","You eat 1 cup, which is 3 servings. How much added sugar is that?",["12 g","24 g","36 g","4 g"],2,"12 × 3 = 36 g, about 9 sugar cubes and more than three meals' worth of the 10 g limit."]],
+  function(){U7.nextBtn($("q"),"Next: behind the photo",true)});}
+
+/* ---------- 4. Behind the photo ---------- */
+function stepPhoto(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Behind the photo</div><h2>The best 1 of 200</h2><p>Lighting, angles, a pump before the photo, filters and edits can change how a body looks in seconds. You see one photo, not the 199 that didn\'t get posted.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["b1","An influencer's photo looks flawless. Which is most likely true?",["It shows how they look every single day","It may use lighting, posing and edits","Edited photos must be labeled in the U.S.","Real bodies always look like that in daylight"],1,"Most posted photos are chosen, posed and often edited. The U.S. has no labeling law."],
+  ["b2","After scrolling fitness posts, Ana (fictional) feels bad about her body. What is the healthiest move?",["Copy the influencer's strict diet plan exactly as posted","Mute or unfollow accounts that make her feel worse","Post her own edited photos","Keep scrolling until she finds a fix"],1,"You control your feed. Muting accounts that make you feel worse is a real, healthy step."],
+  ["b3","Which statement about eating disorders is true?",["You can always tell by someone's weight","They affect every gender and body size","Only teen girls get them","They are a phase that goes away"],1,"Eating disorders affect every gender, race and body size. Fewer than 6% of people with one are underweight."]],
+  function(){U7.nextBtn($("q"),"Next: reset your feed",true)});}
+
+/* ---------- 5. Reset your feed ---------- */
+function stepReset(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Reset your feed</div><h2>Notice it, say it, get help</h2><p>Signs to notice: constant worry about food, weight or shape; skipping meals; exercising even when hurt or sick; pulling away from friends at meals.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["r1","Your friend Jordan (fictional) keeps skipping lunch and says he has to \"earn\" food by working out. What is a good first step?",["Tell him he looks totally fine, so he can stop worrying now","Say you care and offer to go see the counselor with him","Ignore it, because it's his business and not yours","Post about it in the group chat so others can help"],1,"Say what you noticed, that you care, and help him reach a trusted adult. Don't comment on his body."],
+  ["r2","Where can a teen get free eating-disorder support?",["Only from a private doctor, which always costs a lot of money","The ANAD Helpline, a counselor or the school nurse","Nowhere until they turn 18","A fitness influencer's DMs"],1,"ANAD Helpline 1-888-375-7767 is free. In a crisis, call or text 988."],
+  ["r3","Which feed change is most likely to help how you feel?",["Follow more accounts that sell diet plans","Follow accounts about hobbies, skills and humor","Turn on notifications for every fitness account you follow","Save \"goal body\" photos to look at daily"],1,"Fill your feed with things you enjoy and learn from, not things that make you feel worse."]],
+  function(){U7.nextBtn($("q"),"Next: exit check",true)});}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["x1","Which is the clearest sign a post is an ad?",["Lots of likes and comments","#ad, #sponsored or \"paid partnership\"","A pretty, bright photo","A blue verified checkmark next to the creator's name"],1,"Those tags are the disclosure the FTC requires."],
+  ["x2","A drink says \"natural energy\" on the front. What should you check first?",["The color of the can","The caffeine and added sugar on the back","How many likes the ad got","Whether the logo and can design look sporty and cool"],1,"The back tells: caffeine and Added Sugars. \"Natural\" is a marketing word."]],
+  function(){var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+   var ta=U7.writeBox(c,"exitAd","Pick a food, drink or fitness ad you have seen. Name the trick it used and what you would check before buying.",50);U7.gate($("q"),[[ta,50]],"Next");});}
+
+window.SIM={key:"feedCheck.u7d4.v1",title:"Feed Check",tag:"u7d4",unitDay:"Health · Unit 7 · Day 4",
+ intro:"Your feed is full of things for sale: food, drinks, supplements and even bodies. In this lab you'll spot who paid, name the trick, read the back of the box, see what's behind a \"perfect\" photo and reset your feed.",
+ steps:[stepPaid,stepTrick,stepBox,stepPhoto,stepReset,stepExit],
+ scored:["p1","p2","p3","p4","trick","f1","f2","f3","b1","b2","b3","r1","r2","r3","x1","x2"],weights:{trick:3},scoreOf:{trick:function(){return U7.sortScore("trick",TK.length)}},
+ extra:function(){return [[T("Trick sort"),Math.round(U7.sortScore("trick",TK.length)*100)+"%"]]},
+ written:[["My ad check:","exitAd"]],
+ help:"Worried about food, body image or a friend? Talk to a counselor or the school nurse. ANAD Helpline 1-888-375-7767 (free). In a crisis, call or text 988.",
+ challenge:[
+  ["About how much of U.S. food advertising promotes fast food, sugary drinks, candy and unhealthy snacks?",["About 10%","About 30%","About 80%","About 50%"],2,"About 80% of nearly $14 billion a year (UConn Rudd Center)."],
+  ["Are dietary supplements approved by the FDA for safety before they are sold?",["Yes, every single one is tested in a lab first","No, they can be sold without approval","Only protein powders are tested","Only if they are sold online"],1,"Companies can sell supplements without FDA approval. The FDA acts after problems are reported."],
+  ["In the kid-influencer study, what share of the foods and drinks shown were unhealthy and branded?",["About 10%","About 40%","About 90%","About 60%"],2,"About 90% (Pediatrics, 2020), in videos viewed over 1 billion times."],
+  ["Why are kids' cereals often on lower shelves?",["Lighter boxes always go on the bottom shelf","At kids' eye level, so they ask for it","Stores are required to by law","Adults can't reach high shelves"],1,"Placement is marketing too: kids see the mascot and ask."],
+  ["Which country requires a label on retouched ads?",["Norway","United States","Canada","Mexico"],0,"Norway's law took effect in 2022. The U.S. has no such rule."],
+  ["What does \"natural flavors\" guarantee?",["The food is certified organic","It has no added sugar at all","Not much: it isn't strictly defined","Every ingredient came straight from a farm"],2,"\"Natural\" has no strict FDA definition for most foods."]]};
+U7.start();
+</script>
+</body>
+</html>
