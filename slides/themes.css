@@ -95,11 +95,11 @@ body.th-sunrise .simcard .go{background:#be123c}
 body.th-sunrise table.dt th{background:#9a3412}
 body.th-sunrise .card b{font-weight:700;font-size:26px;white-space:nowrap}
 /* clinic: blue-ruled chart paper, clipboard readings, handwritten accents (Unit 1 Day 1, Know Your Numbers) */
-body.th-clinic{--bg:#0d2142;--glow:#24508f;--navy:#16305c;--teal:#2f6bd6;--teal2:#a9c8ff;--amber:#e4572e;--gold:#ffd166;--s1:#12305f;--s2:#1f4f96;--s3:#2f6bd6;--c4:#d62839;--c5:#2f6bd6;--c6:#0f8b6c;--fd:"Schibsted Grotesk","Libre Franklin",Arial,sans-serif;
+body.th-chart{--bg:#0d2142;--glow:#24508f;--navy:#16305c;--teal:#2f6bd6;--teal2:#a9c8ff;--amber:#e4572e;--gold:#ffd166;--s1:#12305f;--s2:#1f4f96;--s3:#2f6bd6;--c4:#d62839;--c5:#2f6bd6;--c6:#0f8b6c;--fd:"Schibsted Grotesk","Libre Franklin",Arial,sans-serif;
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Cpath d='M0 40h60l8-16 10 30 9-22 7 8h106' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3'/%3E%3C/svg%3E")}
-body.th-clinic .slide h2,body.th-clinic .title h1,body.th-clinic .q,body.th-clinic .quote{font-weight:800;letter-spacing:-.01em}
-body.th-clinic .slide:not(.dark):not(.teal){background:linear-gradient(90deg,transparent 64px,#f2a3a3 64px 66px,transparent 66px),repeating-linear-gradient(#f7faff 0 35px,#d5e2f5 35px 36px)}
-body.th-clinic .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#16305c,#2f6bd6)}
-body.th-clinic .slide .kicker{color:#2f6bd6;font-family:"Caveat",cursive;font-size:30px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:2px}
-body.th-clinic .slide.dark .kicker,body.th-clinic .slide.teal .kicker{color:#a9c8ff}
-body.th-clinic .stat .n{font-weight:800}
+body.th-chart .slide h2,body.th-chart .title h1,body.th-chart .q,body.th-chart .quote{font-weight:800;letter-spacing:-.01em}
+body.th-chart .slide:not(.dark):not(.teal){background:linear-gradient(90deg,transparent 64px,#f2a3a3 64px 66px,transparent 66px),repeating-linear-gradient(#f7faff 0 35px,#d5e2f5 35px 36px)}
+body.th-chart .slide:not(.dark):not(.teal)::before{background:linear-gradient(90deg,#16305c,#2f6bd6)}
+body.th-chart .slide .kicker{color:#2f6bd6;font-family:"Caveat",cursive;font-size:30px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:2px}
+body.th-chart .slide.dark .kicker,body.th-chart .slide.teal .kicker{color:#a9c8ff}
+body.th-chart .stat .n{font-weight:800}
