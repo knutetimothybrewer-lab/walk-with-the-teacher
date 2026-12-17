@@ -45,6 +45,11 @@ R.signal=function(s,o){s.className+=" dark";var L=o.L||[["g","Green: clear yes"]
   s.querySelector(".pv").onclick=function(e){e.stopPropagation();if(i>0){i--;show()}};
   s.querySelector(".nx").onclick=function(e){e.stopPropagation();if(i<o.items.length-1){i++;show()}};
   show();};
+/* metro: subway-map lines of help; tap a stop for details */
+R.metro=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Help map")+'</div><h2>'+md(o.h)+'</h2><div class="u8mw"><div class="u8metro">'+o.lines.map(function(l,li){return '<div class="u8ml frag" style="--c:'+l.c+'"><div class="u8mn"><b>'+md(l.name)+'</b><span>'+md(l.q||"")+'</span></div><div class="u8mt"><i class="u8mbar"></i>'+l.stops.map(function(st,si){return '<button class="u8ms" data-l="'+li+'" data-s="'+si+'"><i></i><span>'+md(st.t)+'</span></button>'}).join("")+'</div></div>'}).join("")+'</div><div class="u8md"><div class="u8mdk">'+esc(o.tap||"Tap a stop")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".u8md");
+  s.querySelectorAll(".u8ms").forEach(function(b){b.onclick=function(e){e.stopPropagation();s.querySelectorAll(".u8ms").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var l=o.lines[+b.dataset.l],st=l.stops[+b.dataset.s];d.innerHTML='<div class="u8mdl" style="color:'+l.c+'">'+md(l.name)+'</div><div class="u8mdt">'+md(st.t)+'</div><p>'+md(st.d||"")+'</p>';};});};
 /* spectrum theme: every slide is dark */
 Object.keys(R).forEach(function(k){var f=R[k];R[k]=function(s,o){f(s,o);if(/\bth-spectrum\b/.test(document.body.className)&&!/\bdark\b/.test(s.className))s.className+=" dark";};});
 }]);

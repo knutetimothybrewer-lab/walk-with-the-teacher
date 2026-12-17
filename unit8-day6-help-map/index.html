@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit8-shared/sim8.css">
+<style>
+/* Day 6 look: help map (transit lines, light, white cards) */
+:root{--bg:#f6f8fb;--brand:#0369a1;--brand-soft:#e0f2fe;--accent:#f59e0b;--hero:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
+body{background:#f6f8fb}
+.bar::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#e11d48 0 25%,#0ea5e9 25% 50%,#16a34a 50% 75%,#f59e0b 75%)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:24px;top:24px;width:170px;height:90px;opacity:.9;background:
+ radial-gradient(circle,#fff 0 4px,transparent 5px) 0 0/56px 30px repeat-x,
+ linear-gradient(#e11d48,#e11d48) 0 12px/100% 6px no-repeat,
+ linear-gradient(#0ea5e9,#0ea5e9) 0 42px/100% 6px no-repeat,
+ linear-gradient(#16a34a,#16a34a) 0 72px/100% 6px no-repeat}
+.lines{display:grid;gap:8px;margin:12px 0}
+.lines div{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;font-size:14px}
+.lines i{display:block;width:14px;height:14px;border-radius:50%;border:4px solid var(--c);background:#fff;margin-top:2px}
+.lines b{font-family:var(--fd)}
+.src{border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:10px 14px;margin:10px 0;font-size:14px}
+.src small{display:block;color:#64748b;font-family:monospace}
+@media (max-width:600px){.hero::after{display:none}}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit8-sim.js"></script><script src="../i18n/es-unit8-day6-help-map.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Help Map</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Need help now? Call or text 988 any time. Dating abuse: text LOVEIS to 22522. Sexual assault (Delaware, 24/7): 1-800-773-8570. In an emergency, call 911. You can also talk to the school nurse or counselor.</div>
+<script>
+var HM=["School nurse or doctor","Counselor or trusted adult","Helpline (call or text)","911 right now"],TR=["Trust it","Check it first","Don’t trust it"];
+window.SIM={key:"helpMap.u8d6.v1",tag:"u8d6",unitLine:"Health · Unit 8 · Day 6",title:"Help Map",
+intro:"Three short parts: where a question should go, which sources to trust, and how to help a friend. Everyone here is fictional. Nothing asks about your own life. Keep trying until each answer is right; your first try counts most.",
+parts:[
+{name:"Where should it go?",h:"Pick the best first stop",
+ lead:'<div class="lines"><div style="--c:#e11d48"><i></i><span><b>Body and health:</b> school nurse, your doctor, a public health clinic</span></div><div style="--c:#0ea5e9"><i></i><span><b>Relationships and pressure:</b> trusted adult, school counselor, loveisrespect</span></div><div style="--c:#16a34a"><i></i><span><b>Hurt, unsafe or in crisis:</b> 911, 988, Delaware 24/7 line</span></div></div><p>A friend comes to you. Where should each question go first?</p>',
+ qs:[["Alex: “I have a sore that won’t go away. Could it be an STI?”",HM,0,"Nurse or doctor (or a public health clinic). Teens 12 and older in Delaware can get STI care without a parent’s permission.",1],
+     ["Riley: “My girlfriend says she’ll break up with me if I don’t send a photo.”",HM,1,"Counselor or trusted adult. That’s pressure and a warning sign. loveisrespect can help too.",1],
+     ["Sam texts at midnight: “I don’t see the point anymore.”",HM,2,"988, any time, and tell a trusted adult. If Sam is in danger right now, call 911.",1],
+     ["Your friend took something at a party and is breathing very slowly.",HM,3,"Call 911 now and stay with them, on their side.",1],
+     ["Jo wants to know if the pill protects against STIs.",HM,0,"Nurse or doctor for health facts. (It doesn’t: only condoms lower STI risk, and abstinence removes it.)",1]]},
+{name:"Would you trust it?",h:"Judge the source",
+ lead:'<p>Ask four questions: <b>Who made it?</b> <b>When?</b> <b>Where’s the evidence?</b> <b>Is it selling something?</b></p><div class="src"><small>www.cdc.gov/sti</small>Getting tested for STIs. Last reviewed this year. Sources listed.</div><div class="src"><small>shop-purecleanse.net</small>“Our detox tea flushes STIs in 3 days! Doctors hate it. Buy 2, get 1 free.”</div>',
+ qs:[["The CDC page on STI testing, reviewed this year",TR,0,"Trust it: a public health agency, recent, with sources, nothing for sale.",1],
+     ["The detox-tea site",TR,2,"Don’t trust it: it sells a product, and no tea cures an STI.",1],
+     ["A video from someone who says they’re a nurse but gives no name or sources",TR,1,"Check it first against a trusted source like the CDC or the school nurse.",1],
+     ["Which clue on the detox-tea page is the biggest red flag?",["It sells the cure it’s telling you about","The page uses bright colors and big photos","The page has a long web address","It was posted at night"],0,"A page that profits from what it claims has a reason to stretch the truth."]]},
+{name:"Help a friend",h:"Be the bridge to help",
+ lead:'<p>A good friend will <b>listen</b>, <b>believe</b>, <b>not keep it secret</b> if someone is in danger, <b>help them reach help</b> and <b>check in</b> later.</p><p>Taylor tells you: “Someone touched me without my consent at a party. Please don’t tell anyone.”</p>',
+ qs:[["What’s the best first thing to say to Taylor?",["“I believe you, and it’s not your fault.”","“Are you sure that’s what happened?”","“Why did you even go to that party?”","“Just try to forget about it and move on.”"],0,"Believe them, and say it isn’t their fault. Questions that blame can make someone stop talking."],
+     ["Taylor asked you to keep it secret. What should you do?",["Tell a trusted adult, and offer to go with Taylor","Promise to keep it secret, whatever happens next","Post about it so others know to stay away","Find the person who did it and confront them alone after school"],0,"Someone was hurt, so a trusted adult needs to know. Offer to go together."],
+     ["Which resource fits Taylor’s situation?",["The Delaware 24/7 line, 1-800-773-8570","A detox-tea website","A random forum thread where strangers share their own guesses","Waiting to see if it goes away"],0,"The Delaware 24/7 line helps after sexual assault, along with a counselor or trusted adult."]],
+ write:{id:"w1",label:"Help-a-friend message",prompt:"Write a short, kind message to a friend who is going through something hard (any situation from today). Name one place they could get help.",hint:"Example frame: “I’m glad you told me… You could… I’ll go with you to…”",min:50}}
+],
+challenge:[
+ ["In Delaware, at what age can teens get STI testing and treatment without a parent’s permission?",["12 and older","Only at 18 and older","Only at 21","Any age with a note"],0,"13 Del. C. § 710: minors 12 and older can consent to STI care."],
+ ["What does 988 connect you to?",["The Suicide and Crisis Lifeline","The fire department","A dating app that matches teens who live nearby in your town","Poison control only"],0,"988 is the Suicide and Crisis Lifeline: call or text, 24/7."],
+ ["Which is the best sign that a health website can be trusted?",["It’s from a public health agency and cites sources","It has many likes","It has a famous celebrity’s photo at the very top of the page","It sells a supplement"],0,"Agencies with sources and nothing for sale are the best bet."]
+]};
+</script>
+<script src="../unit8-shared/sim8.js"></script>
+</body>
+</html>
