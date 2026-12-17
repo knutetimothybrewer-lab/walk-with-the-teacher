@@ -143,4 +143,63 @@ R.diis=function(s,o){var L=[["D","Duration","How long has it lasted?",["Hours or
     if(v[1]===1||v[2]===1||v[0]===1)return [T("Check in with them"),"y"];return [T("Keep watching and stay close"),"g"]}
   s.querySelectorAll(".dsb button").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i;v[i]=+b.dataset.j;b.parentNode.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});var r=verdict();out.textContent=r[0];box.className="dsv "+r[1]}});
   s._leave=function(){v=[null,null,null,null];s.querySelectorAll(".dsb button").forEach(function(x){x.classList.remove("on")});out.textContent=T("Rate all four");box.className="dsv"};};
+/* Lighthouse L.V.A.C.: tap a step and the beam swings to it (Unit 2 Day 5) */
+R.lvac=function(s,o){s.className+=" dark";var St=o.steps;
+  var svg='<svg class="lhs" viewBox="0 0 260 420"><defs><linearGradient id="lhb" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><g class="lhbeam" style="transform-origin:130px 92px"><polygon points="130,92 520,40 520,150" fill="url(#lhb)"/></g><path d="M0 380 Q65 360 130 380 T260 380 V420 H0Z" fill="#12355b"/><path d="M0 395 Q65 378 130 395 T260 395 V420 H0Z" fill="#0b2442"/><polygon points="100,360 160,360 150,120 110,120" fill="#f4f1ea"/><rect x="104" y="170" width="52" height="22" fill="#c0392b"/><rect x="107" y="245" width="46" height="22" fill="#c0392b"/><rect x="102" y="108" width="56" height="14" fill="#1b2b40"/><rect x="112" y="76" width="36" height="32" rx="4" fill="#ffd166"/><polygon points="106,76 154,76 130,52" fill="#1b2b40"/></svg>';
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Be the bridge")+'</div><h2>'+md(o.h)+'</h2><div class="lvw">'+svg+'<div class="lvs">'+St.map(function(x,i){return '<button class="lvb" data-i="'+i+'"><b>'+esc(x.L)+'</b><span>'+esc(T(x.n))+'</span></button>'}).join("")+'</div><div class="lvd"><p class="lvh">'+md(o.hint||"Tap a step.")+'</p></div></div>';
+  var d=s.querySelector(".lvd"),beam=s.querySelector(".lhbeam"),ang=[-28,-10,8,26];
+  s.querySelectorAll(".lvb").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i,x=St[i];s.querySelectorAll(".lvb").forEach(function(y){y.classList.toggle("on",y===b)});beam.style.transform="rotate("+ang[i]+"deg)";
+    d.innerHTML='<div class="lvn">'+esc(T(x.n))+'</div><p>'+md(x.d)+'</p><div class="lvk ok">'+esc(T("Say"))+'</div><p class="lvq">'+md(x.say)+'</p><div class="lvk no">'+esc(T("Skip"))+'</div><p>'+md(x.skip)+'</p>'}});
+  s._leave=function(){s.querySelectorAll(".lvb").forEach(function(y){y.classList.remove("on")});beam.style.transform="";d.innerHTML='<p class="lvh">'+md(o.hint||"Tap a step.")+'</p>'};};
+
+/* Text a friend: a friend texts; the class picks the next reply; feedback appears (Unit 2 Day 5) */
+R.textpick=function(s,o){var Rd=o.rounds,k=0;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Text a friend")+'</div><h2>'+md(o.h)+'</h2><div class="tpw"><div class="tpph"><div class="tptop">'+esc(o.who||"Friend")+'</div><div class="tpth"></div></div><div class="tpr"><div class="tpq"></div><div class="tpo"></div><div class="tpf"></div><button class="tpn" style="display:none">'+esc(T("Next text"))+' ▶</button></div></div>';
+  var th=s.querySelector(".tpth"),op=s.querySelector(".tpo"),fb=s.querySelector(".tpf"),nx=s.querySelector(".tpn"),q=s.querySelector(".tpq");
+  function bub(t,me){var b=document.createElement("div");b.className="tpb "+(me?"me":"them");b.innerHTML=md(t);th.appendChild(b);th.scrollTop=9e9}
+  function round(){var r=Rd[k];fb.innerHTML="";fb.className="tpf";nx.style.display="none";bub(r.them,false);q.textContent=T("Which reply is best?");op.innerHTML="";
+    r.opts.forEach(function(x){var b=document.createElement("button");b.className="tpopt";b.innerHTML=md(x.t);b.onclick=function(e){stop(e);if(op._done)return;
+      if(x.ok){op._done=1;b.classList.add("ok");bub(x.t,true);fb.className="tpf ok";fb.innerHTML=md(x.why);if(k<Rd.length-1)nx.style.display="";else{var e2=document.createElement("p");e2.className="tpend";e2.innerHTML=md(o.end||"");fb.appendChild(e2)}}
+      else{b.classList.add("no");b.disabled=true;fb.className="tpf no";fb.innerHTML=md(x.why)}};op.appendChild(b)});op._done=0;}
+  nx.onclick=function(e){stop(e);k++;round()};
+  function reset(){k=0;th.innerHTML="";round()}
+  reset();s._leave=reset;};
+
+/* Trail map: numbered stops on a winding trail; tap a stop for its big idea */
+R.trailmap=function(s,o){var P=o.stops,pts=[[70,330],[200,250],[120,160],[270,110],[400,170]],sum=[470,60];
+  var path="M30 380 C60 350 60 340 70 330 S180 280 200 250 S100 190 120 160 S240 120 270 110 S390 140 400 170 S450 90 470 60";
+  var svg='<svg class="tms" viewBox="0 0 520 400"><g class="tmtopo">'+[0,1,2,3,4,5].map(function(i){return '<ellipse cx="300" cy="150" rx="'+(60+i*45)+'" ry="'+(35+i*30)+'"/>'}).join("")+'</g><path d="'+path+'" class="tmpath"/><g class="tmsum" transform="translate('+sum[0]+','+sum[1]+')"><polygon points="-22,22 0,-14 22,22" /><line x1="0" y1="-14" x2="0" y2="-40"/><polygon class="tmflag" points="0,-40 22,-33 0,-26"/></g>'+
+    P.map(function(x,i){var q=pts[i];return '<g class="tmst" data-i="'+i+'" transform="translate('+q[0]+','+q[1]+')"><circle r="20"/><text y="7">'+(i+1)+'</text></g>'}).join("")+'</svg>';
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Trail map")+'</div><h2>'+md(o.h)+'</h2><div class="tmw">'+svg+'<div class="tmd"><p class="tmh">'+md(o.hint||"Tap a trail stop.")+'</p></div></div>';
+  var d=s.querySelector(".tmd");
+  function show(i){var x=P[i];s.querySelectorAll(".tmst").forEach(function(g){g.classList.toggle("on",+g.getAttribute("data-i")===i);if(+g.getAttribute("data-i")<=i)g.classList.add("seen")});
+    d.innerHTML='<div class="tmday">'+esc(x.day)+'</div><h3>'+md(x.t)+'</h3><p class="tmbig">'+md(x.big)+'</p><ul>'+x.keys.map(function(k){return '<li>'+md(k)+'</li>'}).join("")+'</ul>'}
+  s.querySelectorAll(".tmst").forEach(function(g){g.addEventListener("click",function(e){stop(e);show(+g.getAttribute("data-i"))})});
+  s._leave=function(){d.innerHTML='<p class="tmh">'+md(o.hint||"Tap a trail stop.")+'</p>';s.querySelectorAll(".tmst").forEach(function(g){g.classList.remove("on","seen")})};};
+
+/* Game show: category board with point tiles, team scores saved on this computer */
+R.gameshow=function(s,o){var C=o.cats,V=o.vals||[100,200,300],NT=o.teams||4,KEY="u2-gameshow-"+(o.id||"a");
+  var st={used:{},sc:[]};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}for(var t=0;t<NT;t++)if(st.sc[t]==null)st.sc[t]=0;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Game show")+'</div><h2>'+md(o.h)+'</h2><div class="tqw"><div class="tqb" style="grid-template-columns:repeat('+C.length+',1fr)"></div><div class="tqt"></div><button class="tqr">↺ '+esc(T("Reset game"))+'</button></div><div class="tqq" style="display:none"><div class="tqqi"><div class="tqqc"></div><div class="tqqq"></div><div class="tqqo"></div><button class="tqshow">'+esc(T("Show answer"))+'</button><div class="tqa" style="display:none"></div><div class="tqaw" style="display:none"><span>'+esc(T("Points to every team that got it:"))+'</span></div><button class="tqx">✕ '+esc(T("Back to board"))+'</button></div></div>';
+  var B=s.querySelector(".tqb"),TS=s.querySelector(".tqt"),Q=s.querySelector(".tqq"),cur=null;
+  function board(){var h="";C.forEach(function(c){h+='<div class="tqc">'+esc(c.name)+'</div>'});
+    V.forEach(function(v,r){C.forEach(function(c,ci){var id=ci+"-"+r;h+='<button class="tqtile'+(st.used[id]?' used':'')+'" data-c="'+ci+'" data-r="'+r+'">'+v+'</button>'})});B.innerHTML=h;
+    B.querySelectorAll(".tqtile").forEach(function(b){b.addEventListener("click",function(e){stop(e);open(+b.getAttribute("data-c"),+b.getAttribute("data-r"))})});
+    TS.innerHTML=st.sc.map(function(v,i){return '<div class="tqteam"><b>'+esc(T("Team"))+' '+(i+1)+'</b><span>'+v+'</span><button data-t="'+i+'" data-d="-100">−</button><button data-t="'+i+'" data-d="100">+</button></div>'}).join("");
+    TS.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(e){stop(e);st.sc[+b.getAttribute("data-t")]+=+b.getAttribute("data-d");save();board()})});}
+  function open(ci,r){var q=C[ci].qs[r];cur={id:ci+"-"+r,v:V[r]};
+    Q.querySelector(".tqqc").textContent=T(C[ci].name)+" · "+V[r];Q.querySelector(".tqqq").innerHTML=md(q.q);
+    Q.querySelector(".tqqo").innerHTML=(q.opts||[]).map(function(x,i){return '<div class="tqop"><b>'+"ABCD"[i]+'</b> '+md(x)+'</div>'}).join("");
+    var a=Q.querySelector(".tqa");a.style.display="none";a.innerHTML=md(q.a);Q.querySelector(".tqshow").style.display="";
+    var aw=Q.querySelector(".tqaw");aw.style.display="none";aw.querySelectorAll("button").forEach(function(b){b.remove()});
+    for(var t=0;t<NT;t++){var b=document.createElement("button");b.textContent="+ "+T("Team")+" "+(t+1);b.setAttribute("data-t",t);b.onclick=function(e){stop(e);st.sc[+this.getAttribute("data-t")]+=cur.v;this.disabled=true;this.classList.add("got");save()};aw.appendChild(b)}
+    var nb=document.createElement("button");nb.className="tqdone";nb.textContent=T("Done")+" ▶";nb.onclick=function(e){stop(e);close()};aw.appendChild(nb);
+    Q.style.display="";}
+  function close(){if(cur){st.used[cur.id]=1;save()}cur=null;Q.style.display="none";board()}
+  Q.querySelector(".tqshow").addEventListener("click",function(e){stop(e);this.style.display="none";Q.querySelector(".tqa").style.display="";Q.querySelector(".tqaw").style.display=""});
+  Q.querySelector(".tqx").addEventListener("click",function(e){stop(e);cur=null;Q.style.display="none"});
+  Q.addEventListener("click",stop);
+  s.querySelector(".tqr").addEventListener("click",function(e){stop(e);st={used:{},sc:[]};for(var t=0;t<NT;t++)st.sc[t]=0;save();board()});
+  board();};
 })();

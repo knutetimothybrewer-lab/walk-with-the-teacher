@@ -130,3 +130,40 @@ body.th-tracker .slide .card,body.th-tracker .slide .card b,body.th-tracker .fli
 .u7rb button.on{opacity:1;outline:4px solid #fff}
 .u7rp .u7d{background:#111;border-radius:14px;padding:18px 20px;min-height:220px;font-size:19px}
 .u7rp .u7d h3{font-size:30px;margin:0 0 8px}
+
+/* feed: influencer feed, white with gradient accents (Unit 7 Day 4) */
+body.th-feed{--bg:#fff;--glow:#fdf2f8;--navy:#1a1a2e;--teal:#dd2a7b;--teal2:#fbcfe8;--amber:#f58529;--gold:#feda75;--s1:#f58529;--s2:#dd2a7b;--s3:#8134af;--c4:#515bd4;--c5:#12b886;--c6:#fab005;--fd:"Libre Franklin",system-ui,sans-serif}
+body.th-feed .slide{background:#fafafa;color:#1a1a2e}
+body.th-feed .slide.dark{background:linear-gradient(135deg,#2b1055 0,#7c1d6f 55%,#c2185b 100%);color:#fff}
+body.th-feed .slide:not(.dark)::before{height:8px;background:linear-gradient(90deg,#feda75,#f58529,#dd2a7b,#8134af,#515bd4)}
+body.th-feed .slide h1,body.th-feed .slide h2{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+body.th-feed .slide:not(.dark) h2{color:#1a1a2e}
+body.th-feed .slide .kicker{color:#dd2a7b}
+body.th-feed .slide.dark .kicker{color:#feda75}
+body.th-feed .slide.title{background:linear-gradient(135deg,#feda75 0,#f58529 25%,#dd2a7b 55%,#8134af 80%,#515bd4 100%);color:#fff}
+body.th-feed .slide.title h1{color:#fff;font-size:86px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+body.th-feed .slide.title .kicker{color:#fff}
+body.th-feed .slide.title .sub{color:#fff;max-width:640px}
+body.th-feed .slide.title::after{content:"♥ 2.4M   💬 18K   ➤";position:absolute;left:8%;bottom:12%;font:700 26px "Libre Franklin",sans-serif;color:#fff;opacity:.9}
+body.th-feed .slide .card,body.th-feed .slide .card b,body.th-feed .flip .fa,body.th-feed .flip .fb{color:#1a1a2e}
+.u7fd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.u7po{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:0;overflow:hidden;font:inherit;color:#1a1a2e;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.u7ph{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:17px}
+.u7av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 2px #fff,0 0 0 4px #dd2a7b}
+.u7vf{background:#3897f0;color:#fff;border-radius:50%;width:15px;height:15px;font-size:10px;display:grid;place-items:center}
+.u7pi{height:88px;display:grid;place-items:center;font-size:54px}
+.u7pc{padding:7px 12px 10px;font-size:17px;line-height:1.35;display:flex;flex-direction:column;gap:3px}
+.u7lk{font-weight:800;font-size:15px}
+.u7bk{position:absolute;inset:0;background:#1a1a2e;color:#fff;padding:12px 14px;display:none;flex-direction:column;gap:4px;font-size:15.5px;line-height:1.35}
+.u7bk h3{margin:0;color:#feda75;font-size:19px}.u7bk p{margin:0}.u7bk .u7who{color:#fbcfe8;font-weight:700}
+.u7po.rev .u7bk{display:flex}
+.u7bt{font-size:11px;letter-spacing:.14em;font-weight:800;color:#f58529}
+.u7pk{display:grid;grid-template-columns:420px 1fr;gap:28px;margin-top:10px;align-items:start}
+.u7bx{position:relative;border-radius:16px 16px 6px 6px;padding:18px;min-height:400px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;box-shadow:inset -18px 0 0 rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.15)}
+.u7bn{width:100%;font:900 34px/1 "Libre Franklin",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.u7be{width:100%;font-size:76px;text-align:center;margin:4px 0}
+.u7cl{border:3px solid #fff;border-radius:999px;padding:6px 13px;font:800 15px "Libre Franklin",sans-serif;color:#fff;cursor:pointer;transform:rotate(-2deg)}
+.u7cl.c0{background:#2f9e44}.u7cl.c1{background:#e03131;transform:rotate(2deg)}.u7cl.c2{background:#1c7ed6}.u7cl.c3{background:#7048e8;transform:rotate(1deg)}
+.u7cl.on{outline:4px solid #1a1a2e}.u7cl.seen{box-shadow:0 0 0 2px #1a1a2e}
+.u7tr{background:#fff;border:2px dashed #adb5bd;border-radius:12px;padding:16px 20px;min-height:220px}
+.u7tr h3{margin:6px 0;font-size:24px}.u7tr p{font-size:19px;line-height:1.45}

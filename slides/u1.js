@@ -88,3 +88,21 @@ R.timescrub=function(s,o){s.className+=" dark";var w=0,t=0,OC=["#ef4444","#3b82f
   s.querySelectorAll(".tt button").forEach(function(b){b.onclick=function(e){e.stopPropagation();t=+b.dataset.i;upd()}});
   upd();};
 });
+/* Day 5: SMART fixer and 7-day tracker */
+window.DECK_EXT=window.DECK_EXT||[];window.DECK_EXT.push(function(H){var R=H.R,md=H.md,esc=H.esc;
+R.smartfix=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="sfw"><div class="sfg"></div><div class="sfb">'+o.steps.map(function(x,i){return '<button data-i="'+i+'"><b>'+esc(x.l)+'</b><span>'+md(x.n)+'</span></button>'}).join("")+'</div><div class="sfmsg"></div></div>';
+  var on=[];function draw(){var g=o.start,best=-1;o.steps.forEach(function(x,i){if(on[i])best=i});
+    if(best>=0)g=o.steps[best].g;s.querySelector(".sfg").innerHTML=md(g);
+    s.querySelectorAll(".sfb button").forEach(function(b,i){b.classList.toggle("on",!!on[i])})}
+  s.querySelectorAll(".sfb button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.i;for(var j=0;j<o.steps.length;j++)on[j]=j<=i;draw();s.querySelector(".sfmsg").innerHTML=md(o.steps[i].t)}});
+  draw();};
+R.tracker=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="tkw"><div class="tkgoal">'+md(o.goal)+'</div><div class="tkd">'+o.days.map(function(d,i){return '<button data-i="'+i+'">'+esc(d)+'<span></span><i></i></button>'}).join("")+'</div><div class="tks"></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var st=o.days.map(function(){return 0});
+  function draw(){var y=0,n=0;s.querySelectorAll(".tkd button").forEach(function(b,i){b.className=st[i]===1?"y":st[i]===2?"n":"";b.querySelector("span").textContent=st[i]===1?"✓":st[i]===2?"✗":"";if(st[i]===1)y++;if(st[i])n++});
+    var m=s.querySelector(".tks");if(!n){m.innerHTML=md(o.empty);return}
+    var k=y>=5?2:y>=3?1:0;m.innerHTML='<b>'+y+' / 7</b> · '+md(o.msg[k])+(st.indexOf(2)>=0&&st.lastIndexOf(1)>st.indexOf(2)?' '+md(o.back):'')}
+  s.querySelectorAll(".tkd button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.i;st[i]=(st[i]+1)%3;draw()}});
+  draw();};
+});
