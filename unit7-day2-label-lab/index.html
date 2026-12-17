@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 2 look: the label itself (white, black rules, Helvetica bold) */
+:root{--accent:#111}
+body{background:#fff}
+.bar{background:#111;border-bottom:0}.bar::after{content:"";display:block;height:8px;background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px)}
+.card h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900;letter-spacing:-.3px}
+.eyebrow{color:#111}
+.lgrid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;align-items:start;margin-top:10px}
+@media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+.nf{border:2px solid #111;padding:6px 8px;font:14px/1.25 Helvetica,Arial,sans-serif;background:#fff;color:#111}
+.nf .t{font-weight:900;font-size:30px;letter-spacing:-1px;border-bottom:8px solid #111;padding-bottom:2px;margin-bottom:2px}
+.nf .r{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #111;padding:2px 0}
+.nf .r.thick{border-top:5px solid #111}.nf .r.cal{font-weight:900;font-size:22px;border-top:5px solid #111}
+.nf .ind{padding-left:14px}.nf .ind2{padding-left:28px}
+.hs{background:#fff3bf;cursor:pointer;outline:2px dashed #e8a400;outline-offset:-2px}
+.hs.seen{background:#d3f9d8;outline-color:#2b8a3e}.hs.on{outline:3px solid #111}
+.ing{border:2px solid #111;border-top:0;padding:6px 8px;font:13px/1.35 Helvetica,Arial,sans-serif}
+.tinfo{background:#f1f3f5;border-left:6px solid #111;border-radius:8px;padding:14px 16px;min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.mini{border:2px solid #111;padding:6px 8px;font:14px Helvetica,Arial,sans-serif}
+.mini h4{margin:0 0 4px;font-weight:900;font-size:18px;border-bottom:5px solid #111}
+.mini .r{display:flex;justify-content:space-between;border-top:1px solid #111;padding:3px 0}
+.mini .r.k{background:#fff3bf;font-weight:700}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day2-label-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+
+/* ---------- 1. Read a label ---------- */
+var HS=[
+ ["srv","Serving size","Every number on the label is for ONE serving: here, 1 cup (40 g). Pour 2 cups and you double everything."],
+ ["per","Servings per container","About 9 servings in the box. A bottle or bag often holds more than one serving."],
+ ["cal","Calories","160 calories in one serving. Remember 4-4-9: carbs and protein 4 per gram, fat 9."],
+ ["add","Added sugars","14 g of added sugar in one serving: already more than the new 10 g per meal limit. 28% of a day's limit."],
+ ["fib","Dietary fiber","2 g is 7% of the Daily Value. The 5/20 rule: 5% or less is low, 20% or more is high. 7% is on the low side."],
+ ["ing","Ingredients","Listed by weight, most first. Count the sugars: sugar, corn syrup, dextrose. Three names for added sugar."]];
+function stepRead(app){var seen=S().answers.hs=S().answers.hs||{};
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Read a label</div><h2>Six spots that matter</h2><p>Tap all six yellow spots on the label. Each one turns green when you have read it.</p><div class="lgrid"><div>'+
+ '<div class="nf"><div class="t">Nutrition Facts</div><div class="r hs" data-k="per">About 9 servings per container</div><div class="r thick hs" data-k="srv"><b>Serving size</b><b>1 cup (40g)</b></div>'+
+ '<div class="r cal hs" data-k="cal"><span>Calories</span><span>160</span></div><div class="r"><span></span><b>% Daily Value*</b></div>'+
+ '<div class="r"><span><b>Total Fat</b> 2g</span><b>3%</b></div><div class="r"><span><b>Sodium</b> 190mg</span><b>8%</b></div><div class="r"><span><b>Total Carbohydrate</b> 35g</span><b>13%</b></div>'+
+ '<div class="r ind hs" data-k="fib"><span>Dietary Fiber 2g</span><b>7%</b></div><div class="r ind"><span>Total Sugars 16g</span><span></span></div><div class="r ind2 hs" data-k="add"><span>Includes 14g Added Sugars</span><b>28%</b></div>'+
+ '<div class="r thick"><span><b>Protein</b> 3g</span><span></span></div><div class="r"><span>Vitamin D 10% · Calcium 10% · Iron 44%</span><span></span></div></div>'+
+ '<div class="ing hs" data-k="ing"><b>INGREDIENTS:</b> Whole grain corn, sugar, rice flour, corn syrup, dried strawberries, salt, dextrose, natural flavor, iron, vitamin D3.</div></div>'+
+ '<div class="tinfo" id="ti">Tap a yellow spot.</div></div></div><div id="q"></div>';
+ app.querySelectorAll(".hs").forEach(function(el){var k=el.dataset.k;if(seen[k])el.classList.add("seen");el.onclick=function(){var h=HS.filter(function(x){return x[0]===k})[0];seen[k]=1;U7.save();app.querySelectorAll(".hs").forEach(function(x){x.classList.remove("on")});el.classList.add("on","seen");$("ti").innerHTML='<b>'+T(h[1])+'</b><br>'+T(h[2]);check()}});
+ function check(){if(Object.keys(seen).length<6||$("q").childNodes.length)return;
+  U7.chain($("q"),[
+   ["lab1","The numbers on a Nutrition Facts label are based on…",["The whole box, bag or bottle","One serving, as listed at the top","What an adult should eat each day","The average teen's portion size"],1,"Every number is per serving. Check servings per container before you add it up."],
+   ["lab2","Fiber is 7% Daily Value. Using the 5/20 rule, that is…",["High in fiber, because it is above 20%","On the low side, close to 5%","Exactly the right amount","Impossible to judge"],1,"5% or less is low and 20% or more is high. 7% is low. A high-fiber cereal shows 20% or more."]],
+   function(){U7.nextBtn($("q"),"Next: serving math",true)});}
+ check();}
+
+/* ---------- 2. Serving math ---------- */
+function stepMath(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · Serving math</div><h2>Per serving × servings you ate</h2><p>Most people eat the whole package. Do the math.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["sm1","A bag of chips: <b>3 servings</b>, <b>160 calories</b> per serving. You eat the whole bag. Calories?",["160","320","480","640"],2,"160 × 3 = 480 calories. The label number was only one-third of the bag."],
+  ["sm2","A bottled iced tea: <b>2 servings</b>, <b>18 g added sugar</b> per serving. Added sugar in the whole bottle?",["9 g","18 g","27 g","36 g"],3,"18 × 2 = 36 g, more than three meals' worth under the 10 g per meal advice."],
+  ["sm3","How many sugar cubes is that 36 g? (1 cube ≈ 4 g)",["About 4 cubes","About 9 cubes","About 18 cubes","About 36 cubes"],1,"36 ÷ 4 = 9 cubes."]],
+  function(){U7.nextBtn($("q"),"Next: compare two",true)});}
+
+/* ---------- 3. Compare two ---------- */
+function mini(h,rows){return '<div class="mini"><h4>'+h+'</h4>'+rows.map(function(r){return '<div class="r'+(r[2]?" k":"")+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'</div>'}
+function stepCompare(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Compare two</div><h2>Make the servings match first</h2>'+
+ '<div class="two">'+mini("Granola A",[["Serving size","1/4 cup"],["Calories","120"],["Added Sugars","6g",1],["Dietary Fiber","2g (7%)"]])+mini("Granola B",[["Serving size","1/2 cup"],["Calories","230"],["Added Sugars","10g",1],["Dietary Fiber","5g (18%)"]])+'</div></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["cmp1","You eat <b>1/2 cup</b>. Which granola has less added sugar?",["Granola A, since 6 g is less","Granola B, with 10 g per 1/2 cup","They come out exactly the same","There's no way to tell from labels"],1,"1/2 cup of A is 2 servings: 2 × 6 = 12 g. B is 10 g. B wins once the servings match."],
+  ["cmp2","For the same 1/2 cup, which gives more fiber?",["Granola A with 4 g","Granola B with 5 g","They are equal in fiber","Neither has any fiber"],1,"1/2 cup of A = 4 g (14%). B = 5 g (18%). B has more fiber and less added sugar."],
+  ["cmp3","Bread ingredients. Which list starts with a whole grain?",["Enriched wheat flour, water, sugar…","Whole wheat flour, water, yeast…","Water, enriched flour, corn syrup…","Wheat flour, high fructose corn syrup…"],1,"Look for the word \"whole\" first. \"Wheat flour\" and \"enriched flour\" are refined."]],
+  function(){U7.nextBtn($("q"),"Next: stack the sugar",true)});}
+
+/* ---------- 4. Stack the sugar (sort) ---------- */
+var SUG=[
+ {t:"🥤 Cola, 20 oz",b:2,why:"About 65 g added: 16 cubes."},
+ {t:"🥛 Plain milk, 8 oz",b:0,why:"12 g sugar on the label, but it is natural lactose. 0 g added."},
+ {t:"🍅 Ketchup, 1 tablespoon",b:1,why:"About 4 g added: one cube in a single squirt."},
+ {t:"🏃 Sports drink, 20 oz",b:2,why:"About 34 g added: over 8 cubes."},
+ {t:"💧 Water",b:0,why:"0 g added sugar."},
+ {t:"🍫 Chocolate milk, 8 oz",b:2,why:"About 11 g added, just over one meal's limit. It also gives protein and calcium."},
+ {t:"🥜 Peanut butter, 2 tablespoons",b:1,why:"About 2-3 g added in many brands."},
+ {t:"🍵 Unsweetened iced tea, 16 oz",b:0,why:"0 g added sugar."},
+ {t:"⚡ Energy drink, 16 oz",b:2,why:"About 54 g added: over 13 cubes, plus caffeine."},
+ {t:"🥄 Plain yogurt, 6 oz",b:0,why:"Natural milk sugar only. 0 g added."}];
+function stepStack(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Stack the sugar</div><h2>How much added sugar in the whole package?</h2><p>Tap an item, then tap its bin. Use <b>added</b> sugar, not total sugar. The new guidelines say no more than <b>10 g</b> of added sugar in a meal.</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"stack",["0 g added","1 to 10 g","Over 10 g"],SUG,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: caffeine check",true).id="sn"});}
+
+/* ---------- 5. Caffeine check ---------- */
+function stepCaff(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Caffeine check</div><h2>The teen limit is 100 mg a day</h2><p>The American Academy of Pediatrics says ages 12-18 should have no more than <b>100 mg</b> of caffeine a day, and no energy drinks.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["cf1","Kai drinks one 16 oz energy drink with <b>160 mg</b> of caffeine. Compared with the teen limit, that is…",["Under the limit by 60 mg","Right at the 100 mg limit","Over the limit by 60 mg","Over the limit by 160 mg"],2,"160 − 100 = 60 mg over, from one can."],
+  ["cf2","A can says <b>Zero Sugar</b> on the front. What should you still check?",["Only the color of the can","The caffeine, often near the ingredients","Nothing else, zero sugar means it's a healthy pick","Whether it's sold in a gym"],1,"Zero sugar drinks can still have 200 mg of caffeine or more. Caffeine isn't always on the Nutrition Facts panel."],
+  ["cf3","Soccer practice, 90°F, 2 hours. Best drink for most players?",["An energy drink for a quick boost of energy","Water, with a snack at the break","A large iced coffee","No drink until the end"],1,"Water first. Energy drinks are not sports drinks; caffeine plus heat strains the heart."],
+  ["cf4","Why is an energy drink at 4 p.m. a problem for a school night?",["Caffeine is gone in about an hour","Half is still in you 5-6 hours later","It only affects people over 18","It actually helps you fall asleep faster at night"],1,"Caffeine wears off slowly: about half is still in your body 5-6 hours later, which cuts into sleep."]],
+  function(){U7.nextBtn($("q"),"Next: exit check",true)});}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Part 6 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["x1","A muffin label: 2 servings, 18 g added sugar per serving. You eat the whole muffin. Added sugar?",["9 g","18 g","36 g","54 g"],2,"18 × 2 = 36 g. Always check servings per container."],
+  ["x2","Plain milk lists 12 g of Total Sugars and 0 g Added Sugars. That means…",["The label must be a mistake","The sugar is natural milk sugar","Milk has more added sugar than soda","It has 12 g of added sugar"],1,"Milk sugar (lactose) is natural. The Added Sugars line is what the 10 g per meal advice counts."]],
+  function(){var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+   var ta=U7.writeBox(c,"exitWhy","Pick a drink or snack you have often. What would you check on its label, and what would you keep, swap or change?",50);U7.gate($("q"),[[ta,50]],"Next");});}
+
+window.SIM={key:"labelLab.u7d2.v1",title:"Label Lab",tag:"u7d2",unitDay:"Health · Unit 7 · Day 2",
+ intro:"The front of the package sells. The back tells. In this lab you'll read a real-style label, do serving math, compare two products, stack the sugar in drinks and check caffeine against the teen limit.",
+ steps:[stepRead,stepMath,stepCompare,stepStack,stepCaff,stepExit],
+ scored:["lab1","lab2","sm1","sm2","sm3","cmp1","cmp2","cmp3","stack","cf1","cf2","cf3","cf4","x1","x2"],weights:{stack:3},scoreOf:{stack:function(){return U7.sortScore("stack",SUG.length)}},
+ extra:function(){return [[T("Sugar stack"),Math.round(U7.sortScore("stack",SUG.length)*100)+"%"]]},
+ written:[["What I'd check and change:","exitWhy"]],
+ help:"Questions about caffeine, energy drinks or eating? Talk to your school nurse or counselor. Chest pain, a racing heart or fainting after caffeine: get help right away.",
+ challenge:[
+  ["Sugar hides under many names. Which one is NOT a name for added sugar?",["Dextrose","Corn syrup","Evaporated cane juice","Whole wheat"],3,"Whole wheat is a grain. Dextrose, corn syrup, cane juice, maltose and honey are all added sugars."],
+  ["A drink has 2.5 servings with 110 calories each. Calories in the whole bottle?",["110","220","275","330"],2,"110 × 2.5 = 275."],
+  ["Which % Daily Value would you want HIGH?",["Sodium","Added sugars","Saturated fat","Fiber"],3,"Aim high for fiber, vitamin D, calcium, iron and potassium. Aim low for sodium, saturated fat and added sugars."],
+  ["Two coffees (8 oz, about 95 mg each) in one day. Compared with the teen limit?",["About 90 mg under","Right at the limit","About 90 mg over","About 190 mg over"],2,"95 + 95 = 190 mg, about 90 mg over the 100 mg teen limit."],
+  ["Why should you never mix energy drinks with alcohol?",["Caffeine hides how drunk you are","It makes the alcohol weaker","It sobers you up much faster than water would","It has no effect at all"],0,"Caffeine makes people feel more alert, so they drink more and take more risks. It doesn't lower BAC."],
+  ["A cereal says \"Made with real fruit.\" What's the best way to check that claim?",["Trust the picture of fruit","See where fruit sits in the ingredients","Look at the color of the box","Count the fruit pieces you can see in one bowl"],1,"Ingredients are listed by weight. If fruit is far down the list, there isn't much."]]};
+U7.start();
+</script>
+</body>
+</html>

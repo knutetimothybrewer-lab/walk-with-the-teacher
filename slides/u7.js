@@ -29,4 +29,29 @@ R.agree=function(s,o){if(o.dark)s.className+=" dark";
 /* Urine color hydration chart. o.shades=[{c,l}] */
 R.hydrate=function(s,o){
   s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7pee">'+o.shades.map(function(x){return '<div style="background:'+x.c+'">'+esc(x.l)+'</div>'}).join("")+'</div><ul class="pts">'+o.pts.map(function(p){return '<li class="frag">'+md(p)+'</li>'}).join("")+'</ul>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');};
+
+/* Interactive Nutrition Facts label. o.rows=[{t,v,c,info}] c: "big"|"cal"|"thick"|"ind"|"ind2"|"thin"; o.ingr, o.ingrInfo */
+R.label=function(s,o){if(o.dark)s.className+=" dark";
+  var rows=o.rows.map(function(r,i){return '<button class="u7lr '+(r.c||"")+(r.info?" tap":"")+'" data-i="'+i+'"><span>'+md(r.t)+'</span><b>'+md(r.v||"")+'</b></button>'}).join("");
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7lab"><div><div class="u7nf"><div class="nft">Nutrition Facts</div>'+rows+'<div class="nfdv">'+md(o.foot||"")+'</div></div></div><div>'+(o.ingr?'<button class="u7ing tap" data-i="-1">'+md(o.ingr)+'</button>':'')+'<div class="u7d"><div class="hint">'+esc(o.tap||"Tap a line on the label.")+'</div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".u7d");
+  s.querySelectorAll(".tap").forEach(function(b){b.onclick=function(e){stop(e);s.querySelectorAll(".tap").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var i=+b.dataset.i,r=i<0?{t:o.ingrT||"Ingredients",info:o.ingrInfo}:o.rows[i];
+    d.innerHTML='<h3>'+md(r.h||r.t)+'</h3><p>'+md(r.info)+'</p>'}});};
+
+/* Sugar-cube stack: tap a drink, cubes drop in (4 g each). o.items=[{l,e,g,d}], o.limit grams per meal */
+R.cubes=function(s,o){if(o.dark)s.className+=" dark";var LIM=o.limit||10;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7cb"><div class="u7dr">'+o.items.map(function(it,i){return '<button data-i="'+i+'"><span class="e">'+esc(it.e||"")+'</span>'+md(it.l)+'</button>'}).join("")+'</div><div class="u7st"><div class="u7pile"></div><div class="u7cr"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var pile=s.querySelector(".u7pile"),cr=s.querySelector(".u7cr"),tm=[];
+  cr.innerHTML='<div class="hint">'+esc(o.tap||"Tap a drink to stack its added sugar.")+'</div>';s.querySelector(".u7st").insertAdjacentHTML("beforeend",'<div class="u7leg"><i class="u7cube"></i> '+esc(o.legOk||"within one meal's 10 g")+' &nbsp; <i class="u7cube over"></i> '+esc(o.legOver||"over the 10 g meal limit")+'</div>');
+  s.querySelectorAll(".u7dr button").forEach(function(b){b.onclick=function(e){stop(e);tm.forEach(clearTimeout);tm=[];s.querySelectorAll(".u7dr button").forEach(function(x){x.classList.toggle("on",x===b)});
+    var it=o.items[+b.dataset.i],n=Math.round(it.g/4);pile.innerHTML='';
+    for(var k=0;k<n;k++)(function(k){tm.push(setTimeout(function(){var c=document.createElement("i");c.className="u7cube"+(k*4>=LIM?" over":"");c.style.left=(k%6)*36+"px";c.style.bottom=Math.floor(k/6)*34+"px";pile.appendChild(c)},90*k))})(k);
+    var meals=it.g/LIM;cr.innerHTML='<div class="big">'+it.g+' g</div><div class="row"><b>'+n+'</b> '+esc(o.cubeL||"sugar cubes")+' · '+esc(o.tspL||"about the same number of teaspoons")+'</div><div class="row">'+(it.g>LIM?'<b>'+(Math.round(meals*10)/10)+'×</b> '+esc(o.mealL||"one meal's limit"):esc(o.okL||"Under one meal's limit"))+'</div><p>'+md(it.d||"")+'</p>';}});};
+
+/* Caffeine bars with a limit line. o.items=[{l,e,mg,d}], o.limit, o.max */
+R.caff=function(s,o){s.className+=" dark";var MX=o.max||250,L=o.limit||100;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7cf"><div class="u7cfl"><div class="u7cfline" style="left:calc(250px + (100% - 250px) * '+(L/MX)+')"><span>'+esc(o.limL||"Teen limit")+'</span></div>'+o.items.map(function(it,i){return '<button class="u7cfr" data-i="'+i+'"><span class="n">'+esc(it.e||"")+' '+md(it.l)+'</span><span class="t"><span class="f'+(it.mg>L?' over':'')+'" data-w="'+(it.mg/MX*100)+'"><b>'+it.mg+' mg</b></span></span></button>'}).join("")+'</div><div class="u7d"><div class="hint">'+esc(o.tap||"Tap a drink.")+'</div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var d=s.querySelector(".u7d");
+  s.querySelectorAll(".u7cfr").forEach(function(b){b.onclick=function(e){stop(e);s.querySelectorAll(".u7cfr").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var it=o.items[+b.dataset.i];d.innerHTML='<h3>'+it.mg+' mg</h3><p><b>'+md(it.l)+'</b></p><p>'+md(it.d||"")+'</p>'}});
+  s._enter=function(){s.querySelectorAll(".u7cfr .f").forEach(function(f,i){f.style.width="0";setTimeout(function(){f.style.width=f.dataset.w+"%"},150+i*250)})};};
 })();
