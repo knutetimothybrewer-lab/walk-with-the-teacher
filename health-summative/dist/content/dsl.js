@@ -50,7 +50,8 @@ export function match(id, o) {
   };
 }
 
-/** Put steps in order. steps are listed in the CORRECT order. */
+/** Put steps in order. steps are listed in the CORRECT order.
+ *  RETIRED Dec 2026: students found ordering hard. Ask "which step comes next?" with mc() instead. */
 export function order(id, o) {
   const { steps, ...rest } = o;
   return {

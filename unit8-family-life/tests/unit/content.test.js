@@ -11,8 +11,8 @@ const pub = JSON.parse(fs.readFileSync(path.join(root, 'content/items.json'), 'u
 const allItems = [];
 pub.chapters.forEach((c) => c.units.forEach((u) => u.items.forEach((i) => allItems.push(i))));
 
-test('public content has 40 items worth 100 points', () => {
-  assert.equal(allItems.length, 40);
+test('public content has 42 items worth 100 points', () => {
+  assert.equal(allItems.length, 42); // Dec 2026: two ordering items became four "which step comes next?" items
   assert.equal(allItems.reduce((a, i) => a + i.points, 0), 100);
 });
 

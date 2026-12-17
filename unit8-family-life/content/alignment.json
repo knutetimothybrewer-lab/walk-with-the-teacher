@@ -132,15 +132,29 @@
     {
       "id": "C1-04",
       "chapter": "c1",
-      "topic": "Order the stages from ovulation to birth",
-      "type": "order",
-      "points": 2,
+      "topic": "Stages from ovulation to birth: what comes next",
+      "type": "single",
+      "points": 1,
       "cog": "understand",
       "obj": [
         "FL1.4",
         "FL1.2"
       ],
-      "secs": 70,
+      "secs": 45,
+      "basis": "district"
+    },
+    {
+      "id": "C1-07",
+      "chapter": "c1",
+      "topic": "Stages from ovulation to birth: implantation",
+      "type": "single",
+      "points": 1,
+      "cog": "understand",
+      "obj": [
+        "FL1.4",
+        "FL1.2"
+      ],
+      "secs": 45,
       "basis": "district"
     },
     {
@@ -541,14 +555,27 @@
     {
       "id": "C5-05",
       "chapter": "c5",
-      "topic": "Order the steps of a health advocacy effort",
-      "type": "order",
-      "points": 2,
+      "topic": "Steps of a health advocacy effort: first step",
+      "type": "single",
+      "points": 1,
       "cog": "apply",
       "obj": [
         "STD8"
       ],
-      "secs": 70,
+      "secs": 45,
+      "basis": "standard"
+    },
+    {
+      "id": "C5-06",
+      "chapter": "c5",
+      "topic": "Steps of a health advocacy effort: what comes next",
+      "type": "single",
+      "points": 1,
+      "cog": "apply",
+      "obj": [
+        "STD8"
+      ],
+      "secs": 45,
       "basis": "standard"
     },
     {

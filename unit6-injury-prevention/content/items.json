@@ -620,7 +620,7 @@
           "stimulus": [
             {
               "t": "p",
-              "text": "A first-aid poster shows the Chain of Survival, five links that save lives when they are done in the right order."
+              "text": "A first-aid poster shows the Chain of Survival, five links that save lives, one after another."
             }
           ],
           "gate": [
@@ -633,36 +633,71 @@
           "items": [
             {
               "id": "M2-02",
-              "type": "order",
-              "topic": "Chain of Survival links",
-              "prompt": "Put the five links of the Chain of Survival in order, from the first link to the last.",
-              "points": 5,
+              "type": "single",
+              "topic": "Chain of Survival: first link",
+              "prompt": "A person collapses at a basketball game. Which link of the Chain of Survival comes FIRST?",
+              "points": 3,
               "cog": "remember",
               "obj": [
                 "M2-CHAIN"
               ],
-              "secs": 60,
+              "secs": 40,
               "unlockAfter": null,
-              "steps": [
+              "options": [
                 {
-                  "id": "sc0479",
-                  "text": "Call 911 so help is on the way"
-                },
-                {
-                  "id": "s70d30",
-                  "text": "Recognize that the person is in cardiac arrest"
-                },
-                {
-                  "id": "s7f6f6",
+                  "id": "o1160fe",
                   "text": "Hand the person over to EMS when they arrive"
                 },
                 {
-                  "id": "sad258",
+                  "id": "o1b8817",
+                  "text": "Call 911 so help is on the way"
+                },
+                {
+                  "id": "o40e048",
+                  "text": "Use an AED as soon as one arrives"
+                },
+                {
+                  "id": "o64874f",
                   "text": "Start chest compressions right away"
                 },
                 {
-                  "id": "sf5502",
-                  "text": "Use an AED as soon as one arrives"
+                  "id": "oba10f2",
+                  "text": "Recognize that the person is in cardiac arrest"
+                }
+              ]
+            },
+            {
+              "id": "M2-06",
+              "type": "single",
+              "topic": "Chain of Survival: next link",
+              "prompt": "Someone has already called 911. Which link of the Chain of Survival comes next?",
+              "points": 2,
+              "cog": "remember",
+              "obj": [
+                "M2-CHAIN"
+              ],
+              "secs": 40,
+              "unlockAfter": null,
+              "options": [
+                {
+                  "id": "o45dd68",
+                  "text": "Look through the person’s bag for an ID"
+                },
+                {
+                  "id": "o5d98f2",
+                  "text": "Start chest compressions right away"
+                },
+                {
+                  "id": "o78ea97",
+                  "text": "Wait for the AED before doing anything"
+                },
+                {
+                  "id": "oafcc74",
+                  "text": "Hand the person over to EMS when they arrive"
+                },
+                {
+                  "id": "od2ab8e",
+                  "text": "Recognize that the person is in cardiac arrest"
                 }
               ]
             }
@@ -795,36 +830,71 @@
           "items": [
             {
               "id": "M2-05",
-              "type": "order",
-              "topic": "Steps of AED use",
-              "prompt": "Put these actions in the order you would do them once the AED is at the person’s side.",
-              "points": 5,
+              "type": "single",
+              "topic": "Steps of AED use: first step",
+              "prompt": "The AED has just arrived at the person’s side. What should you do FIRST?",
+              "points": 3,
               "cog": "apply",
               "obj": [
                 "M2-AED"
               ],
-              "secs": 60,
+              "secs": 40,
               "unlockAfter": null,
-              "steps": [
+              "options": [
                 {
-                  "id": "s0a809",
+                  "id": "o279b73",
+                  "text": "Move the person to a softer surface first"
+                },
+                {
+                  "id": "oa091ab",
+                  "text": "Make sure no one touches the person"
+                },
+                {
+                  "id": "oaf1730",
+                  "text": "Restart chest compressions right away"
+                },
+                {
+                  "id": "occ5896",
+                  "text": "Press the shock button right away"
+                },
+                {
+                  "id": "od86a1c",
                   "text": "Turn on the AED and follow its voice prompts"
+                }
+              ]
+            },
+            {
+              "id": "M2-07",
+              "type": "single",
+              "topic": "Steps of AED use: after the shock",
+              "prompt": "The AED advised a shock and you pressed the button. What comes next?",
+              "points": 2,
+              "cog": "apply",
+              "obj": [
+                "M2-AED"
+              ],
+              "secs": 40,
+              "unlockAfter": null,
+              "options": [
+                {
+                  "id": "o4decc7",
+                  "text": "Check for a pulse for one full minute"
                 },
                 {
-                  "id": "s7676a",
-                  "text": "Attach the pads to the bare chest as pictured"
+                  "id": "o7586f2",
+                  "text": "Turn the AED off so it can reset"
                 },
                 {
-                  "id": "sf3229",
+                  "id": "o85fe95",
                   "text": "Restart chest compressions right away when the AED says to"
                 },
                 {
-                  "id": "s8aa14",
-                  "text": "Stand clear and press the shock button only if the AED advises it"
+                  "id": "oadcbed",
+                  "text": "Take the pads off and wait for EMS"
                 },
                 {
-                  "id": "s63e0b",
-                  "text": "Make sure no one touches the person while the AED analyzes"
+                  "id": "occ4706",
+                  "text": "Press the shock button again right away"
                 }
               ]
             }
@@ -1703,6 +1773,6 @@
       ]
     }
   ],
-  "structureHash": "32ec7e3a771e85f60ef771ddabd7cfaa8205dc423cfb828bb562f4f8d108b395",
+  "structureHash": "dbeea342afb0c6747f2966e6b527de4e9efecbd5c6cd152f8e412fd91d32757c",
   "points": 100
 }

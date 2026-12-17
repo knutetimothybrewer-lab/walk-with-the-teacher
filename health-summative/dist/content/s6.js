@@ -1,18 +1,35 @@
-import { mc, multi, tag, order } from './dsl.js';
+import { mc, multi, tag } from './dsl.js';
 
 const B = 'B · Understanding Emotional Health (Guided Notes + slides)';
 
 export default {
   id: 's6', title: 'Phones, Teens & Evidence', short: 'Phones & evidence', topic: 'EH',
   blurb: 'Phones and social media are a big topic. Practice judging evidence: what do the studies show, and what would it take to show cause?',
-  what: ['Build a timeline of smartphones and social media', 'Read two different arguments', 'Decide what evidence would test causation'],
+  what: ['Answer timeline questions about smartphones and social media', 'Read two different arguments', 'Decide what evidence would test causation'],
   farewell: 'Correlation is not causation. Good thinkers ask what else could explain a link.',
   entries: [
-    order('s6-01', {
+    mc('s6-01', {
       level: 'recall', src: `${B} › Smartphone and social media timeline`,
-      prompt: 'Put these events in order, from earliest to latest.',
-      steps: ['The first iPhone is released (2007)', 'Instagram launches (2010)', 'Facebook acquires Instagram (2012)', 'CDC\'s YRBS asks high schoolers about social media use for the first time (2023)'],
+      prompt: 'Which of these came FIRST?',
+      right: 'The first iPhone is released',
+      wrong: [
+        ['Instagram launches', 'Instagram was built for phones that could already run apps.'],
+        ['Facebook acquires Instagram', 'Facebook could not buy Instagram before Instagram existed.'],
+        ['CDC\'s YRBS asks high schoolers about social media use for the first time', 'The survey question came many years later, in 2023.'],
+      ],
       hint: 'Think about which came first: the phone that ran apps, the apps built for it, or the survey question about them.',
+      explain: 'iPhone 2007 → Instagram 2010 → Facebook acquires Instagram 2012 → CDC YRBS first asks about social media use in 2023.',
+    }),
+    mc('s6-01b', {
+      level: 'recall', src: `${B} › Smartphone and social media timeline`,
+      prompt: 'Instagram launched in 2010. Which event came right after that?',
+      right: 'Facebook acquires Instagram',
+      wrong: [
+        ['The first iPhone is released', 'The iPhone came before Instagram, in 2007.'],
+        ['CDC\'s YRBS asks high schoolers about social media use for the first time', 'That happened much later, in 2023.'],
+        ['Smartphones that run apps are invented', 'Instagram needed phones that already ran apps.'],
+      ],
+      hint: 'A company has to exist before another company can buy it.',
       explain: 'iPhone 2007 → Instagram 2010 → Facebook acquires Instagram 2012 → CDC YRBS first asks about social media use in 2023.',
     }),
     mc('s6-03', {

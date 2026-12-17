@@ -75,13 +75,16 @@ test('EVERY question and variant: the authored answer is accepted, a wrong answe
   }
 });
 
-test('multi-select and order-sensitive items are order-independent / order-dependent as designed', () => {
+test('multi-select items are order-independent; the former ordering item is now a single choice', () => {
   const q = pubQs.find((x) => x.id === 'a-rec'); const ans = authored['a-rec'].ans;
   assert.equal(gradeLocal(content, q, [...ans].reverse()), true);
   assert.equal(gradeLocal(content, q, ans.slice(1)), false, 'missing one correct option');
   assert.equal(gradeLocal(content, q, [...ans, 'e']), false, 'extra incorrect option');
-  const s = pubQs.find((x) => x.id === 'm-seq-a'); const ord = authored['m-seq-a'].ans;   // an order-sensitive item that is in the short form
-  assert.equal(gradeLocal(content, s, ord), true); assert.equal(gradeLocal(content, s, [...ord].reverse()), false);
+  // Dec 2026: ordering items were replaced by "which step comes next?" single-choice items (students found ordering hard).
+  const s = pubQs.find((x) => x.id === 'm-seq-a'); const right = authored['m-seq-a'].ans;
+  assert.equal(s.type, 'mc'); assert.equal(gradeLocal(content, s, right), true);
+  assert.equal(gradeLocal(content, s, s.opts.map((o) => o[0]).find((id) => id !== right)), false);
+  assert.ok(!pubQs.some((x) => x.type === 'seq'), 'no ordering items in the short form');
 });
 
 test('answers are not stored in plain text in the public bundle', () => {
