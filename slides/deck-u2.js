@@ -40,6 +40,62 @@ R.dualaxis=function(s,o){s.className+=" dark";var P=o.people;
   s.querySelectorAll(".dxp").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i;b.classList.add("on");s.querySelector('.dxdot[data-i="'+i+'"]').classList.add("on");s.querySelectorAll(".dxdot").forEach(function(x){x.classList.toggle("hi",+x.dataset.i===i)});d.innerHTML='<b>'+esc(P[i].n)+':</b> '+md(P[i].why);}});
   s._leave=function(){s.querySelectorAll(".dxp,.dxdot").forEach(function(x){x.classList.remove("on","hi")});d.innerHTML=""};};
 
+
+/* Heart monitor: a live ECG line. "Stressor" speeds it up and lists body effects; "Brake pedal" slows it down. */
+R.monitor=function(s,o){s.className+=" dark";var base=o.base||72,hi=o.hi||128,lo=o.lo||64;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Live monitor")+'</div><h2>'+md(o.h)+'</h2><div class="mnw"><div class="mnl"><div class="mnscr"><canvas width="1000" height="250"></canvas><div class="mnbpm"><b>'+base+'</b><span>BPM</span></div></div><div class="mnbtns"><button class="mnb st">'+esc(T(o.b1||"⚡ Stressor hits"))+'</button><button class="mnb br">'+esc(T(o.b2||"🫁 Brake pedal: long exhale"))+'</button></div></div><div class="mnr"><div class="mnhd"></div><ul class="mnfx"></ul></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var cv=s.querySelector("canvas"),cx=cv.getContext("2d"),W=cv.width,H=cv.height,bpm=base,goal=base,ph=0,x=0,py=H*.62,last=0,raf=0,tms=[];
+  var bE=s.querySelector(".mnbpm b"),hd=s.querySelector(".mnhd"),fx=s.querySelector(".mnfx");
+  function wave(p){if(p<.08)return 0;if(p<.16)return -10*Math.sin((p-.08)/.08*Math.PI);if(p<.22)return 0;if(p<.24)return 12;if(p<.27)return -95;if(p<.30)return 30;if(p<.42)return 0;if(p<.58)return -22*Math.sin((p-.42)/.16*Math.PI);return 0}
+  function frame(t){if(!last)last=t;var dt=Math.min(.05,(t-last)/1000);last=t;bpm+=(goal-bpm)*Math.min(1,dt*.9);bE.textContent=Math.round(bpm);
+    var col=bpm>100?"#ff3b47":bpm>80?"#ffb03b":"#4be38a";var steps=Math.max(1,Math.round(dt*260));
+    for(var i=0;i<steps;i++){ph=(ph+dt/steps*bpm/60)%1;var nx=x+1,ny=H*.62+wave(ph)*(H/250)*(bpm>100?1.08:1);
+      cx.clearRect(nx,0,26,H);cx.strokeStyle=col;cx.lineWidth=3;cx.beginPath();cx.moveTo(x,py);cx.lineTo(nx,ny);cx.stroke();x=nx;py=ny;if(x>=W){x=0;cx.clearRect(0,0,26,H)}}
+    bE.parentNode.style.color=col;raf=requestAnimationFrame(frame)}
+  function list(h,items){tms.forEach(clearTimeout);tms=[];hd.innerHTML=md(h);fx.innerHTML="";items.forEach(function(it,i){tms.push(setTimeout(function(){var li=document.createElement("li");li.innerHTML=md(it);fx.appendChild(li)},450+i*650))})}
+  s.querySelector(".st").onclick=function(e){stop(e);goal=hi;list(o.h1||"Alarm on",o.stress)};
+  s.querySelector(".br").onclick=function(e){stop(e);goal=lo;list(o.h2||"Brake on",o.calm)};
+  s._enter=function(){cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(frame)};
+  s._leave=function(){cancelAnimationFrame(raf);tms.forEach(clearTimeout);bpm=goal=base;hd.innerHTML="";fx.innerHTML="";cx.clearRect(0,0,W,H);x=0};
+  setTimeout(function(){if(s.classList.contains("on"))s._enter()},50);};
+
+/* Pressure Test: 3 timed rounds of the same paper task; the teacher enters the class averages to graph them. */
+R.pressuretest=function(s,o){s.className+=" dark";var KEY="u2-pt-"+(o.id||"a"),sec=o.sec||30,V=[];try{V=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The Pressure Test")+'</div><h2>'+md(o.h)+'</h2><div class="ptw"><div class="ptl"><div class="ptrs">'+o.rounds.map(function(r,i){return '<button class="ptr" data-i="'+i+'">'+esc(T(r.l))+'</button>'}).join("")+'</div><div class="ptst"><div class="ptban"></div><div class="ptclock">'+sec+'</div><div class="ptmsg">'+md(o.hint||"")+'</div></div></div><div class="ptr2"><div class="hbdk">'+esc(T("Class average score"))+'</div>'+o.rounds.map(function(r,i){return '<label class="ptin"><span>'+esc(T(r.s||r.l))+'</span><input type="number" min="0" max="99" data-i="'+i+'" value="'+(V[i]!=null?V[i]:"")+'"></label>'}).join("")+'<div class="ptbars"></div><button class="ptrev">'+esc(T("Reveal"))+'</button><div class="ptrevt"></div></div></div>';
+  var clock=s.querySelector(".ptclock"),ban=s.querySelector(".ptban"),msg=s.querySelector(".ptmsg"),st=s.querySelector(".ptst"),bars=s.querySelector(".ptbars"),tm=null;
+  function draw(){var mx=Math.max.apply(null,[1].concat(V.filter(function(v){return v!=null&&!isNaN(v)})));bars.innerHTML=o.rounds.map(function(r,i){var v=V[i];return '<div class="ptbar"><i style="height:'+(v?Math.round(v/mx*72):0)+'%"></i><b>'+(v!=null&&v!==""?v:"–")+'</b><span>'+(i+1)+'</span></div>'}).join("")}
+  s.querySelectorAll(".ptin input").forEach(function(inp){inp.onclick=stop;inp.oninput=function(){var v=inp.value===""?null:+inp.value;V[+inp.dataset.i]=v;try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}draw()}});
+  s.querySelectorAll(".ptr").forEach(function(b){b.onclick=function(e){stop(e);clearInterval(tm);var r=o.rounds[+b.dataset.i],left=sec;
+    s.querySelectorAll(".ptr").forEach(function(x){x.classList.toggle("on",x===b)});st.className="ptst r"+b.dataset.i;ban.innerHTML=md(r.ban||"");msg.innerHTML=md(r.msg||"");clock.textContent=left;
+    tm=setInterval(function(){left--;clock.textContent=left;if(left<=0){clearInterval(tm);clock.textContent=T("PENCILS DOWN");st.className="ptst done"}},1000)}});
+  s.querySelector(".ptrev").onclick=function(e){stop(e);s.querySelector(".ptrevt").innerHTML=md(o.reveal||"")};
+  s._leave=function(){clearInterval(tm);st.className="ptst";clock.textContent=sec;ban.innerHTML="";s.querySelector(".ptrevt").innerHTML=""};draw();};
+
+/* Performance curve: drag the pressure slider along an upside-down U */
+R.curve=function(s,o){s.className+=" dark";var Z=o.zones;
+  var pts=[];for(var i=0;i<=100;i++){var y=Math.exp(-Math.pow((i-50)/24,2));pts.push((60+i*8.8).toFixed(1)+","+(330-y*260).toFixed(1))}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"The performance curve")+'</div><h2>'+md(o.h)+'</h2><div class="cvw"><svg viewBox="0 0 1000 380" class="cvs"><line x1="60" y1="330" x2="950" y2="330" class="ax"/><line x1="60" y1="330" x2="60" y2="40" class="ax"/><polyline points="'+pts.join(" ")+'" class="cvl"/><text x="505" y="370" class="cvt">'+esc(T(o.xl||"Pressure →"))+'</text><text x="40" y="190" class="cvt" transform="rotate(-90 40 190)">'+esc(T(o.yl||"Performance →"))+'</text><g class="cvpts"></g><circle r="16" class="cvd"/></svg><div class="cvr"><input type="range" min="0" max="100" value="10" class="cvsl"><div class="cvz"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var sl=s.querySelector(".cvsl"),dot=s.querySelector(".cvd"),zd=s.querySelector(".cvz");
+  function upd(){var v=+sl.value,y=Math.exp(-Math.pow((v-50)/24,2));dot.setAttribute("cx",60+v*8.8);dot.setAttribute("cy",330-y*260);var z=Z[0];for(var i=0;i<Z.length;i++){if(v<=Z[i].max){z=Z[i];break}}dot.style.fill=z.c;zd.innerHTML='<b style="color:'+z.c+'">'+esc(T(z.l))+'</b><p>'+md(z.t)+'</p>'}
+  sl.oninput=upd;sl.onclick=stop;
+  s._enter=function(){var V=[];try{V=JSON.parse(localStorage.getItem("u2-pt-"+(o.pt||"a")))||[]}catch(e){}var g=s.querySelector(".cvpts"),xs=[12,50,88],mx=Math.max.apply(null,[1].concat(V.filter(function(v){return v!=null})));
+    g.innerHTML=V.map(function(v,i){if(v==null||v==="")return "";var x=60+xs[i]*8.8,y=330-v/mx*260;return '<circle cx="'+x+'" cy="'+y+'" r="9" class="cvp"/><text x="'+(x+14)+'" y="'+(y+5)+'" class="cvpt">'+esc(T("Round"))+' '+(i+1)+'</text>'}).join("")};
+  upd();setTimeout(function(){if(s.classList.contains("on"))s._enter()},50);};
+
+/* Pulse check + guided cyclic sigh (two quick inhales, one long exhale) */
+R.breathe=function(s,o){s.className+=" dark";var KEY="u2-pulse-"+(o.id||"a"),P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Pulse check")+'</div><h2>'+md(o.h)+'</h2><div class="brw"><div class="brl"><div class="brc"><div class="brb"></div><div class="brtx">'+esc(T("Ready"))+'</div></div><div class="brclock"></div></div><div class="brr"><button class="brbtn" data-m="p1">'+esc(T("① 30-second pulse"))+'</button><button class="brbtn" data-m="b">'+esc(T("② 1 minute of cyclic sighing"))+'</button><button class="brbtn" data-m="p2">'+esc(T("③ 30-second pulse again"))+'</button><div class="brin"><label><span>'+esc(T("Class average before"))+'</span><input type="number" data-k="a" value="'+(P.a||"")+'"></label><label><span>'+esc(T("Class average after"))+'</span><input type="number" data-k="b" value="'+(P.b||"")+'"></label><div class="brres"></div></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var b=s.querySelector(".brb"),tx=s.querySelector(".brtx"),ck=s.querySelector(".brclock"),res=s.querySelector(".brres"),tm=null,tt=[];
+  function clear(){clearInterval(tm);tt.forEach(clearTimeout);tt=[];b.style.transition="none";b.style.transform="scale(.45)"}
+  function count(n,label){clear();var left=n;tx.textContent=label;ck.textContent=left;tm=setInterval(function(){left--;ck.textContent=left;if(left<=0){clearInterval(tm);ck.textContent=T("Stop. Count ×2 = beats per minute")}},1000)}
+  function breathe(){clear();var left=60;ck.textContent=left;tm=setInterval(function(){left--;ck.textContent=left>0?left:T("Done");if(left<=0)clearInterval(tm)},1000);
+    function cyc(t0){[[0,"Breathe in through your nose",.8,2000],[2000,"Sip in a little more",1,900],[2900,"Long, slow breath out through your mouth",.45,6000]].forEach(function(p){tt.push(setTimeout(function(){tx.textContent=T(p[1]);b.style.transition="transform "+p[3]+"ms ease-in-out";b.style.transform="scale("+p[2]+")"},t0+p[0]))})}
+    for(var c=0;c<7;c++)cyc(c*8900);}
+  s.querySelectorAll(".brbtn").forEach(function(x){x.onclick=function(e){stop(e);var m=x.dataset.m;if(m==="b")breathe();else count(30,T(m==="p1"?"Count your pulse: before":"Count your pulse: after"))}});
+  function show(){if(P.a&&P.b){var d=P.a-P.b;res.innerHTML=d>0?md(T("Down")+" **"+d+"** "+T("beats per 30 seconds. That's the brake pedal working.")):md(T("No drop this time. That's OK: the long exhale still trains the brake."))}else res.innerHTML=""}
+  s.querySelectorAll(".brin input").forEach(function(inp){inp.onclick=stop;inp.oninput=function(){P[inp.dataset.k]=inp.value===""?"":+inp.value;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}show()}});
+  s._leave=function(){clear();tx.textContent=T("Ready");ck.textContent=""};show();};
+
 /* Help strip on every slide when DECK.help is set */
 document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("u2deck");if(!D.help)return;var h=document.createElement("div");h.id="u2help";h.innerHTML=md(D.help);
   var st=document.getElementById("stage");if(st)st.appendChild(h);});
