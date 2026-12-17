@@ -1,4 +1,4 @@
-import { mc, multi, sort, explore } from './dsl.js';
+import { mc, multi, sort, explore, tag } from './dsl.js';
 
 const C = 'C · Stress and the Brain (slides)';
 
@@ -131,6 +131,44 @@ export default {
       ],
       hint: 'Which actions switch on the brake pedal?',
       explain: 'Distraction is not the same as recovery. Breathing, movement, sleep, support, and time engage the brake pedal.',
+    }),
+    tag('s4-11', {
+      level: 'apply', src: 'Unit 2 Day 3 · The Toolkit › Happiness macros (Arthur Brooks)',
+      prompt: 'Arthur Brooks says happiness has three "macros": enjoyment, satisfaction and meaning. Label each moment.',
+      slots: [['e', 'Enjoyment', 'Pleasure shared with people and remembered', { short: 'Enjoyment' }], ['s', 'Satisfaction', 'The good feeling after hard work', { short: 'Satisfaction' }], ['m', 'Meaning', 'Purpose: your life matters to others', { short: 'Meaning' }]],
+      rows: [
+        ['Finally finishing a weld you practiced for weeks', 's'],
+        ['Laughing over pizza with friends, phones away', 'e'],
+        ['Helping your little brother with his homework every night', 'm'],
+        ['Passing the driving test on your second try after practicing', 's'],
+      ],
+      hint: 'Enjoyment needs people and memory. Satisfaction comes after effort. Meaning is about purpose and people counting on you.',
+      explain: 'Enjoyment is pleasure plus people and memory. Satisfaction is the reward of effort. Meaning is knowing your life matters. A healthy "diet" has all three.',
+    }),
+    mc('s4-12', {
+      person: { who: 'Nia', mood: 'stressed', says: 'My mind is racing.' },
+      level: 'apply', src: 'Unit 2 Day 3 · The Toolkit › Try-a-Tool stations',
+      prompt: 'Right before a test, Nia\'s thoughts are racing about what could go wrong. Which quick tool fits this moment best?',
+      right: '5-4-3-2-1 grounding: name things she can see, feel and hear',
+      wrong: [
+        ['Scroll through her phone until the teacher hands out the test', 'Scrolling adds input and often keeps the body on alert.'],
+        ['Skip the test and promise herself she will make it up some other day', 'Avoiding the test makes the worry bigger next time.'],
+        ['Reread every page of her notes as fast as she possibly can now', 'Cramming in a panic usually speeds the gas pedal up.'],
+      ],
+      hint: 'Which tool pulls her brain back to right now?',
+      explain: 'Grounding (5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste) and box breathing (4 in, 4 hold, 4 out, 4 hold) bring attention back to the present and help the brake pedal work.',
+    }),
+    mc('s4-13', {
+      level: 'recall', src: 'Unit 2 Day 3 · The Toolkit › Solitude (Cal Newport)',
+      prompt: 'Cal Newport warns about "solitude deprivation." What does he mean?',
+      right: 'Almost never having time alone with your own thoughts, free of any input',
+      wrong: [
+        ['Feeling lonely because you do not have enough close friends to talk to at school', 'Solitude is not loneliness. You can have lots of friends and still never be alone with your thoughts.'],
+        ['Not getting enough hours of sleep on school nights during the week', 'Sleep matters, but solitude is about time awake with no phone, podcast or feed.'],
+        ['Spending too much time by yourself instead of with your family', 'Newport says we get too little solitude, not too much.'],
+      ],
+      hint: 'Think: no phone, no podcast, no feed.',
+      explain: 'Solitude means time with no input, just you and your thoughts. Newport argues phones fill every gap, so our brains rarely get time to sort problems and feelings. A phone-free walk is one way to get it back.',
     }),
     mc('s4-k1', {
       points: 0, person: { who: 'Tess', mood: 'stressed', says: 'What a day...', after: 'calm' },

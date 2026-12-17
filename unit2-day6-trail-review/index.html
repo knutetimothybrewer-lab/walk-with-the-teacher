@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit2-core/core.css">
+<style>
+/* Day 6 look: trailhead map */
+:root{--bg:#f5efe0;--deep:#1f3d2b;--accent:#2f6b4f;--accent2:#e07a2e;--soft:#eef5ef;--line:#d8cfb8;--font-display:"Bitter",Georgia,serif}
+html,body{background:#f5efe0 linear-gradient(180deg,#1f3d2b 0,#2f6b4f 260px,#f5efe0 260px) no-repeat top/100% 600px}
+.bar{background:#14281c;border-bottom:6px solid #e07a2e}
+.hero{color:#fff}.hero h1{color:#fff}.hero .lead{color:#e3eee6}.hero .eyebrow{color:#f4a259}
+.card{border-radius:14px;border:1px solid #d8cfb8}
+.eyebrow{color:#e07a2e}
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit2-core.js"></script><script src="../i18n/es-unit2-day6-trail-review.js"></script><script src="../i18n/i18n.js"></script>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Trail Review</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+function step0(app){
+  U2.head(app,"Part 1 \u00b7 Brain Health","Stop 1 \u00b7 Brain health",'<p>'+U2.esc(U2.T("Mental health moves like weather. It and mental illness are two different scales."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[["b1", "Mental health is best described as…", ["Only whether or not you have a diagnosed illness", "How you think, feel, act and connect, every day", "Something only people in therapy really need to think about", "A fixed trait you're born with that never changes at all"], 1, "Everyone has mental health. It moves like weather, not a forever forecast."], ["b2", "Jordan (fictional) has ADHD, takes his medicine, sleeps well and loves robotics. Where is he?", ["Struggling, because any diagnosis means struggling", "Flourishing, even though he has a diagnosis", "Ill, because he takes medicine every single day", "Nowhere: the continuum is only for people without a diagnosis"], 1, "Mental health and mental illness are two different scales. Treatment, routines and support work."], ["b3", "What is stigma?", ["A medical test that checks your brain for illness", "A warning sign that a person is in danger right now", "Shame and negative labels that keep people from getting help", "The normal ups and downs that everybody feels during a hard school week"], 2, "Stigma makes people wait years for help. Swap labels for what you mean."]],function(){U2.nextBtn(app,U2.T("Next: stress"),true)});
+}
+function step1(app){
+  U2.head(app,"Part 2 \u00b7 Stress","Stop 2 \u00b7 Stress",'<p>'+U2.esc(U2.T("Stress is normal. The problem is stress without recovery."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[["st1", "In the first seconds of stress, which part of the brain acts as the smoke alarm?", ["Amygdala", "Prefrontal cortex", "Hippocampus", "Cerebellum"], 0, "The amygdala reacts before you think, then the hypothalamus signals the adrenal glands."], ["st2", "Months of worrying about money at home is an example of…", ["Eustress, because it gives you extra energy and helps you focus", "Chronic stress, because it doesn't let up", "Acute stress, because it only lasts a few minutes at a time", "No stress at all, since nothing is happening to your body"], 1, "Chronic stress keeps the alarm on. The problem is stress without recovery."], ["st3", "Why do people sometimes blank on a test they studied for?", ["They didn't really study, even if they think they did", "Stress hormones turn the thinking brain's volume down", "The amygdala shuts off completely when you sit down for a test", "Their memory is permanently damaged by everyday stress"], 1, "Calm the body, then think: the prefrontal cortex comes back online."]],function(){U2.nextBtn(app,U2.T("Next: the toolkit"),true)});
+}
+function step2(app){
+  U2.head(app,"Part 3 \u00b7 Toolkit","Stop 3 \u00b7 The toolkit",'<p>'+U2.esc(U2.T("Coping is a skill. The best tool is the one you'll use."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[["tk1", "Which of these is one of Arthur Brooks's three happiness \"macros\"?", ["Popularity", "Money", "Satisfaction", "Lots of followers"], 2, "Enjoyment, satisfaction and meaning. Satisfaction is the joy of effort."], ["tk2", "Box breathing is…", ["Breathing as fast as you can until your heart rate goes up a lot", "In 4, hold 4, out 4, hold 4", "Holding your breath for as long as you possibly can", "Breathing into a paper bag whenever you feel any stress"], 1, "Slow breathing turns on the brake pedal (the calming system)."], ["tk3", "Cal Newport says many of us have \"solitude deprivation.\" Which habit helps?", ["Keeping a podcast on during every single quiet moment of the day", "Scrolling your feed whenever you feel a little bit bored", "Texting friends nonstop so you're never alone with your thoughts", "A short phone-free walk"], 3, "Solitude means time with no input, so your brain can sort problems and feelings."]],function(){U2.nextBtn(app,U2.T("Next: know the signs"),true)});
+}
+function step3(app){
+  U2.head(app,"Part 4 \u00b7 Know the Signs","Stop 4 \u00b7 Know the signs",'<p>'+U2.esc(U2.T("Patterns, not labels. Use D.I.I.S. to pick a next step."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[["sg1", "What does D.I.I.S. stand for?", ["Duration, Intensity, Interference, Safety", "Danger, Illness, Isolation, Sadness and Stress", "Diagnosis, Insight, Impact, Support", "Depression, Injury, Illness, Stress"], 0, "Use D.I.I.S. to notice a pattern, not to diagnose."], ["sg2", "Low mood or lost interest most of the day, nearly every day, for 2+ weeks is the key clue for…", ["Stress tied to a specific pressure like a test", "Panic, which is a sudden rush of fear", "A depression pattern", "Grief, which comes in waves after a loss"], 2, "Patterns, not labels: noticing is not diagnosing. Tell a trusted adult."], ["sg3", "A friend gives away favorite things and says goodbye. What is the next step?", ["Keep watching for another week or two to be sure first", "Get help now: stay with them and get an adult", "Check in with a joke so things don't get too heavy", "Wait for them to bring it up again on their own"], 1, "These are suicide warning signs. Safety comes first: stay, get an adult, 988 or 911."]],function(){U2.nextBtn(app,U2.T("Next: be the bridge"),true)});
+}
+function step4(app){
+  U2.head(app,"Part 5 \u00b7 Be the Bridge","Stop 5 \u00b7 Be the bridge",'<p>'+U2.esc(U2.T("Listen, Validate, Ask, Connect. Never keep a safety secret."))+'</p>');
+  var h=document.createElement("div");app.appendChild(h);
+  U2.chain(h,[["br1", "In L.V.A.C., what does the C stand for?", ["Connect", "Calm down", "Correct", "Compare"], 0, "Listen, Validate, Ask, Connect. You are the bridge, not the destination."], ["br2", "Which reply validates a friend's feelings?", ["“At least it's not as bad as last year, right?”", "“Just think positive and you'll be fine soon.”", "“That sounds really hard.”", "“Others have it way worse than you do, honestly.”"], 2, "Validating shows you take their feelings seriously."], ["br3", "Your friend can't talk out loud at home but wants help tonight. What fits best?", ["Wait until school tomorrow and find the counselor then", "Text HOME to 741741", "Post about it online so others can help them out", "Call 911 right away, even though there's no danger"], 1, "Crisis Text Line: text HOME to 741741. Texting 988 works too."]],function(){U2.nextBtn(app,U2.T("Next: trail summary"),true)});
+}
+function stepSum(app){
+  U2.head(app,"Part 6 · Trail summary","Look back down the trail","<p>Answer in your own words. These count as your review notes for the test.</p>");
+  var c=document.createElement("div");c.className="card";app.appendChild(c);
+  var a=U2.writeBox(c,"big","Which stop on the trail matters most to you, and why?",40),b=U2.writeBox(c,"plan","A friend texts you that they feel hopeless. Write the steps you'd take.",40);
+  var nb=U2.nextBtn(app,U2.T("Next: bonus challenge"),false);U2.gate(c,nb,[[a,40],[b,40]]);
+}
+window.SIM={key:"u2d6.trail.v1",title:"Trail Review",unit:"Unit 2 · Day 6",tag:"u2d6",
+ intro:"Walk the whole Unit 2 trail: brain health, stress, your coping toolkit, warning signs and being the bridge. Three questions at each stop, then a short summary. Use it to get ready for the Wildcat Wellness Trail. About 15 minutes.",
+ steps:[step0,step1,step2,step3,step4,stepSum],
+ scoreIds:["b1", "b2", "b3", "st1", "st2", "st3", "tk1", "tk2", "tk3", "sg1", "sg2", "sg3", "br1", "br2", "br3"],
+ written:[["big","Most important stop:"],["plan","If a friend feels hopeless:"]],
+ challenge:[["In 2025, about what percent of U.S. high school students felt sad or hopeless almost every day for 2+ weeks?", ["About 10%", "About 33%", "About 60%", "About 85%"], 1, "About 33% (CDC YRBS 2025), down from 42% in 2021."], ["About half of lifelong mental health conditions start by what age?", ["14", "25", "40", "60"], 0, "By age 14 (Kessler et al., 2005). That's why noticing early matters."], ["Which hormone stays in your system for hours during stress?", ["Insulin", "Cortisol", "Melatonin", "Estrogen"], 1, "Adrenaline acts in seconds; cortisol lasts hours."], ["How many hours of sleep do teens need each night?", ["5 to 6", "6 to 7", "8 to 10", "11 to 12"], 2, "8 to 10 hours (American Academy of Sleep Medicine)."], ["In 5-4-3-2-1 grounding, what do you name 5 of?", ["Things you hear", "Things you see", "Things you smell", "People you trust"], 1, "5 see, 4 feel, 3 hear, 2 smell, 1 taste."], ["Since 988 launched in 2022, about what percent of surveyed callers said it was helpful?", ["About 28%", "About 52%", "About 75%", "About 98%"], 3, "About 98% (SAMHSA data, as reported by Pew, 2026)."]]};
+</script>
+<script src="../unit2-core/core.js"></script>
+</body>
+</html>

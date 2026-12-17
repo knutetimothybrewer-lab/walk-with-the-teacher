@@ -1756,6 +1756,9 @@ CHM.explorers.media = function (data, ctx) {
     return h('div', h('p.small', 'Audience → Emotion → Message → Action'), h('div.row', playBtn), chain, host);
   }
   function guides() {
+    if (data.sift) return h('div.cards3', h('article.pcard', h('h4', 'Real or perceived?'), h('ul', data.norms.map(function (p) { return h('li', h('strong', p[0] + ': '), p[1]); }))),
+      h('article.pcard', h('h4', 'S.I.F.T.'), h('ul', data.sift.map(function (p) { return h('li', h('strong', p[0] + ' ' + p[1] + ': '), p[2]); }))),
+      h('article.pcard', h('h4', 'Remember'), h('ul', h('li', 'A sponsorship does not make a claim false; check the evidence.'), h('li', 'Popularity is not proof.'), h('li', 'A .gov label alone does not decide which source answers your question.'), h('li', 'Disclosures of paid relationships should be clear and easy to notice (FTC guidance).'))));
     return h('div.cards3', h('article.pcard', h('h4', 'P.A.U.S.E.'), h('ul', data.pause.map(function (p) { return h('li', h('strong', p[0] + ' ' + p[1] + ': '), p[2]); }))),
       h('article.pcard', h('h4', 'S.T.O.P.'), h('ul', data.stop.map(function (p) { return h('li', h('strong', p[0] + ' ' + p[1] + ': '), p[2]); }))),
       h('article.pcard', h('h4', 'Remember'), h('ul', h('li', 'A technique does not make a claim false; check the evidence.'), h('li', 'Popularity is not proof.'), h('li', 'A .gov label alone does not decide which source answers your question.'), h('li', 'Disclosures of paid relationships should be clear and easy to notice (FTC guidance).'))));
@@ -1767,7 +1770,7 @@ CHM.explorers.media = function (data, ctx) {
           h('dl', [['Author', s.author], ['Purpose', s.purpose], ['Date', s.date], ['Place', s.place], ['Methods', s.methods], ['Sample', s.n], ['Citations', s.cites]].map(function (r) { return [h('dt', r[0]), h('dd', r[1])]; })));
       })));
   }
-  return CHM.tabs([{ id: 'feed', label: 'Sponsored feed', render: feed }, { id: 'guides', label: 'P.A.U.S.E. and STOP', render: guides }, { id: 'cards', label: 'Source cards', render: cards }], ctx.saved && ctx.saved.tab, function (t) { ctx.save({ tab: t }); });
+  return CHM.tabs([{ id: 'feed', label: 'Sponsored feed', render: feed }, { id: 'guides', label: data.sift ? 'Norms and SIFT' : 'P.A.U.S.E. and STOP', render: guides }, { id: 'cards', label: 'Source cards', render: cards }], ctx.saved && ctx.saved.tab, function (t) { ctx.save({ tab: t }); });
 };
 
 // ---------------------------------------------------------------------------------------------- M6

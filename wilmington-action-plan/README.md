@@ -4,35 +4,34 @@ A guided, single-file web app for Unit 3 (Community and Environmental Health). S
 
 Student link (GitHub Pages): `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/wilmington-action-plan/`
 
-## What students do (one 90-minute block)
+## What students do (Unit 3 Day 5, about 30 minutes)
 
-| Step | Minutes | What students do | Unit tie-in |
+Since the Unit 3 v2 rebuild (Dec 2026) the app follows the **advocacy chain** taught on Day 5: problem, evidence, who is affected, who has the power to act, a realistic fix, the ask, and how you'd measure success. It runs in about 30 minutes after the Spend the Million activity, and the one-sentence pitch from Step 5 is what students say on Day 6 (Pitch Day). Items marked *(optional)* in each step's checklist never block the step and don't count as missing.
+
+| Step | Minutes | Required | Optional |
 |---|---|---|---|
-| Start | 2 | Name, block, partner; see the 90-minute plan and the rubric | |
-| 1. Problem & public health lens | 12 | Pick one of 13 Wilmington issues, skim 1–2 searches, name the place and who is most affected, describe the problem; sort 6 actions as healthcare or public health (with feedback); explain why their issue is public health | Day 2: public health vs healthcare |
-| 2. Evidence & one local number | 20 | Two sources (one about Wilmington or Delaware): title, publisher, link, one fact in their own words, STOP checkboxes and a trust rating. One Wilmington/New Castle County number with year and source (a Delaware or US comparison is optional), what it measures, and what it can't prove | Day 2: STOP; disparity ≠ cause |
-| 3. Causes & who decides | 12 | One sentence for any 3 of 5 influences (individual, social, environment, media, policy), pick a root cause; name a real decision-maker, what they can do, and a link confirming who they are | Days 4–5: influences, audience |
-| 4. Plan & how to measure it | 15 | Plan name, type of action, what will happen, who and where; one piece of evidence that a similar solution worked; a measure, target and date | Day 5: solution, evaluation |
-| 5. Message & poster | 15 | Pitch ("We want ___ to ___ because ___"), headline, key number (pre-filled from Step 2), problem and plan lines, one more fact with a source, call to action, techniques used, accuracy check | Days 4–5: persuasive but accurate; awareness vs advocacy |
-| 6. Reflect | 6 | Two of the Day 6 reflection questions, individually | Day 6 |
-| 7. Report & poster | 8 | Print/Save the report as PDF and download the poster PNG | Submit on Schoology |
+| Start | 1 | Name, block | Partner |
+| 1. Problem & who is affected | 6 | Issue, where, who is affected most, the problem (20+ words) | Healthcare vs. public health sort and lens (review from Day 2) |
+| 2. Evidence & one local number | 8 | One source about Wilmington or Delaware with a source check (who made it, when, selling anything, do others agree: the SIFT moves from Day 4), one local number with its measure and source | A second source, a Delaware/US comparison, what the number can't prove |
+| 3. Root cause & who has power | 6 | One root cause and why; a real decision-maker, their role, what they can do and a confirming link | Sentences for the other influence levels |
+| 4. A realistic fix & how to measure it | 6 | Plan name, kind of action, what will happen, who and where; measure, target and date | Evidence that a similar fix worked |
+| 5. The ask & poster | 5 | The one-sentence pitch ("We want ___ to ___ because ___") and the accuracy check | Poster text |
+| 6. Reflect | optional | | Two reflection questions |
+| 7. Report & poster | 2 | Save the report as a PDF | Poster PNG |
 
-Writing boxes have sentence starters in grey and short word minimums (mostly 10–25 words). Each step shows its minutes in the side menu and at the top of the step.
+The rubric is now 8 criteria x 4 points = 32 (one per link in the chain). The page has the Español button; search phrases, site names and the printed report stay in English.
 
-### 90-minute pacing plan
+### Pacing inside the Day 5 block
 
-- **0:00–0:05** Hook and launch. Open the page, model Step 1 on the board with an issue nobody is using (for example, flooding), and point out the clock times.
-- **0:05–0:19** Steps Start and 1. Circulate during the sort; the vaccine-clinic item is the Day 2 misconception.
-- **0:19–0:40** Step 2. The biggest step. Call a 2-minute warning at 0:35 for the local number. Students who can't find a city number may use a New Castle County number.
-- **0:40–0:52** Step 3. Push for a real name (a council member, a department head), not "the government."
-- **0:52–1:07** Step 4. Nudge awareness-only plans toward changing a rule, a place or a service.
-- **1:07–1:22** Step 5. Check that the poster's key number matches the source.
-- **1:22–1:28** Step 6, done silently and alone.
-- **1:28–1:30** Step 7. Download both files and submit. Anyone not done downloads a backup and finishes for homework.
+- Model Step 1 on the board with an issue nobody is using (for example, flooding).
+- Call a 2-minute warning for the local number about 15 minutes in.
+- Push for a real name in Step 3 (a council member, a department head), not "the government."
+- Nudge awareness-only plans toward changing a rule, a place or a service.
+- Last 3 minutes: everyone reads their pitch to a partner and saves the report PDF. Anyone not done downloads a backup and finishes for homework.
 
-If you have more time, add back depth: a third source, a Delaware vs US comparison, or a gallery walk of posters.
+If you want the full-length project later, every optional field is still there: students can add a second source, a comparison, the influences and the poster.
 
-Each step opens with a short animated drawing of what the step is about (the city skyline, a neighborhood map, one patient vs. a whole population, documents being STOP-stamped, comparison bars, rings of influence, a civic building, a milestone timeline, a line falling to a target, a megaphone and poster, a notebook, and the report printing). Picking an issue in Step 1 adds a small scene for that issue (a truck kicking up dust, a lead service line, a heat-island street, and so on). Animations play once when a step opens, keep a few gentle loops, use only CSS and inline SVG, and switch off for anyone whose device is set to reduce motion. They don't print.
+Each step opens with a short animated drawing of what the step is about (the city skyline, a neighborhood map, one patient vs. a whole population, documents being checked, comparison bars, rings of influence, a civic building, a milestone timeline, a line falling to a target, a megaphone and poster, a notebook, and the report printing). Picking an issue in Step 1 adds a small scene for that issue (a truck kicking up dust, a lead service line, a heat-island street, and so on). Animations play once when a step opens, keep a few gentle loops, use only CSS and inline SVG, and switch off for anyone whose device is set to reduce motion. They don't print.
 
 Each step ends with a **Before you move on** checklist (word minimums, required links, sources). Anything left blank shows up as **[missing]** on the report, and the report ends with a completion check and a blank scoring table for you.
 
@@ -60,7 +59,7 @@ Work saves automatically in the browser on that device (localStorage). Students 
 At the top of the `<script>` in `index.html`:
 
 - `CONFIG`: course name, teacher name, where students submit, minimum number of sources, block names, paste flag.
-- `RUBRIC` and `LEVELS`: the 10 criteria × 4 points (40 total) students see under **Rubric** and that print on the report.
+- `RUBRIC` and `LEVELS`: the 8 criteria × 4 points (32 total) students see under **Rubric** and that print on the report.
 - `TOPICS`: the issue cards, their guiding question, search phrases and starting sites. Add or remove freely.
 - `SORT_ITEMS`: the 6 healthcare vs public health practice items.
 

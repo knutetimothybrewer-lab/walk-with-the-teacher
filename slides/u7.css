@@ -167,3 +167,30 @@ body.th-feed .slide .card,body.th-feed .slide .card b,body.th-feed .flip .fa,bod
 .u7cl.on{outline:4px solid #1a1a2e}.u7cl.seen{box-shadow:0 0 0 2px #1a1a2e}
 .u7tr{background:#fff;border:2px dashed #adb5bd;border-radius:12px;padding:16px 20px;min-height:220px}
 .u7tr h3{margin:6px 0;font-size:24px}.u7tr p{font-size:19px;line-height:1.45}
+
+/* transit: food-system subway map (Unit 7 Day 5) */
+body.th-transit{--bg:#fff;--glow:#eef2f7;--navy:#1b2a41;--teal:#0f9d58;--teal2:#b7e4c7;--amber:#ee352e;--gold:#fccc0a;--s1:#ee352e;--s2:#0039a6;--s3:#00933c;--c4:#ff6319;--c5:#b933ad;--c6:#fccc0a;--fd:"Libre Franklin",Helvetica,Arial,sans-serif}
+body.th-transit .slide{background:#fff;color:#1b2a41}
+body.th-transit .slide.dark{background:#1b2a41;color:#fff}
+body.th-transit .slide:not(.dark)::before{height:10px;background:linear-gradient(90deg,#ee352e 0 20%,#ff6319 20% 40%,#fccc0a 40% 60%,#00933c 60% 80%,#0039a6 80%)}
+body.th-transit .slide h1,body.th-transit .slide h2{font-family:"Libre Franklin",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+body.th-transit .slide:not(.dark) h2{color:#1b2a41}
+body.th-transit .slide .kicker{color:#0039a6}
+body.th-transit .slide.dark .kicker{color:#fccc0a}
+body.th-transit .slide.title{background:#1b2a41;color:#fff}
+body.th-transit .slide.title h1{color:#fff;font-size:80px;max-width:620px;position:relative;z-index:1}
+body.th-transit .slide.title .sub{position:relative;z-index:1}
+body.th-transit .slide.title .sub{color:#dfe6ee;max-width:600px}
+body.th-transit .slide.title::before{content:"";position:absolute;right:0;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent 0 10%,#ee352e 10% 13%,transparent 13% 30%,#fccc0a 30% 33%,transparent 33% 50%,#00933c 50% 53%,transparent 53% 70%,#0039a6 70% 73%,transparent 73%),radial-gradient(circle at 11.5% 30%,#fff 0 12px,#1b2a41 13px 17px,transparent 18px),radial-gradient(circle at 31.5% 55%,#fff 0 12px,#1b2a41 13px 17px,transparent 18px),radial-gradient(circle at 51.5% 40%,#fff 0 12px,#1b2a41 13px 17px,transparent 18px),radial-gradient(circle at 71.5% 70%,#fff 0 12px,#1b2a41 13px 17px,transparent 18px);opacity:.9}
+body.th-transit .slide .card,body.th-transit .slide .card b,body.th-transit .flip .fa,body.th-transit .flip .fb{color:#1b2a41}
+.u7tm{display:flex;flex-direction:column;gap:22px;margin-top:14px}
+.u7tl{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:14px}
+.u7tn{color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:8px 12px;text-align:center}
+.u7tt{position:relative;display:flex;justify-content:space-between;padding:0 6px}
+.u7tt::before{content:"";position:absolute;left:0;right:0;top:13px;height:9px;border-radius:5px;background:var(--lc)}
+.u7ts{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font:inherit;color:#1b2a41;cursor:pointer;width:110px}
+.u7ts i{width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid #1b2a41;box-sizing:border-box}
+.u7ts span{font-size:14.5px;font-weight:700;line-height:1.2;text-align:center}
+.u7ts.seen i{background:#fccc0a}.u7ts.on i{transform:scale(1.25);background:#fccc0a}
+.u7ti{margin-top:18px;border:3px solid #1b2a41;border-radius:12px;padding:12px 18px;min-height:96px;background:#f8f9fa}
+.u7ti h3{margin:0 0 4px;font-size:22px}.u7ti p{margin:0;font-size:18px;line-height:1.45}

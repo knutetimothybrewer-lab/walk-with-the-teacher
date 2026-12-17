@@ -36,6 +36,7 @@ export default [
   { id: 'C5', src: 'C', topic: 'Acute vs. chronic: "Am I recovering?"', items: ['s4-04', 's4-09'] },
   { id: 'C6', src: 'C', topic: 'Coping loop Notice → Regulate → Choose → Recover; coping reduces demand or improves recovery; not pretending', items: ['s4-07', 's4-06'] },
   { id: 'C7', src: 'C', topic: 'Three practice situations (presentation jitters; 4 hours of sleep for 2 weeks; scrolling after an argument)', items: ['s4-08', 's4-09', 's4-10'] },
+  { id: 'C8', src: 'C · Unit 2 Day 3 Toolkit', topic: 'Coping toolkit: happiness macros (Brooks), grounding and box breathing, solitude (Newport)', items: ['s4-11', 's4-12', 's4-13'] },
   // D. Communication
   { id: 'D1', src: 'D · Communication Mini-Lesson', topic: 'Listen → Validate → Ask → Connect, with specifics', items: ['s8-02', 's8-c1a', 's8-c1b', 's8-c1c', 's8-c1d'] },
   { id: 'D2', src: 'D', topic: 'Validation ≠ agreeing; example phrases', items: ['s8-c1b', 's8-02'] },

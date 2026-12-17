@@ -164,4 +164,42 @@ R.textpick=function(s,o){var Rd=o.rounds,k=0;
   nx.onclick=function(e){stop(e);k++;round()};
   function reset(){k=0;th.innerHTML="";round()}
   reset();s._leave=reset;};
+
+/* Trail map: numbered stops on a winding trail; tap a stop for its big idea */
+R.trailmap=function(s,o){var P=o.stops,pts=[[70,330],[200,250],[120,160],[270,110],[400,170]],sum=[470,60];
+  var path="M30 380 C60 350 60 340 70 330 S180 280 200 250 S100 190 120 160 S240 120 270 110 S390 140 400 170 S450 90 470 60";
+  var svg='<svg class="tms" viewBox="0 0 520 400"><g class="tmtopo">'+[0,1,2,3,4,5].map(function(i){return '<ellipse cx="300" cy="150" rx="'+(60+i*45)+'" ry="'+(35+i*30)+'"/>'}).join("")+'</g><path d="'+path+'" class="tmpath"/><g class="tmsum" transform="translate('+sum[0]+','+sum[1]+')"><polygon points="-22,22 0,-14 22,22" /><line x1="0" y1="-14" x2="0" y2="-40"/><polygon class="tmflag" points="0,-40 22,-33 0,-26"/></g>'+
+    P.map(function(x,i){var q=pts[i];return '<g class="tmst" data-i="'+i+'" transform="translate('+q[0]+','+q[1]+')"><circle r="20"/><text y="7">'+(i+1)+'</text></g>'}).join("")+'</svg>';
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Trail map")+'</div><h2>'+md(o.h)+'</h2><div class="tmw">'+svg+'<div class="tmd"><p class="tmh">'+md(o.hint||"Tap a trail stop.")+'</p></div></div>';
+  var d=s.querySelector(".tmd");
+  function show(i){var x=P[i];s.querySelectorAll(".tmst").forEach(function(g){g.classList.toggle("on",+g.getAttribute("data-i")===i);if(+g.getAttribute("data-i")<=i)g.classList.add("seen")});
+    d.innerHTML='<div class="tmday">'+esc(x.day)+'</div><h3>'+md(x.t)+'</h3><p class="tmbig">'+md(x.big)+'</p><ul>'+x.keys.map(function(k){return '<li>'+md(k)+'</li>'}).join("")+'</ul>'}
+  s.querySelectorAll(".tmst").forEach(function(g){g.addEventListener("click",function(e){stop(e);show(+g.getAttribute("data-i"))})});
+  s._leave=function(){d.innerHTML='<p class="tmh">'+md(o.hint||"Tap a trail stop.")+'</p>';s.querySelectorAll(".tmst").forEach(function(g){g.classList.remove("on","seen")})};};
+
+/* Game show: category board with point tiles, team scores saved on this computer */
+R.gameshow=function(s,o){var C=o.cats,V=o.vals||[100,200,300],NT=o.teams||4,KEY="u2-gameshow-"+(o.id||"a");
+  var st={used:{},sc:[]};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}for(var t=0;t<NT;t++)if(st.sc[t]==null)st.sc[t]=0;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Game show")+'</div><h2>'+md(o.h)+'</h2><div class="tqw"><div class="tqb" style="grid-template-columns:repeat('+C.length+',1fr)"></div><div class="tqt"></div><button class="tqr">↺ '+esc(T("Reset game"))+'</button></div><div class="tqq" style="display:none"><div class="tqqi"><div class="tqqc"></div><div class="tqqq"></div><div class="tqqo"></div><button class="tqshow">'+esc(T("Show answer"))+'</button><div class="tqa" style="display:none"></div><div class="tqaw" style="display:none"><span>'+esc(T("Points to every team that got it:"))+'</span></div><button class="tqx">✕ '+esc(T("Back to board"))+'</button></div></div>';
+  var B=s.querySelector(".tqb"),TS=s.querySelector(".tqt"),Q=s.querySelector(".tqq"),cur=null;
+  function board(){var h="";C.forEach(function(c){h+='<div class="tqc">'+esc(c.name)+'</div>'});
+    V.forEach(function(v,r){C.forEach(function(c,ci){var id=ci+"-"+r;h+='<button class="tqtile'+(st.used[id]?' used':'')+'" data-c="'+ci+'" data-r="'+r+'">'+v+'</button>'})});B.innerHTML=h;
+    B.querySelectorAll(".tqtile").forEach(function(b){b.addEventListener("click",function(e){stop(e);open(+b.getAttribute("data-c"),+b.getAttribute("data-r"))})});
+    TS.innerHTML=st.sc.map(function(v,i){return '<div class="tqteam"><b>'+esc(T("Team"))+' '+(i+1)+'</b><span>'+v+'</span><button data-t="'+i+'" data-d="-100">−</button><button data-t="'+i+'" data-d="100">+</button></div>'}).join("");
+    TS.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(e){stop(e);st.sc[+b.getAttribute("data-t")]+=+b.getAttribute("data-d");save();board()})});}
+  function open(ci,r){var q=C[ci].qs[r];cur={id:ci+"-"+r,v:V[r]};
+    Q.querySelector(".tqqc").textContent=T(C[ci].name)+" · "+V[r];Q.querySelector(".tqqq").innerHTML=md(q.q);
+    Q.querySelector(".tqqo").innerHTML=(q.opts||[]).map(function(x,i){return '<div class="tqop"><b>'+"ABCD"[i]+'</b> '+md(x)+'</div>'}).join("");
+    var a=Q.querySelector(".tqa");a.style.display="none";a.innerHTML=md(q.a);Q.querySelector(".tqshow").style.display="";
+    var aw=Q.querySelector(".tqaw");aw.style.display="none";aw.querySelectorAll("button").forEach(function(b){b.remove()});
+    for(var t=0;t<NT;t++){var b=document.createElement("button");b.textContent="+ "+T("Team")+" "+(t+1);b.setAttribute("data-t",t);b.onclick=function(e){stop(e);st.sc[+this.getAttribute("data-t")]+=cur.v;this.disabled=true;this.classList.add("got");save()};aw.appendChild(b)}
+    var nb=document.createElement("button");nb.className="tqdone";nb.textContent=T("Done")+" ▶";nb.onclick=function(e){stop(e);close()};aw.appendChild(nb);
+    Q.style.display="";}
+  function close(){if(cur){st.used[cur.id]=1;save()}cur=null;Q.style.display="none";board()}
+  Q.querySelector(".tqshow").addEventListener("click",function(e){stop(e);this.style.display="none";Q.querySelector(".tqa").style.display="";Q.querySelector(".tqaw").style.display=""});
+  Q.querySelector(".tqx").addEventListener("click",function(e){stop(e);cur=null;Q.style.display="none"});
+  Q.addEventListener("click",stop);
+  s.querySelector(".tqr").addEventListener("click",function(e){stop(e);st={used:{},sc:[]};for(var t=0;t<NT;t++)st.sc[t]=0;save();board()});
+  board();};
 })();

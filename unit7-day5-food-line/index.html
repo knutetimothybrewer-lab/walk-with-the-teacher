@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../unit7-shared/u7sim.css">
+<style>
+/* Day 5 look: transit map (white, bold route colors) */
+:root{--accent:#ee352e}
+body{background:#f4f5f7;color:#1a1a2e}
+.bar{background:#1d2433;color:#fff}.bar::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#00933c 0 20%,#ee352e 20% 40%,#0039a6 40% 60%,#ff6319 60% 80%,#fccc0a 80%)}
+.brand,.who{color:#fff}
+.card{background:#fff;border-color:#e3e6ea;border-radius:12px}
+.card h2,.card h3{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800}
+.eyebrow{color:#fff;background:#0039a6;display:inline-block;padding:3px 10px;border-radius:999px}
+.opt:hover{border-color:#ee352e}
+.bars{margin:10px 0}.br{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bt{height:20px;background:#e9ecef;border-radius:10px;overflow:hidden}.bt i{display:block;height:100%;background:#ff6319;border-radius:10px}
+.src{font-size:13px;color:#6c757d}
+.bud{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:10px}
+.grp{margin-bottom:10px}.grp h4{margin:6px 0;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#0039a6}
+.fi{margin:3px;padding:7px 10px;border:2px solid #00933c;border-radius:999px;background:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;color:#1a1a2e}
+.fi.gg{border-color:#ee352e}.fi:hover{background:#f1f3f5}
+.cartbox{background:#1d2433;color:#fff;border-radius:12px;padding:12px 14px;align-self:start;position:sticky;top:10px}
+.cartbox h3{margin:0 0 8px;color:#fff}
+.mt{display:flex;justify-content:space-between;padding:5px 8px;margin:3px 0;border-radius:6px;background:#2c3548;font-size:14px}.mt.ok{background:#00933c}
+.cart{margin:8px 0;display:flex;flex-wrap:wrap;gap:4px}.ci{background:#fff;color:#1a1a2e;border:0;border-radius:6px;padding:4px 8px;font-size:13px;cursor:pointer}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border-top:2px solid #fccc0a;padding-top:8px}.tot b{font-size:28px;color:#fccc0a}.tot b.over{color:#ff8077}.tot small{width:100%;font-size:13px;color:#ced4da}
+@media(max-width:760px){.bud{grid-template-columns:1fr}.cartbox{position:static}}
+</style>
+
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit7-shared.js"></script><script src="../i18n/es-unit7-day5-food-line.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand"></span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help"></div>
+<script src="../unit7-shared/u7sim.js"></script>
+<script>
+"use strict";
+var $=U7.$,esc=U7.esc,T=U7.T,S=function(){return U7.state()};
+
+/* ---------- 1. How processed? ---------- */
+var PR=[
+ {t:"🧃 Soda",b:3,why:"Corn syrup, flavorings and color: ultra-processed."},
+ {t:"🥕 Raw carrots",b:0,why:"Straight from the ground: unprocessed."},
+ {t:"🫙 Canned tuna",b:2,why:"Fish plus salt and water in a can: processed."},
+ {t:"🧊 Frozen peas",b:1,why:"Just peas, frozen: minimally processed."},
+ {t:"🍗 Chicken nuggets",b:3,why:"Reshaped meat, starches, oils and additives: ultra-processed."},
+ {t:"🍎 Fresh apple",b:0,why:"Picked and sold: unprocessed."},
+ {t:"🥛 Plain milk",b:1,why:"Pasteurized and chilled, nothing added: minimally processed."},
+ {t:"🧀 Cheese",b:2,why:"Milk plus salt and cultures: processed."},
+ {t:"🥣 Frosted cereal",b:3,why:"Refined grains, added sugar, colors and flavors: ultra-processed."},
+ {t:"🌽 Corn on the cob",b:0,why:"Nothing done but picking it: unprocessed."},
+ {t:"🌾 Plain rolled oats",b:1,why:"Oats steamed and flattened: minimally processed."},
+ {t:"🍞 Bakery bread (flour, water, yeast, salt)",b:2,why:"A few kitchen ingredients: processed."}];
+function stepSort(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 1 · How processed?</div><h2>Twelve foods, four stops</h2><p>Tap a food, then tap how processed it is. Ask: could I make this in a home kitchen with normal ingredients?</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"proc",["Unprocessed","Minimally processed","Processed","Ultra-processed"],PR,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: read the data",true).id="sn"});}
+
+/* ---------- 2. Read the data ---------- */
+function stepData(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 2 · Read the data</div><h2>Share of calories from ultra-processed food</h2><div class="bars">'+
+  [["Ages 1-5",56.1],["Ages 6-11",64.8],["Ages 12-18",63.0],["Adults 19-39",54.4],["Adults 60+",51.7]].map(function(r){return '<div class="br"><span>'+esc(T(r[0]))+'</span><div class="bt"><i style="width:'+r[1]+'%"></i></div><b>'+r[1]+'%</b></div>'}).join("")+
+  '</div><p class="src">CDC NCHS Data Brief 536, August 2021 to August 2023.</p><p><b>The Hall experiment (NIH, 2019):</b> 20 adults lived at the NIH for a month: 2 weeks on an ultra-processed diet and 2 weeks on a minimally processed diet. Both diets offered the same calories, sugar, fat, fiber and salt. People could eat as much as they wanted.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["d1","Which age group gets the biggest share of its calories from ultra-processed food?",["Ages 12-18, which is the group you are in","Ages 6-11","Adults 60+","Adults 19-39, the youngest adult group"],1,"Ages 6-11 is highest at 64.8%. Teens are close behind at 63%."],
+  ["d2","About how many of every 3 calories a teen eats come from ultra-processed food?",["Almost 2","Almost 1","All 3","Less than 1 out of every 3 calories"],0,"63% is almost two-thirds: about 2 of every 3 calories."],
+  ["d3","On the ultra-processed diet, people ate about how much more per day?",["About 50 more calories","About 500 more calories","About 2,000 more calories","The same, since the diets were matched"],1,"About 500 more calories a day, and they gained weight. On the other diet, they lost weight."],
+  ["d4","Why can scientists say processing caused the difference in the Hall study?",["Because everyone in it ate the same things they eat at home","Everything else was kept the same","The people chose the diet they liked best and ate it the whole month","It was paid for by a food company that makes snacks"],1,"Same people, same nutrients offered: only the processing changed. That's a controlled experiment."]],
+  function(){U7.nextBtn($("q"),"Next: who decides?",true)});}
+
+/* ---------- 3. Who decides? ---------- */
+var WD=[
+ {t:"Four companies pack about 85% of U.S. beef",b:0,why:"Few big companies: that's consolidation."},
+ {t:"The closest store to home is a gas station",b:2,why:"What's nearby is your food environment."},
+ {t:"Crop subsidies make corn cheap",b:1,why:"Government money changes what's cheap to grow."},
+ {t:"Packing a lunch from home",b:3,why:"A choice you can make."},
+ {t:"Snack ads in your favorite game app",b:0,why:"Companies decide where to advertise."},
+ {t:"SNAP helps a family buy groceries",b:1,why:"SNAP is a federal program."},
+ {t:"The bus to the supermarket takes 50 minutes",b:2,why:"Distance and transit shape what's easy to buy."},
+ {t:"Asking the cafeteria to add a salad bar",b:3,why:"Speaking up is a choice that can change the system."}];
+function stepWho(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 3 · Who decides?</div><h2>It\'s not only your choice</h2><p>Tap each fact, then tap who or what is deciding.</p><div id="sw"></div></div><div id="q"></div>';
+ U7.sort($("sw"),"who",["Companies","Government","Where you live","You"],WD,function(){if(!$("sn"))U7.nextBtn($("q"),"Next: your $10 day",true).id="sn"});}
+
+/* ---------- 4. $10 day ---------- */
+var GR=[["veg","Vegetables",3],["fruit","Fruit",2],["prot","Protein",3],["dairy","Dairy",3],["grain","Whole grains",2],["grab","Grab-and-go",0]];
+var IT=[
+ ["broc","veg","🥦","Broccoli",.45],["carr","veg","🥕","Carrots",.35],["gb","veg","🫛","Green beans (canned)",.30],["sal","veg","🥗","Bagged salad",.90],["pep","veg","🫑","Bell pepper",.80],
+ ["ban","fruit","🍌","Banana",.30],["app","fruit","🍎","Apple",.60],["pch","fruit","🍑","Canned peaches",.50],["ber","fruit","🫐","Frozen berries",1.10],["org","fruit","🍊","Orange",.55],
+ ["egg","prot","🥚","Eggs (2)",.70],["bean","prot","🫘","Black beans",.25],["tuna","prot","🐟","Tuna",1.00],["chk","prot","🍗","Chicken breast",1.10],["pb","prot","🥜","Peanut butter",.20],["beef","prot","🍔","Ground beef",1.50],
+ ["milk","dairy","🥛","Milk",.25],["yog","dairy","🍦","Plain yogurt",.60],["chz","dairy","🧀","Cheese",.40],
+ ["oat","grain","🥣","Oats",.20],["rice","grain","🍚","Brown rice",.25],["brd","grain","🍞","Whole-wheat bread (2 slices)",.40],["tor","grain","🌮","Corn tortillas",.30],
+ ["piz","grab","🍕","Frozen pizza slice",1.25],["ndl","grab","🍜","Instant noodles",.40],["chip","grab","🥔","Chips (bag)",1.00],["soda","grab","🥤","Soda (20 oz)",2.29],["nrg","grab","⚡","Energy drink",3.29],["ff","grab","🍟","Fast-food combo",9.50],["fc","grab","🥣","Frosted cereal",.55],["nug","grab","🍗","Frozen nuggets",1.20],["cnd","grab","🍫","Candy bar",1.89],["spd","grab","🧃","Sports drink",2.19]];
+function money(x){return "$"+x.toFixed(2)}
+function stepBudget(app){
+ var st=S(),cart=st.answers.cart=st.answers.cart||{};
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 4 · Your $10 day</div><h2>Build one day of food for $10</h2><p>Prices are per serving. Tap a food to add one serving; tap it in your cart to take it off. Hit every target and stay at or under <b>$10.00</b>.</p><div class="bud"><div class="shelf" id="shelf"></div><div class="cartbox"><h3>My cart</h3><div id="meters"></div><div id="cart" class="cart"></div><div class="tot" id="tot"></div></div></div></div><div id="q"></div>';
+ var sh=$("shelf");
+ GR.forEach(function(g){var d=document.createElement("div");d.className="grp";d.innerHTML='<h4>'+esc(T(g[1]))+'</h4>';
+  IT.filter(function(i){return i[1]===g[0]}).forEach(function(i){var b=document.createElement("button");b.className="fi"+(g[0]==="grab"?" gg":"");b.dataset.k=i[0];b.innerHTML=i[2]+' <span>'+esc(T(i[3]))+'</span> <b>'+money(i[4])+'</b>';b.onclick=function(){if(st.answers.budDone)return;cart[i[0]]=(cart[i[0]]||0)+1;U7.save();draw()};d.appendChild(b)});sh.appendChild(d)});
+ function totals(){var t=0,c={};IT.forEach(function(i){var n=cart[i[0]]||0;t+=n*i[4];c[i[1]]=(c[i[1]]||0)+n});return {t:Math.round(t*100)/100,c:c}}
+ function draw(){var r=totals(),ok=true;
+  $("meters").innerHTML=GR.filter(function(g){return g[2]}).map(function(g){var n=r.c[g[0]]||0,m=n>=g[2];if(!m)ok=false;return '<div class="mt'+(m?' ok':'')+'"><span>'+esc(T(g[1]))+'</span><b>'+n+' / '+g[2]+'</b></div>'}).join("");
+  var ct=$("cart");ct.innerHTML="";IT.forEach(function(i){var n=cart[i[0]];if(!n)return;var b=document.createElement("button");b.className="ci";b.innerHTML=i[2]+' <span>'+esc(T(i[3]))+'</span> ×'+n;b.onclick=function(){if(st.answers.budDone)return;cart[i[0]]--;if(!cart[i[0]])delete cart[i[0]];U7.save();draw()};ct.appendChild(b)});
+  var over=r.t>10;if(over)ok=false;st.answers.budTotal=r.t;
+  $("tot").innerHTML='<span>'+esc(T("Total"))+'</span><b class="'+(over?'over':'')+'">'+money(r.t)+'</b><small>'+esc(T(over?"Over budget: swap something out.":ok?"Every target hit and under budget!":"Keep going: fill every target."))+'</small>';
+  if(ok&&!st.answers.budDone&&!$("lock")){var b=document.createElement("button");b.className="btn";b.id="lock";b.textContent=T("Lock in my day");b.onclick=function(){st.answers.budDone=1;U7.save();b.remove();compare()};$("q").appendChild(b)}
+  if(!ok&&$("lock"))$("lock").remove();}
+ function compare(){var c=document.createElement("div");c.className="card";c.innerHTML='<h3>'+esc(T("Now the grab-and-go day"))+'</h3><p>'+esc(T("Energy drink for breakfast ($3.29), a fast-food combo for lunch ($9.50), chips and a soda after school ($1.00 + $2.29), two slices of frozen pizza for dinner ($2.50)."))+'</p>';$("q").appendChild(c);
+  U7.chain($("q"),[
+   ["g1","What does the grab-and-go day cost?",["$12.40","$18.58","$9.99","$15.79"],1,"3.29 + 9.50 + 1.00 + 2.29 + 2.50 = $18.58, almost twice your $10 day."],
+   ["g2","Your $10 day costs less. What does it need that the grab-and-go day doesn't?",["Time, a kitchen and some planning","A coupon for every single item on the list","Nothing at all, it is easier in every way","Special health-food stores in another town"],0,"Cheap healthy food often costs time, skills and a kitchen. That's a real trade-off."]],
+   function(){var c2=document.createElement("div");c2.className="card";$("q").appendChild(c2);var ta=U7.writeBox(c2,"budWhy","What was hardest to fit into your $10 day, and why?",25);U7.gate($("q"),[[ta,25]],"Next: clip check");});}
+ draw();if(st.answers.budDone)compare();}
+
+/* ---------- 5. Clip check ---------- */
+function stepClip(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 5 · Clip check</div><h2>Food, Inc. 2: what did you see?</h2><p>A documentary makes an argument. Separate what was <b>observed</b> (a finding) from what the film <b>concludes</b>, and know where to check a claim.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["c1","Which is an observation (a study finding), not an interpretation?",["The food system is broken and needs to be completely rebuilt from the ground up","People ate about 500 more calories a day on the ultra-processed diet","Companies want people to eat more and more","Willpower can never beat a bag of chips"],1,"A finding is something measured. The others are conclusions or opinions built on findings."],
+  ["c2","Why does the film bring up Brazil?",["Brazil grows most of the corn sold in the United States","As packaged foods replaced rice and beans, diet-related disease rose","Brazil has banned every packaged food sold in its grocery stores and schools","Brazilian schools serve only fast food"],1,"The film uses Brazil to show what happens when traditional meals give way to packaged products."],
+  ["c3","Camden schools started buying fresh food from local farms. What change did the cafeteria staff report?",["Students threw away more food than they did before the change","Students ate more of the fresh produce","Lunch got much more expensive for families","Nothing changed at all"],1,"Fresher food got eaten. Local buying also pays nearby farmers."],
+  ["c4","Why does the film argue that personal choice alone won't fix the food system?",["Because most people simply don't care at all about what they eat","Prices, policy, ads and nearby stores shape choices too","Because every single processed food is dangerous","Because only doctors can choose healthy food"],1,"Choices happen inside a food environment that companies and policy help build."],
+  ["c5","You want to fact-check the film's claim about teens and ultra-processed food. What's the best source?",["A comment section under the trailer for the movie","CDC or NIH data, or a peer-reviewed study","A snack company's website about its own products","A friend who watched it"],1,"Government health data and peer-reviewed research are where the numbers come from."]],
+  function(){U7.nextBtn($("q"),"Next: exit check",true)});}
+
+/* ---------- 6. Exit ---------- */
+function stepExit(app){
+ app.innerHTML='<div class="card"><div class="eyebrow">Line 6 · Exit check</div><h2>Show what you know</h2><p>Answer on your own.</p></div><div id="q"></div>';
+ U7.chain($("q"),[
+  ["x1","Which food is ultra-processed?",["Frozen corn","Corn chips","Corn on the cob","Canned corn with salt added"],1,"Corn chips are built from corn parts, oil and additives. The others are still mostly corn."],
+  ["x2","Which is an example of the food environment?",["How tall you are, how old you are and what your blood type is","Which stores and fast food are close to home","Your favorite color","How many apps you have"],1,"The food environment is what's nearby, affordable and advertised where you live."]],
+  function(){var c=document.createElement("div");c.className="card";$("q").appendChild(c);
+   var ta=U7.writeBox(c,"exitFood","Name one thing that shapes what you eat that isn't only your choice, and one change you would push for.",50);U7.gate($("q"),[[ta,50]],"Next");});}
+
+window.SIM={key:"foodLine.u7d5.v1",title:"Food Line",tag:"u7d5",unitDay:"Health · Unit 7 · Day 5",
+ intro:"Every bite rides a line from farm to factory to store to you. In this lab you'll sort foods by how processed they are, read the data, find out who decides what's on your plate, build a real day of food for $10 and check what you saw in Food, Inc. 2.",
+ steps:[stepSort,stepData,stepWho,stepBudget,stepClip,stepExit],
+ scored:["proc","d1","d2","d3","d4","who","g1","g2","c1","c2","c3","c4","c5","x1","x2"],weights:{proc:3,who:2},
+ scoreOf:{proc:function(){return U7.sortScore("proc",PR.length)},who:function(){return U7.sortScore("who",WD.length)}},
+ extra:function(){var a=S().answers;return [[T("Processing sort"),Math.round(U7.sortScore("proc",PR.length)*100)+"%"],[T("My $10 day"),a.budTotal!=null?money(a.budTotal):"–"]]},
+ written:[["My hardest part:","budWhy"],["What shapes my food:","exitFood"]],
+ help:"Worried about having enough food? You're not alone. Free school breakfast and lunch, SNAP and local food pantries can help. Ask the school counselor or nurse, or dial 211 to find food help near you.",
+ challenge:[
+  ["In 2023, about what share of U.S. households were food insecure?",["About 2% of them","About 13.5%","About half of them","About 30% of them"],1,"13.5%, about 1 in 7 households (USDA Economic Research Service)."],
+  ["In the Hall study, how long did people stay on each diet?",["1 day","2 weeks","6 months","1 year"],1,"Two weeks on each diet, in a NIH research center."],
+  ["Which crop, cheap thanks to subsidies, becomes high-fructose corn syrup?",["Wheat","Corn","Rice","Potatoes"],1,"Corn. Cheap corn makes corn syrup and many snack ingredients cheap."],
+  ["What does Chile put on the front of foods high in sugar, salt, fat or calories?",["A gold star on foods that are healthy","Black \"HIGH IN\" warning labels","A cartoon mascot","Nothing: labels are banned"],1,"Black stop-sign labels that say \"HIGH IN\". Mexico uses similar labels."],
+  ["What do Brazil's national food guidelines tell people to avoid?",["All fruit that still has the peel on","Ultra-processed foods","Rice and beans","Cooking at home"],1,"Brazil's 2014 guidelines say to make fresh foods the base and avoid ultra-processed foods."],
+  ["About how much is the most SNAP gives one person per month (Oct 2026 to Sept 2027)?",["About $50","About $306","About $1,000","About $600"],1,"About $306 a month, roughly $10 a day: the budget you used."]]};
+U7.start();
+</script>
+</body>
+</html>
