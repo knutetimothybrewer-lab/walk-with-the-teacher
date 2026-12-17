@@ -34,3 +34,15 @@ body.th-collage .flip .ba{background:#fbf6ec}
 body.th-collage .slide.teal{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(135deg,#1f2a44,#2b4673 60%,#3b6ea8)}
 body.th-collage .simcard .go{background:var(--amber)}
 body.th-collage table.dt th{background:#1b1916}
+/* blueprint: engineering graph paper, formulas (Unit 5 Day 1, the house edge is designed) */
+body.th-blueprint{--bg:#0a2342;--glow:#14477a;--navy:#0b3a6e;--teal:#1f6fb2;--teal2:#a9d6ff;--amber:#ff9f1c;--gold:#ffd166;--s1:#0a2342;--s2:#0f3b6b;--s3:#1f6fb2;--c4:#e63946;--c5:#2a9df4;--c6:#06d6a0;--fd:"Space Grotesk","Libre Franklin",sans-serif;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23a9d6ff'%3E%3Cpath d='M0 0H120V120' stroke-opacity='.16' stroke-width='1.4'/%3E%3Cpath d='M24 0V120M48 0V120M72 0V120M96 0V120M0 24H120M0 48H120M0 72H120M0 96H120' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-blueprint .slide.dark{background:var(--pat),radial-gradient(circle at 80% 8%,#14477a,#0a2342 62%)}
+body.th-blueprint .slide:not(.dark):not(.teal){background:linear-gradient(rgba(31,111,178,.10) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(31,111,178,.10) 1px,transparent 1px) 0 0/24px 24px,#f7fbff}
+body.th-blueprint .slide:not(.dark):not(.teal)::before{background:repeating-linear-gradient(90deg,#0b3a6e 0 40px,#ff9f1c 40px 46px)}
+body.th-blueprint .slide h2,body.th-blueprint .slide h1{font-family:"Space Grotesk","Libre Franklin",sans-serif;font-weight:700;letter-spacing:-.01em}
+body.th-blueprint .slide .kicker{display:inline-block;align-self:flex-start;border:2px solid currentColor;padding:3px 10px;border-radius:4px;font-family:"Space Grotesk",sans-serif;letter-spacing:.08em}
+body.th-blueprint .slide.teal{background:var(--pat),linear-gradient(135deg,#0a2342,#0f3b6b 60%,#1f6fb2)}
+body.th-blueprint .simcard .go{background:var(--amber)}
+body.th-blueprint table.dt th{background:#0b3a6e}
+body.th-blueprint .slide.title h1{font-size:76px}

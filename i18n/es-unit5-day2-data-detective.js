@@ -136,5 +136,15 @@ window.ES=Object.assign(window.ES||{},{
 "1 in 5, one per leg": "1 de 5, una por parte",
 "1 in 32": "1 de 32",
 "1 in 10 or so": "1 de 10 más o menos",
-"Multiply: ½ × ½ × ½ × ½ × ½ = 1/32, about 3%. Each extra leg cuts the chance in half, and real picks pay less than fair odds.": "Multiplica: ½ × ½ × ½ × ½ × ½ = 1/32, cerca del 3%. Cada parte extra reduce la probabilidad a la mitad, y las apuestas reales pagan menos que las probabilidades justas."
+"Multiply: ½ × ½ × ½ × ½ × ½ = 1/32, about 3%. Each extra leg cuts the chance in half, and real picks pay less than fair odds.": "Multiplica: ½ × ½ × ½ × ½ × ½ = 1/32, cerca del 3%. Cada parte extra reduce la probabilidad a la mitad, y las apuestas reales pagan menos que las probabilidades justas.",
+"You just designed a game with a house edge. Now check it against the <b>real numbers</b>: a real jackpot, a real year of U.S. sports betting, and the math behind every bet.": "Acabas de diseñar un juego con ventaja de la casa. Ahora compáralo con los <b>números reales</b>: un premio mayor real, un año real de apuestas deportivas en EE. UU. y las matemáticas detrás de cada apuesta.",
+"Another record year for sportsbooks": "Otro año récord para las casas de apuestas",
+"In 2025, Americans bet about <b>$166.9 billion</b> on sports with legal sportsbooks. The sportsbooks kept <b>$16.96 billion</b> of it as revenue, a record (American Gaming Association).": "En 2025, los estadounidenses apostaron cerca de <b>$166.9 mil millones</b> en deportes con casas de apuestas legales. Las casas de apuestas se quedaron con <b>$16.96 mil millones</b> como ingresos, un récord (American Gaming Association).",
+"All U.S. commercial gambling (casinos, sports betting and online casinos) took in a record $78.7 billion in 2025, and states collected a record $18.1 billion in gambling taxes.": "Todo el juego comercial de EE. UU. (casinos, apuestas deportivas y casinos en línea) recaudó un récord de $78.7 mil millones en 2025, y los estados cobraron un récord de $18.1 mil millones en impuestos al juego.",
+"For every $100 bet on sports in 2025, about how much did the sportsbooks keep?": "Por cada $100 apostados en deportes en 2025, ¿cuánto se quedaron más o menos las casas de apuestas?",
+"About $10": "Cerca de $10",
+"Nothing; they paid out more than they took in": "Nada; pagaron más de lo que recibieron",
+"$16.96 B ÷ $166.9 B ≈ 10%. About $10 of every $100 stayed with the house, up from about $9 in 2024. Some bettors won, but the group as a whole lost.": "$16.96 mil M ÷ $166.9 mil M ≈ 10%. Cerca de $10 de cada $100 se quedaron con la casa, más que los cerca de $9 de 2024. Algunos apostadores ganaron, pero el grupo en total perdió.",
+"$166.9 B": "$166.9 mil M",
+"$17.0 B": "$17.0 mil M"
 });

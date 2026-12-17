@@ -275,3 +275,33 @@ svg.line.go path.ln{stroke-dashoffset:0}
 .ivside{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}.ivuse{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .flip .ba>span>b:first-child{display:block;margin-bottom:4px}
 .flips.fsm .flip .ba{font-size:16.5px;padding:14px 18px}.flips.fsm .flip .ba b{font-size:15px}.flips.fsm .flip .ba>span>b:first-child{font-size:19px}
+/* ===== Unit 5 Day 1: dicegame, drift, churn ===== */
+.dgw{display:grid;grid-template-columns:1fr 470px;gap:26px;align-items:start}
+.dgr ol{margin:0;padding-left:26px;font-size:20px;line-height:1.4}.dgr li{margin:0 0 8px}
+.dgm{margin-top:8px;font:700 17px var(--fb);padding:10px 18px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.dgmath{margin-top:10px;font-size:18px;line-height:1.4}
+.dgt{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;text-align:center}
+.dgl{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.dgpick{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dgpick button,.dgb button,.drb button{font:700 17px var(--fb);color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 13px;cursor:pointer}
+.dgpick button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.dgd svg{width:120px;height:120px;margin:4px auto;display:block}
+.dgmsg{min-height:28px;font-size:18px}.dgmsg .g,.g{color:#4ade80}.dgmsg .r,.r{color:#f87171}
+.dgb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.dgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dgs small,.drrow small,.chout small{display:block;font-size:13px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.dgs b{font-size:32px}
+.drw{display:grid;grid-template-columns:1fr 290px;gap:22px;flex:1;min-height:0}
+.drl svg{width:100%;display:block}.drb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.drb .drgo{background:var(--gold);color:#111;border-color:var(--gold)}
+.drd{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 18px}
+.drrow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.12);padding:7px 0}.drrow b{font-size:28px}
+.drpk{text-align:center}.pk{display:inline-flex;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;font:800 26px var(--fb);color:#fff;background:#334155;border:4px solid #fff}
+.drnote{font-size:15.5px;line-height:1.35;margin:10px 0 0;opacity:.9}
+.chw{display:grid;grid-template-columns:360px 1fr;gap:28px;flex:1;min-height:0;align-items:stretch}
+.chc label{display:block;font-size:19px;font-weight:700}.chc label b{color:var(--gold);font-size:28px;margin-left:6px}.chc input{width:100%;accent-color:var(--gold);margin:8px 0}
+.chplay{font:700 17px var(--fb);padding:9px 18px;border-radius:10px;border:0;background:var(--gold);color:#111;cursor:pointer}
+.chout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.chout b{font-size:40px;font-weight:800}.chout .chk{color:#f87171}
+.chnote{font-size:17px;line-height:1.4;margin-top:14px;min-height:72px}
+.chbars{display:flex;align-items:flex-end;gap:6px;height:380px;border-bottom:2px solid rgba(255,255,255,.5)}
+.chb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.chb i{display:block;width:100%;background:rgba(255,255,255,.12);border-radius:6px 6px 0 0;transition:background .3s}.chb.on i{background:var(--gold)}
+.chb span{position:absolute;bottom:-24px;font-size:14px;opacity:.75}
+.chw+.cap,.drw+.cap{color:rgba(255,255,255,.72);font-size:15px;margin-top:30px}
