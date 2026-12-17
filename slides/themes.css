@@ -34,6 +34,13 @@ body.th-collage .flip .ba{background:#fbf6ec}
 body.th-collage .slide.teal{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(135deg,#1f2a44,#2b4673 60%,#3b6ea8)}
 body.th-collage .simcard .go{background:var(--amber)}
 body.th-collage table.dt th{background:#1b1916}
+/* transit: city subway map, white ground with red/blue/green/orange lines (Unit 3 community health) */
+body.th-transit{--fd:"Archivo Black","Alfa Slab One",Arial,sans-serif;--bg:#14171c;--glow:#2b3340;--navy:#1d4f91;--teal:#2a9d5c;--teal2:#a7e3c0;--amber:#e63946;--gold:#ffd34d;--s1:#1d4f91;--s2:#1d70b8;--s3:#2a9d5c;--c4:#f08c00;--c5:#7b4bb7;--c6:#0f8b8d;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg fill='none' stroke-width='10' stroke-opacity='.09'%3E%3Cpath d='M0 60H160L220 120H420' stroke='%23e63946'/%3E%3Cpath d='M0 170H120L180 110H300L360 170H420' stroke='%231d70b8'/%3E%3Cpath d='M0 230H260L300 190H420' stroke='%232a9d5c'/%3E%3C/g%3E%3Cg fill='%2314171c' stroke='%23ffffff' stroke-opacity='.14' stroke-width='4'%3E%3Ccircle cx='160' cy='60' r='8'/%3E%3Ccircle cx='300' cy='110' r='8'/%3E%3Ccircle cx='260' cy='230' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+body.th-transit .slide:not(.dark):not(.teal)::before{height:12px;background:linear-gradient(90deg,#e63946 0 25%,#1d70b8 25% 50%,#2a9d5c 50% 75%,#f08c00 75%)}
+body.th-transit .slide h2{letter-spacing:-.01em}
+body.th-transit .title .bar{background:linear-gradient(90deg,#e63946 0 33%,#1d70b8 33% 66%,#2a9d5c 66%)}
+body.th-transit table.dt th{background:#14171c}
 /* blueprint: engineering graph paper, formulas (Unit 5 Day 1, the house edge is designed) */
 body.th-blueprint{--bg:#0a2342;--glow:#14477a;--navy:#0b3a6e;--teal:#1f6fb2;--teal2:#a9d6ff;--amber:#ff9f1c;--gold:#ffd166;--s1:#0a2342;--s2:#0f3b6b;--s3:#1f6fb2;--c4:#e63946;--c5:#2a9df4;--c6:#06d6a0;--fd:"Space Grotesk","Libre Franklin",sans-serif;
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23a9d6ff'%3E%3Cpath d='M0 0H120V120' stroke-opacity='.16' stroke-width='1.4'/%3E%3Cpath d='M24 0V120M48 0V120M72 0V120M96 0V120M0 24H120M0 48H120M0 72H120M0 96H120' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E")}
@@ -94,3 +101,12 @@ body.th-sunrise .slide .q,body.th-sunrise .slide .quote{font-family:"Fraunces",G
 body.th-sunrise .simcard .go{background:#be123c}
 body.th-sunrise table.dt th{background:#9a3412}
 body.th-sunrise .card b{font-weight:700;font-size:26px;white-space:nowrap}
+/* ops: public health operations center (Unit 3 Day 2) */
+body.th-ops{--fd:"Rajdhani","Libre Franklin",Arial,sans-serif;--bg:#0b1620;--glow:#12324a;--navy:#0f2a3d;--teal:#0e7490;--teal2:#67e8f9;--amber:#22d3ee;--gold:#fbbf24;--s1:#0f2a3d;--s2:#0e7490;--s3:#15803d;--c4:#b45309;--c5:#b91c1c;--c6:#0369a1;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 0H80V80' fill='none' stroke='%2322d3ee' stroke-opacity='.08' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='1.6' fill='%2322d3ee' fill-opacity='.18'/%3E%3C/svg%3E")}
+body.th-ops .slide h1,body.th-ops .slide h2{font-weight:700;letter-spacing:.01em}
+body.th-ops .kicker{font-family:"JetBrains Mono",monospace;letter-spacing:.08em}
+body.th-ops .kicker::before{content:"● ";color:#22c55e}
+body.th-ops .slide:not(.dark):not(.teal)::before{height:10px;background:repeating-linear-gradient(90deg,#22d3ee 0 60px,#0b1620 60px 66px)}
+body.th-ops .title .bar{background:linear-gradient(90deg,#22c55e,#fbbf24,#ef4444)}
+body.th-ops table.dt th{background:#0b1620;color:#67e8f9;font-family:"JetBrains Mono",monospace}
