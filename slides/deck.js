@@ -414,6 +414,20 @@ R.parlay=function(s,o){s.className+=" dark";var BET=o.bet||10,MX=o.max||10,n=o.s
     q(".plp").textContent=fmt(BET*d);q(".plch").textContent=(p>=.01?(Math.round(p*1000)/10)+"%":"1 "+T("in")+" "+Math.round(1/p).toLocaleString());q(".plf").textContent=fmt(BET*Math.pow(2,n));q(".ple").textContent=(Math.round(edge*1000)/10)+"%";
     var h="";for(var i=0;i<n;i++)h+='<span>'+T("Leg")+' '+(i+1)+' · 50%</span>';q(".pllegs").innerHTML=h}
   q(".plr").oninput=function(){n=+this.value;upd()};q(".plr").onclick=function(e){e.stopPropagation()};upd()};
+/* Beat the House: whole-class review game. Teams score when right; the House scores when nobody gets it. */
+R.gameshow=function(s,o){s.className+=" dark";var qs=o.qs,i=0,shown=false,TM=o.teams||["Team 1","Team 2","Team 3","Team 4"],sc=TM.map(function(){return 0}),hs=0;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Review game")+'</div><h2>'+md(o.h)+'</h2><div class="gsw"><div class="gsq"><div class="gsc"></div><div class="gst"></div><div class="gso"></div><div class="gsy"></div><div class="gsn"><button class="gsp">◀</button><button class="gsr">'+esc(T("Reveal the answer"))+'</button><button class="gsx">'+esc(T("Next question"))+' ▶</button></div></div>'+
+   '<div class="gsb"><h3>'+esc(T("Scoreboard"))+'</h3>'+TM.map(function(t,k){return '<div class="gst2" data-k="'+k+'"><span>'+esc(T(t))+'</span><button class="gm">−</button><b>0</b><button class="gp">+</button></div>'}).join("")+
+   '<div class="gst2 house" data-k="h"><span>🏠 '+esc(T("The House"))+'</span><button class="gm">−</button><b>0</b><button class="gp">+</button></div><div class="gsv"></div></div></div>';
+  var q=function(c){return s.querySelector(c)},L="ABCD";
+  function show(){var x=qs[i];shown=false;q(".gsc").textContent=T("Question")+" "+(i+1)+" / "+qs.length+(x.c?" · "+T(x.c):"");q(".gst").innerHTML=md(x.q);
+    q(".gso").innerHTML=x.opts.map(function(t,k){return '<div><i>'+L[k]+'</i><span>'+md(t)+'</span></div>'}).join("");q(".gsy").innerHTML="";q(".gsr").disabled=false}
+  function tally(){var tot=sc.reduce(function(a,b){return a+b},0);s.querySelectorAll(".gst2").forEach(function(r){var k=r.getAttribute("data-k");r.querySelector("b").textContent=k==="h"?hs:sc[+k]});
+    q(".gsv").innerHTML=esc(T("Class total"))+' <b>'+tot+'</b> · '+esc(T("House"))+' <b>'+hs+'</b><br>'+esc(tot>hs?T("The class is beating the house."):tot<hs?T("The house is winning. Can you come back?"):T("Tied with the house."))}
+  q(".gsr").onclick=function(){var x=qs[i];if(shown)return;shown=true;s.querySelectorAll(".gso div").forEach(function(d,k){d.className=k===x.a?"ok":"dim"});q(".gsy").innerHTML=md(x.why||"")};
+  q(".gsx").onclick=function(){if(i<qs.length-1){i++;show()}};q(".gsp").onclick=function(){if(i>0){i--;show()}};
+  s.querySelectorAll(".gst2").forEach(function(r){var k=r.getAttribute("data-k");r.querySelector(".gp").onclick=function(){if(k==="h")hs++;else sc[+k]++;tally()};r.querySelector(".gm").onclick=function(){if(k==="h")hs=Math.max(0,hs-1);else sc[+k]=Math.max(0,sc[+k]-1);tally()}});
+  show();tally()};
 /* helpers */
 /* ===== Unit 4 Day 6 (social media influence) renderers: hero, trend, payladder, algofeed, dopa, decode ===== */
 R.hero=function(s,o){s.className+=" hero";
