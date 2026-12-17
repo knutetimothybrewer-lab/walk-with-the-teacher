@@ -94,4 +94,18 @@ R.transit=function(s,o){
   s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7tm">'+o.lines.map(function(L,li){return '<div class="u7tl"><div class="u7tn" style="background:'+L.c+'">'+md(L.l)+'</div><div class="u7tt" style="--lc:'+L.c+'">'+L.stops.map(function(st,si){return '<button class="u7ts" data-l="'+li+'" data-s="'+si+'"><i></i><span>'+md(st.n)+'</span></button>'}).join("")+'</div></div>'}).join("")+'</div><div class="u7ti"><div class="hint">'+esc(o.tap||"Tap a station.")+'</div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
   var box=s.querySelector(".u7ti");
   s.querySelectorAll(".u7ts").forEach(function(b){b.onclick=function(e){stop(e);var L=o.lines[+b.dataset.l],st=L.stops[+b.dataset.s];s.querySelectorAll(".u7ts").forEach(function(x){x.classList.toggle("on",x===b)});b.classList.add("seen");box.style.borderColor=L.c;box.innerHTML='<h3>'+md(st.n)+'</h3><p>'+md(st.d)+'</p>'}});};
+
+/* SMART goal fixer: o.start, o.steps=[{l,w,q,goal,why}] tap a letter tab to rebuild the goal */
+R.smart=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="u7sm"><div class="u7tabs">'+o.steps.map(function(t,i){return '<button class="u7tab c'+i+'" data-i="'+i+'"><b>'+esc(t.l)+'</b><span>'+esc(t.w)+'</span></button>'}).join("")+'</div><div class="u7pg"><div class="u7old"><span>'+esc(T(o.startL||"First try"))+'</span><s>'+md(o.start)+'</s></div><div class="u7new"><div class="u7gl"><span class="hint">'+esc(o.tap||"Tap S, then M, A, R and T.")+'</span></div></div><div class="u7why"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var g=s.querySelector(".u7gl"),w=s.querySelector(".u7why");
+  s.querySelectorAll(".u7tab").forEach(function(b){b.onclick=function(e){stop(e);var i=+b.dataset.i,t=o.steps[i];s.querySelectorAll(".u7tab").forEach(function(x,j){x.classList.toggle("on",j===i);if(j<=i)x.classList.add("seen")});
+    g.innerHTML='<i>'+esc(t.l)+'</i> <span>'+md(t.goal)+'</span>';w.innerHTML='<b>'+md(t.q)+'</b> <span>'+md(t.why)+'</span>'}});};
+
+/* Habit tracker week: o.days=[{d,food,move}] tap a day to check it off */
+R.week=function(s,o){
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2>'+(o.goal?'<div class="u7wg"><span>'+esc(T(o.goalL||"Goal"))+'</span> '+md(o.goal)+'</div>':'')+'<div class="u7pw">'+o.days.map(function(d,i){return '<button class="u7dy" data-i="'+i+'"><div class="u7dn">'+esc(d.d)+'</div><div class="u7chk"></div><div class="u7dl"><small>'+esc(T(o.foodL||"Food"))+'</small><span>'+md(d.food)+'</span></div><div class="u7dl"><small>'+esc(T(o.moveL||"Move"))+'</small><span>'+md(d.move)+'</span></div></button>'}).join("")+'</div><div class="u7wb"><div class="u7wm"><i></i></div><b class="u7wn">0 / '+o.days.length+'</b></div><div class="u7wt"><span class="hint">'+esc(o.tap||"Tap a day to check it off.")+'</span></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  var bar=s.querySelector(".u7wm i"),n=s.querySelector(".u7wn"),tip=s.querySelector(".u7wt");
+  s.querySelectorAll(".u7dy").forEach(function(b){b.onclick=function(e){stop(e);b.classList.toggle("done");var k=s.querySelectorAll(".u7dy.done").length;bar.style.width=(100*k/o.days.length)+"%";n.textContent=k+" / "+o.days.length;
+    var t=(o.tips||[]).filter(function(x){return k>=x.at}).pop();if(t)tip.innerHTML='<span>'+md(t.t)+'</span>'}});};
 })();

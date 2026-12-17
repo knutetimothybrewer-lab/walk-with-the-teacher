@@ -89,7 +89,7 @@ function stepResults(app){
   var grid=(C.extra?C.extra():[]).map(function(x){return '<div>'+x[0]+': <b>'+x[1]+'</b></div>'}).join("")+
    '<div>'+T("Right on the first try")+': <b>'+f+' '+T("of")+' '+ks.length+'</b></div><div>'+T("Challenge bonus")+': <b>'+"★".repeat(k)+"☆".repeat(C.challenge.length-k)+'</b> '+k+' '+T("of")+' '+C.challenge.length+' ('+T("not part of the score")+')</div><div>'+T("Time")+': <b>'+mins+' min</b></div><div>'+T("Finished")+': <b>'+new Date(S.finished).toLocaleString()+'</b></div>'+(A>1?'<div>'+T("Attempt")+': <b>'+A+'</b></div>':'');
   var wa=C.written.map(function(w){return T(w[0])+" "+(S.answers[w[1]]||"")}).join("\n\n");
-  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(C.unitDay)+'</div><h2>'+esc(C.title)+' '+T("Results")+'</h2><div class="stamp">COMPLETE</div>'+
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(C.unitDay)+'</div><h2>'+(T(C.title+" Results")!==C.title+" Results"?esc(T(C.title+" Results")):esc(C.title)+' '+T("Results"))+'</h2><div class="stamp">COMPLETE</div>'+
    '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p><div class="grid">'+grid+'</div>'+
    '<p class="muted" style="font-size:13px;margin:6px 0 0">'+T("Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.")+'</p>'+
    (C.card?C.card():'')+'<p>'+T("Completion code")+' <span class="code">'+code+'</span></p><div class="wa"><div class="wah">'+T("My written answers")+'</div><div class="wat">'+esc(wa)+'</div></div></div>'+
