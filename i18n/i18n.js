@@ -29,8 +29,9 @@ function hasText(el){for(var c=el.firstChild;c;c=c.nextSibling)if(c.nodeType===3
 function doText(n){var raw=n.nodeValue,s=norm(raw);if(!s||VAL.has(s)||!/[A-Za-z]/.test(s))return;var r=tr(s);if(r!=null){var lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];n.nodeValue=lead+r+trail}}
 function walk(el){
   if(el.nodeType===3){doText(el);return}
-  if(el.nodeType!==1||SKIP[el.tagName]||el.hasAttribute("data-no-es"))return;
-  ["placeholder","title","aria-label"].forEach(function(a){var v=el.getAttribute(a);if(v){var r=tr(norm(v));if(r!=null)el.setAttribute(a,r)}});
+  if(el.nodeType!==1||el.hasAttribute("data-no-es"))return;
+  if(!SKIP[el.tagName]||el.tagName==="INPUT"||el.tagName==="TEXTAREA")["placeholder","title","aria-label"].forEach(function(a){var v=el.getAttribute(a);if(v){var r=tr(norm(v));if(r!=null)el.setAttribute(a,r)}});
+  if(SKIP[el.tagName])return;
   if(el.firstElementChild&&hasText(el)&&simple(el)){var k=keyOf(el);if(VAL.has(k))return;var rk=tr1(k);if(rk!=null){el.innerHTML=rk;return}}
   for(var c=el.firstChild;c;){var nx=c.nextSibling;walk(c);c=nx}
 }
@@ -39,7 +40,7 @@ if(lang==="es"){
   document.documentElement.lang="es";
   var fill=CanvasRenderingContext2D.prototype.fillText;
   CanvasRenderingContext2D.prototype.fillText=function(t){var a=[].slice.call(arguments);if(typeof t==="string"){var r=tr(norm(t));if(r!=null)a[0]=r}return fill.apply(this,a)};
-  var busy=false,mo=new MutationObserver(function(list){if(busy)return;busy=true;list.forEach(function(m){if(m.type==="characterData")doText(m.target);else m.addedNodes.forEach(function(n){walk(n.nodeType===3?n:n.parentNode&&n.parentNode.nodeType===1&&n.parentNode.firstElementChild&&simple(n.parentNode)&&hasText(n.parentNode)?n.parentNode:n)})});mo.takeRecords();busy=false});
+  var busy=false,mo=new MutationObserver(function(list){if(busy)return;busy=true;list.forEach(function(m){var pe=m.target.nodeType===1?m.target:m.target.parentNode;if(pe&&pe.closest&&pe.closest("[data-no-es]"))return;if(m.type==="characterData")doText(m.target);else m.addedNodes.forEach(function(n){walk(n.nodeType===3?n:n.parentNode&&n.parentNode.nodeType===1&&n.parentNode.firstElementChild&&simple(n.parentNode)&&hasText(n.parentNode)?n.parentNode:n)})});mo.takeRecords();busy=false});
   mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   document.addEventListener("DOMContentLoaded",function(){walk(document.body);if(document.title){var r=tr(norm(document.title));if(r)document.title=r}});
 }
