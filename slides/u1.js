@@ -31,3 +31,24 @@ R.artery=function(s,o){
   s._enter=function(){t0=0;if(!raf)raf=requestAnimationFrame(draw)};s._leave=function(){cancelAnimationFrame(raf);raf=null};
   upd();draw(0);cancelAnimationFrame(raf);raf=null;};
 });
+(window.DECK_EXT=window.DECK_EXT||[]).push(function(H){var R=H.R,md=H.md,esc=H.esc,T=H.T||function(x){return x};
+/* Step ring: tap a sample day to fill the ring. o.goal, o.days=[{l,sub,steps,d}] */
+R.stepring=function(s,o){s.className+=" dark";var G=o.goal||7000,C=2*Math.PI*150;
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="srw"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="34"/><circle class="arc" cx="200" cy="200" r="150" fill="none" stroke="#2ad38b" stroke-width="34" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="0 '+C+'" stroke-opacity="0" style="transition:stroke-dasharray .9s"/><circle class="arc2" cx="200" cy="200" r="150" fill="none" stroke="#c6ff4f" stroke-width="34" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="0 '+C+'" stroke-opacity="0" style="transition:stroke-dasharray .9s"/><text class="num" x="200" y="205" text-anchor="middle" font-size="84" fill="#fff">0</text><text x="200" y="250" text-anchor="middle" font-size="24" fill="#9fb" class="gl"></text></svg><div><div class="srb">'+o.days.map(function(d,i){return '<button data-i="'+i+'">'+md(d.l)+'<small>'+md(d.sub||"")+'</small></button>'}).join("")+'</div><div class="srmsg"></div></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  s.querySelector(".gl").textContent=T("goal")+" "+G.toLocaleString();
+  var tn=null;s.querySelectorAll(".srb button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var d=o.days[+b.dataset.i];s.querySelectorAll(".srb button").forEach(function(x){x.classList.toggle("on",x===b)});
+    var f=Math.min(1,d.steps/G),f2=Math.max(0,Math.min(1,(d.steps-G)/G));var a1=s.querySelector(".arc"),a2=s.querySelector(".arc2");a1.setAttribute("stroke-dasharray",(f*C)+" "+C);a1.setAttribute("stroke-opacity",f>0?1:0);a2.setAttribute("stroke-dasharray",(f2*C)+" "+C);a2.setAttribute("stroke-opacity",f2>0?1:0);
+    var n=s.querySelector(".num"),t0=null,from=+(n.dataset.v||0);n.dataset.v=d.steps;cancelAnimationFrame(tn);(function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);n.textContent=Math.round(from+(d.steps-from)*p).toLocaleString();if(p<1)tn=requestAnimationFrame(st)})(performance.now());
+    s.querySelector(".srmsg").innerHTML=md(d.d||"")}});};
+/* Step curve: schematic benefit curve with labeled research points. o.pts=[{x,l}] */
+R.stepcurve=function(s,o){s.className+=" dark";var W=900,Hh=360,L=70,B=50,Tp=20,Rt=44,x0=2000,x1=14000;
+  function X(v){return L+(v-x0)/(x1-x0)*(W-L-Rt)}function Y(v){return Tp+(1-v)*(Hh-Tp-B)}
+  function f(v){return 1-Math.exp(-(v-x0)/2600)}
+  var path="";for(var v=x0;v<=x1;v+=200)path+=(v===x0?"M":"L")+X(v).toFixed(1)+" "+Y(f(v)*.92).toFixed(1);
+  var ticks="";for(v=2000;v<=14000;v+=2000)ticks+='<text x="'+X(v)+'" y="'+(Hh-18)+'" fill="#9ab" font-size="18" text-anchor="middle">'+v.toLocaleString()+'</text>';
+  s.innerHTML='<div class="kicker">'+esc(o.k||"")+'</div><h2>'+md(o.h)+'</h2><div class="scw"><svg viewBox="0 0 '+W+' '+Hh+'"><line x1="'+L+'" y1="'+(Hh-B)+'" x2="'+(W-Rt)+'" y2="'+(Hh-B)+'" stroke="#567"/><line x1="'+L+'" y1="'+Tp+'" x2="'+L+'" y2="'+(Hh-B)+'" stroke="#567"/>'+ticks+'<text x="22" y="'+(Hh/2)+'" fill="#9ab" font-size="18" transform="rotate(-90 22 '+(Hh/2)+')" text-anchor="middle" class="yl"></text><path d="'+path+'" fill="none" stroke="#2ad38b" stroke-width="6" stroke-linecap="round"/><line class="cur" x1="0" x2="0" y1="'+Tp+'" y2="'+(Hh-B)+'" stroke="#c6ff4f" stroke-width="3" stroke-dasharray="6 6"/><circle class="dot" r="11" fill="#c6ff4f"/></svg><input type="range" min="2000" max="14000" step="500" value="2000"><div class="scread"></div></div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
+  s.querySelector(".yl").textContent=T(o.yl||"Health benefit");
+  var r=s.querySelector("input");function upd(){var v=+r.value,x=X(v),y=Y(f(v)*.92);var c=s.querySelector(".cur");c.setAttribute("x1",x);c.setAttribute("x2",x);var d=s.querySelector(".dot");d.setAttribute("cx",x);d.setAttribute("cy",y);
+    var m="";(o.zones||[]).forEach(function(z){if(v>=z.from)m=z.t});s.querySelector(".scread").innerHTML='<b>'+v.toLocaleString()+' steps</b> · '+md(m)}
+  r.oninput=upd;r.onclick=function(e){e.stopPropagation()};upd();};
+});

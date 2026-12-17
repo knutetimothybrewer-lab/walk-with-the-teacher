@@ -173,6 +173,7 @@ window.ES=Object.assign(window.ES||{},{
 "My Pulse Lab: resting <b>72 bpm</b>": "Mi laboratorio del pulso: en reposo <b>72 lpm</b>",
 "My question for a doctor": "Mi pregunta para un médico",
 "Time: <b>1 min</b>": "Tiempo: <b>1 min</b>",
+"Finished:": "Terminado:",
 "7 of 8": "7 de 8",
 "correctly.": "correctamente.",
 "correctly. Readings outside the healthy range are a reason to recheck and follow up, not to panic.": "correctamente. Una lectura fuera del rango saludable es motivo para volver a medir y dar seguimiento, no para entrar en pánico."

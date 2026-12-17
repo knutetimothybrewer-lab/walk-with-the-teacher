@@ -215,6 +215,7 @@ window.ES=Object.assign(window.ES||{},{
 "Jordan’s plan: walk 30 min/day, sleep 8 h, salt 2300 mg, 1 sugary drinks, 5 h sitting, no vaping": "Plan de Jordan: caminar 30 min/día, dormir 8 h, sal 2300 mg, 1 bebidas azucaradas, 5 h sentado, sin vapear",
 "Jordan’s plan: walk 30 min/day, sleep 8 h, salt 2300 mg, 1 sugary drinks, 5 h sitting, still vaping": "Plan de Jordan: caminar 30 min/día, dormir 8 h, sal 2300 mg, 1 bebidas azucaradas, 5 h sentado, todavía vapea",
 "Inside the body": "Dentro del cuerpo",
+"Finished:": "Terminado:",
 "7 of 8": "7 de 8",
 "correctly.": "correctamente."
 });

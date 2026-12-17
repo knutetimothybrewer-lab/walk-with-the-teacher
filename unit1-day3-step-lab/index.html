@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+
+:root{
+  --bg:#eef1f5;--surface:#fff;--ink:#141d29;--muted:#4d5b69;--line:#d3dbe3;
+  --navy:#1d3557;--navy-soft:#e3eaf4;--teal:#13675d;--teal-soft:#dcf1ec;
+  --amber:#9a5700;--amber-soft:#fbecd2;--red:#a5302a;--red-soft:#fbe4e1;--gold:#e0a100;
+  --font-display:"Alfa Slab One",Georgia,serif;--font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);color:var(--navy)}
+.prog{flex:1;min-width:160px;height:10px;background:var(--navy-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.who{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,6vw,50px);margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--surface);color:var(--navy);border:2px solid var(--navy)}
+.btn.teal{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.muted{color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover{border-color:var(--navy)}
+.opt.right{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}
+.fb.good{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.fb.bad{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.big{font-family:var(--font-display);font-size:48px;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;text-align:left;max-width:100%}
+.chipbtn.sel{border-color:var(--navy);background:var(--navy-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:10px;min-height:90px;background:#fbfcfe}
+.bin h3{font-size:15px}
+.bin .placed{font-size:14px;border-radius:8px;padding:6px 8px;margin:6px 0;background:var(--navy-soft)}
+.bin .placed.ok{background:var(--teal-soft)}.bin .placed.no{background:var(--red-soft)}
+.res{border:3px solid var(--navy);border-radius:16px;padding:22px;background:var(--surface);text-align:center}
+.res h2{font-family:var(--font-display);font-weight:400;color:var(--navy)}
+.stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-weight:800;letter-spacing:.15em;padding:4px 14px;border-radius:8px;transform:rotate(-3deg);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;text-align:left}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em}
+.help{max-width:880px;margin:0 auto 24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+@media (min-width:1300px){.help{position:fixed;right:12px;bottom:12px;max-width:260px;margin:0}}
+
+.srow{border-bottom:1px solid var(--line);padding:10px 0}.srow:last-of-type{border-bottom:0}
+.sitem{font-weight:600;margin-bottom:6px}
+.seg{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
+.seg.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.srow.ok .why{color:var(--teal)}.srow.no .why{color:var(--red)}.why{font-size:14px;margin-top:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--bg);border-radius:12px;padding:12px;font-size:15px}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.mycard{background:#101820;color:#fff;border-radius:14px;padding:16px;margin:10px 0}.mycard .small,.psa .small{font-size:12px;letter-spacing:.1em;opacity:.7}
+.txt{background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0}.txt .t{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 0;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input[type=number]{font:inherit;width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin:0 6px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);max-width:100%}
+.wa{margin-top:18px;border-top:2px dashed #cfd8e3;padding-top:14px;text-align:left}.wah{font-weight:700;color:#13675d;margin-bottom:6px}.wat{white-space:pre-wrap;line-height:1.45}
+
+
+:root{--navy:#0b1118;--navy-soft:#e6f7ef;--teal:#16a06a;--teal-soft:#dcf6ea;--bg:#eef2f5;--font-display:"Barlow Condensed","Barlow",Arial,sans-serif}
+body{background:#eef2f5;font-family:"Barlow",Arial,sans-serif}
+.bar{background:#06090d}.bar .brand{color:#c6ff4f}
+.hero h1,.res h2,h2{font-weight:700;letter-spacing:.01em}
+.eyebrow{color:#16a06a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.tmr{font-family:var(--font-display);font-size:64px;color:#0b1118;line-height:1}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.cnt label{font-weight:600}.cnt input{width:100%;font:inherit;font-size:20px;padding:6px}
+.ringw{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}@media(max-width:760px){.ringw{grid-template-columns:1fr}}
+.face{background:#06090d;border-radius:36px;padding:16px;color:#fff;text-align:center}
+.face svg{width:100%;display:block}.face .stats3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:14px}.face b{display:block;font-family:var(--font-display);font-size:28px}
+.blk{border:2px solid #d5dde3;border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}.blk h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#16a06a}
+.blk label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}.blk small{color:#5b6670}
+.goalmsg{font-weight:700;margin-top:8px}
+
+</style>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day3-step-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<body>
+<div class="bar"><div class="bar-in"><span class="brand">Step Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
+<main class="wrap" id="app"></main>
+<div class="help">Classroom activity with a fictional teen. If walking is hard for you, count arm swings or a seated march instead.</div>
+<script>
+var CFG={key:"stepLab.u1d3.v1",tag:"u1d3",eyebrow:"Health · Unit 1 · Day 3",title:"Step Lab",short:"Step Lab",
+ intro:"Today you find out how fast brisk walking is, test the 10,000-step idea against the research, and redesign a fictional teen's school day to add steps without a single workout.",
+ scored:["pace","origin","research","teens","sitting"],
+ parts:[["Count your steps",["pace"]],["10,000: myth or fact?",["origin","research","teens"]],["Break up the sitting",["sitting"]]],
+ written:[["My step plan","plan"]],
+ extra:function(){var a=S.answers,t="";if(a.n1)t+='<p style="margin:4px 0">My pace: normal <b>'+a.n1+'</b>, brisk <b>'+(a.n2||"–")+'</b> steps per minute</p>';if(a.maya)t+='<p style="margin:4px 0">Maya’s new day: <b>'+a.maya.toLocaleString()+'</b> steps</p>';return t}};
+
+function stepCount(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 1 · Count your steps</div><h2>How fast is brisk?</h2><p>In class you counted steps in the hallway. Absent? Use this timer at home: walk for 1 minute at normal pace and count your steps, rest, then 1 minute brisk (like you are late).</p><div class="row"><button class="btn" id="t1">Start 1-minute timer</button><span class="tmr" id="tv">60</span></div><div class="cnt"><label>Normal pace, steps in 1 minute<input type="number" id="n1" min="30" max="200"></label><label>Brisk pace, steps in 1 minute<input type="number" id="n2" min="30" max="220"></label></div><p id="calc" style="margin-top:12px"></p></div><div id="q"></div>';
+  var run=null;$("t1").onclick=function(){clearInterval(run);var t=60,b=$("t1");b.disabled=true;$("tv").textContent=t;run=setInterval(function(){t--;$("tv").textContent=t;if(t<=0){clearInterval(run);b.disabled=false;b.textContent="Start again";$("tv").textContent="Stop!"}},1000)};
+  ["n1","n2"].forEach(function(k){var e=$(k);if(S.answers[k])e.value=S.answers[k];e.oninput=function(){var v=+e.value;if(v>=30&&v<=220){S.answers[k]=v;save()}calc()}});
+  var asked=false;function calc(){var b=S.answers.n2;if(b&&S.answers.n1){$("calc").innerHTML='At your brisk pace, 7,000 steps take about <b>'+Math.round(7000/b)+' minutes</b> and 10,000 steps take about <b>'+Math.round(10000/b)+' minutes</b>.';if(!asked){asked=true;ask()}}}
+  function ask(){mcq($("q"),"pace","About how many steps a minute counts as brisk walking (moderate activity)?",["Around 20","100 or more","Around 500","Over 1,000 each"],1,
+   "Research uses about 100 steps a minute or faster as brisk walking. Teens often reach brisk at a bit faster pace, around 110 to 120.",function(){nextBtn($("q"),"Next: is 10,000 magic?",true)})}
+  calc();
+}
+function stepMyth(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 2 · 10,000: myth or fact?</div><h2>Check the number</h2><p>Three quick questions about where 10,000 came from and what research says now.</p></div><div id="a"></div><div id="b"></div><div id="c"></div>';
+  mcq($("a"),"origin","Where did the 10,000-step goal come from?",["A 1960s Japanese pedometer ad","A 2025 study of 57 research papers","The CDC’s official guideline for adults","A rule set by the Olympic Committee"],0,
+   "A 1965 pedometer was named manpo-kei, “10,000-step meter.” It was a catchy number, not a research result.",function(){
+  mcq($("b"),"research","For adults, what did a 2025 review find at about 7,000 steps a day compared with 2,000?",["About 47% lower risk of early death","No benefit at all until 10,000 steps","The same risk as walking 2,000 steps","Benefits only for professional athletes"],0,
+   "Most of the benefit comes by about 7,000 steps. More steps still help some things, but 7,000 is not a failure.",function(){
+  mcq($("c"),"teens","What is the activity guideline for teens?",["60 active minutes every day","10,000 steps every single day, no matter what","30 minutes once a week","2 hours of sports on weekends only"],0,
+   "Teens need 60 minutes of moderate-to-vigorous activity a day. For most teens that adds up to about 10,000 to 12,000 steps.",function(){nextBtn($("c"),"Next: redesign Maya’s day",true)})})});
+}
+var BL=[["Getting to school",[["Ride in a car to the front door",200,0,.5],["Walk to a farther bus stop and back",1500,12,.3],["Walk the whole way (15 min each way)",3200,30,0]]],
+ ["Between classes",[["Shortest route, sit right away",800,0,0],["Long way plus the stairs",1600,6,0]]],
+ ["Lunch",[["Sit the whole lunch",300,0,.5],["Eat, then walk a lap with friends",1500,10,.2]]],
+ ["After school",[["Phone on the couch",300,0,2],["Walk the dog or shoot hoops",3000,25,.5],["Job on your feet at a store",4000,10,.3]]],
+ ["Evening",[["Game or scroll for 3 hours",200,0,3],["Homework with a 5-minute walk every 30 minutes",1200,0,1.8],["Chores, then a walk after dinner",2000,12,1]]]];
+var BASE=[2500,0,6];
+function stepMaya(app){
+  var pick=S.answers.mpick||[0,0,0,0,0];
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 3 · Redesign Maya’s day</div><h2>Add 3,000 steps. No workouts.</h2><p>Maya (15, fictional) has classes all day (about 2,500 steps). Her usual choices are set below. Change her choices to add <b>at least 3,000 steps</b>, then look at her active minutes and sitting time.</p><div class="ringw"><div class="face"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="20"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#2ad38b" stroke-width="20" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 503" style="transition:stroke-dasharray .6s"/><text id="stn" x="100" y="106" text-anchor="middle" font-size="40" fill="#fff" font-family="Barlow Condensed">0</text><text x="100" y="132" text-anchor="middle" font-size="14" fill="#9fb" id="stl">steps</text></svg><div class="stats3"><div><b id="am">0</b>active min</div><div><b id="sh">0</b>hours sitting</div></div></div><div id="blks"></div></div><p class="goalmsg" id="gm"></p></div><div id="q"></div>';
+  $("blks").innerHTML=BL.map(function(b,i){return '<div class="blk"><h4>'+b[0]+'</h4>'+b[1].map(function(o,j){return '<label><input type="radio" name="b'+i+'" value="'+j+'"'+(pick[i]===j?" checked":"")+'><span>'+o[0]+' <small>+'+o[1].toLocaleString()+' steps</small></span></label>'}).join("")+'</div>'}).join("");
+  function tot(){var s=BASE[0],a=BASE[1],h=BASE[2];pick.forEach(function(j,i){var o=BL[i][1][j];s+=o[1];a+=o[2];h+=o[3]});return [s,a,Math.round(h*10)/10]}
+  var start=(function(){var p=pick;pick=[0,0,0,0,0];var t=tot();pick=p;return t[0]})(),done=false;
+  function upd(){var t=tot();$("stn").textContent=t[0].toLocaleString();$("am").textContent=t[1];$("sh").textContent=t[2];$("arc").setAttribute("stroke-dasharray",(Math.min(1,t[0]/10000)*503)+" 503");
+    var add=t[0]-start;$("gm").innerHTML=add>=3000?'✓ +'+add.toLocaleString()+' steps. '+(t[1]>=60?'She also hit 60 active minutes.':'She is at '+t[1]+' of 60 active minutes: brisk choices count most.'):'Added so far: '+add.toLocaleString()+' of 3,000 steps.';
+    S.answers.mpick=pick;S.answers.maya=t[0];save();if(add>=3000&&!done){done=true;nextBtn($("q"),"Next: break up the sitting",true)}}
+  document.querySelectorAll('#blks input').forEach(function(r){r.onchange=function(){pick[+r.name.slice(1)]=+r.value;upd()}});
+  upd();
+}
+function stepSit(app){
+  app.innerHTML='<div class="card"><div class="eyebrow">Part 4 · Break up the sitting</div><h2>Sitting is its own habit</h2><p>Even people who exercise can sit too much. A 2023 study found a 5-minute walk every 30 minutes of sitting cut blood-sugar spikes after meals by more than half.</p></div><div id="q"></div>';
+  sortQ($("q"),"sitting","Sort each choice.",[
+   ["Walk 5 minutes every 30 minutes of homework",0,"Short walk breaks interrupt long sitting."],
+   ["Stand and pace during a phone call",0,"Standing and pacing breaks it up."],
+   ["Take the stairs to the next class",0,"Stairs add steps and get you up."],
+   ["Walk the dog after dinner",0,"An easy evening walk."],
+   ["Watch 3 episodes without getting up",1,"Hours with no break."],
+   ["Game for 2 hours straight",1,"Long, unbroken sitting."],
+   ["Get dropped off right at the front door",1,"Skips easy steps."],
+   ["Scroll in bed for an hour",1,"Still sitting (or lying) the whole time."]],
+   ["Breaks up sitting","Keeps you sitting"],"",function(){var d=document.createElement("div");$("q").appendChild(d);
+    writeQ(d,"plan","Write your step plan: one change for a school day and one for a weekend day, and about how many steps each could add.",40);
+    gateNext(d,function(){return (S.answers.plan||"").trim().length>=40},"See my results")});
+}
+var STEPS=[stepStart,stepCount,stepMyth,stepMaya,stepSit,stepResults];
+
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function hashStr(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))>>>0;}return ("000000"+h.toString(36).toUpperCase()).slice(-6);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function blank(){return {step:0,name:"",scores:{},answers:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
+var S;
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
+
+/* Scored multiple choice: 1st try 100%, 2nd 50%, 3rd 25%, then 0 */
+function mcq(host,id,q,opts,correct,explain,onDone){
+  var tries=0,done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+esc(q)+"</b></p>";
+  var fb=document.createElement("div");
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(done)return;tries++;
+      if(i===correct){b.className="opt right";done=true;S.tries=S.tries||{};S.tries[id]=tries;S.scores[id]=tries===1?1:tries===2?0.5:tries===3?0.25:0;save();
+        fb.className="fb good";fb.innerHTML=(tries===1?"Correct on the first try: full credit. ":tries===2?"Correct on the second try: 50% credit. ":tries===3?"Correct on the third try: 25% credit. ":"Correct, with no credit this time. ")+esc(explain);onDone&&onDone();}
+      else{b.className="opt wrong";b.disabled=true;fb.className="fb bad";fb.textContent=tries===1?"Not quite. Look again and try once more.":"Not quite. Keep trying: you need the right answer to move on.";}
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);host.appendChild(box);
+  if(done){box.querySelectorAll(".opt")[correct].className="opt right";fb.className="fb good";fb.textContent=explain;if(onDone)setTimeout(onDone,0);}
+}
+/* Sort items into categories. Score = share correct on the first check. */
+function sortQ(host,id,intro,items,cats,explain,onDone){
+  var A=S.answers[id]=S.answers[id]||{},done=S.scores[id]!==undefined;
+  var box=document.createElement("div");box.className="card";
+  box.innerHTML="<p><b>"+intro+"</b></p>";
+  items.forEach(function(it,i){
+    var r=document.createElement("div");r.className="srow";
+    r.innerHTML='<div class="sitem">'+esc(it[0])+'</div>';
+    var g=document.createElement("div");g.className="row";
+    cats.forEach(function(c,k){var b=document.createElement("button");b.className="seg"+(A[i]===k?" on":"");b.textContent=c;
+      b.onclick=function(){if(done)return;A[i]=k;save();g.querySelectorAll(".seg").forEach(function(x,j){x.className="seg"+(j===k?" on":"")});};g.appendChild(b);});
+    r.appendChild(g);var why=document.createElement("div");why.className="why";r.appendChild(why);box.appendChild(r);
+  });
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check my sort";box.appendChild(cb);
+  var fb=document.createElement("div");box.appendChild(fb);host.appendChild(box);
+  function show(){var right=0;box.querySelectorAll(".srow").forEach(function(r,i){var ok=A[i]===items[i][1];if(ok)right++;
+      r.className="srow "+(ok?"ok":"no");r.querySelector(".why").innerHTML=(ok?"✓ ":"✗ Answer: <b>"+esc(cats[items[i][1]])+"</b>. ")+esc(items[i][2]||"");});
+    cb.disabled=true;fb.className="fb good";fb.innerHTML="You sorted <b>"+right+" of "+items.length+"</b> correctly. "+esc(explain||"");return right;}
+  cb.onclick=function(){if(Object.keys(A).length<items.length){fb.className="fb bad";fb.textContent="Sort every item first.";return;}
+    var r=show();S.scores[id]=r/items.length;done=true;save();onDone&&onDone();};
+  if(done){show();onDone&&onDone();}
+}
+/* Written response with a minimum length. */
+function writeQ(host,key,prompt,min,onOk){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<p><b>'+prompt+'</b></p><textarea maxlength="900"></textarea><div class="muted cnt" style="font-size:14px"></div>';
+  host.appendChild(c);var ta=c.querySelector("textarea"),cnt=c.querySelector(".cnt");ta.value=S.answers[key]||"";
+  function upd(){var n=ta.value.trim().length;cnt.textContent=n>=min?"✓ Saved":"Write at least "+min+" characters ("+n+" so far).";}
+  var fired=false;function chk(){upd();if(!fired&&ta.value.trim().length>=min){fired=true;onOk&&onOk();}}
+  ta.oninput=function(){S.answers[key]=ta.value;save();chk();if(window.__gate)window.__gate();};
+  chk();return ta;
+}
+function nextBtn(host,label,enabled){
+  var b=document.createElement("button");b.className="btn";b.textContent=label||"Next";b.disabled=!enabled;
+  b.onclick=function(){S.step++;save();render();window.scrollTo(0,0)};host.appendChild(b);return b;
+}
+/* A Next button that unlocks when test() becomes true */
+function gateNext(host,test,label){var b=nextBtn(host,label,test());window.__gate=function(){b.disabled=!test()};return b;}
+function render(){
+  var app=$("app");app.innerHTML="";window.__gate=null;
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
+  $("who").textContent=S.name||"";
+  STEPS[S.step](app);
+}
+function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
+function stepStart(app){
+  app.innerHTML='<section class="hero"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h1>'+esc(CFG.title)+'</h1>'+
+  '<p class="muted" style="font-size:19px;max-width:62ch">'+CFG.intro+'</p></section>'+
+  '<div class="card"><label for="nm"><b>Your first and last name</b></label><div class="row" style="margin-top:8px"><input type="text" id="nm" maxlength="60" style="max-width:340px"><button class="btn" id="go">Start</button></div>'+
+  '<p class="muted" style="font-size:14px;margin-top:10px">Your work saves on this Chromebook. At the end you will download a picture of your results card and upload it to Schoology.</p></div>';
+  $("nm").value=S.name||"";
+  $("go").onclick=function(){var n=$("nm").value.trim();if(n.length<3||n.indexOf(" ")<0){alertBox("Please type your first and last name.");return;}S.name=n;S.started=S.started||Date.now();S.step=1;save();render();};
+}
+/* Results card. CFG.scored = score ids; CFG.parts = [[label, [ids]]]; CFG.written = [[label,key]] */
+function stepResults(app){
+  var ids=CFG.scored,tot=0;ids.forEach(function(k){tot+=(S.scores[k]||0)});var pct=Math.round(tot/ids.length*100);
+  S.finished=S.finished||Date.now();save();
+  var mins=Math.max(1,Math.round((S.finished-(S.started||S.finished))/60000));
+  var code=hashStr(S.name.toLowerCase()+"|"+CFG.tag+"|"+pct+"|"+S.finished);
+  var grid=CFG.parts.map(function(p){var t=0;p[1].forEach(function(k){t+=(S.scores[k]||0)});return '<div>'+esc(p[0])+': <b>'+Math.round(t/p[1].length*100)+'%</b></div>'}).join("");
+  var wa=CFG.written.map(function(w){var v=(S.answers[w[1]]||"").trim();return v?esc(w[0])+": "+esc(v):""}).filter(Boolean).join("\n\n");
+  app.innerHTML='<div class="res"><div class="eyebrow">'+esc(CFG.eyebrow)+'</div><h2>'+esc(CFG.short)+' Results</h2><div class="stamp">COMPLETE</div>'+
+  '<p style="font-size:22px;margin:6px 0"><b>'+esc(S.name)+'</b></p><p class="big" style="margin:0">'+pct+'%</p>'+
+  '<div class="grid">'+grid+'<div>Time: <b>'+mins+' min</b></div><div>Finished: <b>'+new Date(S.finished).toLocaleString()+'</b></div></div>'+
+  (CFG.extra?CFG.extra():"")+
+  '<p>Completion code <span class="code">'+code+'</span></p>'+
+  (wa?'<div class="wa"><div class="wah">My written answers</div><div class="wat">'+wa+'</div></div>':'')+'</div>'+
+  '<div class="card"><p><b>To turn in:</b> press <b>Download screenshot</b> and upload the image file to this assignment in Schoology. It shows your score, completion code and written answers. (You can also take your own screenshot of the card above.)</p><button class="btn" id="dl">Download screenshot</button></div>';
+  $("dl").onclick=function(){saveCardPNG(app.querySelector(".res"),S.name,CFG.tag)};
+}
+
+function saveCardPNG(el,name,tag){
+  var W=1000,P=48,cv=document.createElement("canvas"),x=cv.getContext("2d");
+  var FB='"Libre Franklin",Arial,sans-serif',FD='"Alfa Slab One",Georgia,serif';
+  var raw=el.innerText.split("\n").map(function(l){return l.replace(/\s+$/,"")}),items=[],inWA=false;
+  raw.forEach(function(l,i){
+    if(!l.trim()){if(inWA)items.push({t:"",f:"400 20px "+FB,h:12,c:"#141d29"});return;}
+    if(l==="My written answers"){inWA=true;items.push({t:l,f:"700 24px "+FB,h:44,c:"#13675d",gap:18});return;}
+    if(i===0&&!inWA){items.push({t:l.toUpperCase(),f:"700 17px "+FB,h:30,c:"#13675d"});return;}
+    if(/Results$/.test(l)&&!inWA){items.push({t:l,f:"400 38px "+FD,h:54,c:"#1d3557"});return;}
+    if(l==="COMPLETE"&&!inWA){items.push({t:"✓ COMPLETE",f:"800 20px "+FB,h:34,c:"#13675d"});return;}
+    if(/^\d+%$/.test(l)&&!inWA){items.push({t:l,f:"400 72px "+FD,h:86,c:"#1d3557"});return;}
+    items.push({t:l,f:(inWA?"400 21px ":"500 22px ")+FB,h:inWA?30:34,c:"#141d29"});
+  });
+  function wrap(it){x.font=it.f;var out=[],words=it.t.split(" "),line="";
+    words.forEach(function(w){var tryl=line?line+" "+w:w;if(x.measureText(tryl).width>W-2*P&&line){out.push(line);line=w}else line=tryl});out.push(line);return out;}
+  var lines=[];items.forEach(function(it){if(it.gap)lines.push({t:"",f:it.f,h:it.gap});wrap(it).forEach(function(t){lines.push({t:t,f:it.f,h:it.h,c:it.c})})});
+  var H=P+20+lines.reduce(function(a,l){return a+l.h},0)+P+30;
+  cv.width=W*2;cv.height=H*2;x.scale(2,2);
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d3557";x.fillRect(0,0,W,12);x.fillStyle="#e0a100";x.fillRect(0,12,W,4);
+  var y=P+20;x.textBaseline="alphabetic";
+  lines.forEach(function(l){x.font=l.f;x.fillStyle=l.c||"#141d29";y+=l.h;x.fillText(l.t,P,y-8)});
+  x.font="400 15px "+FB;x.fillStyle="#6b7785";x.fillText("Saved "+new Date().toLocaleString()+" · "+location.href.split("?")[0],P,H-24);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=((name||"student").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"student")+"-"+tag+"-results.png";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);},"image/png");
+}
+
+/* Formative scoring note: keep trying until right; 1st try 100%, 2nd 50%, 3rd 25% */
+(function(){var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(!g)return;var T=S.tries||{},ks=Object.keys(T).filter(function(k){return k.indexOf("bonus")!==0}),f=ks.filter(function(k){return T[k]===1}).length;if(ks.length)g.insertAdjacentHTML("beforeend",'<div>Right on the first try: <b>'+f+' of '+ks.length+'</b></div>');g.insertAdjacentHTML("afterend",'<p class="muted" style="font-size:13px;margin:6px 0 0">Scoring: questions count 100% on the first try, 50% on the second, 25% on the third and 0% after that.</p>')};})();
+
+var CH=[["You take 100 steps a minute. About how long is 10,000 steps?", ["About 10 minutes", "About 100 minutes", "About 1,000 minutes", "About 10 hours"], 1, "10,000 ÷ 100 = 100 minutes, spread over a whole day."], ["Why can’t a step count tell you everything about your activity?", ["It doesn’t show how brisk the steps were", "Steps don’t count as any kind of activity at all", "Trackers only count the steps you take after noon", "It counts every hour of sleep as extra steps"], 0, "Pace matters. Brisk steps count toward the 60 active minutes; slow steps mostly don’t."], ["Which of these is moderate activity for most teens?", ["Brisk walking that makes talking harder", "Sitting at a desk and reading a long book", "Lying down on the couch and scrolling videos", "Slow shuffling around the kitchen for snacks"], 0, "Brisk walking raises your heart rate and breathing. Day 4 has the talk test."], ["What does “manpo-kei” mean?", ["10,000-step meter", "Healthy heart for life", "Walk every single day", "Fitness for everyone"], 0, "It was the name of a 1965 Japanese pedometer."], ["Maya walks 7,000 steps but sits 10 hours a day. What would help most next?", ["Break up the sitting with short walks", "Stop walking, since she already hit 7,000", "Sit even more so her legs can rest up", "Only walk on weekends from now on instead"], 0, "Sitting and steps are separate habits. Breaking up long sitting helps blood sugar and blood pressure."], ["About what share of U.S. high school students are active 60 minutes on all 7 days?", ["About 1 in 4", "About 9 in 10", "Almost everyone", "About 3 in 4"], 0, "About 25% (CDC Youth Risk Behavior Survey, 2025)."]];
+function stepChallenge(app){app.innerHTML='<div class="card"><div class="eyebrow">Bonus round</div><h2>\u2605 Challenge questions</h2><p>These are harder on purpose. They <b>can\u2019t lower your grade</b>. Each one you get right adds a star to your results card. Answer as many as you like, or skip straight to your results.</p><div id="chs"></div></div><div id="chq"></div><div id="chn"></div>';var sk=nextBtn($("chs"),"Skip the challenge: see my results",true);sk.className="btn alt";var n=0;CH.forEach(function(q,i){mcq($("chq"),"bonus"+i,q[0],q[1],q[2],q[3],function(){n++;if(n===CH.length){sk.style.display="none";nextBtn($("chn"),"See my results",true)}})});}
+(function(){var R=STEPS[STEPS.length-1];STEPS.splice(STEPS.length-1,1,stepChallenge,function(app){R(app);var g=app.querySelector(".res .grid");if(g){var k=CH.reduce(function(a,q,i){return a+(S.scores["bonus"+i]>0?1:0)},0);g.insertAdjacentHTML("beforeend",'<div>Challenge bonus: <b>'+"\u2605".repeat(k)+"\u2606".repeat(CH.length-k)+'</b> '+k+' of '+CH.length+' (not part of the score)</div>')}});})();
+/* Try again: restart for a better score */
+(function(){var AK="attempts:"+location.pathname,A=+(localStorage.getItem(AK)||1);
+if(location.search.indexOf("reset")>-1&&history.replaceState)history.replaceState(null,"",location.pathname);
+var R=STEPS[STEPS.length-1];STEPS[STEPS.length-1]=function(app){R(app);var g=app.querySelector(".res .grid");if(g&&A>1)g.insertAdjacentHTML("beforeend",'<div>Attempt: <b>'+A+'</b></div>');
+var c=document.createElement("div");c.className="card";c.innerHTML='<p><b>Want a better score?</b> You can try again from the beginning. Your answers on this attempt will be erased, so download or screenshot this card first if you want to keep it.</p><button class="btn" id="again">Try again from the start</button> <span class="muted" id="againm"></span>';app.appendChild(c);
+var armed=false;$("again").onclick=function(){if(!armed){armed=true;this.textContent="Yes, erase and start over";$("againm").textContent="Click again to confirm.";return}
+try{localStorage.setItem(AK,A+1)}catch(e){}location.href=location.pathname+"?reset"}};})();
+render();
+</script>
+</body>
+</html>
