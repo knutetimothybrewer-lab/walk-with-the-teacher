@@ -138,7 +138,7 @@ window.ES=Object.assign(window.ES||{},{
 "Tell them to sleep on it and talk again sometime next week": "Decirle que lo consulte con la almohada y hablen la próxima semana",
 "This is a red flag. Stay, get an adult, call or text 988 (or 911 if they're in immediate danger). Never keep a safety secret.": "Esta es una alerta roja. Quédate, busca a un adulto, llama o escribe al 988 (o al 911 si está en peligro inmediato). Nunca guardes un secreto de seguridad.",
 "Make your wallet card": "Haz tu tarjeta de bolsillo",
-"<b>Fill it in</b>988 · Text HOME to 741741 · DE youth crisis 1-800-969-4357 · <b>your counselor's name</b> · one trusted adult.": "<b>Llénala</b>988 · Escribe HOME al 741741 · Crisis juvenil de DE 1-800-969-4357 · <b>el nombre de tu consejero</b> · un adulto de confianza.",
+"<b>Fill it in</b>988 · Text HOME to 741741 · DE youth crisis 1-800-969-4357 · <b>Delaware Guidance 302-652-3948</b> · one trusted adult.": "<b>Llénala</b>988 · Escribe HOME al 741741 · Crisis juvenil de DE 1-800-969-4357 · <b>Delaware Guidance 302-652-3948</b> · un adulto de confianza.",
 "<b>Add L.V.A.C.</b>The back has Listen, Validate, Ask, Connect, so you know what to say.": "<b>Agrega E.V.P.C.</b>Atrás tiene Escuchar, Validar, Preguntar, Conectar, para que sepas qué decir.",
 "<b>Keep it</b>Fold it and put it in your phone case or wallet. Or save the numbers in your phone now.": "<b>Guárdala</b>Dóblala y ponla en la funda de tu celular o en tu cartera. O guarda los números en tu celular ahora.",
 "Anonymous poll": "Encuesta anónima",
