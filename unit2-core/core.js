@@ -121,7 +121,7 @@ function saveCardPNG(el,name,tag){
 }
 var STEPS=[stepStart].concat(C.steps,[stepChallenge,stepResults]);
 function render(){var app=$("app");app.innerHTML="";S.step=Math.min(S.step,STEPS.length-1);
-  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";$("who").textContent=S.name||"";STEPS[S.step](app);
+  $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";$("who").textContent=S.name||"";STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   var nav=document.createElement("div");nav.className="navb";if(S.step>0&&S.step<STEPS.length-1){var b=document.createElement("button");b.className="btn alt";b.textContent="◀ "+T("Back");b.onclick=function(){S.step--;save();render();scrollTo(0,0)};nav.appendChild(b);app.appendChild(nav);}}
 window.U2={S:function(){return S},save:save,esc:esc,T:T,shuffle:shuffle,mcq:mcq,chain:chain,sorter:sorter,nextBtn:nextBtn,writeBox:writeBox,gate:gate,head:head,$:$,alertBox:alertBox,render:function(){render()}};
 document.addEventListener("DOMContentLoaded",function(){

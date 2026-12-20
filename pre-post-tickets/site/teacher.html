@@ -87,6 +87,22 @@
   .idetail .box { border-radius: 8px; padding: 8px 10px; font-size: .9rem; } .box.good { background: var(--ok-bg); } .box.miss { background: var(--bad-bg); } .box.none { background: var(--line); }
   @media (max-width: 640px) { .idetail .pp { grid-template-columns: 1fr; } }
   ol.help li { margin: 6px 0; }
+
+  /* misconception of the day: full-screen, projector-ready */
+  #mc-show { position: fixed; inset: 0; z-index: 50; background: #0f1420; color: #f3f6fb; display: flex; flex-direction: column; padding: 3vh 5vw; overflow: auto; }
+  #mc-show .mtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #mc-show .kick { font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; color: #ffcf5a; font-weight: 800; }
+  #mc-show h2 { font-size: clamp(1.6rem, 3.4vw, 2.8rem); line-height: 1.2; margin: 2vh 0; }
+  #mc-show .from { color: #a8b3c7; font-size: 1.05rem; }
+  #mc-show .opts { display: grid; gap: 1.4vh; margin: 1vh 0 2vh; }
+  #mc-show .mo { position: relative; border: 2px solid #2d3850; border-radius: 14px; padding: 1.4vh 1.2vw; font-size: clamp(1.1rem, 2vw, 1.6rem); overflow: hidden; }
+  #mc-show .mo .fill { position: absolute; inset: 0 auto 0 0; background: #2a3a5c; width: 0; transition: width .8s ease; z-index: 0; }
+  #mc-show .mo span { position: relative; z-index: 1; } #mc-show .mo .pc { float: right; font-weight: 800; }
+  #mc-show.shown .mo.right { border-color: #3ccf7a; } #mc-show.shown .mo.right .fill { background: #1f6b42; }
+  #mc-show .why { font-size: clamp(1.05rem, 1.8vw, 1.45rem); background: #1b2436; border-left: 6px solid #3ccf7a; padding: 1.6vh 1.4vw; border-radius: 10px; }
+  #mc-show .mbtns { display: flex; gap: 10px; margin-top: auto; padding-top: 2vh; flex-wrap: wrap; }
+  #mc-show .btn { background: #ffcf5a; border-color: #ffcf5a; color: #10141c; } #mc-show .btn.sec { background: transparent; color: #ffcf5a; }
+  #mc-show .q2 { font-size: 1.3rem; color: #ffcf5a; margin: 1vh 0; }
 </style>
 </head>
 <body>
@@ -141,6 +157,12 @@
     </div>
     <div id="r-err" class="err hidden" role="alert"></div>
     <div id="r-body"></div>
+    <details class="card" id="rt-card"><summary>Review day: what should I reteach? (one unit, weakest first)</summary>
+      <div class="controls" style="margin-top:8px"><label>Unit <select id="rt-unit"></select></label><button class="btn sec" id="rt-go" type="button">Show reteach list</button>
+        <span class="small muted">Uses the Class selected above. "Now" is the flashback result once 3+ students have seen it, otherwise the exit ticket.</span></div>
+      <div id="rt-err" class="err hidden" role="alert"></div>
+      <div id="rt-body"></div>
+    </details>
     <details class="card" id="q-card"><summary>Question review: which questions are too easy or too hard? (all lessons)</summary>
       <div class="controls" style="margin-top:8px"><button class="btn sec" id="q-go" type="button">Check all questions</button><span class="small muted">Uses the Class selected above.</span></div>
       <div id="q-err" class="err hidden" role="alert"></div>
@@ -170,6 +192,9 @@
         <li>Watch the count go up. Press <b>Close</b> when everyone is in (or when time is up). Open <b>Students</b> on the card to see who has started and how far along they are.</li>
         <li><b>Hold</b> pauses one student on the current ticket (they see "your teacher paused your ticket" and cannot continue); <b>Release</b> lets them carry on where they left off. <b>Reset</b> clears a turned-in ticket so that student can retake it; the old answers are kept on the Voided tab.</li>
         <li>At the end of class press <b>Open exit ticket</b>. Students see their score, their warm-up score, the change, and an explanation of each question.</li>
+        <li><b>Flashbacks.</b> Every daily warm-up adds 2 questions from lessons this class finished 1 to 10 lessons ago (never yesterday's). Questions the class missed come back first. They are graded on the <b>Flashbacks</b> tab and never change the warm-up score; students see right/wrong and the answer as soon as they turn in. Change the number (0 = off) with <code>FLASHBACK_ITEMS</code> on the Config tab.</li>
+        <li><b>★ Misconception of the day</b> (on each class card) opens a full-screen slide with the question this class missed most on its last exit ticket and the weakest flashback from its latest warm-up. Press once to show how the class answered, again to show the answer. Use it to open class.</li>
+        <li><b>Results &gt; Review day</b> lists a unit's criteria for success, weakest first, using exit tickets and later flashbacks. Teach the top rows on review day.</li>
         <li>The exit ticket ends with three written questions (what did you learn, how do you know, how will you apply it). They are not scored. Read them under <b>Results</b> &gt; <b>What students wrote</b>, or in a student's lesson view. Edit the wording on the Config tab (<code>REFLECT_Q1</code> to <code>REFLECT_Q3</code>), or turn them off with <code>EXIT_REFLECTION</code>.</li>
         <li>Open <b>Results</b> for the class, or <b>Students</b> for one student's growth over time.</li>
       </ol>
@@ -282,6 +307,7 @@
         <div class="btns">
           <button class="btn b-pre">Open warm-up</button><button class="btn b-post">Open exit ticket</button><button class="btn stop b-close">Close</button>
         </div>
+        <button class="btn sec mini b-miscon" title="The question this class missed most last time, ready to project">★ Misconception of the day</button>
         <div class="msg err hidden" role="alert"></div>
         <div class="live"><div class="count"><b class="done">0</b> of <span class="of">0</span> turned in</div>
           <div class="meter"><div></div></div><div class="small muted info"></div>
@@ -298,6 +324,7 @@
         } catch (e) { msg.textContent = e.message; msg.classList.remove('hidden'); }
       };
       el.querySelector('.b-pre').addEventListener('click', () => act('pre'));
+      el.querySelector('.b-miscon').addEventListener('click', () => showMisconception(p.period, el.querySelector('.msg')));
       el.querySelector('.b-post').addEventListener('click', () => act('post'));
       el.querySelector('.b-close').addEventListener('click', () => act('close'));
       // Hold / Release / Reset buttons live in the student list (rebuilt every few seconds), so listen on the card.
@@ -359,6 +386,65 @@
     }
   }
   $('#r-go').addEventListener('click', loadResults);
+
+  // ---------- review day: reteach list ----------
+  function fillUnits() {
+    const sel = $('#rt-unit'); if (sel.options.length) return;
+    const seen = {}; lessons.forEach(l => { if (!seen[l.unit]) { seen[l.unit] = l.unit_title; } });
+    sel.innerHTML = Object.keys(seen).map(u => `<option value="${u}">Unit ${u}: ${esc(seen[u])}</option>`).join('');
+    const open = state && state.periods.find(p => p.lesson_id), l = open && lessons.find(x => x.lesson_id === open.lesson_id);
+    if (l) sel.value = String(l.unit);
+  }
+  $('#rt-card').addEventListener('toggle', fillUnits);
+  $('#rt-go').addEventListener('click', async () => {
+    clearErr('#rt-err'); const body = $('#rt-body'); body.innerHTML = '<p class="muted">Loading…</p>';
+    try {
+      const r = await api('t_reteach', { unit: Number($('#rt-unit').value), period: $('#r-period').value });
+      if (!r.rows.length) { body.innerHTML = '<p class="muted">No exit tickets for this unit yet.</p>'; return; }
+      const tag = v => v === null ? '—' : `<span class="${v < 60 ? 'down' : v < r.mastery ? '' : 'up'}">${v}%</span>`;
+      body.innerHTML = `<div class="scroll"><table><thead><tr><th style="cursor:default">Day</th><th style="cursor:default">Criterion for success</th><th class="num" style="cursor:default">Exit ticket</th><th class="num" style="cursor:default">Flashback</th><th class="num" style="cursor:default">Now</th><th style="cursor:default">Most-missed question</th></tr></thead><tbody>
+        ${r.rows.map(x => `<tr><td>${x.day}</td><td>${esc(x.text || x.criterion_id)}<div class="small muted">${esc(x.lesson_title)}</div></td><td class="num">${tag(x.exit_pct)}</td>
+          <td class="num">${x.flashback_pct === null ? '<span class="muted small">' + (x.n_flashback ? x.n_flashback + ' so far' : '—') + '</span>' : tag(x.flashback_pct)}</td><td class="num"><b>${tag(x.now_pct)}</b></td><td class="small">${esc(x.most_missed)}</td></tr>`).join('')}
+        </tbody></table></div><p class="small muted">Spend review-day time on the top rows. Anything under ${r.mastery}% "Now" is worth a second pass.</p>`;
+    } catch (e) { body.innerHTML = ''; if (e.passcode) return signOut(); showErr('#rt-err', e); }
+  });
+
+  // ---------- misconception of the day ----------
+  async function showMisconception(period, msgEl) {
+    msgEl.classList.add('hidden');
+    let r;
+    try { r = await api('t_misconception', { period }); } catch (e) { if (e.passcode) return signOut(); msgEl.textContent = e.message; msgEl.classList.remove('hidden'); return; }
+    if (!r.cards.length) { msgEl.textContent = 'Nothing to show yet: this class needs at least 3 exit tickets (or warm-up flashbacks) with a missed question.'; msgEl.classList.remove('hidden'); return; }
+    let i = 0; const box = document.createElement('div'); box.id = 'mc-show'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Misconception of the day');
+    document.body.appendChild(box);
+    const close = () => { box.remove(); document.removeEventListener('keydown', key); };
+    const draw = () => {
+      const c = r.cards[i];
+      const head = c.kind === 'flashback' ? '⟲ Flashback check' : '★ Misconception of the day';
+      const opts = c.type === 'match'
+        ? `<div class="from">Match each line:</div>${c.rows.map(x => `<div class="mo"><span>${esc(x)}</span></div>`).join('')}`
+        : c.options.map(o => `<div class="mo ${o.correct ? 'right' : ''}"><div class="fill" data-w="${o.pct}"></div><span>${esc(o.text)}</span><span class="pc"></span></div>`).join('');
+      box.classList.remove('shown');
+      box.innerHTML = `<div class="mtop"><div class="kick">${head}</div><div class="from">${c.unit ? `Unit ${esc(c.unit)}, Day ${esc(c.day)} · ` : ''}${esc(c.lesson_title)} · ${r.cards.length > 1 ? `${i + 1} of ${r.cards.length}` : ''}</div></div>
+        <h2>${esc(c.stem)}</h2>
+        <div class="q2">Turn and talk: which answer would you pick, and why might someone pick a different one?</div>
+        <div class="opts">${opts}</div>
+        <div class="why hidden"><b>${c.pct_correct}% of the class got this right.</b> Answer: ${esc(c.correct_answer)}<br>${esc(c.rationale)}</div>
+        <div class="mbtns"><button class="btn b-reveal">${c.type === 'match' ? 'Show the answer' : 'Show how the class answered'}</button>${r.cards.length > 1 ? '<button class="btn sec b-next">Next question →</button>' : ''}<button class="btn sec b-x">Close (Esc)</button></div>`;
+      let step = 0;
+      box.querySelector('.b-reveal').addEventListener('click', ev => {
+        if (step === 0 && c.type !== 'match') {
+          box.querySelectorAll('.mo .fill').forEach(f => { f.style.width = f.dataset.w + '%'; f.parentElement.querySelector('.pc').textContent = f.dataset.w + '%'; });
+          ev.target.textContent = 'Show the answer'; step = 1;
+        } else { box.classList.add('shown'); box.querySelector('.why').classList.remove('hidden'); ev.target.disabled = true; }
+      });
+      const nx = box.querySelector('.b-next'); if (nx) nx.addEventListener('click', () => { i = (i + 1) % r.cards.length; draw(); });
+      box.querySelector('.b-x').addEventListener('click', close);
+    };
+    const key = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', key);
+    draw();
+  }
   $('#r-lesson').addEventListener('change', loadResults); $('#r-period').addEventListener('change', loadResults);
 
   async function loadResults() {

@@ -159,7 +159,7 @@ function render(){
   var app=$("app");app.innerHTML="";if(S.step>=STEPS.length)S.step=STEPS.length-1;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 window.SIM8={render:render,state:function(){return S}};
 render();

@@ -160,6 +160,7 @@ window.ES=Object.assign(window.ES||{},{
 "Leave her alone until she decides to bring it up first": "Dejarla en paz hasta que ella decida sacar el tema",
 "Two weeks or more, and it's getting in the way of daily life: tell a trusted adult. Day 5 practices how to check in with her too.": "Dos semanas o más, y ya estorba su vida diaria: dile a un adulto de confianza. El Día 5 practica también cómo acercarte a ella.",
 "Anonymous poll": "Encuesta anónima",
+"Anonymous poll: hands up, eyes closed": "Encuesta anónima: manos arriba, ojos cerrados",
 "If a friend showed warning signs, who would you <b>tell</b>?": "Si un amigo mostrara señales de alerta, ¿a quién se lo <b>dirías</b>?",
 "A parent or family member": "A un padre o familiar",
 "The school counselor": "Al consejero escolar",

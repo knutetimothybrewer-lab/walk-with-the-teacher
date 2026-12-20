@@ -99,7 +99,8 @@ body{background:radial-gradient(circle at 50% -10%,#5b21b6,#12051f 55%) fixed,#1
 .slot span{box-shadow:inset 0 0 0 4px #f5c542,0 0 18px rgba(253,224,71,.45)}
 html{background:#12051f}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day3-near-miss.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day3-near-miss.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Jordan’s Case File</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -265,7 +266,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){

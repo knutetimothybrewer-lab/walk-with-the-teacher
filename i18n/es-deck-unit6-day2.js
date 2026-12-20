@@ -94,5 +94,10 @@ window.ES=Object.assign(window.ES||{},{
 "What makes it hard to ignore your phone in the car? What would actually work for you?": "¿Qué hace difícil ignorar el teléfono en el auto? ¿Qué te funcionaría de verdad?",
 "If a friend driving you starts texting, what could you say that doesn’t start a fight?": "Si un amigo que te lleva empieza a enviar mensajes, ¿qué podrías decir sin empezar una pelea?",
 "Why do scammers tell teens to keep it secret? What does that tell you about what to do?": "¿Por qué los estafadores les piden a los adolescentes que lo mantengan en secreto? ¿Qué te dice eso sobre lo que debes hacer?",
-"Eyes Up: Road and Phone": "Ojos al frente: el camino y el teléfono"
+"Eyes Up: Road and Phone": "Ojos al frente: el camino y el teléfono",
+"A teen driver's phone should <b>lock automatically</b> whenever the car is moving.": "El teléfono de un conductor adolescente debería <b>bloquearse solo</b> mientras el auto está en movimiento.",
+"A 5-second glance at 55 mph covers about a football field, driving blind.": "Mirar 5 segundos a 55 mph es recorrer un campo de fútbol americano a ciegas.",
+"Willpower fails when a text buzzes. A setting doesn't.": "La fuerza de voluntad falla cuando suena un mensaje. Un ajuste del teléfono no.",
+"Passengers and emergencies need phones, and a lock can't always tell who is driving.": "Los pasajeros y las emergencias necesitan teléfonos, y el bloqueo no siempre sabe quién maneja.",
+"Teens need to build the habit themselves before they drive on their own.": "Los adolescentes necesitan crear el hábito por sí mismos antes de manejar solos."
 });

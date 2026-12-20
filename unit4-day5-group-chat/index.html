@@ -121,7 +121,8 @@ ol.five{margin:6px 0 12px;padding-left:24px}ol.five li{margin:2px 0}
 .res{border-color:#1b1916;box-shadow:6px 6px 0 #d8432f}.res h2{color:#1b1916}.stamp{border-color:#d8432f;color:#d8432f}
 .mycard{background:#1b1916}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day5-group-chat.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day5-group-chat.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">See Through the Influence</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -172,7 +173,7 @@ function render(){
   var app=$("app");app.innerHTML="";
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name?S.name:"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 

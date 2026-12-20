@@ -185,5 +185,16 @@ window.ES=Object.assign(window.ES||{},{
 "Mississippi": "Misisipi",
 "Missouri": "Misuri",
 "Oregon": "Oregón",
-"Michigan": "Míchigan"
+"Michigan": "Míchigan",
+"Class debate": "Debate en clase",
+"Before": "Antes",
+"After": "Después",
+"Agree": "De acuerdo",
+"Disagree": "En desacuerdo",
+"+ Agree": "+ De acuerdo",
+"+ Disagree": "+ En desacuerdo",
+"▶ Opening · 1 min": "▶ Apertura · 1 min",
+"▶ Rebuttal · 45 sec": "▶ Réplica · 45 seg",
+"▶ Closing · 30 sec": "▶ Cierre · 30 seg",
+"Rules: one speaker at a time. Use <b>one fact</b> from this unit. Answer the other side’s <b>best</b> point, not its worst.": "Reglas: habla una persona a la vez. Usa <b>un dato</b> de esta unidad. Responde al <b>mejor</b> argumento del otro lado, no al peor."
 });

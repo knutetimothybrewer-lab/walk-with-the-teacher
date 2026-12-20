@@ -131,5 +131,10 @@ window.ES=Object.assign(window.ES||{},{
 "in": "en",
 "Leg": "Selección",
 "Tactics found": "Tácticas encontradas",
-"Show all tactics": "Mostrar todas las tácticas"
+"Show all tactics": "Mostrar todas las tácticas",
+"Sports-betting ads should be <b>banned during games</b> that teens watch.": "Los anuncios de apuestas deportivas deberían <b>prohibirse durante los partidos</b> que ven los adolescentes.",
+"Ads make betting look normal and fun, and teens see them all game long.": "Los anuncios hacen que apostar parezca normal y divertido, y los adolescentes los ven todo el partido.",
+"“Risk-free” offers hide the catch, as today's teardown showed.": "Las ofertas “sin riesgo” esconden la trampa, como mostró el análisis de hoy.",
+"Betting is legal for adults, and companies have a right to advertise.": "Apostar es legal para adultos, y las empresas tienen derecho a anunciar.",
+"Teaching teens to see through ads works on every screen, not just during games.": "Enseñar a los adolescentes a ver a través de los anuncios funciona en todas las pantallas, no solo en los partidos."
 });

@@ -158,5 +158,10 @@ window.ES=Object.assign(window.ES||{},{
 "Candy is usually fat free. \"Fat free\" says nothing about sugar.": "Los dulces casi siempre son sin grasa. \"Sin grasa\" no dice nada del azúcar.",
 "Helpful only for people who can't eat gluten. It doesn't make a food healthier for everyone else.": "Solo ayuda a quienes no pueden comer gluten. No hace que el alimento sea más saludable para los demás.",
 "The FDA has no strict definition of \"natural\" on most foods. \"Natural flavor\" can be made in a lab from natural sources.": "La FDA no tiene una definición estricta de \"natural\" en la mayoría de los alimentos. El \"sabor natural\" puede hacerse en un laboratorio a partir de fuentes naturales.",
-"Characters are aimed at kids, and kid cereals sit on <b>lower shelves</b> at kid eye level.": "Los personajes están dirigidos a los niños, y los cereales para niños están en los <b>estantes de abajo</b>, a la altura de sus ojos."
+"Characters are aimed at kids, and kid cereals sit on <b>lower shelves</b> at kid eye level.": "Los personajes están dirigidos a los niños, y los cereales para niños están en los <b>estantes de abajo</b>, a la altura de sus ojos.",
+"Junk-food ads should be <b>banned from teens' social media</b> feeds.": "Los anuncios de comida chatarra deberían <b>prohibirse en las redes sociales</b> de los adolescentes.",
+"Food ads are built to look like regular posts, so they're hard to spot.": "Los anuncios de comida están hechos para parecer publicaciones normales, así que cuesta detectarlos.",
+"Most food ads aimed at teens push sugary drinks, snacks and fast food.": "La mayoría de los anuncios de comida dirigidos a adolescentes promueven bebidas azucaradas, botanas y comida rápida.",
+"Who decides what counts as junk? A rule could block healthy brands too.": "¿Quién decide qué es chatarra? Una regla podría bloquear también marcas saludables.",
+"Teaching teens to spot ads works everywhere, not just on one app.": "Enseñar a detectar anuncios funciona en todas partes, no solo en una aplicación."
 });

@@ -153,6 +153,7 @@ window.ES=Object.assign(window.ES||{},{
 "Yesterday, dopamine spiked on <b>surprise</b>. Today, drugs force that signal <b>every time</b>, so the brain turns it down.": "Ayer, la dopamina se disparó con la <b>sorpresa</b>. Hoy, las drogas fuerzan esa señal <b>cada vez</b>, así que el cerebro la baja.",
 "Day 1: Is My Phone a Slot Machine? → Day 2: Hijacked": "Día 1: ¿Mi celular es una tragamonedas? → Día 2: Secuestrado",
 "Anonymous poll": "Encuesta anónima",
+"Anonymous poll: hands up, eyes closed": "Encuesta anónima: manos arriba, ojos cerrados",
 "Is addiction a choice, a disease, or both?": "¿La adicción es una decisión, una enfermedad o ambas?",
 "Choice": "Decisión",
 "Disease": "Enfermedad",

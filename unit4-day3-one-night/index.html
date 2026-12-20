@@ -82,7 +82,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.mgrid div{background:rgba(127,127,127,.12);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}.mgrid b{display:block;font-size:16px;margin-bottom:2px}@media(max-width:640px){.mgrid{grid-template-columns:1fr}}
 .adbox{position:relative;border-radius:14px;overflow:hidden;margin:12px 0;min-height:190px;background:linear-gradient(#ff9a5a,#ffcf7a 55%,#2b6cb0 56%,#1d4e89);color:#fff}.adsky{position:absolute;inset:0}.adsun{position:absolute;left:62%;top:38%;width:90px;height:90px;border-radius:50%;background:#fff3c4;box-shadow:0 0 60px #fff3c4}.adwave{position:absolute;left:0;right:0;bottom:0;height:44%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 30px,transparent 30px 60px)}.adtxt{position:relative;padding:22px 24px}.adbrand{font-family:var(--font-display);font-size:30px;letter-spacing:.06em;text-shadow:0 2px 8px rgba(0,0,0,.35)}.adtag{font-size:24px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.35)}.adsmall{position:relative;margin-top:70px;font-size:12px;opacity:.9}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day3-one-night.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit4-day3-one-night.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">One Night</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -128,7 +129,7 @@ function render(){
   var app=$("app");app.innerHTML="";
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name?S.name:"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 
