@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · One Love's CEO on unhealthy love": "Mira · la directora de One Love habla del amor no sano",
+"The difference between healthy and unhealthy love": "La diferencia entre el amor sano y el no sano",
+"Katie Hood, One Love Foundation. As you watch: write down two unhealthy signs she names that people often mistake for love.": "Katie Hood, One Love Foundation. Mientras miras: anota dos señales no sanas que nombra y que la gente suele confundir con amor.",
 "Healthy or Not? Families, Friends and Relationships": "¿Sano o no? Familias, amigos y relaciones",
 "Unit 8 · Day 2": "Unidad 8 · Día 2",
 "Healthy or Not?": "¿Sano o no?",

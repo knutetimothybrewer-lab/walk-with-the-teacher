@@ -1,5 +1,8 @@
 /* Spanish dictionary: Unit 2 Day 3 deck, The Toolkit (slides/unit2-day3.html) */
 window.ES=Object.assign(window.ES||{},{
+"Watch · Cal Newport": "Mira · Cal Newport",
+"Quit social media": "Deja las redes sociales",
+"Computer scientist Cal Newport. As you watch: what does he say constant scrolling costs you? Do you agree?": "El científico de la computación Cal Newport. Mientras miras: ¿qué dice que te cuesta deslizar todo el tiempo? ¿Estás de acuerdo?",
 "Health · Unit 2 · Day 3": "Salud · Unidad 2 · Día 3",
 "The Toolkit": "La caja de herramientas",
 "Health · Unit 2 · Day 3 · The Toolkit": "Salud · Unidad 2 · Día 3 · La caja de herramientas",

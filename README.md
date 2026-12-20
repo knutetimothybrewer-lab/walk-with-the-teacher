@@ -34,7 +34,7 @@ Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/un
 
 ## Unit 4 Case Files. Unit 4, Day 7 review (`unit4-day6-case-files/`)
 
-A self-paced review (about 25 minutes, works on Chromebooks) before the unit test. There are five cases, one from each day (the brain and DSM, nicotine marketing, alcohol and BAC, counterfeit pills and overdose response, refusal skills), with three questions each, two tries and an explanation every time. Students write a short reflection. The results card shows a score for each day, lists which days to review, and gives a completion code.
+A self-paced review (about 25 minutes, works on Chromebooks) before the unit test. There are six cases, one from each day (phones and variable rewards, the brain and DSM, nicotine marketing, alcohol and BAC, cannabis plus counterfeit pills and overdose response, and seeing through influencer and algorithm marketing), with three or four questions each, retries and an explanation every time. Students write a short reflection. The results card shows a score for each day, lists which days to review, and gives a completion code.
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit4-day6-case-files/`
 

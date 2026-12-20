@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"Why sitting is bad for you": "Por qué estar sentado te hace daño",
+"As you watch: name two things that slow down in your body when you sit for hours.": "Mientras miras: nombra dos cosas que se vuelven más lentas en tu cuerpo cuando pasas horas sentado.",
 "Health · Unit 1 · Day 3": "Salud · Unidad 1 · Día 3",
 "Move More": "Muévete más",
 "Is 10,000 steps the magic number?": "¿Son 10,000 pasos el número mágico?",

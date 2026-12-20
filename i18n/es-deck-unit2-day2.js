@@ -1,5 +1,8 @@
 /* Spanish dictionary: Unit 2 Day 2 deck, Under Pressure (slides/unit2-day2.html) */
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"How stress affects your body": "Cómo afecta el estrés a tu cuerpo",
+"As you watch: what is helpful about the stress response, and when does it start to hurt?": "Mientras miras: ¿qué tiene de útil la respuesta al estrés, y cuándo empieza a hacer daño?",
 "Health · Unit 2 · Day 2": "Salud · Unidad 2 · Día 2",
 "Under <b>Pressure</b>": "Bajo <b>presión</b>",
 "Stress is your body's alarm. Today: how the alarm works, when it helps, when it hurts, and how to hit the brakes.": "El estrés es la alarma de tu cuerpo. Hoy: cómo funciona la alarma, cuándo ayuda, cuándo hace daño y cómo frenar.",

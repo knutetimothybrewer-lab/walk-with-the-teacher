@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"How blood pressure works": "Cómo funciona la presión arterial",
+"As you watch: what makes the top number go up, and what makes the bottom number go up?": "Mientras miras: ¿qué hace subir el número de arriba, y qué hace subir el número de abajo?",
 "Health · Unit 1 · Day 2": "Salud · Unidad 1 · Día 2",
 "Inside the Numbers": "Dentro de los números",
 "What your blood pressure, heart rate, cholesterol and blood sugar are actually measuring.": "Lo que en realidad miden tu presión arterial, tu frecuencia cardíaca, tu colesterol y tu azúcar en la sangre.",

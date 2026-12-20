@@ -621,6 +621,7 @@ function timer(sec,label){return '<div class="timer"><button class="tb" data-s="
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+TS(suf);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 /* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */
 (window.DECK_EXT||[]).forEach(function(f){f({R:R,md:md,esc:esc,el:el,timer:timer,COLORS:COLORS,T:T})});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){slides.forEach(function(s){if(s._fitted){s._fitted=0;[].forEach.call(s.children,function(c){c.style.zoom=""})}});if(slides[cur])autofit(slides[cur])});
 function build(){stage=document.getElementById("stage");if(D.theme)document.body.className+=" th-"+D.theme;
   D.slides.forEach(function(o,i){var s=el("section","slide");(R[o.type]||R.points)(s,o);
     s.insertAdjacentHTML("beforeend",'<div class="foot"><span>Health · '+esc(D.unit)+' · '+esc(D.short||"")+'</span><span>'+(i+1)+' / '+D.slides.length+'</span></div>');
@@ -635,7 +636,12 @@ function show(){slides.forEach(function(s,i){var on=i===cur;if(s.classList.conta
   s._frags.forEach(function(f,i){f.classList.toggle("vis",i<frag)});
   s.querySelectorAll(".stat .n").forEach(function(n,i){var st=n.closest(".stat");if(st.classList.contains("vis")&&!n._done){n._done=1;countTo(n,+n.dataset.count,n.dataset.pre,n.dataset.suf,+n.dataset.dec)}if(!st.classList.contains("vis"))n._done=0});
   document.querySelector("#hud i").style.width=((cur+1)/slides.length*100)+"%";document.getElementById("notes").innerHTML=s._notes?"<b>Speaker notes:</b> "+s._notes:"<b>Speaker notes:</b> none for this slide.";history.replaceState(null,"","#"+(cur+1));}
-function go(i,enter){cur=i;frag=0;show();if(slides[cur]._enter)slides[cur]._enter();}
+/* Auto-fit: if a slide's content runs into the footer (long Spanish text, big tables), shrink that slide's content a step at a time (never below 72%). */
+function autofit(s){if(s._fitted)return;var ft=s.querySelector(".foot");if(!ft||!s.offsetHeight)return;s._fitted=1;
+  var kids=[].filter.call(s.children,function(c){if(c===ft)return false;var p=getComputedStyle(c).position;return p!=="absolute"&&p!=="fixed"});
+  function over(){var lim=ft.getBoundingClientRect().top;return kids.some(function(c){return c.getBoundingClientRect().bottom>lim+1})}
+  var z=1;while(over()&&z>0.72){z=Math.round((z-0.04)*100)/100;kids.forEach(function(c){c.style.zoom=z})}}
+function go(i,enter){cur=i;frag=0;show();if(slides[cur]._enter)slides[cur]._enter();var s=slides[cur];requestAnimationFrame(function(){autofit(s)});}
 function next(){var s=slides[cur];if(frag<s._frags.length){frag++;show();return;}if(cur<slides.length-1)go(cur+1);}
 function prev(){if(frag>0){frag--;show();return;}if(cur>0){go(cur-1);frag=slides[cur]._frags.length;show();}}
 function toggleNotes(){document.getElementById("notes").classList.toggle("on")}

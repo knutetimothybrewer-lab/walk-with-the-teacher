@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 4 minutes": "Mira · unos 4 minutos",
+"How false news can spread": "Cómo se pueden difundir las noticias falsas",
+"As you watch: what is 'circular reporting,' and why does it make a false story look true?": "Mientras miras: ¿qué es el “reporte circular”, y por qué hace que una historia falsa parezca verdad?",
 "Health · Unit 3 · Day 4": "Salud · Unidad 3 · Día 4",
 "Everybody's Doing It?": "¿Todos lo hacen?",
 "Unit 3 · Day 4: Everybody's Doing It?": "Unidad 3 · Día 4: ¿Todos lo hacen?",

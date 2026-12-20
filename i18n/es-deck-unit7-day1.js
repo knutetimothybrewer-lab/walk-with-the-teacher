@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"What would happen if you didn't drink water?": "¿Qué pasaría si no tomaras agua?",
+"As you watch: what are two signs your body is already low on water?": "Mientras miras: ¿cuáles son dos señales de que a tu cuerpo ya le falta agua?",
 "Unit 7 · Day 1: Fuel": "Unidad 7 · Día 1: Combustible",
 "Health · Unit 7 · Day 1": "Salud · Unidad 7 · Día 1",
 "Health · Unit 7 · Day 1 · Fuel": "Salud · Unidad 7 · Día 1 · Combustible",

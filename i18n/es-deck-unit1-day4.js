@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · a neuroscientist on exercise": "Mira · una neurocientífica habla del ejercicio",
+"The brain-changing benefits of exercise": "Los beneficios del ejercicio que cambian el cerebro",
+"Wendy Suzuki, NYU neuroscientist. As you watch: what does one workout do for your brain right away?": "Wendy Suzuki, neurocientífica de NYU. Mientras miras: ¿qué le hace un solo entrenamiento a tu cerebro de inmediato?",
 "Health · Unit 1 · Day 4": "Salud · Unidad 1 · Día 4",
 "Exercise: Why It Works": "Ejercicio: por qué funciona",
 "What changes in the first minute, and after six weeks.": "Qué cambia en el primer minuto y después de seis semanas.",

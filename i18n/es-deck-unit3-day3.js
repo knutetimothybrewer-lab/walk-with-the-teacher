@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"Can loud music damage your hearing?": "¿La música alta puede dañar tu oído?",
+"As you watch: what happens to the tiny hair cells in your ear, and can they grow back?": "Mientras miras: ¿qué les pasa a las pequeñas células ciliadas de tu oído, y pueden volver a crecer?",
 "Health · Unit 3 · Day 3": "Salud · Unidad 3 · Día 3",
 "Hazard, Exposure, Risk": "Peligro, exposición, riesgo",
 "Unit 3 · Day 3: Hazard, Exposure, Risk": "Unidad 3 · Día 3: Peligro, exposición, riesgo",
