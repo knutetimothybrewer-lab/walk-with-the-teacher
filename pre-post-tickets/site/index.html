@@ -75,6 +75,25 @@
   textarea.ref:focus { outline: 3px solid var(--accent); border-color: var(--accent); }
   .reflect label { display: block; font-weight: 600; margin: 14px 0 6px; }
   .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -3px; margin-right: 8px; }
+
+  /* ---------- lesson look: once a ticket opens, the page takes on that day's slide-deck colors and fonts (ticket-themes.js) ---------- */
+  .thead .hk, .thead .hbar { display: none; }
+  html[data-theme] body { font-family: var(--fb); background-color: var(--bg); background-image: var(--page-img); background-attachment: fixed; }
+  html[data-theme] body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 10px; background: var(--stripe); z-index: 5; }
+  html[data-theme] main { padding-top: 22px; }
+  html[data-theme] h1, html[data-theme] .score .big, html[data-theme] .compare .n { font-family: var(--fd); font-weight: var(--fd-w, 700); letter-spacing: .01em; }
+  html[data-theme] .who { background: var(--card); border-radius: 12px; padding: 6px 12px; border: 1px solid var(--line); }
+  html[data-theme] .thead { position: relative; overflow: hidden; border-radius: 18px; padding: 22px 24px 20px; margin: 12px 0 6px;
+    background-color: var(--hero-bg); background-image: var(--hero-img); color: var(--hero-fg); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+  html[data-theme] .thead .hk { display: block; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--hero-kicker); margin-bottom: 4px; }
+  html[data-theme] .thead h1 { color: var(--hero-h1); font-size: 1.85rem; line-height: 1.12; margin: 8px 0 10px; text-transform: var(--hero-tt, none); text-shadow: var(--hero-shadow, none); }
+  html[data-theme] .thead .hbar { display: block; width: 90px; height: 8px; border-radius: 4px; background: var(--hero-bar); margin: 0 0 10px; }
+  html[data-theme] .thead .muted { color: inherit; opacity: .85; margin: 0; }
+  html[data-theme] .thead .badge { background: var(--hero-bar); color: var(--hero-bar-fg); }
+  html[data-theme] .q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  html[data-theme] .qnum { color: var(--hi-text); }
+  html[data-theme] .progress > div, html[data-theme] .mbar > div { background: var(--hi); }
+  html[data-theme] .score .big { color: var(--accent); }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .progress > div { transition: none; } }
 </style>
@@ -126,9 +145,13 @@
 
   <!-- 3. The ticket -->
   <section id="s-ticket" class="hidden">
-    <span id="t-badge" class="badge"></span>
-    <h1 id="t-title"></h1>
-    <p class="muted" id="t-sub"></p>
+    <header class="thead">
+      <div class="hk" id="t-kicker"></div>
+      <span id="t-badge" class="badge"></span>
+      <h1 id="t-title"></h1>
+      <div class="hbar" aria-hidden="true"></div>
+      <p class="muted" id="t-sub"></p>
+    </header>
     <div class="progress" aria-hidden="true"><div id="t-progress"></div></div>
     <div id="held-banner" class="note hidden" role="alert"><b>Your teacher paused your ticket.</b> Your answers are saved. Please wait or raise your hand.</div>
     <div id="items"></div>
@@ -157,6 +180,7 @@
 
 </main>
 <script src="config.js"></script>
+<script src="ticket-themes.js"></script>
 <script>
 (function () {
   'use strict';
@@ -191,10 +215,46 @@
   }
   function takeName(s) { if (s) { me.first = s.first; me.last = s.last; me.period_label = s.period_label; save(); } }
 
+
+  // ---------- lesson look: match the day's slide deck ----------
+  function lum(c) { const m = String(c).match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.slice(0, 3).map(v => { v = v / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; }
+  const clear = c => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
+  const onColor = c => lum(c) > .4 ? '#111111' : '#ffffff';
+  let themeId = null;
+  function applyTheme(id) {
+    if (id === themeId) return;
+    themeId = id;
+    const root = document.documentElement, t = (window.TICKET_THEMES || {})[id];
+    root.removeAttribute('style'); delete root.dataset.theme;
+    const old = document.getElementById('theme-fonts'); if (old) old.remove();
+    $('#t-kicker').textContent = '';
+    if (!t) return;
+    if (t.fonts) { const l = document.createElement('link'); l.id = 'theme-fonts'; l.rel = 'stylesheet'; l.href = t.fonts; document.head.appendChild(l); }
+    const L = t.light, D = t.dark, V = t.vars;
+    const page = clear(L.bg) ? t.stage.bg : L.bg, fg = L.color, darkPage = lum(page) < .2;
+    const accent = L.h2, hi = clear(L.bullet) ? V['--amber'] : L.bullet;
+    const set = (k, v) => root.style.setProperty(k, v);
+    set('--bg', page); set('--page-img', L.bgImg !== 'none' ? L.bgImg : (t.stage.bgImg || 'none')); set('--fg', fg);
+    set('--card', darkPage ? 'color-mix(in srgb, ' + fg + ' 7%, ' + page + ')' : '#ffffff');
+    set('--mut', 'color-mix(in srgb, ' + fg + ' 68%, ' + page + ')');
+    set('--line', 'color-mix(in srgb, ' + fg + ' 18%, ' + page + ')');
+    set('--accent', accent); set('--accent-fg', onColor(accent));
+    set('--sel', 'color-mix(in srgb, ' + hi + ' 16%, ' + (darkPage ? page : '#ffffff') + ')');
+    set('--hi', hi); set('--hi-text', lum(hi) > .35 && !darkPage ? accent : hi);
+    set('--fd', D.h1Font); set('--fd-w', D.h1Weight); set('--fb', V['--fb'] || 'system-ui, sans-serif');
+    set('--stripe', L.stripe && L.stripe !== 'none' && !clear(L.stripe) ? L.stripe : 'linear-gradient(90deg,' + accent + ',' + hi + ')');
+    set('--hero-bg', clear(D.bg) ? V['--bg'] : D.bg); set('--hero-img', D.bgImg); set('--hero-fg', D.color);
+    set('--hero-h1', D.h1); set('--hero-kicker', D.kicker); set('--hero-tt', D.h1Transform); set('--hero-shadow', D.h1Shadow);
+    set('--hero-bar', D.bar); const barC = (D.bar.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i) || [hi])[0]; set('--hero-bar-fg', onColor(barC));
+    root.style.colorScheme = darkPage ? 'dark' : 'light';
+    root.dataset.theme = id;
+    $('#t-kicker').textContent = 'Health \u00B7 ' + String(t.title || '').split(':')[0];
+  }
+
   // ---------- sign in ----------
   function saved() { try { return JSON.parse(sessionStorage.getItem('me') || 'null'); } catch (e) { return null; } }
   function save() { try { sessionStorage.setItem('me', JSON.stringify(me)); } catch (e) { /* private mode */ } }
-  function signOut() { me = null; try { sessionStorage.removeItem('me'); } catch (e) { /* ignore */ } $('#sid').value = ''; $('#nfirst').value = ''; $('#nlast').value = ''; show('login'); $('#code').focus(); }
+  function signOut() { applyTheme(null); me = null; try { sessionStorage.removeItem('me'); } catch (e) { /* ignore */ } $('#sid').value = ''; $('#nfirst').value = ''; $('#nlast').value = ''; show('login'); $('#code').focus(); }
   document.addEventListener('click', e => { if (e.target.closest('[data-signout]')) signOut(); });
 
   $('#login').addEventListener('submit', async ev => {
@@ -257,6 +317,7 @@
     if (r.held) return waiting(HELD_MSG);
     if (!r.open) return waiting('');
     takeName(r.student);
+    applyTheme(r.ticket && r.ticket.lesson_id);
     ticket = r.ticket; onePerScreen = !!r.one_per_screen; reflect = r.reflection || null; refAnswers = ['', '', ''];
     if (r.already) return done(r.result, true);
     const seed = me.student_id + '|' + ticket.lesson_id + '|' + ticket.phase;
