@@ -1,4 +1,5 @@
 window.ES=Object.assign(window.ES||{},{
+"<b>7.1%</b>of high schoolers vaped in 2025, down about 74%": "<b>7.1%</b>de los estudiantes de secundaria vapeaban en 2025, una baja de más o menos 74%",
 "Vape Ad Lab": "Laboratorio de anuncios de vapeo",
 "Health · Unit 4 · Day 3": "Salud · Unidad 4 · Día 3",
 "Hooked on Purpose: The Vape Ad Lab": "Enganchados a propósito: el laboratorio de anuncios de vapeo",

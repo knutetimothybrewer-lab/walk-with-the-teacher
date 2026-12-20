@@ -1,4 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
+"Watch · about 5 minutes": "Mira · unos 5 minutos",
+"How sugar affects the brain": "Cómo afecta el azúcar al cerebro",
+"As you watch: why does a sugary food make you want more of it?": "Mientras miras: ¿por qué un alimento con azúcar te hace querer más?",
 "Unit 7 · Day 2": "Unidad 7 · Día 2",
 "Read the Label": "Lee la etiqueta",
 "The back of the package tells the truth. Learn to read it in 30 seconds, stack the sugar, and check the caffeine.": "La parte de atrás del paquete dice la verdad. Aprende a leerla en 30 segundos, apila el azúcar y revisa la cafeína.",
