@@ -87,7 +87,7 @@ function render(){
   S.maxStep=Math.max(S.maxStep||0,S.step);
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   var last=STEPS.length-1;
   if(S.step>=2&&S.step<last){
     var nv=document.createElement("div");nv.className="row nav";

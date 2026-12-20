@@ -99,7 +99,8 @@ body{background:#eef2f5;font-family:"Barlow",Arial,sans-serif}
 .goalmsg{font-weight:700;margin-top:8px}
 
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day3-step-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day3-step-lab.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Step Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -239,7 +240,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){

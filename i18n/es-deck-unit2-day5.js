@@ -142,6 +142,7 @@ window.ES=Object.assign(window.ES||{},{
 "<b>Add L.V.A.C.</b>The back has Listen, Validate, Ask, Connect, so you know what to say.": "<b>Agrega E.V.P.C.</b>Atrás tiene Escuchar, Validar, Preguntar, Conectar, para que sepas qué decir.",
 "<b>Keep it</b>Fold it and put it in your phone case or wallet. Or save the numbers in your phone now.": "<b>Guárdala</b>Dóblala y ponla en la funda de tu celular o en tu cartera. O guarda los números en tu celular ahora.",
 "Anonymous poll": "Encuesta anónima",
+"Anonymous poll: hands up, eyes closed": "Encuesta anónima: manos arriba, ojos cerrados",
 "How confident are you that you'd know <b>what to say</b> to a struggling friend?": "¿Qué tan seguro estás de que sabrías <b>qué decirle</b> a un amigo que la está pasando mal?",
 "Very confident": "Muy seguro",
 "Pretty confident": "Bastante seguro",

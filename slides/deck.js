@@ -617,6 +617,24 @@ R.budget=function(s,o){var per=o.per||100000,ct=o.items.map(function(){return 0}
   s.querySelectorAll(".bgb").forEach(function(b){b.onclick=function(e){e.stopPropagation();if(b.classList.contains("bgclr")){ct=ct.map(function(){return 0})}else{var i=+b.getAttribute("data-i");ct[i]=Math.max(0,ct[i]+(+b.getAttribute("data-d")))}draw()}});draw();};
 R.agenda=function(s,o){s.innerHTML='<div class="kicker">'+esc(o.k||"Agenda")+'</div><h2>'+md(o.h)+'</h2><div class="agw"><div class="agh"><span>'+md(o.body||"")+'</span></div>'+o.items.map(function(c,i){return '<div class="agi"><div class="agn">'+(i+1)+'.</div><div class="agx"><div class="agt">'+md(c.t)+'</div><div class="agd"><span>'+md(c.d)+'</span></div></div></div>'}).join("")+(o.stamp?'<div class="agst"><span>'+esc(o.stamp)+'</span></div>':'')+'</div>'+(o.cap?'<div class="cap">'+md(o.cap)+'</div>':'');
   var w=s.querySelector(".agw"),n=0,items=s.querySelectorAll(".agi");w.classList.add("noadv");w.onclick=function(e){e.stopPropagation();if(n<items.length){items[n].classList.add("on");n++}else w.classList.add("done")};};
+/* Class debate (one per unit): a motion, two sides with starter points, before/after hand votes, and round timers.
+   {type:"debate", k, h:"motion", yes:[...], no:[...], yesL, noL, rules} */
+R.debate=function(s,o){s.className+=" dark";
+  if(!document.getElementById("db-css")){var st=document.createElement("style");st.id="db-css";st.textContent=
+    ".dbg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 12px}.dbs{border-radius:16px;padding:14px 18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}"+
+    ".dbs.yes{border-color:#3ccf7a}.dbs.no{border-color:#ff8a65}.dbl{font-weight:800;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.dbs.yes .dbl{color:#3ccf7a}.dbs.no .dbl{color:#ff8a65}"+
+    ".dbs ul{margin:0;padding-left:1.1em;font-size:.95em;line-height:1.35}.dbs li{margin:4px 0}.dbv{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.85em;margin:8px 0}"+
+    ".dbv .dvl{font-weight:800;min-width:4.5em}.dbv button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer}"+
+    ".dbv button.y{border-color:#3ccf7a}.dbv button.n{border-color:#ff8a65}.dbv b{display:inline-block;min-width:1.6em;text-align:center}.dbr{font-size:.78em;opacity:.85;margin:4px 0 8px}"+
+    ".dbt{display:flex;gap:14px;flex-wrap:nowrap;align-items:center}.dbt .timer{margin:0;flex:0 0 auto;width:auto}.dbt .tb{font-size:.7em}";document.head.appendChild(st);}
+  var side=function(c,l,pts){return '<div class="dbs '+c+'"><div class="dbl">'+esc(l)+'</div><ul>'+pts.map(function(p){return '<li class="frag">'+md(p)+'</li>'}).join("")+'</ul></div>'};
+  var vrow=function(l,k){return '<div class="dbv"><span class="dvl">'+esc(l)+'</span><button class="y" data-k="'+k+'y"><span>+ '+esc(o.yesL||"Agree")+'</span> <b>0</b></button><button class="n" data-k="'+k+'n"><span>+ '+esc(o.noL||"Disagree")+'</span> <b>0</b></button></div>'};
+  s.innerHTML='<div class="kicker">'+esc(o.k||"Class debate")+'</div><h2>'+md(o.h)+'</h2>'+
+    '<div class="dbg">'+side("yes",o.yesL||"Agree",o.yes||[])+side("no",o.noL||"Disagree",o.no||[])+'</div>'+
+    vrow("Before","b")+'<div class="dbr">'+md(o.rules||"Rules: one speaker at a time. Use **one fact** from this unit. Answer the other side’s **best** point, not its worst.")+'</div>'+
+    '<div class="dbt">'+timer(60,"Opening")+timer(45,"Rebuttal")+timer(30,"Closing")+'</div>'+vrow("After","a");
+  s.querySelectorAll(".dbv button").forEach(function(b){b.onclick=function(e){e.stopPropagation();var n=b.querySelector("b");n.textContent=+n.textContent+1;};
+    b.oncontextmenu=function(e){e.preventDefault();e.stopPropagation();var n=b.querySelector("b");n.textContent=Math.max(0,+n.textContent-1);};});};
 function timer(sec,label){return '<div class="timer"><button class="tb" data-s="'+sec+'">▶ '+label+' · '+(sec<60?sec+' sec':Math.round(sec/60*10)/10+' min')+'</button><b class="tv"></b></div>';}
 function countTo(e,n,pre,suf,dec){var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);var v=n*(1-Math.pow(1-p,3));e.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString())+TS(suf);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);}
 /* Extra renderers from other files (e.g. u8.js): window.DECK_EXT = [function(H){ H.R.name=function(s,o){...} }] */

@@ -85,7 +85,8 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .bar{border-top:6px solid;border-image:linear-gradient(90deg,#e63946 0 25%,#1d70b8 25% 50%,#2a9d5c 50% 75%,#f08c00 75%) 1}
 .nb{border-radius:12px;padding:14px;position:relative}.nb .small{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}.nb1{background:#e1ebf7}.nb2{background:#fde4e6}.nb .dl{font-family:var(--font-display);font-size:26px;margin-top:6px}.nb1 .dl{color:#1d4f91}.nb2 .dl{color:#b4232f}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day1-two-neighborhoods.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day1-two-neighborhoods.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Two Neighborhoods</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -101,14 +102,15 @@ function blank(){return {step:0,name:"",scores:{},answers:{}}}
 function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
 function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
 var S;
-if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
-S=load()||blank();
 var CFG={key:"twoNeighborhoods.u3d1.v1",tag:"u3d1",eyebrow:"Health · Unit 3 · Day 1",title:"Two Neighborhoods",short:"Two Neighborhoods",
  intro:"Maya is a fictional 15-year-old. You will live one school day as Maya twice: once in Maple Hill and once in Harbor View. Both neighborhoods are made up, but every condition in them is common in real towns, including ours. Maya makes the same healthy choices in both places. Watch what happens.",
  scored:["map","domains","indiv","disp","chr","exit1"],
  parts:[["Map It",["map"]],["Name the line",["domains"]],["Choice or condition",["indiv"]],["Read the data",["disp","chr"]],["Exit question",["exit1"]]],
  written:[["My $1 million plan","grant"],["Choice or condition","exit"]],
  extra:function(){var g=S.answers.picks;if(!g||!g.length)return "";return '<div class="mycard" style="text-align:left"><div class="small">MY $1 MILLION FOR HARBOR VIEW</div>'+g.map(function(i){return "• "+esc(FIX[i][0])}).join("<br>")+'</div>'}};
+// load saved work only after CFG exists (CFG.key was undefined here before, so a reload lost progress)
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
 var SPOTS=[
  [1,"A highway with heavy truck traffic next to apartments",0,"Exhaust raises asthma and heart and lung disease."],
  [2,"A corner store that sells mostly chips, candy and soda",0,"Healthy food is harder to get."],
@@ -261,7 +263,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   var last=STEPS.length-1;S.maxStep=Math.max(S.maxStep||0,S.step);
   if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
     var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:12px 0";

@@ -49,6 +49,8 @@
   .row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
   .row .stmt { margin: 0 0 8px; font-weight: 500; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .flashtag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+              background: color-mix(in srgb, var(--accent, #6b4fbb) 16%, transparent); color: inherit; }
   .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 999px; cursor: pointer; }
   .chip:has(input:checked) { border-color: var(--accent); background: var(--sel); font-weight: 600; }
   .chip input { width: 20px; height: 20px; accent-color: var(--accent); }
@@ -321,7 +323,7 @@
     ticket = r.ticket; onePerScreen = !!r.one_per_screen; reflect = r.reflection || null; refAnswers = ['', '', ''];
     if (r.already) return done(r.result, true);
     const seed = me.student_id + '|' + ticket.lesson_id + '|' + ticket.phase;
-    items = shuffled(r.items, seed + '|order');
+    items = shuffled(r.items.filter(i => !i.flashback), seed + '|order').concat(r.items.filter(i => i.flashback));   // flashbacks last
     answers = {}; page = 0; startedAt = Date.now(); submitting = false;
     renderTicket(seed);
     show('ticket'); setHeld(false);
@@ -351,7 +353,8 @@
   function renderItem(it, idx, seed) {
     const wrap = document.createElement('div'); wrap.className = 'q'; wrap.dataset.idx = idx;
     const hint = it.type === 'ms' ? 'Choose all that apply.' : it.type === 'match' ? 'Pick one for each line.' : 'Choose one answer.';
-    wrap.innerHTML = `<div class="qnum">Question ${idx + 1} of ${items.length}</div><h2>${esc(it.stem)}</h2><p class="hint">${hint}</p>`;
+    const fbTag = it.flashback ? `<div class="flashtag">⟲ Flashback${it.flashback.unit ? ` · Unit ${esc(it.flashback.unit)}, Day ${esc(it.flashback.day)}` : ''}${it.flashback.from ? `: ${esc(it.flashback.from)}` : ''}</div>` : '';
+    wrap.innerHTML = `${fbTag}<div class="qnum">Question ${idx + 1} of ${items.length}</div><h2>${esc(it.stem)}</h2><p class="hint">${hint}</p>`;
     if (it.type === 'match') {
       shuffled(it.rows.map((r, i) => ({ r, i })), seed + '|' + it.item_id).forEach(({ r, i }) => {
         const row = document.createElement('div'); row.className = 'row';
@@ -477,8 +480,12 @@
   function done(res, returning) {
     const body = $('#done-body');
     if (res.phase === 'pre') {
+      const fl = (res.flashback || []).map(i => `<div class="fb ${i.correct ? 'good' : 'miss'}"><div class="tag">${i.correct ? '✓ You remembered' : '✗ Not yet'}</div>
+        <div class="flashtag">⟲ Flashback${i.from ? ': ' + esc(i.from) : ''}</div><div><b>${esc(i.stem)}</b></div>
+        ${i.correct ? '' : `<div>Answer: <b>${esc(i.correct_answer)}</b></div>`}<div class="muted">${esc(i.rationale)}</div></div>`).join('');
       body.innerHTML = `<div class="card"><span class="badge">Warm-Up</span><h1>${returning ? 'You already turned this in' : 'Submitted ✓'}</h1>
-        <p>Thanks${me.first ? ', ' + esc(me.first) : ''}! We’ll come back to these at the end of class.</p></div>`;
+        <p>Thanks${me.first ? ', ' + esc(me.first) : ''}! We’ll come back to today’s questions at the end of class.</p></div>
+        ${fl ? `<h2>Flashbacks: how much do you remember?</h2><p class="muted">These came from earlier lessons. They don’t change your warm-up score.</p>${fl}` : ''}`;
     } else {
       body.innerHTML = postHtml(res, returning);
     }

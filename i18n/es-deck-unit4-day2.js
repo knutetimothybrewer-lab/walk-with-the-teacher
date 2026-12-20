@@ -120,5 +120,10 @@ window.ES=Object.assign(window.ES||{},{
 "Talk about the video": "Hablemos del video",
 "All seven CEOs said nicotine is <b>not addictive</b>. Why would they say that under oath?": "Los siete directores dijeron que la nicotina <b>no es adictiva</b>. ¿Por qué dirían eso bajo juramento?",
 "What does that teach you about trusting a company’s <b>health claims</b>?": "¿Qué te enseña eso sobre confiar en lo que una compañía dice sobre la <b>salud</b>?",
-"Where do companies make claims like this <b>today</b>?": "¿Dónde hacen las compañías afirmaciones así <b>hoy</b>?"
+"Where do companies make claims like this <b>today</b>?": "¿Dónde hacen las compañías afirmaciones así <b>hoy</b>?",
+"Delaware should ban <b>all flavored vapes</b>.": "Delaware debería prohibir <b>todos los vapeadores con sabor</b>.",
+"Most high school students who vape use flavors (89%, NYTS 2025).": "La mayoría de los estudiantes de secundaria que vapean usan sabores (89%, NYTS 2025).",
+"Flavors make the first try easy and hide the harsh taste of nicotine.": "Los sabores hacen fácil la primera prueba y esconden el sabor fuerte de la nicotina.",
+"Some adults use flavored vapes to quit cigarettes and might go back to smoking.": "Algunos adultos usan vapeadores con sabor para dejar el cigarrillo y podrían volver a fumar.",
+"Bans can push sales to illegal or online sellers who never check ID.": "Las prohibiciones pueden llevar las ventas a vendedores ilegales o en línea que nunca piden identificación."
 });

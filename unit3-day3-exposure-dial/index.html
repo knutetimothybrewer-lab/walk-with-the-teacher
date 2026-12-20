@@ -89,7 +89,8 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .fc3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.fc3 div{border-radius:14px;padding:12px;text-align:center;background:#f4f8fd;border-top:8px solid var(--c,#94a3b8)}.fc3 b{display:block;font-family:var(--font-display);font-size:38px;color:#0b3d91}.fc3 small{display:block;font-weight:700}
 .nb{border-radius:12px;padding:14px;position:relative}.nb .small{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}.nb1{background:#e1ebf7}.nb2{background:#fde4e6}.nb .dl{font-family:var(--font-display);font-size:26px;margin-top:6px}.nb1 .dl{color:#1d4f91}.nb2 .dl{color:#b4232f}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day3-exposure-dial.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day3-exposure-dial.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">The Exposure Dial</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -105,14 +106,15 @@ function blank(){return {step:0,name:"",scores:{},answers:{}}}
 function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
 function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
 var S;
-if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
-S=load()||blank();
 var CFG={key:"exposureDial.u3d3.v1",tag:"u3d3",eyebrow:"Health · Unit 3 · Day 3",title:"The Exposure Dial",short:"The Exposure Dial",
  intro:"You can’t switch off the sun or stop every wildfire. But you can almost always turn the <b>risk</b> down. In this simulation you’ll turn the dials on four real hazards (noise, sun, air and heat), read today’s forecast for Wilmington, and write a plan to keep a team safe.",
  scored:["hre","dial","aqi","uv","cats","lead","exit1"],
  parts:[["Hazard, exposure, risk",["hre"]],["The Exposure Dial",["dial"]],["Read the forecast",["aqi","uv"]],["Lower or higher risk",["cats"]],["Lead in the water",["lead"]],["Exit question",["exit1"]]],
  written:[["My protection plan","plan"],["Hazard vs. risk","exit"]],
  extra:function(){return ""}};
+// load saved work only after CFG exists (CFG.key was undefined here before, so a reload lost progress)
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
 var LV=[["Low","#86efac"],["Moderate","#fde047"],["High","#fdba74"],["Very high","#fca5a5"]];
 var HZ={
  noise:{n:"Noise",d:[["Volume",[["Talking (60 dB)",1/256],["Traffic (85 dB)",1],["Earbuds, loud (94 dB)",8],["Earbuds, max (100 dB)",32],["Concert, front row (110 dB)",320]]],["Time per day",[["15 minutes",1/32],["1 hour",1/8],["2 hours",1/4],["4 hours",1/2],["8 hours",1]]],["Protection",[["None",1],["Earplugs (about 12 dB less)",1/16]]]],
@@ -252,7 +254,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   var last=STEPS.length-1;S.maxStep=Math.max(S.maxStep||0,S.step);
   if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
     var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:12px 0";

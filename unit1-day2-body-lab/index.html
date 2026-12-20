@@ -104,7 +104,8 @@ canvas.pipe{width:100%;height:auto;background:#fbf5e8;border:2px solid rgba(59,4
 .fam{font-size:14px;color:#5c4a3a;margin-top:10px}
 
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day2-body-lab.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit1-day2-body-lab.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Body Lab: Inside the Numbers</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -268,7 +269,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){

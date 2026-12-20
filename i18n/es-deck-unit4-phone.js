@@ -124,6 +124,7 @@ window.ES=Object.assign(window.ES||{},{
 "The reveal": "La revelación",
 "The designer guaranteed you an early win <b>to hook you</b>.": "El diseñador te garantizó una ganancia temprana <b>para engancharte</b>.",
 "Anonymous poll": "Encuesta anónima",
+"Anonymous poll: hands up, eyes closed": "Encuesta anónima: manos arriba, ojos cerrados",
 "Should phone addiction be an official diagnosis?": "¿La adicción al teléfono debería ser un diagnóstico oficial?",
 "Yes": "Sí",
 "No": "No",

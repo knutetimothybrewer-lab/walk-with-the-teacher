@@ -111,7 +111,8 @@ body{background:linear-gradient(rgba(31,111,178,.08) 1px,transparent 1px) 0 0/24
 .spec{background:#0a2342;color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;text-align:left;font-size:15px}.spec b{color:#ffd166}.spech{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px}
 @media(max-width:640px){.dials,.mrow{grid-template-columns:1fr}}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day2-game-studio.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit5-day2-game-studio.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Game Studio</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -285,7 +286,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
 }
 function alertBox(msg){var d=document.createElement("div");d.className="fb bad";d.textContent=msg;$("app").appendChild(d);setTimeout(function(){d.remove()},3500);}
 function stepStart(app){

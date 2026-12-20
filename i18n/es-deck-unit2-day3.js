@@ -131,6 +131,7 @@ window.ES=Object.assign(window.ES||{},{
 "“If I feel my chest tighten before a test, then I'll do two rounds of box breathing.”": "“Si siento el pecho apretado antes de un examen, entonces voy a hacer dos rondas de respiración cuadrada.”",
 "Research on if-then plans finds they make people <b>much more likely</b> to follow through.": "Las investigaciones sobre planes si-entonces muestran que hacen <b>mucho más probable</b> que la gente cumpla.",
 "Anonymous poll": "Encuesta anónima",
+"Anonymous poll: hands up, eyes closed": "Encuesta anónima: manos arriba, ojos cerrados",
 "Which tool would you <b>actually</b> use this week?": "¿Qué herramienta usarías <b>de verdad</b> esta semana?",
 "Box breathing": "Respiración cuadrada",
 "5-4-3-2-1 grounding": "Anclaje 5-4-3-2-1",
@@ -153,5 +154,10 @@ window.ES=Object.assign(window.ES||{},{
 "Coping tools help. Sometimes you need a person.": "Las herramientas ayudan. A veces necesitas a una persona.",
 "<b>If it lasts weeks</b>If tools aren't working and it's been weeks, talk to a counselor, doctor or trusted adult. Day 4 covers warning signs.": "<b>Si dura semanas</b>Si las herramientas no funcionan y ya pasaron semanas, habla con un consejero, un médico o un adulto de confianza. El Día 4 trata las señales de alerta.",
 "<b>School counselor</b>Coping skills are part of their job. You can ask them to teach you more.": "<b>Consejero escolar</b>Las habilidades para afrontar son parte de su trabajo. Le puedes pedir que te enseñe más.",
-"<b>988</b>Call or text, 24/7, free. For you, or for help with a friend.": "<b>988</b>Llama o manda un mensaje, 24/7, gratis. Para ti o para ayudar a un amigo."
+"<b>988</b>Call or text, 24/7, free. For you, or for help with a friend.": "<b>988</b>Llama o manda un mensaje, 24/7, gratis. Para ti o para ayudar a un amigo.",
+"Schools should give every student one excused <b>mental health day</b> each semester.": "Las escuelas deberían dar a cada estudiante un <b>día de salud mental</b> justificado por semestre.",
+"Rest and recovery are real coping tools, like the ones in today's toolkit.": "Descansar y recuperarse son herramientas reales para enfrentar el estrés, como las de hoy.",
+"Saying it out loud fights stigma: brain health is health.": "Decirlo en voz alta combate el estigma: la salud del cerebro es salud.",
+"Avoiding stress can make it bigger next time; facing it with tools builds skill.": "Evitar el estrés puede hacerlo más grande la próxima vez; enfrentarlo con herramientas crea habilidad.",
+"A day off doesn't fix the cause. The effort could go to more counselors and support.": "Un día libre no arregla la causa. Ese esfuerzo podría ir a más consejeros y apoyo."
 });

@@ -88,7 +88,8 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 .row{gap:8px;flex-wrap:wrap}
 .nb{border-radius:12px;padding:14px;position:relative}.nb .small{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}.nb1{background:#e1ebf7}.nb2{background:#fde4e6}.nb .dl{font-family:var(--font-display);font-size:26px;margin-top:6px}.nb1 .dl{color:#1d4f91}.nb2 .dl{color:#b4232f}
 </style>
-<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day4-feed-check.js"></script><script src="../i18n/i18n.js"></script></head>
+<script src="../i18n/es-common.js"></script><script src="../i18n/es-unit3-day4-feed-check.js"></script><script src="../i18n/i18n.js"></script><script src="../talk-breaks.js"></script>
+</head>
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Feed Check</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
@@ -104,14 +105,15 @@ function blank(){return {step:0,name:"",scores:{},answers:{}}}
 function load(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}}
 function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch(e){}}
 var S;
-if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
-S=load()||blank();
 var CFG={key:"feedCheck.u3d4.v1",tag:"u3d4",eyebrow:"Health · Unit 3 · Day 4",title:"Feed Check",short:"Feed Check",
  intro:"Your feed is full of health claims and “everybody’s doing it” posts. Some are true, some are twisted, and some are made up. In this simulation you’ll compare what people <b>think</b> is normal with what’s <b>real</b>, check posts the way a fact-checker does, and fix a post that spreads a false norm.",
  scored:["norm","feed","lat","trace","exit1"],
  parts:[["What’s the real norm?",["norm"]],["Scroll the feed",["feed"]],["Read sideways",["lat"]],["Trace the claim",["trace"]],["Exit question",["exit1"]]],
  written:[["My rewritten post","rewrite"],["Norms and checking","exit"]],
  extra:function(){var g=S.answers.guess||{};var k=Object.keys(g);if(!k.length)return "";return '<p class="small">My guesses vs. real: '+NORMS.map(function(n,i){return "<span>"+esc(n.s)+"</span> "+(g[i]!==undefined?g[i]:"?")+"% vs. "+n.r+"%"}).join(" · ")+'</p>'}};
+// load saved work only after CFG exists (CFG.key was undefined here before, so a reload lost progress)
+if(location.search.indexOf("reset")>-1){try{localStorage.removeItem(CFG.key)}catch(e){}}
+S=load()||blank();
 var NORMS=[{q:"U.S. high school students who vaped in the past 30 days",r:7,src:"National Youth Tobacco Survey 2025",s:"Vaped"},
  {q:"U.S. high school students who drank alcohol in the past 30 days",r:22,src:"CDC Youth Risk Behavior Survey 2023",s:"Drank"},
  {q:"10th graders who used NO alcohol, cannabis or nicotine in the past 30 days",r:83,src:"Monitoring the Future 2026",s:"Used none"}];
@@ -243,7 +245,7 @@ function render(){
   var app=$("app");app.innerHTML="";window.__gate=null;
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";
   $("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   var last=STEPS.length-1;S.maxStep=Math.max(S.maxStep||0,S.step);
   if(S.step>=2&&S.step<last||S.step<S.maxStep&&S.step>=1){
     var nv=document.createElement("div");nv.className="row";nv.style.cssText="justify-content:space-between;margin:12px 0";

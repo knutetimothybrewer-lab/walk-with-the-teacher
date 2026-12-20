@@ -161,5 +161,14 @@ window.ES=Object.assign(window.ES||{},{
 "What is one I-statement you could actually use this week?": "¿Qué mensaje en primera persona podrías usar de verdad esta semana?",
 "Exit ticket": "Boleto de salida",
 "Name one healthy sign, one warning sign, and one place a teen could go for help.": "Nombra una señal sana, una señal de alerta y un lugar donde un adolescente puede pedir ayuda.",
-"LOVEIS to 22522": "LOVEIS al 22522"
+"LOVEIS to 22522": "LOVEIS al 22522",
+"Sharing your <b>live location</b> with a dating partner is caring, not controlling.": "Compartir tu <b>ubicación en tiempo real</b> con tu pareja es cuidar, no controlar.",
+"It can help someone get home safe at night.": "Puede ayudar a que alguien llegue a casa seguro de noche.",
+"If both people choose it and either can turn it off, it's fair.": "Si las dos personas lo eligen y cualquiera lo puede apagar, es justo.",
+"Checking where someone is all the time is a warning sign of control.": "Revisar todo el tiempo dónde está alguien es una señal de alerta de control.",
+"It can be hard to say no, or turn it off, without a fight.": "Puede ser difícil decir que no, o apagarlo, sin una pelea.",
+"Caring": "Cuidar",
+"Controlling": "Controlar",
+"+ Caring": "+ Cuidar",
+"+ Controlling": "+ Controlar"
 });

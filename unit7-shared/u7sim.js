@@ -62,7 +62,7 @@ U.state=function(){return S};
 
 function render(){var app=$("app");app.innerHTML="";
   $("prog").style.width=Math.round(S.step/(STEPS.length-1)*100)+"%";$("who").textContent=S.name||"";
-  STEPS[S.step](app);
+  STEPS[S.step](app);if(window.TALK)TALK.at(S.step,app);
   if(S.step>0&&S.step<STEPS.length-1){var nav=document.createElement("div");nav.className="navrow";
     var bk=document.createElement("button");bk.className="btn alt sm";bk.textContent=T("◀ Back");bk.onclick=function(){S.step--;save();render();scrollTo(0,0)};nav.appendChild(bk);
     if(S.max>S.step){var fw=document.createElement("button");fw.className="btn alt sm";fw.textContent=T("Forward ▶");fw.onclick=function(){S.step++;save();render();scrollTo(0,0)};nav.appendChild(fw);}
