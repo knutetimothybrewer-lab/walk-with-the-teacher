@@ -20,5 +20,6 @@ window.ES=Object.assign(window.ES||{},{
 "<b>First Five</b>Check, Call, Care. CPR and AED. Good Samaritan. Organ donation.": "<b>Primeros cinco</b>Revisa, llama, cuida. RCP y DEA. Buen Samaritano. Donación de órganos.",
 "<b>Home Base</b>Smoke and CO alarms, escape plan, poison, burns.": "<b>Base en casa</b>Alarmas de humo y CO, plan de escape, venenos, quemaduras.",
 "<b>Safe at Work</b>Sign colors, under-18 job rules, your OSHA rights.": "<b>Seguridad en el trabajo</b>Colores de letreros, reglas de trabajo para menores de 18, tus derechos de OSHA.",
-"Mission Safe: Unit 6 Test": "Misión Segura: examen de la Unidad 6"
+"Mission Safe: Unit 6 Test": "Misión Segura: examen de la Unidad 6",
+"Five days, one mission. Show what you’d do. A quick look back, then the unit test.": "Cinco días, una misión. Muestra lo que harías. Un repaso rápido y luego el examen de la unidad."
 });

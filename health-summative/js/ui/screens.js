@@ -223,14 +223,14 @@ function final(app) {
     h('h2', {}, 'Your next step'),
     h('p', {}, 'Whatever your score, here is something that matters more: you do not have to carry hard things alone. If something has been weighing on you, or on someone you care about, try this.'),
     h('ol', { class: 'steps' },
-      h('li', {}, h('strong', {}, 'Pick one trusted person.'), ' A parent or caregiver, a teacher, a coach, or your school counselor.'),
+      h('li', {}, h('strong', {}, 'Pick one trusted person.'), ' A parent or caregiver, a teacher, or a coach.'),
       h('li', {}, h('strong', {}, 'Choose a low-pressure moment.'), ' Walking somewhere, in the car, or after class.'),
       h('li', {}, h('strong', {}, 'Use an opener:'), h('span', { class: 'quote' }, '“Can I talk to you about something that’s been on my mind?”'))),
     h('ul', { class: 'crisis-list slim' },
       h('li', {}, h('strong', {}, '988 Suicide & Crisis Lifeline:'), ' call or text ', h('a', { href: 'tel:988' }, '988'), '. Free, private, 24/7.'),
       h('li', {}, h('strong', {}, 'Crisis Text Line:'), ' text ', h('b', {}, 'HOME'), ' to ', h('a', { href: 'sms:741741?body=HOME' }, '741741'), '.'),
       h('li', {}, h('strong', {}, 'Emergency:'), ' call ', h('a', { href: 'tel:911' }, '911'), '.'),
-      h('li', {}, h('strong', {}, 'At school:'), ' your school counselor is there for exactly this.')));
+      h('li', {}, h('strong', {}, 'At school:'), ' any adult you trust: a teacher, coach or nurse.')));
 
   const wrap = h('div', { class: 'final-wrap' }, node, next);
   const r0 = root(); clear(r0); r0.append(wrap); window.scrollTo(0, 0);

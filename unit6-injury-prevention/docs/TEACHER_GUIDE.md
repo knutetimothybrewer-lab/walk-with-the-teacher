@@ -5,7 +5,7 @@
 2. Each mission starts with a simulation. Five progress chips show what is left. The questions open only when every chip is done.
 3. Watch **Monitor** (teacher mode: type `HEALTH-TEACHER` in the class-code box, then your password). You see time left, mission and points per student. A student who loses Wi-Fi keeps their place and answers retry on their own.
 4. Students submit from the Review page; if time runs out the server submits for them.
-5. The hands-on CPR skills check and the Safety Fair stay in person. This test measures knowledge and decisions only.
+5. Students get their hands-on CPR and AED hours outside this class. This test measures knowledge and decisions only.
 
 ## Read the Sheet
 - **Master Dashboard**: one row per student (status, time, points, percent).

@@ -79,8 +79,9 @@ function start(opts) {
     }
     // never serve secrets even locally
     if (/^\/(authoring|private|vault|tests|tools|docs|node_modules)(\/|$)/.test(p)) { res.statusCode = 404; return res.end('not found'); }
-    let f = path.join(root, p === '/' ? 'index.html' : p);
-    if (!f.startsWith(root)) { res.statusCode = 403; return res.end('no'); }
+    // teacher-reset.js is shared by several units and sits one folder up
+    let f = p === '/teacher-reset.js' ? path.join(root, '..', p) : path.join(root, p === '/' ? 'index.html' : p);
+    if (p !== '/teacher-reset.js' && !f.startsWith(root)) { res.statusCode = 403; return res.end('no'); }
     fs.readFile(f, (err, data) => {
       if (err) { res.statusCode = 404; return res.end('not found'); }
       const type = MIME[path.extname(f)] || 'application/octet-stream';

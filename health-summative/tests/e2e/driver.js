@@ -24,6 +24,8 @@ export function allItems(stationIds) {
   }
   return out;
 }
+/** Every scored id except `keep`, for tests that run a few items (includes items config.js already turns off). */
+export const allBut = (keep) => content.stations.flatMap(st => st.entries.flatMap(e => e.block || [e])).filter(it => it.type !== 'explore' && !keep.includes(it.id)).map(it => it.id);
 export const totalPossible = () => allItems().reduce((s, x) => s + itemPoints(x.it), 0);
 
 /* ---------- strategy: what to do on each item ---------- */

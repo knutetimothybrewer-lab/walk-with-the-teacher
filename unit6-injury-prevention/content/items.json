@@ -514,7 +514,7 @@
       "n": 2,
       "title": "First Five Minutes",
       "theme": "medlab",
-      "intro": "The first minutes of an emergency matter most. Practice calm, correct steps in three emergencies and with an AED, then show what you know about calling 911, the Good Samaritan law and organ donation.",
+      "intro": "The first minutes of an emergency matter most. Practice calm, correct steps in an emergency and with an AED, then show what you know about calling 911, the Good Samaritan law and organ donation.",
       "targetMinutes": 14,
       "units": [
         {
@@ -526,19 +526,11 @@
               "t": "sim",
               "id": "rescue",
               "title": "Rescue practice",
-              "lead": "Handle three emergencies and one AED. You choose what to do and in what order. The scene reacts to what you do.",
+              "lead": "Handle the adult collapse and the AED. You choose what to do. The scene reacts to what you do. The drowning and infant scenes are extra practice if you want it; you do not need them to open the questions.",
               "chips": [
                 {
                   "id": "adult",
                   "label": "Finish the adult collapse scene"
-                },
-                {
-                  "id": "drowning",
-                  "label": "Finish the drowning scene"
-                },
-                {
-                  "id": "infant",
-                  "label": "Finish the infant scene"
                 },
                 {
                   "id": "aed",
@@ -553,8 +545,6 @@
           ],
           "gate": [
             "adult",
-            "drowning",
-            "infant",
             "aed"
           ],
           "readSecs": 480,
@@ -629,8 +619,6 @@
           ],
           "gate": [
             "adult",
-            "drowning",
-            "infant",
             "aed"
           ],
           "readSecs": 0,
@@ -720,8 +708,6 @@
           ],
           "gate": [
             "adult",
-            "drowning",
-            "infant",
             "aed"
           ],
           "readSecs": 0,
@@ -780,8 +766,6 @@
           ],
           "gate": [
             "adult",
-            "drowning",
-            "infant",
             "aed"
           ],
           "readSecs": 0,
@@ -839,8 +823,6 @@
           ],
           "gate": [
             "adult",
-            "drowning",
-            "infant",
             "aed"
           ],
           "readSecs": 0,
@@ -1792,6 +1774,6 @@
       ]
     }
   ],
-  "structureHash": "6cea1764e6ae89984921adaa0fb04d4664765474f3002b09513741938f9a8ffb",
+  "structureHash": "fbd591808472d7126e9754d3ec239144b23093e687d6012c32080dfbc1a8eef1",
   "points": 100
 }

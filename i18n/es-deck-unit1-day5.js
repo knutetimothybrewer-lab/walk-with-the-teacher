@@ -163,5 +163,14 @@ window.ES=Object.assign(window.ES||{},{
 "<b>7 / 7</b> · Strong week. Keep going, or add a little more.": "<b>7 / 7</b> · Semana fuerte. Sigue así o agrega un poco más.",
 "<b>7 / 7</b> · Strong week. Keep going, or add a little more. You came back after a miss: that's the habit that matters.": "<b>7 / 7</b> · Semana fuerte. Sigue así o agrega un poco más. Volviste después de fallar: ese es el hábito que importa.",
 "7 of 8": "7 de 8",
-"correctly.": "correctamente."
+"correctly.": "correctamente.",
+"How habits work": "Cómo funcionan los hábitos",
+"The habit loop": "El ciclo del hábito",
+"Cue": "Señal",
+"Routine": "Rutina",
+"Reward": "Recompensa",
+"The signal that starts it. Make it clear and the same every time: <b>after dinner</b>, not “sometime.”": "Lo que lo inicia. Que sea clara y siempre igual: <b>después de cenar</b>, no “algún día”.",
+"The habit itself. Keep it <b>small</b> and matched to your goal: walk one block.": "El hábito en sí. Que sea <b>pequeño</b> y vaya con tu meta: caminar una cuadra.",
+"Something good <b>right away</b>: check it off, or play your favorite song.": "Algo bueno <b>de inmediato</b>: márcalo como hecho o pon tu canción favorita.",
+"Two shortcuts. <b>Habit stacking:</b> “After I brush my teeth, I will fill my water bottle.” <b>Set up your space:</b> leave your sneakers by the door and your charger outside the bedroom.": "Dos atajos. <b>Encadenar hábitos:</b> “Después de cepillarme los dientes, llenaré mi botella de agua”. <b>Prepara tu espacio:</b> deja tus tenis junto a la puerta y tu cargador fuera del cuarto."
 });

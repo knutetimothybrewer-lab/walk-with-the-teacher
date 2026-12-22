@@ -157,7 +157,7 @@ async function completeRescueLab(page) {
     await page.waitForFunction(() => /Scene complete/.test((document.getElementById('scene-prog') || {}).textContent || ''), null, { timeout: 20000 });
     await page.locator('#auto-comp').uncheck({ force: true });
   };
-  await scene('adult', false); await scene('drowning', true); await scene('infant', true);
+  await scene('adult', false);   // the drowning and infant scenes are optional practice (not in the unlock gate)
   await page.click('#rtab-aed');
   await page.click('#aed-on'); await page.click('#aed-bare');
   await page.click('.pad-chip[data-pad=right]'); await page.click('[data-target=right]');

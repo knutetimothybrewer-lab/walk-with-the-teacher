@@ -144,5 +144,19 @@ window.ES=Object.assign(window.ES||{},{
 "Air Quality Index": "Índice de calidad del aire",
 "UV index": "Índice UV",
 "Feels like (°F)": "Sensación térmica (°F)",
-"Loading…": "Cargando…"
+"Loading…": "Cargando…",
+"When the water isn’t safe": "Cuando el agua no es segura",
+"Three kinds of water advisory": "Tres tipos de aviso sobre el agua",
+"Advisory": "Aviso",
+"What’s wrong": "Qué pasa",
+"Boil water": "Hervir el agua",
+"Do not drink": "No beber",
+"Do not use": "No usar",
+"<b>Germs</b> may be in it": "Puede tener <b>gérmenes</b>",
+"Boil it for 1 full minute, let it cool, then drink": "Hiérvela 1 minuto completo, déjala enfriar y luego bébela",
+"<b>Chemicals or toxins</b> may be in it": "Puede tener <b>químicos o toxinas</b>",
+"Drink and cook with bottled water. <b>Boiling won’t help</b>": "Bebe y cocina con agua embotellada. <b>Hervirla no ayuda</b>",
+"Even <b>touching</b> it could hurt you": "Hasta <b>tocarla</b> podría hacerte daño",
+"No drinking, cooking or washing with it": "No la bebas, no cocines ni te laves con ella",
+"Boiling kills germs. It does NOT remove chemicals or lead. Always follow what your local officials say.": "Hervir mata los gérmenes. NO quita los químicos ni el plomo. Sigue siempre lo que digan las autoridades locales."
 });

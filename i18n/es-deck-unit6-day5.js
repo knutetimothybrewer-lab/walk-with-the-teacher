@@ -97,5 +97,14 @@ window.ES=Object.assign(window.ES||{},{
 "A 15-year-old drops baskets into the deep fryer.": "Un joven de 15 años mete canastas en la freidora.",
 "Delaware bans workers under 16 from cooking with deep fryers.": "Delaware prohíbe que los trabajadores menores de 16 cocinen con freidoras.",
 "You refuse a task you believe is dangerous and report it to OSHA.": "Te niegas a hacer una tarea que crees que es peligrosa y la reportas a OSHA.",
-"It’s illegal for an employer to punish you for reporting a safety problem.": "Es ilegal que un empleador te castigue por reportar un problema de seguridad."
+"It’s illegal for an employer to punish you for reporting a safety problem.": "Es ilegal que un empleador te castigue por reportar un problema de seguridad.",
+"Five days, one mission. Show what you’d do. Review game first, then the unit test.": "Cinco días, una misión. Muestra lo que harías. Primero el juego de repaso, luego el examen de la unidad.",
+"How the game works": "Cómo funciona el juego",
+"Whiteboards up": "Arriba las pizarras",
+"Teams of 3–4. Each team gets a mini whiteboard (or paper).": "Equipos de 3–4. Cada equipo recibe una mini pizarra (o papel).",
+"A team picks a tile. <b>Every</b> team writes A, B, C or D and holds it up when the timer ends.": "Un equipo elige una casilla. <b>Todos</b> los equipos escriben A, B, C o D y la levantan cuando termina el tiempo.",
+"Right answer: your team gets the points. No penalty for a wrong answer.": "Respuesta correcta: tu equipo gana los puntos. No se pierde nada por una respuesta incorrecta.",
+"The team with the most points picks the next tile.": "El equipo con más puntos elige la siguiente casilla.",
+"Game show": "Concurso",
+"Mission Safe review": "Repaso de Misión Segura"
 });

@@ -39,7 +39,7 @@
 | **L6.2** | 6 | Describe the financial and social consequences of problem gambling and how they feed each other. | Day 4 slides (Spot It, Decide Well, Speak Up) slide 4 | c6-help, c6-synth |
 | **L6.3** | 6 | Apply the 5-step decision-making model to a gambling-related risk scenario. | Day 4 slides (Spot It, Decide Well, Speak Up) slides 5–6; Day 4 lesson plan (Day4_Healthy_Decision_Making_Help) | c6-model |
 | **L6.4** | 6 | Use refusal skills: say no clearly and calmly, offer an alternative, hold your ground. | Day 4 slides (Spot It, Decide Well, Speak Up) slides 7–9 | c6-refuse |
-| **L6.5** | 6 | Choose supportive responses and help resources (school counselor, trusted adult, National Problem Gambling Helpline); explain why secrecy is unsafe. | Day 4 lesson plan (Day4_Healthy_Decision_Making_Help) (Closure); Unit 5 Inquiry-Based Summative (existing) Part IV | c6-help |
+| **L6.5** | 6 | Choose supportive responses and help resources (trusted adult at school or at home, National Problem Gambling Helpline); explain why secrecy is unsafe. | Day 4 lesson plan (Day4_Healthy_Decision_Making_Help) (Closure); Unit 5 Inquiry-Based Summative (existing) Part IV | c6-help |
 | **L6.6** | 6 | Synthesize evidence from math, psychology, marketing and decision-making to evaluate a claim about gambling. | Unit 5 Inquiry-Based Summative (existing) Q25 (Final Synthesis) | c6-synth |
 
 ## Coverage by uploaded file
