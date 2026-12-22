@@ -61,7 +61,7 @@ window.ES=Object.assign(window.ES||{},{
 "With a partner, find 3 hazards in this room or your shop. For each: what could happen, which sign or rule controls it, and who you’d tell.": "Con un compañero, encuentra 3 peligros en este salón o en tu taller. Para cada uno: qué podría pasar, qué letrero o regla lo controla y a quién le dirías.",
 "▶ Shop check · 10 min": "▶ Revisión del taller · 10 min",
 "Your manager at the deli asks you, 17, to clean the meat slicer while it’s still running. What’s the best move?": "Tu gerente en la tienda de embutidos te pide a ti, de 17, que limpies la rebanadora mientras sigue encendida. ¿Qué es lo mejor?",
-"Do it fast, carefully, so you don’t get in trouble": "Hacerlo rápido y con cuidado para no meterte en problemas",
+"Do it fast but carefully, so you don’t get in trouble": "Hacerlo rápido pero con cuidado para no meterte en problemas",
 "Say no; under-18s can’t run slicers, and it’s unsafe": "Decir que no; los menores de 18 no pueden usar rebanadoras, y no es seguro",
 "Ask a coworker to hold the switch while you clean": "Pedirle a un compañero que sostenga el interruptor mientras limpias",
 "Wear thick gloves so the blade can’t cut you": "Usar guantes gruesos para que la cuchilla no te corte",

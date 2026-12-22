@@ -1,7 +1,7 @@
 window.ES=Object.assign(window.ES||{},{
 "Food Line": "Línea de la comida",
 "Food Line Results": "Resultados de Línea de la comida",
-"Worried about having enough food? You're not alone. Free school breakfast and lunch, SNAP and local food pantries can help. Ask the school counselor or nurse, or dial 211 to find food help near you.": "¿Te preocupa no tener suficiente comida? No estás solo. El desayuno y almuerzo escolar gratis, SNAP y los bancos de comida locales pueden ayudar. Pregunta al consejero o a la enfermera escolar, o marca 211 para encontrar ayuda con comida cerca de ti.",
+"Worried about having enough food? You're not alone. Free school breakfast and lunch, SNAP and local food pantries can help. Ask the school nurse or a trusted adult at school, or dial 211 to find food help near you.": "¿Te preocupa no tener suficiente comida? No estás solo. El desayuno y almuerzo escolar gratis, SNAP y los bancos de comida locales pueden ayudar. Pregunta a la enfermera escolar o a un adulto de confianza en la escuela, o marca 211 para encontrar ayuda con comida cerca de ti.",
 "Health · Unit 7 · Day 5": "Salud · Unidad 7 · Día 5",
 "Every bite rides a line from farm to factory to store to you. In this lab you'll sort foods by how processed they are, read the data, find out who decides what's on your plate, build a real day of food for $10 and check what you saw in Food, Inc. 2.": "Cada bocado viaja por una línea de la granja a la fábrica, a la tienda y a ti. En este laboratorio clasificarás alimentos según qué tan procesados están, leerás los datos, descubrirás quién decide qué hay en tu plato, armarás un día real de comida con $10 y revisarás lo que viste en Food, Inc. 2.",
 "Line 1 · How processed?": "Línea 1 · ¿Qué tan procesado?",

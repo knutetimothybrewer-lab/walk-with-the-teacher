@@ -171,7 +171,7 @@ function stepHabit(app){
     $("gg").innerHTML=G.map(function(x){return '<div class="gg '+(x[2]?"ok":"no")+'"><div><div>'+x[0]+'</div><div class="tgt">'+x[3]+'</div></div><b>'+x[1]+'</b><span class="ck">'+(x[2]?"✓":"")+'</span></div>'}).join("");
     save();var all=G.every(function(x){return x[2]});if(all&&!asked){asked=true;quiz()}}
   function quiz(){var q=$("q");q.innerHTML='<div class="card"><h3>Mission complete. Now explain it.</h3></div><div id="m1"></div><div id="m2"></div>';
-    mcq($("m1"),"mech1","Cutting salt lowers blood pressure. Why?",["Salt dissolves the plaque in arteries","Less sodium means less extra water in the blood","Salt makes the heart beat more slowly","Less salt lowers the sugar in the blood"],1,
+    mcq($("m1"),"mech1","Cutting salt lowers blood pressure. Why?",["Salt dissolves the plaque in arteries","Less sodium means less extra water in the blood","Salt makes the heart beat more slowly","Less salt lowers the amount of sugar in the blood"],1,
      "Sodium holds water in the body. Less sodium means less fluid pushing on the artery walls, so pressure drops.",function(){
      mcq($("m2"),"mech2","More walking lowers blood sugar. What is happening inside?",["Walking burns off cholesterol in the blood","Working muscles pull sugar out of the blood","Walking makes the pancreas stop making insulin","Sweat carries the extra sugar out of the body"],1,
       "Active muscles soak up glucose for fuel, even with less insulin. That is why movement is one of the best tools against prediabetes.",function(){nextBtn($("m2"),"Next: can you change it?",true)})});}

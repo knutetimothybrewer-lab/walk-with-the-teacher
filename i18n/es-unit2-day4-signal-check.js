@@ -68,7 +68,7 @@ window.ES=Object.assign(window.ES||{},{
 "Now what's the best next step?": "¿Y ahora cuál es el mejor siguiente paso?",
 "Keep watching and stay close to them": "Sigue observando y quédate cerca",
 "Check in and ask how they're really doing": "Acércate y pregunta cómo está de verdad",
-"Tell a trusted adult, like the counselor": "Dile a un adulto de confianza, como el consejero",
+"Tell a trusted adult at home or at school": "Dile a un adulto de confianza en casa o en la escuela",
 "Get help right now: an adult, 988 or 911": "Busca ayuda ya: un adulto, el 988 o el 911",
 "Use D.I.I.S.: how long, how strong, how much in the way, and any safety concern.": "Usa D.I.I.S.: cuánto tiempo, qué tan fuerte, cuánto estorba y si hay alguna preocupación de seguridad.",
 "Next week card": "Tarjeta de la semana siguiente",

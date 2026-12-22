@@ -48,7 +48,7 @@ window.ES=Object.assign(window.ES||{},{
 "Click again to confirm.": "Haz clic otra vez para confirmar.",
 "Score:": "Nota:",
 "Code:": "Código:",
-"<b>Need help now?</b> Call or text <b>988</b> any time · Text <b>HOME</b> to <b>741741</b> · Delaware youth crisis line <b>1-800-969-4357</b> · In danger: <b>911</b> · Or talk to your counselor or teacher.": "<b>¿Necesitas ayuda ahora?</b> Llama o envía un mensaje de texto al <b>988</b> a cualquier hora · Envía <b>HOME</b> al <b>741741</b> · Línea de crisis juvenil de Delaware <b>1-800-969-4357</b> · En peligro: <b>911</b> · O habla con tu consejero o maestro.",
+"<b>Need help now?</b> Call or text <b>988</b> any time · Text <b>HOME</b> to <b>741741</b> · Delaware youth crisis line <b>1-800-969-4357</b> · In danger: <b>911</b> · Or talk to a trusted adult at school.": "<b>¿Necesitas ayuda ahora?</b> Llama o envía un mensaje de texto al <b>988</b> a cualquier hora · Envía <b>HOME</b> al <b>741741</b> · Línea de crisis juvenil de Delaware <b>1-800-969-4357</b> · En peligro: <b>911</b> · O habla con un adulto de confianza en la escuela.",
 "Myth": "Mito",
 "Fact": "Hecho",
 "Next: bonus challenge": "Siguiente: desafío extra",

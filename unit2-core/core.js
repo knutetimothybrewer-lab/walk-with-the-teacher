@@ -125,6 +125,6 @@ function render(){var app=$("app");app.innerHTML="";S.step=Math.min(S.step,STEPS
   var nav=document.createElement("div");nav.className="navb";if(S.step>0&&S.step<STEPS.length-1){var b=document.createElement("button");b.className="btn alt";b.textContent="◀ "+T("Back");b.onclick=function(){S.step--;save();render();scrollTo(0,0)};nav.appendChild(b);app.appendChild(nav);}}
 window.U2={S:function(){return S},save:save,esc:esc,T:T,shuffle:shuffle,mcq:mcq,chain:chain,sorter:sorter,nextBtn:nextBtn,writeBox:writeBox,gate:gate,head:head,$:$,alertBox:alertBox,render:function(){render()}};
 document.addEventListener("DOMContentLoaded",function(){
-  var h=document.createElement("div");h.className="help";h.innerHTML=C.help||'<b>Need help now?</b> Call or text <b>988</b> any time · Text <b>HOME</b> to <b>741741</b> · Delaware youth crisis line <b>1-800-969-4357</b> · In danger: <b>911</b> · Or talk to your counselor or teacher.';
+  var h=document.createElement("div");h.className="help";h.innerHTML=C.help||'<b>Need help now?</b> Call or text <b>988</b> any time · Text <b>HOME</b> to <b>741741</b> · Delaware youth crisis line <b>1-800-969-4357</b> · In danger: <b>911</b> · Or talk to a trusted adult at school.';
   document.body.appendChild(h);render();});
 })();

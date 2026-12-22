@@ -84,7 +84,7 @@ window.ES=Object.assign(window.ES||{},{
 "Another issue": "Otro problema",
 "Must be approved by your teacher first.": "Tu maestro debe aprobarlo primero.",
 "Every block safe to be outside": "Cada cuadra segura para estar afuera",
-"This topic may be close to home for some people. Write about conditions and systems, not about people you know. If it brings anything up for you, talk with your teacher or counselor. You can switch topics.": "Este tema puede tocar de cerca a algunas personas. Escribe sobre condiciones y sistemas, no sobre gente que conoces. Si te remueve algo, habla con tu maestro o consejero. Puedes cambiar de tema.",
+"This topic may be close to home for some people. Write about conditions and systems, not about people you know. If it brings anything up for you, talk with your teacher or another trusted adult. You can switch topics.": "Este tema puede tocar de cerca a algunas personas. Escribe sobre condiciones y sistemas, no sobre gente que conoces. Si te remueve algo, habla con tu maestro u otro adulto de confianza. Puedes cambiar de tema.",
 "Look it up (4 minutes): skim, don’t copy": "Búscalo (4 minutos): lee por encima, no copies",
 "Open one or two of these and find out what is happening <b>in Wilmington</b> right now.": "Abre uno o dos de estos y averigua qué está pasando <b>en Wilmington</b> ahora mismo.",
 "Part of Wilmington": "Parte de Wilmington",

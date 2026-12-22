@@ -21,7 +21,7 @@ window.ES=Object.assign(window.ES||{},{
 "Specific and Relevant": "Específica y Relevante",
 "Achievable and Time-bound": "Alcanzable y Con fecha límite",
 "Measurable and Specific": "Medible y Específica",
-"Relevant and Measurable": "Relevante y Medible",
+"Relevant, Specific and Measurable": "Relevante, Específica y Medible",
 "It is measurable (10,000), but a 7,000-step jump isn't realistic, and one day isn't a time frame for a habit.": "Es medible (10,000), pero un salto de 7,000 pasos no es realista, y un día no es un plazo para un hábito.",
 "Try adding 2,000 a day for a week.": "Prueba sumar 2,000 al día durante una semana.",
 "Next: build your goal": "Siguiente: construye tu meta",

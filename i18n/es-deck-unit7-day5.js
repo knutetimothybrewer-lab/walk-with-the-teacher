@@ -78,7 +78,7 @@ window.ES=Object.assign(window.ES||{},{
 "In the Hall experiment, why did the researchers offer <b>both diets the same calories, sugar, fat, fiber and salt</b>?": "En el experimento de Hall, ¿por qué los investigadores ofrecieron <b>las mismas calorías, azúcar, grasa, fibra y sal en ambas dietas</b>?",
 "To make the meals cheaper for the NIH budget": "Para que las comidas costaran menos al presupuesto de los NIH",
 "So processing was the only thing that changed": "Para que el procesamiento fuera lo único que cambiara",
-"Because the law requires all diets to match": "Porque la ley exige que todas las dietas sean iguales",
+"Because the law requires all study diets to match": "Porque la ley exige que todas las dietas de un estudio sean iguales",
 "So people would like both diets equally": "Para que a la gente le gustaran las dos dietas por igual",
 "Keeping everything else the same (controlled variables) means the difference in how much people ate can be linked to <b>processing</b>.": "Mantener todo lo demás igual (variables controladas) permite relacionar la diferencia en cuánto comieron con el <b>procesamiento</b>.",
 "Who decides what's on your plate?": "¿Quién decide qué hay en tu plato?",

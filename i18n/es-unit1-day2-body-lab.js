@@ -141,7 +141,7 @@ window.ES=Object.assign(window.ES||{},{
 "Salt dissolves the plaque in arteries": "La sal disuelve la placa de las arterias",
 "Less sodium means less extra water in the blood": "Menos sodio significa menos agua extra en la sangre",
 "Salt makes the heart beat more slowly": "La sal hace que el corazón lata más lento",
-"Less salt lowers the sugar in the blood": "Menos sal baja el azúcar en la sangre",
+"Less salt lowers the amount of sugar in the blood": "Menos sal baja la cantidad de azúcar en la sangre",
 "Sodium holds water in the body.": "El sodio retiene agua en el cuerpo.",
 "Less sodium means less fluid pushing on the artery walls, so pressure drops.": "Menos sodio significa menos líquido empujando las paredes de las arterias, así que la presión baja.",
 "More walking lowers blood sugar. What is happening inside?": "Caminar más baja el azúcar en la sangre. ¿Qué pasa por dentro?",

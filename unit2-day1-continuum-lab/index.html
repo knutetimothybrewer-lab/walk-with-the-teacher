@@ -52,7 +52,7 @@ function teenBox(p,txt,cls){return '<div class="teen'+(cls?" "+cls:"")+'"><div c
 function stepWeather(app){
   U2.head(app,"Part 1 · Inner weather","Where are they today?",'<p>Everyone has mental health: how you think, feel, act and connect. It isn\u2019t \u201cfine\u201d or \u201cbroken.\u201d It moves along a <b>continuum</b>, like weather.</p><div class="band">'+ZONES.map(function(z){return '<div style="background:'+z[2]+'"><span>'+z[0]+'</span>'+U2.T(z[1])+'</div>'}).join("")+'</div><p class="note">The zones are a teaching model, not a diagnosis. Everyone moves along it.</p>');
   var h=document.createElement("div");app.appendChild(h);
-  U2.mcq(h,"def1","Which statement about mental health is true?",["Only people with a diagnosis have mental health","Everyone has mental health, and it changes over time","Mental health stays the same once you're a teenager","Mental health only means how happy you are each day"],1,"Everyone has mental health, the same way everyone has physical health, and it moves over time.",function(){
+  U2.mcq(h,"def1","Which statement about mental health is true?",["Only people with a diagnosis have mental health","Everyone has mental health, and it changes over time","Mental health stays the same once you're a teenager","Mental health only means how happy you feel on each day"],1,"Everyone has mental health, the same way everyone has physical health, and it moves over time.",function(){
     var q=TEENS.map(function(p,i){return ["z"+i,p.n+": "+p.t+" Which zone fits best today?",ZONES.map(function(z){return z[0]+" "+z[1]}),p.z,p.why]});
     var d=document.createElement("div");h.appendChild(d);
     U2.chain(d,q,function(){U2.nextBtn(app,U2.T("Next: two weeks later"),true)});});
@@ -68,7 +68,7 @@ function stepFactors(app){
   U2.head(app,"Part 3 · Risk or protective?","Sort the factors",'<p><b>Risk factors</b> make struggling more likely. <b>Protective factors</b> make it less likely, and they can outweigh risks. Tap a factor, then tap its group.</p>');
   U2.sorter(app,"sortRP",FACT.map(function(f){return {t:f[0],g:f[1]?1:0}}),[{t:"Risk factor",h:"Raises the chance of struggling"},{t:"Protective factor",h:"Helps people cope and bounce back"}],function(){
     var d=document.createElement("div");app.appendChild(d);
-    U2.mcq(d,"rp2","Tyler and Dev both had risk factors. What helped Tyler move back toward thriving?",["The problem went away on its own","A trusted adult noticed and connected him to help","He kept it a secret so no one would worry","He stopped sleeping so he could get more done"],1,"Protective factors, like one trusted adult and getting support, can outweigh risks.",function(){U2.nextBtn(app,U2.T("Next: two different scales"),true)});});
+    U2.mcq(d,"rp2","Tyler and Dev both had risk factors. What helped Tyler move back toward thriving?",["The problem went away on its own","A trusted adult noticed and connected him to help","He kept it a secret so no one would worry","He stopped sleeping so that he could get more work done"],1,"Protective factors, like one trusted adult and getting support, can outweigh risks.",function(){U2.nextBtn(app,U2.T("Next: two different scales"),true)});});
 }
 var QUAD=["Flourishing, no illness","Flourishing with a diagnosis","Struggling, no illness","Struggling with a diagnosis"];
 var DUAL=[

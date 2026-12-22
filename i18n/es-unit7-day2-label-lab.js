@@ -2,7 +2,7 @@ window.ES=Object.assign(window.ES||{},{
 "Label Lab":"Laboratorio de etiquetas",
 "Label Lab Results":"Resultados del Laboratorio de etiquetas",
 "Health · Unit 7 · Day 2":"Salud · Unidad 7 · Día 2",
-"Questions about caffeine, energy drinks or eating? Talk to your school nurse or counselor. Chest pain, a racing heart or fainting after caffeine: get help right away.":"¿Preguntas sobre la cafeína, las bebidas energéticas o cómo comes? Habla con la enfermera o el consejero de tu escuela. Dolor de pecho, el corazón acelerado o un desmayo después de la cafeína: busca ayuda de inmediato.",
+"Questions about caffeine, energy drinks or eating? Talk to the school nurse or a trusted adult at school. Chest pain, a racing heart or fainting after caffeine: get help right away.":"¿Preguntas sobre la cafeína, las bebidas energéticas o cómo comes? Habla con la enfermera escolar o un adulto de confianza en la escuela. Dolor de pecho, el corazón acelerado o un desmayo después de la cafeína: busca ayuda de inmediato.",
 "The front of the package sells. The back tells. In this lab you'll read a real-style label, do serving math, compare two products, stack the sugar in drinks and check caffeine against the teen limit.":"El frente del paquete vende. La parte de atrás cuenta la verdad. En este laboratorio leerás una etiqueta realista, harás matemáticas de porciones, compararás dos productos, apilarás el azúcar de las bebidas y revisarás la cafeína contra el límite para adolescentes.",
 "Part 1 · Read a label":"Parte 1 · Lee una etiqueta",
 "Six spots that matter":"Seis lugares que importan",

@@ -44,7 +44,7 @@ function stepHB(app){
     var d=document.createElement("div");app.appendChild(d);
     U2.mcq(d,"hb2","Why does vaping or drinking to calm down backfire?",["It works really well, but it just costs way too much money","Withdrawal makes anxiety worse, so you need more","It only backfires for adults, and it never backfires for teens","It has no effect on stress in either direction"],1,"Nicotine and alcohol withdrawal feel like anxiety, so the 'fix' keeps the stress cycle going.",function(){U2.nextBtn(app,U2.T("Next: three kinds of tools"),true)});});
 }
-var KT=[["Box breathing",0],["A walk or shooting hoops",0],["Listening to calm music",0],["Breaking homework into small steps",1],["Asking a teacher for an extension",1],["Saying no to one extra commitment",1],["Talking to a friend",2],["Seeing the school counselor",2],["Calling a grandparent",2]];
+var KT=[["Box breathing",0],["A walk or shooting hoops",0],["Listening to calm music",0],["Breaking homework into small steps",1],["Asking a teacher for an extension",1],["Saying no to one extra commitment",1],["Talking to a friend",2],["Talking to an adult at school",2],["Calling a grandparent",2]];
 function stepKinds(app){
   U2.head(app,"Part 2 · Three kinds of tools","Calm the body · Shrink the problem · Reach out",'<p>Some tools <b>calm the body</b> (they turn the alarm down). Some <b>shrink the problem</b> (the stressor gets smaller). Some <b>reach out</b> to people. A good toolkit has all three.</p>');
   U2.sorter(app,"sortKT",KT.map(function(x){return {t:x[0],g:x[1]}}),[{t:"Calm the body",h:"Turns the alarm down"},{t:"Shrink the problem",h:"Makes the stressor smaller"},{t:"Reach out",h:"Gets support from people"}],function(){
@@ -125,7 +125,7 @@ window.SIM={key:"u2d3.toolkit.v1",title:"The Toolkit",unit:"Unit 2 · Day 3",tag
  scoreIds:["sortHB","hb2","sortKT","k1","k2","mac0","mac1","mac2","mac3","mac4","mac5","mac6","exit1","exit2"],
  written:[["rateText","My tool ratings:"],["picksText","My two tools this week:"],["if1","If-then plan #1:"],["if2","If-then plan #2:"],["ex1","The tool that worked best for me:"],["ex2","Coping that helps vs. backfires:"]],
  challenge:[
-  ["What percent of U.S. teens said they're online “almost constantly” in 2024?",["About 10%","About 25%","About 46%","About 80%"],2,"46%, up from 24% in 2014–15 (Pew Research Center)."],
+  ["What percent of U.S. teens said they're online “almost constantly” in 2025?",["About 10%","About 25%","About 40%","About 80%"],2,"40%, up from 24% in 2014–15 (Pew Research Center)."],
   ["Cal Newport's term for almost never having time alone with your own thoughts is…",["Solitude deprivation","A digital detox","Fear of missing out (FOMO)","Screen fatigue syndrome"],0,"Solitude deprivation (Newport, Digital Minimalism, 2019)."],
   ["In the 2023 review of 97 reviews, physical activity's effect on depression symptoms was…",["Zero","About as large as therapy or medication","Ten times larger than any other kind of treatment","Only found in adults over 65"],1,"About as large as therapy or medication for mild to moderate symptoms (British Journal of Sports Medicine, 2023)."],
   ["In box breathing, how many seconds is each side of the box?",["2","4","8","10"],1,"4 in, 4 hold, 4 out, 4 hold."],
