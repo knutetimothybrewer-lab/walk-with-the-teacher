@@ -2,7 +2,7 @@ window.ES=Object.assign(window.ES||{},{
 "Fuel Lab": "Laboratorio de combustible",
 "Fuel Lab Results": "Resultados del Laboratorio de combustible",
 "Health · Unit 7 · Day 1": "Salud · Unidad 7 · Día 1",
-"Questions about food, your body or eating? Talk to your school nurse or counselor. If eating ever feels out of control, the ANAD helpline is <b>1-888-375-7767</b>.": "¿Preguntas sobre la comida, tu cuerpo o cómo comes? Habla con la enfermera o el consejero de tu escuela. Si alguna vez sientes que comer está fuera de control, la línea de ayuda de ANAD es <b>1-888-375-7767</b>.",
+"Questions about food, your body or eating? Talk to the school nurse or a trusted adult at school. If eating ever feels out of control, the ANAD helpline is <b>1-888-375-7767</b>.": "¿Preguntas sobre la comida, tu cuerpo o cómo comes? Habla con la enfermera escolar o un adulto de confianza en la escuela. Si alguna vez sientes que comer está fuera de control, la línea de ayuda de ANAD es <b>1-888-375-7767</b>.",
 "Food is chemistry. In this lab you'll meet the six things your body runs on, do the energy math, sort foods, and fix three real-feeling teen days using the 2026 federal food guide.": "La comida es química. En este laboratorio conocerás las seis cosas que necesita tu cuerpo, harás las matemáticas de la energía, clasificarás alimentos y arreglarás tres días de adolescentes con la guía federal de alimentación de 2026.",
 "Part 1 · The elements": "Parte 1 · Los elementos",
 "Six things your body runs on": "Seis cosas que necesita tu cuerpo",

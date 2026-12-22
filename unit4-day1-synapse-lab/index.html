@@ -85,7 +85,7 @@ canvas{width:100%;height:auto;background:#0f1a2b;border-radius:12px;display:bloc
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Synapse Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app"></main>
-<div class="help">Worried about yourself or someone else? Talk to your school counselor, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b> (free, confidential, 24/7). Delaware: <b>HelpIsHereDE.com</b>. If someone won’t wake up or is barely breathing, call <b>911</b> and give <b>naloxone</b> (Narcan) if you have it.</div>
+<div class="help">Worried about yourself or someone else? Talk to a trusted adult at school, or call or text <b>988</b>. SAMHSA Helpline: <b>1-800-662-4357</b> (free, confidential, 24/7). Delaware: <b>HelpIsHereDE.com</b>. If someone won’t wake up or is barely breathing, call <b>911</b> and give <b>naloxone</b> (Narcan) if you have it.</div>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -256,7 +256,7 @@ function stepLab(app){
   // rebuild log
   ["natural","drug","tolerance","withdrawal","recovery"].forEach(function(k){if(L.runs[k])logRow(k,"—",L.runs[k].rec||"",L.runs[k].signal)});
   var QS={
-    natural:["The natural reward locked in "+(L.runs.natural?L.runs.natural.signal:"a few")+" dots. What does that signal tell the brain?",["“That was good. Remember it and do it again.”","“Stop all activity.”","“You are in danger.”","Nothing; dopamine has no effect."],0,"Dopamine is a learning signal: it marks what was rewarding so you'll repeat it. That's helpful for food and friends."],
+    natural:["The natural reward locked in "+(L.runs.natural?L.runs.natural.signal:"a few")+" dots. What does that signal tell the brain?",["“That was good. Remember it and do it again.”","“Stop everything. This is not worth repeating.”","“You are in danger. Get away from here now.”","Nothing; dopamine has no effect."],0,"Dopamine is a learning signal: it marks what was rewarding so you'll repeat it. That's helpful for food and friends."],
     drug:["Compared with Round 1, what happened with the drug?",["The signal stayed about the same as the natural reward","The receptors disappeared and the signal dropped to zero","Receptors filled and blocked pumps kept dopamine there","Less dopamine was released than in Round 1"],2,"The drug maxed out the signal and kept it there. The brain learns, “This matters more than anything.”"],
     tolerance:["After repeated use, the same dose gave a smaller signal. What is this called, and why did it happen?",["Withdrawal: the drug left the body, so the signal dropped","Recovery: the brain healed and needs less of the drug now","Addiction: the person chose to use more each time","Tolerance: fewer receptors, so the same dose does less"],3,"That's tolerance. To get the old feeling back, a person would need more of the drug, which raises the risk of harm."],
     withdrawal:["The natural reward now gives a signal below the dashed Round 1 line. What does this model?",["Tolerance: the drug now needs a bigger dose to work","Recovery: the brain is resetting back to a healthy normal","Withdrawal: without the drug, normal life feels flat","An allergic reaction to the drug wearing off"],2,"This is withdrawal. When a person needs the drug just to feel normal, that's physical dependence."],

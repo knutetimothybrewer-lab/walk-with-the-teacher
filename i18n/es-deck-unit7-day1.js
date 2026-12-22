@@ -111,7 +111,7 @@ window.ES=Object.assign(window.ES||{},{
 "A glazed donut and a soda": "Una dona glaseada y un refresco",
 "Eggs, whole-wheat toast and an orange": "Huevos, pan tostado integral y una naranja",
 "A bowl of plain white rice": "Un plato de arroz blanco solo",
-"A sports drink and a protein bar": "Una bebida deportiva y una barra de proteína",
+"A large sports drink and a protein bar": "Una bebida deportiva grande y una barra de proteína",
 "<b>Eggs (protein and fat), whole-wheat toast (carbs and fiber), an orange (carbs, fiber, vitamin C).</b> Balance, not perfection.": "<b>Huevos (proteína y grasa), pan integral (carbohidratos y fibra), una naranja (carbohidratos, fibra, vitamina C).</b> Equilibrio, no perfección.",
 "Hands-on · 20 minutes": "Actividad práctica · 20 minutos",
 "Food card sort, then Build-a-Day": "Clasifica las tarjetas y luego arma un día",

@@ -110,7 +110,7 @@ window.ES=Object.assign(window.ES||{},{
 "Where to go": "Adónde ir",
 "School nurse or school-based health center, your doctor, or a Delaware public health clinic.": "La enfermera escolar o el centro de salud escolar, tu médico o una clínica de salud pública de Delaware.",
 "Talk to someone": "Habla con alguien",
-"A parent or trusted adult can help. Questions? Ask the school nurse or counselor.": "Un padre o un adulto de confianza puede ayudar. ¿Preguntas? Habla con la enfermera o el consejero escolar.",
+"A parent or trusted adult can help. Questions? Ask the school nurse.": "Un padre o un adulto de confianza puede ayudar. ¿Preguntas? Habla con la enfermera escolar.",
 "A provider may still choose to share information with parents. Ask about privacy when you call.": "Un proveedor de salud igual puede decidir compartir información con los padres. Pregunta sobre la privacidad cuando llames.",
 "Quick check": "Repaso rápido",
 "Which method removes the risk of sexually spread STIs completely?": "¿Qué método elimina por completo el riesgo de ITS de transmisión sexual?",

@@ -86,7 +86,7 @@ select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--
 <body>
 <div class="bar"><div class="bar-in"><span class="brand">Slot Machine Lab</span><div class="prog"><i id="prog"></i></div><span class="who" id="who"></span></div></div>
 <main class="wrap" id="app" aria-live="polite"></main>
-<div class="help">Feeling stuck, anxious or down? Talk to your school counselor, or call or text <b>988</b> (Suicide &amp; Crisis Lifeline). Worried about gambling? Call <b>1-800-MY-RESET</b> or the Delaware Gambling Helpline, <b>888-850-8888</b>.</div>
+<div class="help">Feeling stuck, anxious or down? Talk to a trusted adult at school, or call or text <b>988</b> (Suicide &amp; Crisis Lifeline). Worried about gambling? Call <b>1-800-MY-RESET</b> or the Delaware Gambling Helpline, <b>888-850-8888</b>.</div>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -250,7 +250,7 @@ function stepAudit(app){
   AUDIT.forEach(function(c,i){var d=document.createElement("div");d.className="row";d.style.cssText="margin:8px 0;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px";d.innerHTML='<span style="flex:1;min-width:240px">'+esc(c[1])+'</span>';
     [["y","Yes"],["n","No"]].forEach(function(o){var b=document.createElement("button");b.className=A[i]===o[0]?"btn":"btn alt";b.textContent=o[1];b.onclick=function(){A[i]=o[0];save();stepAudit(app)};d.appendChild(b);});$("al").appendChild(d);});
   if(Object.keys(A).length===AUDIT.length){var n=AUDIT.filter(function(c,i){return A[i]==="y"}).length;
-    $("afb").innerHTML='<div class="fb '+(n>=5?"bad":"good")+'">You said yes to <b>'+n+' of 9</b>. '+(n>=5?"For gaming, researchers proposed 5 or more in a year as a sign of a problem. This is not a diagnosis, but it’s worth paying attention to. The plan in the next step can help, and a school counselor is a good person to talk to.":n>=3?"Some of these are showing up. That’s common, and it’s a good time to make a plan before habits get stronger.":"Your habits look fairly balanced right now. The next step can help you keep it that way.")+'</div>';
+    $("afb").innerHTML='<div class="fb '+(n>=5?"bad":"good")+'">You said yes to <b>'+n+' of 9</b>. '+(n>=5?"For gaming, researchers proposed 5 or more in a year as a sign of a problem. This is not a diagnosis, but it’s worth paying attention to. The plan in the next step can help, and a trusted adult at school is a good person to talk to.":n>=3?"Some of these are showing up. That’s common, and it’s a good time to make a plan before habits get stronger.":"Your habits look fairly balanced right now. The next step can help you keep it that way.")+'</div>';
     nextBtn($("afb"),"Next: make a plan",true);}
 }
 
