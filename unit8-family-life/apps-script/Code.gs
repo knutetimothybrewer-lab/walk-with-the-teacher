@@ -734,7 +734,7 @@ var W8Core = (function () {
             if (inp.classCodes[b] != null) {
               var c = normCode(inp.classCodes[b]);
               if (c.length < 4 || c.length > 24 || !/^[A-Z0-9_-]+$/.test(c)) fail('BAD_INPUT', 'Class codes must be 4 to 24 letters or numbers (' + b + ').');
-              if (c === 'WALKTEACHER' || c === 'WALK-TEACHER') fail('BAD_INPUT', 'That code is reserved for teacher sign-in. Pick another.');
+              if (c === 'TEACHERSIGNIN' || c === 'TEACHER-SIGN-IN') fail('BAD_INPUT', 'That code is reserved for teacher sign-in. Pick another.');
               cfg.classCodes[b] = c;
             }
           });
@@ -1318,7 +1318,7 @@ function setTeacherPasswordPrompt() {
   if (pw.length < 8) { ui.alert('Unit 8', 'That password is too short. Use at least 8 characters.', ui.ButtonSet.OK); return; }
   var salt = Utilities.getUuid();
   createSheetsStore_().setTeacherHash({ salt: salt, hash: W8Core.hashPassword(pw, salt) });
-  ui.alert('Unit 8', 'Teacher password saved. In the student page, type WALK-TEACHER in the class code box to sign in as the teacher.', ui.ButtonSet.OK);
+  ui.alert('Unit 8', 'Teacher password saved. In the student page, type TEACHER-SIGN-IN in the class code box to sign in as the teacher.', ui.ButtonSet.OK);
 }
 
 function installTimer() {

@@ -16,7 +16,7 @@ Replace `BASE` below with your site root: `https://knutetimothybrewer-lab.github
 
 ## 1. Per assessment
 
-For each: open the link, sign in with a **test** class code, answer a few questions, submit, and confirm a row appears in your Sheet. Then try Teacher Mode (type `WALK-TEACHER` in the class-code box where supported).
+For each: open the link, sign in with a **test** class code, answer a few questions, submit, and confirm a row appears in your Sheet. Then try *Teacher reset* with your teacher code.
 
 | Assessment | Folder | Backend access setting | Class code lives in | Specific things to check |
 |---|---|---|---|---|

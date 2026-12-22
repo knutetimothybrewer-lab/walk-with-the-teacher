@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { BROWSER } = require('./helpers'); const { load } = require('./load');
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('  ok  :', m); } else { fails++; console.log('  FAIL:', m); } };
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] }); const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }); const page = await ctx.newPage();
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] }); const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }); const page = await ctx.newPage();
   await page.addInitScript(BROWSER); await page.goto('file://' + path.resolve(__dirname, '../index.html')); await page.waitForSelector('#stage-title');
   await page.evaluate(() => { __T.start('print-test'); for (let m = 1; m <= 7; m++) __T.completeMission(m, m % 3 ? 'best' : 'wrongfirst'); WWQ.Store.submitFinal(WWQ.App.state); WWQ.App.go({ view: 'results' }); }); await page.waitForSelector('.score-hero');
   await page.emulateMedia({ media: 'print' }); await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));

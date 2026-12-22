@@ -148,13 +148,13 @@ Student link once GitHub Pages is on: `https://YOUR-USER.github.io/walk-with-the
 
 ## Life Decisions: Unit 8 Family Life & Sexuality (`unit8-family-life/`)
 
-An auto-graded, interactive, about-an-hour Grade 10 Health summative on Family Life & Sexuality: six chapters, 40 questions worth 100 points, three attempts per question (100/85/75/0), a server-enforced 90-minute limit with per-student accommodations, a Google Sheets back end with a Master Dashboard and one tab per block (Block 1/2, 3/4, 6/7, 8/9), and a teacher mode opened by typing `WALK-TEACHER` in the class-code box. Answer keys stay on the server and are not in this repository. **Provisional:** the unit's slides were not available and the Google back end has not been run on Google; start with `unit8-family-life/README.md`, `docs/TEACHER_REVIEW.md` and `docs/SETUP.md`.
+An auto-graded, interactive, about-an-hour Grade 10 Health summative on Family Life & Sexuality: six chapters, 40 questions worth 100 points, three attempts per question (100/85/75/0), a server-enforced 90-minute limit with per-student accommodations, a Google Sheets back end with a Master Dashboard and one tab per block (Block 1/2, 3/4, 6/7, 8/9), and a teacher mode for the server version. Answer keys stay on the server and are not in this repository. **Provisional:** the unit's slides were not available and the Google back end has not been run on Google; start with `unit8-family-life/README.md`, `docs/TEACHER_REVIEW.md` and `docs/SETUP.md`.
 
 ## Gambling: Behind the Odds, Unit 5 summative (`unit5-gambling/`)
 
 A digital summative for the Grade 10 Gambling unit: six case files, six simulations whose results feed graded questions (probability lab, house edge, sports/parlay desk, neuroscience lab, ad investigation, healthy decisions), 32 scored questions / 100 points, three attempts per question (100/85/75%), hints and explanations, and a server-enforced 90-minute limit with automatic submission. Grading, the clock and the gradebook live in a Google Apps Script + Google Sheet that you own; the website is static (GitHub Pages) and runs on Chromebooks.
 
-Teacher Mode (type `WALK-TEACHER` in the class-code box, then your private password) gives a full preview with the answer key, a live class monitor, analytics, student resets (archived and audited), access-code management, a Sources and Research panel, and CSV/Excel export.
+Teacher Mode (server version only) gives a full preview with the answer key, a live class monitor, analytics, student resets (archived and audited), access-code management, a Sources and Research panel, and CSV/Excel export.
 
 **The answer key is not in this repository.** The question bank is kept encrypted (`unit5-gambling/vault/`) and delivered to you as a private `KeyData.gs` to paste into your Apps Script project.
 
@@ -276,25 +276,13 @@ Static (no build, no server), progress saved only in the student's browser. One 
 `https://<user>.github.io/<repo>/house-edge/`. See `house-edge/README.md` for teacher instructions, how to edit probabilities,
 payouts, questions and timing, and the tests (`node house-edge/tests/engine.test.js`).
 
-## Teacher view in every summative
+## The unit tests: class code, reset and answer keys
 
-On every summative, type the teacher code **`WALK-TEACHER`** in the sign-in **Class code** box (any capitalisation), then your teacher passcode, to open **Teacher Mode** inside the app, with no trip to the Google Sheet. It has the same layout everywhere, in each summative's own colours: a Teacher Mode bar with **Open student preview** and **Sign out**, tabs for **Overview** (registered, in progress, submitted and class average, **Blocks at a glance**, who is working right now), **Students and resets**, **Analytics** (what to reteach) and **Export** (CSV), and Find, Sort and Auto-refresh controls (about every 30 seconds). Preview opens the click-through preview, which never records a student score.
+All eight unit tests run as static pages: students open the link, type the class code (or use a link that ends in `#CODE`), and screenshot the results card.
 
-"In progress" and "Registered" come from students who have started. **Trail, Unit 7 and Wildcats Wellness Quest need the newest `Code.gs` deployed as a new version to show them**; until then those two tiles only count finished students.
-
-| Summative | Teacher passcode (checked by your Apps Script, not the page) | Notes |
-|---|---|---|
-| `unit5-gambling/` | The password you set in the Sheet menu (**Gambling Assessment > 2. Set teacher password**) | Reference design for the others |
-| `unit8-family-life/` | The password you set (**Unit 8 > 2. Set teacher password**) | Needs its Sheet connected first |
-| `health-summative/` (Wildcat Wellness Trail) | The passcode you set from the Sheet's **Wildcat Trail** menu | Shows time, skips and reteach after you paste the newest `Code.gs` and deploy a new version; until then it shows the basic student list |
-| `substance-use-summative/` (SIGNAL) | `TEACHER_PASSCODE` in Apps Script (Project Settings > Script properties) | Same dashboard as `teacher/` |
-| `unit7-nutrition-activity/` | The teacher dashboard passcode from **Unit 7 Gradebook** in the Sheet | Same dashboard as `teacher/`; with no Sheet connected it shows the offline demo-data sandbox |
-| `wildcats-wellness-quest/` | The passcode you set from the Sheet menu **Wildcats Quest > Set teacher view passcode** | Paste the newest `Code.gs` and deploy a new version first. Without a Sheet backend the teacher code opens the preview as before |
-| `community-health-mission/` | The teacher passcode you set in the Sheet (server-checked) | The page is the web app link itself. The **Teacher sign-in** link also works |
-
-**Teacher reset on the GitHub Pages (static) summatives:** every summative accepts `WALK-TEACHER` (not case-sensitive) as the teacher reset code, which wipes the current attempt on that Chromebook so the student starts over. Units 1, 2, 3, 4 and 7: *Settings > Teacher reset*. Units 5, 6 and 8: the small **Teacher reset** button at the bottom left (`teacher-reset.js`). Only hashes are stored, and the reset code opens no answers, preview or teacher panel. In Unit 1 the teacher-mode passcode is unchanged.
-
-`WALK-TEACHER` only reveals the passcode box. The passcode is what protects the data, and it is checked by your Google Apps Script, so changing it never needs a page update. Each app's click-through preview code is unchanged.
+* **Questions are locked.** Units 1, 2, 4 and 7 publish their questions only as an encrypted file that the class code opens (`test-gate/`). Units 3, 5, 6 and 8 have their own sealed question banks. Answer keys and question sources are in the private `health-tickets-private` repository and in Drive.
+* **No teacher preview on student pages** (removed Dec 2026). Use the answer key in the Unit's private Drive folder.
+* **Teacher reset** wipes the current attempt on that Chromebook so the student starts over. Units 1, 2, 3, 4 and 7: *Settings > Teacher reset*. Units 5, 6 and 8: the small **Teacher reset** button at the bottom left (`teacher-reset.js`). The code is in the Drive START HERE doc; only hashes are stored here, and it opens no answers. Unit 1 also has its own teacher passcode.
 
 ## Wildcats Wellness Quest (`wildcats-wellness-quest/`)
 

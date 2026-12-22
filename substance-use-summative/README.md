@@ -10,7 +10,6 @@ An immersive, self-grading digital summative. Students move through eight "missi
 * **Five simulations**: reaction time, an alcohol BAC model, an overdose response scene, a branching social-pressure conversation, and an Evidence Lab.
 * **Static website** (HTML, CSS, vanilla JavaScript; no framework, no build step needed to run it, no external requests, no trackers). Works on Chromebooks (Chrome) and tablets.
 * **Results go to your Google Sheet** through a Google Apps Script web app (summary tab, question-level tab, analytics tab) and a teacher dashboard.
-* **Preview Mode** for the teacher, hidden from students.
 
 > **Read first:** [`docs/DISCREPANCIES.md`](docs/DISCREPANCIES.md). The unit's slides and handouts were **not** available when this was built, so the content map follows the unit outline in the assignment brief. Check the items against what you actually taught before using it for a grade.
 
@@ -32,16 +31,15 @@ The practice code DEMO2026 is turned off on the published page (`demoCodeHash: '
 | Set the results backend URL, class-code hashes, school/teacher name | `js/config.js` |
 | Add/remove class codes (with a backend) | the **Config** tab of your Google Sheet |
 | Change a question | `authoring/m*.js`, then `npm run build` |
-| Change the preview passcode | `node tools/hash.js --preview "new passcode"` into `js/config.js` |
 
 ## Folder map
 
 ```
 index.html            student entry point
 css/                  design tokens, layout, item styles, mission environments and simulations
-js/                   app, engine, scoring, items, simulations, charts, visuals, backend transport, preview
-content/public.js     GENERATED: questions without answers (hashed keys) for the browser
-authoring/            SOURCE OF TRUTH: every question WITH its answer and explanation (keep private)
+js/                   app, engine, scoring, items, simulations, charts, visuals, backend transport
+content/sealed.json   GENERATED: the whole question file, encrypted with the class code
+authoring/            SOURCE OF TRUTH: every question WITH its answer (private repo only)
 google-apps-script/   Code.gs (backend) and KeyData.gs (GENERATED scoring key for the server)
 teacher/              teacher dashboard page (not linked from the student screens). The same dashboard opens inside the app: type the teacher code in the Class code box, then the TEACHER_PASSCODE
 teacher-private/      GENERATED: BLUEPRINT.md, QUESTION_BANK.md (contain the answer key)
@@ -59,7 +57,6 @@ Since Dec 2026, `authoring/`, `teacher-private/` and `google-apps-script/KeyData
 1. [`docs/TEACHER_SETUP.md`](docs/TEACHER_SETUP.md): the one-page setup
 2. [`docs/GOOGLE_SHEETS_SETUP.md`](docs/GOOGLE_SHEETS_SETUP.md): Sheet, Apps Script, deployment, test
 3. [`docs/GITHUB_PAGES.md`](docs/GITHUB_PAGES.md): publishing the student link
-4. [`docs/PREVIEW_MODE.md`](docs/PREVIEW_MODE.md): teacher testing tools
 5. [`docs/SCORING.md`](docs/SCORING.md): the scoring model
 6. [`docs/SECURITY_AND_INTEGRITY.md`](docs/SECURITY_AND_INTEGRITY.md): what is and is not protected
 7. [`docs/TESTING_CHECKLIST.md`](docs/TESTING_CHECKLIST.md): pre-launch checklist
@@ -68,3 +65,11 @@ Since Dec 2026, `authoring/`, `teacher-private/` and `google-apps-script/KeyData
 10. [`docs/CONTENT_MAP.md`](docs/CONTENT_MAP.md): unit coverage, interaction map, visual concept
 11. [`docs/DISCREPANCIES.md`](docs/DISCREPANCIES.md): things to confirm against your own instruction
 12. `teacher-private/BLUEPRINT.md` and `teacher-private/QUESTION_BANK.md`: the assessment blueprint and full question bank with answers
+
+## How the questions are protected (Dec 2026)
+
+This repository is public, so no question, answer or answer key is stored here in readable form. The whole question file is published only as `content/sealed.json`, encrypted with the class code. The page asks for the class code (or takes it from a link that ends in `#CODE`), opens the file, and remembers the code on that device, so a refresh or a saved attempt keeps working. See `test-gate/gate.js`.
+
+* There is no teacher preview on the student page. To see every question with its answer, use the answer key in the Unit's private Drive folder, or take the test in a private window.
+* *Settings > Teacher reset* with the teacher code (in the Drive START HERE doc) wipes the attempt on that device. It opens no answers.
+* Honest limit: a student who already has the class code can still dig answers out with developer tools, and older copies of some questions remain in this repository's history. Those questions were reworded or replaced in Dec 2026.

@@ -11,8 +11,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const mode = process.argv[2] || 'local'; // 'local' (browser grades) or 'server' (server grades; needs --strip build)
 const env = makeEnv(root); env.run('setup()');
 const srv = await start(8131);
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
+await ctx.addInitScript(() => localStorage.setItem('sig.gate', 'DEMO2026'));
 let failSubmits = 1, calls = [];
 await ctx.route('**/js/config.js', async (r) => { let t = withTestDemo(fs.readFileSync(root + '/js/config.js', 'utf8')).replace("backendUrl: ''", "backendUrl: 'https://script.example/exec'"); if (mode === 'server') t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); r.fulfill({ body: t, contentType: 'text/javascript' }); });
 await ctx.route('https://script.example/exec', async (r) => {

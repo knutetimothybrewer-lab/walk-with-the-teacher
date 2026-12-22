@@ -5,7 +5,7 @@
  ┌────────────────────────────┐                ┌───────────────┐              ┌───────────────────────────────┐
  │ GitHub Pages (static)      │   POST (JSON,  │ same website, │              │ Apps Script web app           │
  │  index.html, css/, js/     │ text/plain)    │ Teacher Mode  │  POST        │  Code.gs  (engine + adapter)  │
- │  shared/ (math, fictional  ├───────────────►│ (WALK-TEACHER ├─────────────►│  KeyData.gs (PRIVATE bank)    │
+ │  shared/ (math, fictional  ├───────────────►│ (TEACHER-SIGN-IN ├─────────────►│  KeyData.gs (PRIVATE bank)    │
  │  data), sims, timer        │◄───────────────┤  + password)  │◄─────────────┤        │                      │
  └────────────────────────────┘   JSON         └───────────────┘              │        ▼                      │
                                                                               │  Google Sheet                 │
@@ -59,7 +59,7 @@ Session state is one JSON blob per student in `_Sessions` (about 20 KB worst cas
 
 ## Teacher Mode
 
-Typing `WALK-TEACHER` in the code field is only a **shortcut** that shows the password screen; it is public and grants nothing. The password is checked by the server against a salted hash held in Script Properties, rate-limited, and answered with a random six-hour token. **Every** teacher action (`teacherOverview`, `answerKey`, `resetStudent`, `saveConfig`, …) re-checks that token on the server. The preview is a separate session (`PV-MAIN`) in a separate store; it can never read or write a student record, and fictional students live in `_Demo` and `Test Records`.
+Typing `TEACHER-SIGN-IN` in the code field is only a **shortcut** that shows the password screen; it is public and grants nothing. The password is checked by the server against a salted hash held in Script Properties, rate-limited, and answered with a random six-hour token. **Every** teacher action (`teacherOverview`, `answerKey`, `resetStudent`, `saveConfig`, …) re-checks that token on the server. The preview is a separate session (`PV-MAIN`) in a separate store; it can never read or write a student record, and fictional students live in `_Demo` and `Test Records`.
 
 ## Determinism and tests
 

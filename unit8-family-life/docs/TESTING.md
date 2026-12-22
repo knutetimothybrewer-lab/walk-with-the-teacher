@@ -50,7 +50,7 @@ Real Chromium drives the real page against the real server code (`tools/dev-serv
 11. Keyboard only: pick with Enter, place with Enter, Escape cancels, order buttons work
 12. Drag and drop with the mouse
 13. Final submit: review lists unanswered questions, confirm dialog, completion with score, locked afterwards
-14. Teacher: wrong password, `WALK-TEACHER` opens teacher sign-in, monitor, reset with typed last name, the student gets a fresh start
+14. Teacher: wrong password, `TEACHER-SIGN-IN` opens teacher sign-in, monitor, reset with typed last name, the student gets a fresh start
 15. Teacher: preview never touches student data; answer-key overlay; free navigation; reset my preview
 16. Teacher: settings, Test Connection, analytics, reference, CSV export
 17. Responsive and accessible basics: no horizontal scroll at 360 px, every control has a name, reduced-motion toggle

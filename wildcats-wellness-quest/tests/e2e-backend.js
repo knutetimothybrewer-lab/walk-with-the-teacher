@@ -7,12 +7,12 @@ const EXEC = 'https://script.test/exec';
 const server = http.createServer((req, res) => {
   let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html';
   if (u === '/js/teacher-config.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(`WWQ.applyConfig({ backend: { url: '${EXEC}' }, teacher: { configured: false } });`); }
-  const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
+  const f = path.join(u.startsWith('/test-gate/') ? path.join(ROOT, '..') : ROOT, u); if (!f.startsWith(path.join(ROOT, '..')) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 (async () => {
   await new Promise(r => server.listen(0, r)); const base = 'http://localhost:' + server.address().port + '/';
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); page.setDefaultTimeout(8000);
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   const received = []; let submitUp = true;

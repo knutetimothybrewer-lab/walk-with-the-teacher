@@ -20,18 +20,17 @@ export const CONFIG = {
   allowOfflineStart: true,           // if the server cannot be reached, still allow a valid local code to begin
   gradingMode: 'local',              // 'local' (hashed keys in the page) or 'server' (build with --strip; needs backend)
 
-  // --- Class codes. Generate hashes with:  node tools/hash.js HEALTH2 HEALTH3   (or in Preview Mode > Tools)
-  //     When a backend is connected, the Config sheet is the real list and this list is only a fallback.
+  // --- Class code. The code opens the encrypted question file (content/sealed.json), so there is no list of codes here.
+  //     The code is kept privately (health-tickets-private repo and the teacher's Drive). To change it, seal the file again:
+  //     node tools/build.js with the new code in private/static-codes.json.
   codeSalt: 'sig-code-v1',
-  //     The class code itself is kept privately (private/static-codes.json, git-ignored, and the teacher's Drive), never here.
-  classCodeHashes: [
-    'd9075eacd7713c14178a424ed5fffa1c25e0e947dcb62417f6f10f262f77d6b7' // the static-mode class code (one for all blocks)
-  ],
+  classCodeHashes: [],
   demoCodeHash: '',   // practice code DEMO2026 turned OFF 2026-12-12; the tests switch it back on through tools/serve.js
 
-  // --- Preview Mode (teacher/developer tools). Passcode is stored as a hash. Default passcode: see docs.
-  previewSalt: 'sig-preview-v1',
-  previewPasscodeHash: 'f7a7231b894d34f1351a5e793997a8ee31a46cbd406f47d1ba9a906cd16a4cea',
+  // --- Teacher reset (Settings > Teacher reset): wipes the attempt on this device so the student starts over. It opens no
+  //     questions or answers. Only a hash of the code is kept here; the code itself is in the teacher's Drive (START HERE doc).
+  resetSalt: 'sig-preview-v1',
+  resetCodeHash: 'f7a7231b894d34f1351a5e793997a8ee31a46cbd406f47d1ba9a906cd16a4cea',
 
   periods: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'],
   // Display only. Scoring rules live in js/scoring.js (100% / 85% / 75%, three attempts).

@@ -14,7 +14,7 @@ export const CONFIG = {
 
   // Typing this into the Class Code box opens Teacher Mode.  It is a shortcut, NOT a password:
   // the real teacher password is set in the Google Sheet and checked by the server.
-  teacherShortcut: 'WALK-TEACHER',
+  teacherShortcut: 'TEACHER-SIGN-IN',
 
   title: 'Gambling: Behind the Odds',
   schoolName: '',

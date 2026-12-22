@@ -1,6 +1,6 @@
 // SIGNAL: Substance Use Summative. Application controller (screens, flow, persistence, submission).
 import { CONFIG } from './config.js';
-import content from '../content/public.js';
+import '../../test-gate/gate.js';
 import { sha256, h, fmtDur, uid, sleep } from './util.js';
 import { makeStore, storageWorks } from './storage.js';
 import { Session, newState, gradeLocal, buildSubmission, partsOf, stageKey } from './engine.js';
@@ -14,10 +14,13 @@ import { renderResults } from './results.js';
 import { setSound, soundOn } from './sound.js';
 import { DOMAIN_NAME } from './scoring.js';
 
+// The questions are published only as an encrypted file; the class code opens it (see test-gate/gate.js).
+// A student who already started keeps going without retyping: the code from their saved attempt is tried too.
+const content = JSON.parse(await window.TestGate.open({ url: 'content/sealed.json', key: CONFIG.storagePrefix + '.gate', title: CONFIG.appName, candidates: [savedCode()] }));
+function savedCode() { const s = makeStore(CONFIG.storagePrefix).loadSession(); return s && s.student ? s.student.code : ''; }
 const $main = document.getElementById('main'), $top = document.getElementById('topbar'), $trail = document.getElementById('trail');
-const params = new URLSearchParams(location.search);
-let PREVIEW = false, store = makeStore(CONFIG.storagePrefix), session = null, current = null, resultsView = null, submitTimer = null;
-const api = {}; // exposed to Preview Mode only
+const store = makeStore(CONFIG.storagePrefix);
+let session = null, current = null, resultsView = null, submitTimer = null;
 const BUILD = 'build 2026-10-08c (start-over fix)';
 
 // ---------------------------------------------------------------------------------- settings
@@ -53,7 +56,7 @@ function teacherResetBlock(d) {
   const go = h('button.btn.small.warn', { type: 'button', id: 'st-reset-go' }, 'Reset this attempt');
   const run = async () => {
     const code = pass.value.trim().toUpperCase();
-    if (!code || sha256(CONFIG.previewSalt + '|' + code) !== CONFIG.previewPasscodeHash) { msg.textContent = 'That teacher code is not correct.'; return; }
+    if (!code || sha256(CONFIG.resetSalt + '|' + code) !== CONFIG.resetCodeHash) { msg.textContent = 'That teacher code is not correct.'; return; }
     go.disabled = true; msg.textContent = 'Resetting…';
     const st = session && session.state;
     if (st && !st.demo && hasBackend() && CONFIG.backendKind === 'apps-script') { try { await send('t_reset', { pass: code, sid: st.sid, name: st.student.name, code: st.student.code }); } catch (_) { /* best effort */ } }
@@ -91,7 +94,7 @@ const limitMs = () => (CONFIG.timeLimitMinutes > 0 ? CONFIG.timeLimitMinutes * 6
 const fmtClock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)), hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60; return hh ? `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${mm}:${String(ss).padStart(2, '0')}`; };
 function paintCountdown() {
   const box = document.getElementById('countdown'), lim = limitMs();
-  if (!lim || !session || session.state.completedAt || (PREVIEW && !session.state.timeLimitOn)) { box.hidden = true; return false; }
+  if (!lim || !session || session.state.completedAt ) { box.hidden = true; return false; }
   const left = session.state.startedAt + lim - Date.now(), mins = left / 60000;
   box.hidden = false; document.getElementById('countdown-text').textContent = fmtClock(left);
   box.classList.toggle('warn', mins <= 15 && mins > 5); box.classList.toggle('crit', mins <= 5);
@@ -142,7 +145,7 @@ function screenEntry(message, kind = 'err') {
   if (hasBackend() && CONFIG.backendKind === 'apps-script') send('classes', {}).then((r) => { if (r && r.ok && r.classes && r.classes.length) fillPeriods(r.classes); });
   const code = h('input.input#f-code', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', required: true, placeholder: 'Class code', maxlength: 24, 'aria-describedby': 'e-msg' });
   // Static mode: the class code comes from the student link (.../#CODE), so the box stays hidden unless the code is wrong.
-  const linkCode = codeFromLink();
+  const linkCode = window.TestGate.code() || codeFromLink();
   if (linkCode) code.value = linkCode;
   const codeField = h('div.field', { hidden: !!linkCode }, h('label', { for: 'f-code' }, 'Class code'), code);
   const msg = h('div.err#e-msg', { role: 'alert' }, message || '');
@@ -158,16 +161,6 @@ function screenEntry(message, kind = 'err') {
   form.onsubmit = async (e) => {
     e.preventDefault();
     const nm = name.value.trim().replace(/\s+/g, ' '), cd = code.value.trim(), pd = period.value;
-    if (cd && sha256(CONFIG.previewSalt + '|' + cd.toUpperCase()) === CONFIG.previewPasscodeHash) { // teacher code in the class-code box: open the teacher view
-      const openPreview = () => {
-        try { sessionStorage.setItem('sig-pv-ok', cd.toUpperCase()); } catch (_) { /* falls back to the passcode prompt */ }
-        location.href = location.pathname + '?preview=1';
-      };
-      const m = await import('./teacherview.js');
-      document.body.dataset.theme = 'results';
-      m.mountTeacher({ main: $main, toast, onPreview: openPreview, onExit: () => { document.body.dataset.theme = 'entry'; screenEntry(); } });
-      return;
-    }
     msg.style.color = ''; if (nm.length < 3 || !/\s|\./.test(nm) && nm.length < 4) { msg.textContent = 'Please enter your first and last name.'; name.focus(); return; }
     if (!pd) { msg.textContent = 'Choose your class period.'; period.focus(); return; }
     if (!cd) { msg.textContent = 'Enter the class code your teacher gave you.'; code.focus(); return; }
@@ -188,7 +181,7 @@ function screenEntry(message, kind = 'err') {
 
 async function beginSession({ name, period, code }) {  // the Sheet's period for this class code wins over the dropdown
   const hash = hashCode(code);
-  const localOk = CONFIG.classCodeHashes.includes(hash), localDemo = hash === CONFIG.demoCodeHash;
+  const localOk = window.TestGate.matches(code) || CONFIG.classCodeHashes.includes(hash), localDemo = hash === CONFIG.demoCodeHash;
   let demo = localDemo, label = '';
   if (store.isLocked(name, code)) {
     const r = hasBackend() ? await send('validate', { code, name, period }) : null;
@@ -282,7 +275,7 @@ function renderStage() {
   function applyGates() {
     parts.forEach((q) => { const ok = session.partAvailable(q, stage.id); items[q.id].setGated(!ok, q.after === '@sim' ? 'Complete the activity on the left to unlock this question.' : 'Answer the question above first.'); });
     const done = session.stageDone(stage), last = si === stages.length - 1;
-    nextBtn.disabled = !done && !PREVIEW; status.textContent = done ? 'Step complete.' : PREVIEW ? 'Preview: Continue is open without answering.' : `Complete ${parts.length > 1 ? 'every question' : 'this question'} to continue.`;
+    nextBtn.disabled = !done; status.textContent = done ? 'Step complete.' : `Complete ${parts.length > 1 ? 'every question' : 'this question'} to continue.`;
     nextBtn.replaceChildren(last ? (mi === content.missions.length - 1 ? 'Finish and review' : 'Complete mission') : 'Continue', icon('arrow', 20));
     updateTrail();
   }
@@ -294,7 +287,7 @@ function renderStage() {
     else { const nx = parts.find((p) => !session.isDone(p.id) && session.partAvailable(p, stage.id)); if (nx && (st === 'correct' || st === 'locked')) setTimeout(() => items[nx.id].el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 300); }
   }
   nextBtn.onclick = () => {
-    if (!session.stageDone(stage) && !PREVIEW) return;
+    if (!session.stageDone(stage)) return;
     if (si < stages.length - 1) { s.pos.s = si + 1; session.save(); renderStage(); }
     else if (mi < content.missions.length - 1) { startMission(mi + 1); }
     else { s.screen = 'review'; session.save(); screenReview(); }
@@ -316,7 +309,6 @@ function renderStage() {
   }
   applyGates();
   if (parts.length && !isScene) $main.focus({ preventScroll: true });
-  api.refresh = renderStage;
 }
 
 // ---- review + submit
@@ -365,20 +357,13 @@ function screenResults() {
   const s = session.state; let t = session.totals();
   if (s.serverScore && s.serverScore.possible) t = { ...t, earned: s.serverScore.earned, possible: s.serverScore.possible, pct: Math.round(s.serverScore.earned / s.serverScore.possible * 1000) / 10 };
   const host = document.createElement('div'); setScreen(host, { theme: 'results' });
-  resultsView = renderResults(host, { session, totals: t, submit: s.submit, onRetry: trySubmit, onDownload: receipt, previewNote: PREVIEW });
+  resultsView = renderResults(host, { session, totals: t, submit: s.submit, onRetry: trySubmit, onDownload: receipt });
   $trail.querySelectorAll('li').forEach((li) => { li.classList.add('done'); li.classList.remove('cur'); const seg = li.querySelector('.seg i'); if (seg) seg.style.width = '100%'; });
   if (s.submit.status !== 'done' && s.submit.status !== 'nobackend' && s.submit.status !== 'sending') trySubmit();
 }
 
 // ---------------------------------------------------------------------------------- boot
 async function boot() {
-  const pv = params.has('preview');
-  if (pv) {
-    let pre = ''; try { pre = sessionStorage.getItem('sig-pv-ok') || ''; sessionStorage.removeItem('sig-pv-ok'); } catch (_) { /* ignore */ }
-    const code = pre || window.prompt('Preview Mode passcode');
-    if (!code || sha256(CONFIG.previewSalt + '|' + code) !== CONFIG.previewPasscodeHash) { location.replace(location.pathname); return; }
-    PREVIEW = true; store = makeStore('sigp');
-  }
   settings = store.getSettings(); applySettings(); buildTrail();
   document.getElementById('brand-name').textContent = CONFIG.appName; document.title = CONFIG.appName;
   window.addEventListener('pagehide', () => session && session.save());
@@ -391,10 +376,6 @@ async function boot() {
       if (r && r.ok && r.reset) { store.clearSession(); store.clearLock(saved.student.name, saved.student.code); session = null; screenEntry('Your teacher reset this assessment. You can start again.', 'ok'); return; }
     }
     afterStart(); toast('Welcome back. Your progress was restored.');
-  } else if (PREVIEW) {
-    session = new Session(newState({ student: { name: 'Preview Teacher', period: '0', code: 'DEMO2026', label: 'Preview' }, demo: true, content }), content, store);
-    session.state.screen = 'mission'; session.state.pos = { m: 0, s: 0 }; session.save(); afterStart();
   } else { if (saved) store.clearSession(); screenEntry(); }
-  if (PREVIEW) { const m = await import('./preview.js'); m.mountPreview({ api: Object.assign(api, { get session() { return session; }, content, store, go, renderStage, startMission, screenResults, screenReview, screenEntry, screenOrient, finalize, trySubmit, send, hasBackend, resetAll() { clearInterval(clockIv); session = null; store.clearSession(); location.reload(); }, setSession(s) { session = s; }, buildTrail, afterStart, toast }) }); }
 }
 boot();

@@ -40,7 +40,7 @@ function newCode() {
   if (fs.existsSync(P('private/static-codes.json'))) conf = JSON.parse(fs.readFileSync(P('private/static-codes.json'), 'utf8'));
   if (!conf.codes.length || process.argv.includes('--new-code')) { conf.codes.push(newCode()); fs.writeFileSync(P('private/static-codes.json'), JSON.stringify(conf, null, 2) + '\n'); }
   conf.codes = conf.codes.map(Gate.norm).filter(Boolean);
-  if (conf.codes.some((c) => c.replace(/[^A-Z0-9]/g, '') === 'WALKTEACHER')) { console.error('WALK-TEACHER is reserved.'); process.exit(1); }
+  if (conf.codes.some((c) => c.replace(/[^A-Z0-9]/g, '') === 'TEACHERSIGNIN')) { console.error('TEACHER-SIGN-IN is reserved.'); process.exit(1); }
 
   const blobs = [];
   for (const c of conf.codes) blobs.push(await Gate.seal(bank, c));

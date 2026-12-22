@@ -1341,7 +1341,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var form = h('form.card.loginform', { onsubmit: function (e) {
       e.preventDefault(); err.textContent = '';
       // Teacher code in the Class code box: open Teacher Mode. The code only reveals the passcode screen; the SERVER checks the passcode.
-      if (String(f.classCode).trim().toUpperCase() === 'WALK-TEACHER') { CHM.go('teacher'); return; }
+      if (String(f.classCode).trim().toUpperCase() === 'TEACHER-SIGN-IN') { CHM.go('teacher'); return; }
       if (STATIC) f.rosterId = slug(f.name);
       if (STATIC && !String(f.name).trim()) { err.textContent = 'Enter your name.'; return; }
       if (!STATIC && (!String(f.rosterId).trim() || !String(f.name).trim())) { err.textContent = 'Enter your roster ID and display name.'; return; }

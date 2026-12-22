@@ -10,7 +10,7 @@ function countUp(el, to, dur = 1400, suffix = '', decimals = 0) {
 }
 const cls = (label) => (label.startsWith('Strong') ? 'strong' : label.startsWith('Dev') ? 'developing' : 'review');
 
-export function renderResults(host, { session, totals, submit, onRetry, onDownload, previewNote, mode = 'full', scoring }) {
+export function renderResults(host, { session, totals, submit, onRetry, onDownload, mode = 'full', scoring }) {
   const s = session.state, t = totals, st = s.student;
   const big = h('div.bigscore', mode === 'hidden' ? '✓' : '0%'), pts = h('div.big-sub', { style: { fontSize: '1.2rem' } });
   const wall = (s.completedAt || Date.now()) - s.startedAt;
@@ -33,10 +33,10 @@ export function renderResults(host, { session, totals, submit, onRetry, onDownlo
   const when = new Date(s.completedAt || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   const screen = h('section.screen', { 'aria-labelledby': 'rh' },
     shot ? h('div.panel.shot-banner', { role: 'note' }, h('strong', 'Take a screenshot now. '), 'Capture this page with your name and score showing, then turn the screenshot in to your teacher. (Chromebook: Ctrl + Show windows. Windows: Windows + Shift + S. Mac: Cmd + Shift + 4.)') : '',
-    shot ? h('div.shot-card', h('div.shot-name', `${st.first} ${st.last}`), h('div.shot-meta', `Unit 7 Nutrition & Physical Activity · ${st.block} · ${when}`, previewNote ? ' · PREVIEW' : ''),
+    shot ? h('div.shot-card', h('div.shot-name', `${st.first} ${st.last}`), h('div.shot-meta', `Unit 7 Nutrition & Physical Activity · ${st.block} · ${when}`),
       mode === 'hidden' ? h('div.shot-score', 'Submitted') : h('div.shot-score', `${Math.round(t.pct * 10) / 10}%`, h('span', ` (${t.earned} / ${t.possible} points)`))) : '',
     h('div.kicker', 'Mission complete'), h('h1.complete-banner#rh', 'UNIT 7 COMPLETE'),
-    h('div.row', { style: { marginBottom: '.6rem' } }, h('strong', `${st.first} ${st.last}`), h('span.pill', st.block), previewNote ? h('span.pill.demo', 'PREVIEW') : ''),
+    h('div.row', { style: { marginBottom: '.6rem' } }, h('strong', `${st.first} ${st.last}`), h('span.pill', st.block)),
     s.timedOut ? h('div.panel', { role: 'status' }, h('strong', 'Time limit reached.'), ` The ${Math.round((s.completedAt - s.startedAt) / 60000)}-minute limit ended, so your answers so far were submitted automatically. Anything left unanswered counts as 0.`) : '',
     h('div.grid2', { style: { alignItems: 'stretch' } },
       h('div.panel', big, mode === 'hidden' ? h('p.lead', 'Your score will be shared by your teacher.') : pts, h('p.muted', { style: { marginTop: '.5rem' } }, `Completion time: ${fmtDur(s.activeMs)} active (${fmtDur(wall)} total)`)),

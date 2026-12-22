@@ -22,7 +22,7 @@
   var ATTEMPT_CREDIT = [1, 0.85, 0.75];          // 1st, 2nd, 3rd correct attempt
   var TIME_LIMIT_MIN = 90;
   var BLOCKS = ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'];
-  var TEACHER_SHORTCUT = 'WALK-TEACHER';          // shortcut only; it is NOT a credential
+  var TEACHER_SHORTCUT = 'TEACHER-SIGN-IN';          // shortcut only; it is NOT a credential
 
   function creditFor(attemptNo) { return ATTEMPT_CREDIT[attemptNo - 1] || 0; }
   function round2(x) { return Math.round(x * 100) / 100; }

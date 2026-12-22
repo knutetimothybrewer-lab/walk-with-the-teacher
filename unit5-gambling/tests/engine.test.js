@@ -319,7 +319,7 @@ test('teacher auth: password checked on the server, lockout, and every teacher c
   const t = setup(bank);
   assert.equal(t.call('teacherLogin', { password: 'nope' }).code, 'BAD_PASSWORD');
   assert.equal(t.call('teacherLogin', { password: '' }).code, 'BAD_PASSWORD');
-  assert.equal(t.call('teacherLogin', { password: 'WALK-TEACHER' }).code, 'BAD_PASSWORD', 'the shortcut code is not a credential');
+  assert.equal(t.call('teacherLogin', { password: 'TEACHER-SIGN-IN' }).code, 'BAD_PASSWORD', 'the shortcut code is not a credential');
   ['teacherOverview', 'teacherAnalytics', 'answerKey', 'getConfig', 'saveConfig', 'resetStudent', 'previewStart', 'previewReset', 'generateDemo', 'testSheets', 'exportData', 'moveBlock', 'finalizeNow'].forEach((a) => {
     assert.equal(t.call(a, {}).code, 'FORBIDDEN', a);
     assert.equal(t.call(a, { teacherToken: 'x'.repeat(40) }).code, 'FORBIDDEN', a + ' with a guessed token');

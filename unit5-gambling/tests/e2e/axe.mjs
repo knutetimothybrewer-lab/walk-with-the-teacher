@@ -12,7 +12,7 @@ async function axe(label) {
   console.log(label.padEnd(34), res.length ? res.map((v) => `${v.id}(${v.n})`).join(' ') : 'clean', ' contrast-incomplete=' + await page.evaluate(() => window.__inc));
 }
 await page.goto(srv.base + '/'); await page.waitForSelector('form'); await page.waitForTimeout(900); await axe('login');
-await page.fill('input[name=code]', 'WALK-TEACHER'); await page.waitForSelector('input[type=password]'); await page.waitForTimeout(500); await axe('teacher-auth');
+await page.fill('input[name=code]', 'TEACHER-SIGN-IN'); await page.waitForSelector('input[type=password]'); await page.waitForTimeout(500); await axe('teacher-auth');
 await page.fill('input[type=password]', TEACHER_PW); await page.click('button[type=submit]'); await page.waitForSelector('.t-tabs'); await page.waitForTimeout(900);
 for (const t of ['overview', 'analytics', 'students', 'codes', 'testing', 'key', 'sources', 'export']) { await page.click('#tt-' + t); await page.waitForTimeout(900); await axe('teacher-' + t); }
 await page.click('#tt-testing'); await page.click('button:has-text("Open my preview")'); await page.waitForSelector('.pvbar');

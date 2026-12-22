@@ -5,15 +5,14 @@ import { start } from '../../tools/serve.js';
 import { loadAuthored, authored, solve } from './driver.mjs';
 await loadAuthored();
 const srv = await start(8127, { testDemo: true }), URL = 'http://localhost:8127/index.html';
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 const results = []; const ok = (name, fn) => fn().then(() => { results.push('PASS ' + name); }).catch((e) => { results.push('FAIL ' + name + ': ' + String(e.message).split('\n')[0]); });
-async function fresh(vp = { width: 1366, height: 768 }) { const ctx = await b.newContext({ viewport: vp }); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); return { ctx, p }; }
-async function login(p, { name = 'Pat Lee', code = 'DEMO2026', period = 'Block 1/2' } = {}) { await p.goto(URL); await p.fill('#f-name', name); await p.selectOption('#f-period', period); await p.fill('#f-code', code); await p.getByRole('button', { name: /Begin/ }).click(); }
+async function fresh(vp = { width: 1366, height: 768 }) { const ctx = await b.newContext({ viewport: vp }); await ctx.addInitScript(() => localStorage.setItem('sig.gate', 'DEMO2026')); /* class code already typed (static.mjs tests the gate) */ const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); return { ctx, p }; }
+async function login(p, { name = 'Pat Lee', code = 'DEMO2026', period = 'Block 1/2' } = {}) { await p.goto(URL); await p.fill('#f-name', name); await p.selectOption('#f-period', period); await p.getByRole('button', { name: /Begin/ }).click(); }
 async function toFirstMission(p) { await p.waitForSelector('text=Mission 0'); await p.getByRole('button', { name: /Start Mission 1/ }).click(); await p.locator('.wipe').click({ force: true }); await p.waitForSelector('article.item'); }
 
-await ok('invalid class code cannot begin; message is shown; no code is exposed in the page source', async () => {
-  const { ctx, p } = await fresh(); await login(p, { code: 'WRONG1' });
-  await p.waitForSelector('.err:has-text("not valid")'); assert.ok(!(await p.locator('#f-name').count() === 0));
+await ok('no class code is exposed in the page source (static.mjs covers wrong codes)', async () => {
+  const { ctx, p } = await fresh(); await p.goto(URL); await p.waitForSelector('#f-name');
   const html = await (await p.request.get(URL.replace('index.html', 'js/config.js'))).text();
   assert.ok(!/HEALTH2|DEMO2026/.test(html.replace(/\/\/.*$/gm, '')), 'plaintext class codes must not be in config.js');
   await ctx.close();
@@ -164,43 +163,15 @@ await ok('completed attempt is locked: results shown after refresh; same student
   const { sha256 } = await import('../../js/util.js');
   const lockKey = 'sig.done.' + sha256('done dana|DEMO2026').slice(0, 16);
   await ctx.addInitScript(([lk]) => { localStorage.removeItem('sig.cur'); localStorage.setItem(lk, '{}'); }, [lockKey]);
-  await p.goto(URL); await p.waitForSelector('#f-name'); await p.fill('#f-name', 'Done Dana'); await p.selectOption('#f-period', 'Block 1/2'); await p.fill('#f-code', 'DEMO2026'); await p.getByRole('button', { name: /Begin/ }).click();
+  await p.goto(URL); await p.waitForSelector('#f-name'); await p.fill('#f-name', 'Done Dana'); await p.selectOption('#f-period', 'Block 1/2'); await p.getByRole('button', { name: /Begin/ }).click();
   await p.waitForSelector('.err:has-text("already submitted")');
   await ctx.close();
 });
 
-await ok('Preview Mode is hidden from students and needs the passcode', async () => {
-  const { ctx, p } = await fresh(); await p.goto(URL); const body = await p.content();
-  assert.ok(!/preview/i.test(await p.locator('main').innerText()), 'no preview text on the student screen'); assert.equal(await p.locator('#pv').count(), 0);
-  p.once('dialog', (d) => d.accept('wrong')); await p.goto(URL + '?preview=1'); await p.waitForSelector('#f-name'); assert.equal(await p.locator('#pv').count(), 0);
-  p.once('dialog', (d) => d.accept('WALK-TEACHER')); await p.goto(URL + '?preview=1'); await p.waitForSelector('#pv'); await p.waitForSelector('article.item');
-  assert.ok(await p.locator('.pv-banner').count());
-  await p.locator('#pv button:has-text("Questions")').click();
-  await p.locator('#pv button:has-text("✓ attempt 2")').first().click(); await p.waitForSelector('article.item .fb.right');
-  assert.match(await p.locator('article.item .fb.right').first().innerText(), /Attempt 2: 85%/);
-  await p.locator('#pv button:has-text("Results")').click(); await p.locator('#pv button:has-text("Preview results (mixed)")').click(); await p.waitForSelector('text=Summative complete');
-  // student storage untouched
-  assert.equal(await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('sig.')).length), 0);
+await ok('there is no teacher preview: ?preview=1 and the teacher reset code both lead to the normal sign-in', async () => {
+  const { ctx, p } = await fresh(); let asked = false; p.on('dialog', (d) => { asked = true; d.dismiss(); });
+  await p.goto(URL + '?preview=1'); await p.waitForSelector('#f-name'); assert.equal(asked, false); assert.equal(await p.locator('#pv').count(), 0);
   await ctx.close();
-});
-
-await ok('Preview Mode: Continue is never locked, so the whole assessment can be clicked through without answering', async () => {
-  const { ctx, p } = await fresh();
-  p.once('dialog', (d) => d.accept('WALK-TEACHER')); await p.goto(URL + '?preview=1'); await p.waitForSelector('#pv'); await p.waitForSelector('article.item');
-  let steps = 0;
-  while (steps++ < 400) {
-    const nb = p.locator('.navrow .btn.primary');
-    if (await p.locator('text=Ready to submit?').count()) break;
-    assert.equal(await nb.isDisabled(), false, 'Continue open on step ' + steps);
-    await p.locator('#pv-next').click(); await p.waitForTimeout(40);
-  }
-  await p.waitForSelector('text=Ready to submit?');
-  assert.ok(steps > 10, 'walked many steps (' + steps + ')');
-  // a normal student still cannot skip
-  const s2 = await fresh(); await login(s2.p); await toFirstMission(s2.p);
-  await s2.p.waitForSelector('article.item, .simhost');
-  assert.equal(await s2.p.locator('.navrow .btn.primary').first().isDisabled(), true, 'students stay gated');
-  await s2.ctx.close(); await ctx.close();
 });
 
 console.log(results.join('\n')); await b.close(); srv.close();

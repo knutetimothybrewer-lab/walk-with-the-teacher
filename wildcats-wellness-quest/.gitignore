@@ -1,2 +1,7 @@
 private/
 node_modules/
+
+# Questions and answers: kept only in the private repo (health-tickets-private/wildcats-wellness-quest-private).
+js/data/
+docs/ANSWER_KEY.md
+docs/COVERAGE_MATRIX.md

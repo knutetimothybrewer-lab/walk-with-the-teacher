@@ -87,7 +87,7 @@ The student link is:
 
 ## 10. Test connection (do this before any student)
 
-1. Open the student link. At the **class code** box type `WALK-TEACHER`. The teacher sign-in appears. Enter your teacher password.
+1. Open the student link. At the **class code** box type `TEACHER-SIGN-IN`. The teacher sign-in appears. Enter your teacher password.
 2. Go to **Settings > Test connection** and click **Test Connection**.
 3. Every line should have a check mark: teacher password set, class codes set for all four blocks, item bank loaded (40 items, 100 points), the Google Sheet opens and every tab exists, the 5-minute timer is installed, locking works, the cache works, the account the web app runs as, whether the assessment is open, the server clock, the round-trip time, and "this page and the server have the same assessment version". (It does not write a test row to the Sheet; item 5 below, a real run as a student, is what proves writing works.)
 4. Go to **Preview**, open the assessment, press **Show answer key**, and read through all 40 questions with the answers visible. Preview never touches student data.

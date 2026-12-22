@@ -1,12 +1,13 @@
 /* Accessibility audit: runs axe-core (WCAG 2.1 A/AA) on every kind of screen and
    Lighthouse's accessibility category on the main screens. Usage: node tests/e2e/a11y.js */
 import fs from 'node:fs';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import { serve } from '../../tools/serve.js';
 import * as D from './driver.js';
 
 const axeSrc = fs.readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const server = await serve(8120);
+const server = await serve(8120, undefined, { testCode: 'TRAIL1' });
 const browser = await chromium.launch({ args: ['--no-sandbox', '--remote-debugging-port=9333'] });
 const BASE = 'http://localhost:8120/';
 const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });

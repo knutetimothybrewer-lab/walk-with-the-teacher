@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { makeEnv } from './gas-mock.js';
 import { buildPlan, planParts } from '../js/engine.js';
 import { canon } from '../js/canon.js';
-import content from '../content/public.js';
+import content from '../private/content.js';
 import { passingPaths } from '../js/chatmodel.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

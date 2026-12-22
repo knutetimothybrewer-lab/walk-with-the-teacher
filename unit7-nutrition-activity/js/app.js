@@ -11,12 +11,14 @@ import { send, hasBackend } from './transport.js';
 import { renderResults } from './results.js';
 import { setSound } from './sound.js';
 import { SOURCES } from './sources.js';
+import '../../test-gate/gate.js';
 
-const content = (await import(CONFIG.gradingMode === 'server' ? '../content/public.server.js' : '../content/public.js')).default;
+// The questions are published only as an encrypted file; the class code opens it (see test-gate/gate.js).
+const content = JSON.parse(await window.TestGate.open({ url: 'content/sealed.json', key: CONFIG.storagePrefix + '.gate', title: CONFIG.assessmentTitle, candidates: [savedCode()] }));
+function savedCode() { const s = makeStore(CONFIG.storagePrefix).loadSession(); return s && s.student ? s.student.code : ''; }
 const $main = document.getElementById('main'), $top = document.getElementById('topbar'), $trail = document.getElementById('trail'), $hud = document.getElementById('hud');
-const params = new URLSearchParams(location.search);
-let PREVIEW = false, store = makeStore(CONFIG.storagePrefix), session = null, current = null, resultsView = null, submitTimer = null, settings = {};
-const api = {}; // exposed to Preview Mode only
+const store = makeStore(CONFIG.storagePrefix);
+let session = null, current = null, resultsView = null, submitTimer = null, settings = {};
 const hashOf = (salt, v) => sha256(CONFIG.hashSalt + '|' + salt + '|' + String(v).trim());
 export const codeHash = (kind, v) => hashOf(kind, v);
 
@@ -52,7 +54,7 @@ function teacherResetBlock(d) {
     if (!code.trim() || hashOf('reset', code) !== CONFIG.resetCodeHash) { msg.textContent = 'That teacher code is not correct.'; return; }
     go.disabled = true; msg.textContent = 'Resetting…';
     const st = session && session.state, stu = st && st.student;
-    if (stu && !PREVIEW && hasBackend()) { try { await send('reset_student', { resetCode: code, first: stu.first, last: stu.last, block: stu.block, assessmentId: CONFIG.assessmentId }); } catch (_) { /* best effort */ } }
+    if (stu && hasBackend()) { try { await send('reset_student', { resetCode: code, first: stu.first, last: stu.last, block: stu.block, assessmentId: CONFIG.assessmentId }); } catch (_) { /* best effort */ } }
     clearTimeout(submitTimer); clearInterval(clockIv); session = null; /* so pagehide cannot re-save it */
     if (stu) store.clearLock(...studentKey(stu));
     store.clearSession();
@@ -105,7 +107,7 @@ const limitMs = () => (CONFIG.timeLimitMinutes > 0 ? CONFIG.timeLimitMinutes * 6
 const fmtClock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)), hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60; return hh ? `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${mm}:${String(ss).padStart(2, '0')}`; };
 function paintCountdown() {
   const box = document.getElementById('countdown'), lim = limitMs();
-  if (!lim || !session || session.state.completedAt || (PREVIEW && !session.state.timeLimitOn)) { box.hidden = true; return false; }
+  if (!lim || !session || session.state.completedAt) { box.hidden = true; return false; }
   const left = session.state.startedAt + lim - Date.now(), mins = left / 60000;
   box.hidden = false; document.getElementById('countdown-text').textContent = fmtClock(left);
   box.classList.toggle('warn', mins <= 15 && mins > 5); box.classList.toggle('crit', mins <= 5);
@@ -154,7 +156,7 @@ function screenEntry(message, kind = 'err') {
   const block = h('select.input#f-block', { required: true }, h('option', { value: '' }, 'Choose a block…'), CONFIG.blocks.map((b) => h('option', { value: b }, b)));
   const code = h('input.input#f-code', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', required: true, maxlength: 30, 'aria-describedby': 'e-msg' });
   // A link with the code built in (.../#CODE) fills it in and hides the box; otherwise the student types the code.
-  const linkCode = codeFromLink();
+  const linkCode = window.TestGate.code() || codeFromLink();
   if (linkCode) code.value = linkCode;
   const codeField = h('div.field', { hidden: !!linkCode }, h('label', { for: 'f-code' }, 'Class code'), code);
   const msg = h('div.err#e-msg', { role: 'alert' }, message || '');
@@ -172,17 +174,6 @@ function screenEntry(message, kind = 'err') {
     e.preventDefault();
     const f = normName(first.value), l = normName(last.value), cd = code.value.trim(), bl = block.value;
     msg.style.color = '';
-    if (cd && hashOf('preview', cd.toUpperCase()) === CONFIG.previewPasscodeHash) { // teacher code (any capitalisation): open the in-app teacher view
-      const openPreview = () => {
-        try { sessionStorage.setItem('u7.previewOK', '1'); } catch { /* ignore */ }
-        location.href = location.pathname + '?preview';
-      };
-      if (!document.querySelector('link[href$="css/teacher.css"]')) document.head.append(h('link', { rel: 'stylesheet', href: 'css/teacher.css' }));
-      const m = await import('./teacherview.js');
-      document.body.dataset.theme = 'results';
-      m.mountTeacher({ main: $main, dlg: document.getElementById('dlg'), toast, onPreview: openPreview, onExit: () => { document.body.dataset.theme = 'entry'; screenEntry(); } });
-      return;
-    }
     if (!f) { msg.textContent = 'Please enter your first name.'; first.focus(); return; }
     if (!l) { msg.textContent = 'Please enter your last name.'; last.focus(); return; }
     if (!bl || !CONFIG.blocks.includes(bl)) { msg.textContent = 'Choose your class block from the list.'; block.focus(); return; }
@@ -225,7 +216,7 @@ function teacherReset() {
   d.showModal();
 }
 
-const validLocalCode = (c) => (CONFIG.classCodeHashes || []).includes(hashOf('code', c.trim().toUpperCase()));
+const validLocalCode = (c) => window.TestGate.matches(c) || (CONFIG.classCodeHashes || []).includes(hashOf('code', c.trim().toUpperCase()));
 const isStatic = () => !!CONFIG.staticMode || !hasBackend();
 function codeFromLink() { try { return decodeURIComponent(location.hash.slice(1)).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30); } catch (_) { return ''; } }
 async function beginSession({ first, last, block, code }) {
@@ -322,7 +313,7 @@ function renderStage() {
     else { s.screen = 'review'; session.save(); screenReview(); }
   };
   const label = (done) => nextBtn.replaceChildren(si === stages.length - 1 ? (lastMission ? 'Finish and review' : 'Complete mission') : 'Continue', icon('arrow', 20));
-  nextBtn.onclick = () => { if (PREVIEW || session.stageDone(stage)) advance(); };
+  nextBtn.onclick = () => { if (session.stageDone(stage)) advance(); };
 
   if (stage.kind === 'choice') {
     const chosen = () => session.state.choices && session.state.choices[stage.id];
@@ -331,7 +322,7 @@ function renderStage() {
       b.onclick = () => { session.setChoice(stage.id, k); cards.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-checked', x === b ? 'true' : 'false')); apply(); toast('Choice saved. You can continue.'); };
       return b;
     }));
-    const apply = () => { nextBtn.disabled = !chosen() && !PREVIEW; status.textContent = chosen() ? 'Choice made.' : 'Make a choice to continue.'; updateHud(); };
+    const apply = () => { nextBtn.disabled = !chosen(); status.textContent = chosen() ? 'Choice made.' : 'Make a choice to continue.'; updateHud(); };
     const screen = h('section.screen.narrow', h('div.stagehead', h('div', h('div.kicker', `${mission.kicker} • ${mission.title}`), h('h2', stage.title)), h('div.count', `Step ${si + 1} of ${stages.length}`)),
       h('div.panel', stage.paras.map((p) => h('p', p)), h('p', h('strong', stage.prompt)), cards), h('div.navrow', h('div.row', backBtn, status), nextBtn));
     setScreen(screen, { theme: mission.theme }); label(); apply(); current = { stage };
@@ -345,9 +336,9 @@ function renderStage() {
   const sim = isScene ? (s.sims[stage.id] = s.sims[stage.id] || {}) : null;
   const hostEl = h('div.simhost');
   function applyGates() {
-    parts.forEach((q) => { const ok = session.partAvailable(q, stage.id); items[q.id].setGated(!ok && !PREVIEW, q.after === '@sim' ? 'Finish exploring the activity above to unlock this question.' : 'Answer the question above first.'); });
+    parts.forEach((q) => { const ok = session.partAvailable(q, stage.id); items[q.id].setGated(!ok, q.after === '@sim' ? 'Finish exploring the activity above to unlock this question.' : 'Answer the question above first.'); });
     const done = session.stageDone(stage);
-    nextBtn.disabled = !done && !PREVIEW; status.textContent = done ? 'Step complete.' : PREVIEW ? 'Teacher walk-through: you can continue without answering.' : `Complete ${parts.length > 1 ? 'every question' : 'this question'} to continue.`;
+    nextBtn.disabled = !done; status.textContent = done ? 'Step complete.' : `Complete ${parts.length > 1 ? 'every question' : 'this question'} to continue.`;
     label(); updateTrail();
   }
   function afterChange(q, st) {
@@ -368,7 +359,6 @@ function renderStage() {
     if (sim.ready === undefined) sim.ready = false;
   }
   applyGates();
-  api.refresh = renderStage;
 }
 
 // ---- review + final submission
@@ -390,13 +380,13 @@ function confirmSubmit() {
 async function finalize() {
   const s = session.state;
   if (s.completedAt) return;
-  session.settlePending(); s.completedAt = Date.now(); s.submit = (hasBackend() && !PREVIEW) ? { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) } : { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) };
+  session.settlePending(); s.completedAt = Date.now(); s.submit = hasBackend() ? { status: 'sending', confirm: 'PENDING-' + s.sid.slice(2, 8) } : { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) };
   session.save(); store.setLock(...studentKey(s.student), { sid: s.sid, t: s.completedAt });
   screenResults(); await trySubmit();
 }
 async function trySubmit() {
   const s = session.state; if (s.submit.status === 'done') return;
-  if (!hasBackend() || PREVIEW) { s.submit = { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) }; session.save(); resultsView && resultsView.paintStatus(s.submit); return; }
+  if (!hasBackend()) { s.submit = { status: 'nobackend', confirm: 'LOCAL-' + s.sid.slice(2, 10) }; session.save(); resultsView && resultsView.paintStatus(s.submit); return; }
   s.submit.status = 'sending'; resultsView && resultsView.paintStatus(s.submit);
   const r = await send('submit', buildSubmission(session, CONFIG.assessmentId));
   if (r && r.ok) { s.submit = { status: 'done', confirm: r.confirmationId, duplicate: !!r.duplicateFlag, mismatch: !!r.mismatch }; if (r.score && typeof r.score.earned === 'number') s.serverScore = r.score; }
@@ -416,7 +406,7 @@ function screenResults() {
   const s = session.state; let t = session.totals();
   if (s.serverScore && s.serverScore.possible) t = { ...t, earned: s.serverScore.earned, possible: s.serverScore.possible, pct: Math.round(s.serverScore.earned / s.serverScore.possible * 1000) / 10 };
   const host = document.createElement('div'); setScreen(host, { theme: 'results' });
-  resultsView = renderResults(host, { session, totals: t, submit: s.submit, onRetry: trySubmit, onDownload: receipt, previewNote: PREVIEW, mode: CONFIG.studentResults, scoring: CONFIG.scoring });
+  resultsView = renderResults(host, { session, totals: t, submit: s.submit, onRetry: trySubmit, onDownload: receipt, mode: CONFIG.studentResults, scoring: CONFIG.scoring });
   $trail.querySelectorAll('li').forEach((li) => { li.classList.add('done'); li.classList.remove('cur'); const seg = li.querySelector('.seg i'); if (seg) seg.style.width = '100%'; });
   updateHud();
   if (s.submit.status !== 'done' && s.submit.status !== 'nobackend' && s.submit.status !== 'sending') trySubmit();
@@ -424,20 +414,6 @@ function screenResults() {
 
 // ---------------------------------------------------------------------------------- boot
 async function boot() {
-  if (params.has('preview')) {
-    let verified = false; try { verified = sessionStorage.getItem('u7.previewOK') === '1'; } catch { /* ignore */ }
-    // In-page passcode form (a pop-up box can be blocked by the browser). A wrong code says so instead of silently leaving.
-    $top.hidden = true; setBackground('entry');
-    if (!verified) await new Promise((resolve) => {
-      const inp = h('input.input#pv-pass', { type: 'password', autocomplete: 'off', 'aria-label': 'Preview Mode passcode', placeholder: 'Preview Mode passcode' });
-      const msg = h('div.err', { role: 'alert' });
-      const form = h('form.panel', { onsubmit: (e) => { e.preventDefault(); if (hashOf('preview', inp.value) === CONFIG.previewPasscodeHash) { try { sessionStorage.setItem('u7.previewOK', '1'); } catch { /* ignore */ } resolve(); } else { msg.textContent = 'That passcode is not correct. Check for typos and try again.'; inp.select(); } } },
-        h('h2', 'Preview Mode (teacher)'), h('p.muted', 'Enter the teacher passcode to preview the assessment. This is not a student attempt.'), h('div.field', inp), msg,
-        h('div.row', h('button.btn.primary#pv-go', { type: 'submit' }, 'Open Preview Mode'), h('a.btn.ghost', { href: location.pathname }, 'Back to student sign-in')));
-      $main.replaceChildren(h('section.screen.narrow', h('div.kicker', 'Teacher only'), form)); inp.focus();
-    });
-    PREVIEW = true; store = makeStore(CONFIG.storagePrefix + 'p'); document.body.classList.add('preview');
-  }
   settings = store.getSettings(); applySettings(); buildTrail();
   window.addEventListener('pagehide', () => session && session.save());
   document.addEventListener('visibilitychange', () => session && session.save());
@@ -449,15 +425,6 @@ async function boot() {
       if (r && r.ok && r.reset) { store.clearSession(); store.clearLock(...studentKey(saved.student)); session = null; screenEntry('Your teacher reset this assessment. You can start again.', 'ok'); return; }
     }
     afterStart(); toast('Welcome back. Your progress was restored.');
-  } else if (PREVIEW) {
-    session = new Session(newState({ student: { first: 'Preview', last: 'Teacher', block: CONFIG.blocks[0], code: 'PREVIEW', label: 'Preview' }, demo: true, content }), content, store);
-    session.state.screen = 'mission'; session.state.pos = { m: 0, s: 0 }; session.save(); afterStart();
   } else { if (saved) store.clearSession(); screenEntry(); }
-  if (PREVIEW) {
-    const m = await import('./preview.js');
-    const pv = { content, store, go, renderStage, startMission, screenResults, screenReview, screenEntry, screenOrient, finalize, trySubmit, send, hasBackend, resetAll() { store.clearSession(); location.reload(); }, setSession(x) { session = x; }, buildTrail, afterStart, toast, hashOf };
-    Object.defineProperties(pv, { session: { get: () => session }, current: { get: () => current } });
-    m.mountPreview({ api: pv });
-  }
 }
 boot();

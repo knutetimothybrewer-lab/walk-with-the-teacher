@@ -12,7 +12,7 @@ Open `index.html` through any static server (for example `node tools/dev-server.
 
 Follow `docs/SETUP.md` (about 30 minutes): create the Sheet, paste `apps-script/Code.gs`, run the **Unit 8** menu steps, load the question bank (a private file delivered separately), deploy the web app, paste its URL into `js/config.js`, publish, and run **Test Connection**.
 
-Teacher Mode: type `WALK-TEACHER` in the class-code box at sign-in, then the teacher password. It has Preview (with an answer-key overlay), Monitor, Reset student, Settings, Analytics and Reference.
+Teacher Mode: type `TEACHER-SIGN-IN` in the class-code box at sign-in, then the teacher password. It has Preview (with an answer-key overlay), Monitor, Reset student, Settings, Analytics and Reference.
 
 ## Documents
 

@@ -2,3 +2,8 @@ node_modules
 dist/
 *.log
 private/
+
+# Answer files: kept only in the private repo (health-tickets-private/unit7-nutrition-activity-private).
+authoring/
+teacher-private/
+google-apps-script/KeyData.gs

@@ -56,7 +56,7 @@ function newCode() {
   if (fs.existsSync(P('private/static-codes.json'))) conf = JSON.parse(fs.readFileSync(P('private/static-codes.json'), 'utf8'));
   if (!conf.codes.length || process.argv.includes('--new-code')) { conf.codes.push(newCode()); fs.writeFileSync(P('private/static-codes.json'), JSON.stringify(conf, null, 2) + '\n'); }
   conf.codes = conf.codes.map(norm).filter(Boolean);
-  if (conf.codes.some((c) => c === 'WALK-TEACHER')) { console.error('WALK-TEACHER is reserved.'); process.exit(1); }
+  if (conf.codes.some((c) => c === 'TEACHER-SIGN-IN')) { console.error('TEACHER-SIGN-IN is reserved.'); process.exit(1); }
 
   const payload = { keyData };
   const blobs = [];

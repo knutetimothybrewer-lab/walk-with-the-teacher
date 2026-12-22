@@ -16,26 +16,22 @@ export default {
   unitName: 'Mental Health Unit — Summative Assessment',
   teacherName: 'your teacher',        // shown in "show your teacher" messages
 
-  /* ---- Class codes ---------------------------------------------------------
+  /* ---- Class code -----------------------------------------------------------
      STATIC MODE (no Apps Script, no Sheet): students type the class code you
-     give them, or open a link that ends in #CODE. The trail grades in the
-     browser and the final screen shows their name, period, date and score for
-     a screenshot. Only a SHA-256 hash of each code is kept here:
-       sha256('wwt-class:' + CODE)   ->   node tools/class-code.js "NEW-CODE"
-     Codes are NOT case-sensitive. `classCodes` (plain text) still works but
-     anyone can read it in the page source, so it is left empty. */
+     give them, or open a link that ends in #CODE. The code opens the encrypted
+     question file (content/sealed.json); it is not listed here. The trail grades
+     in the browser and the final screen shows name, period, date and score for a
+     screenshot. The code is kept in the private repo and in the teacher's Drive.
+     To change it: edit private/static-codes.json, then run `npm run build`. */
   staticMode: true,
-  classCodeHashes: ['dc0d75bf17b474ead677db9a81b8ffb0df6797578b55b55373b6489958e0c210'],
+  classCodeHashes: [],
   classCodes: [],
   periods: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'],
 
-  /* ---- Teacher mode ---------------------------------------------------------
-     Type this code into the "Class code" box on the first screen (names and
-     period can stay blank) to click through the whole assessment without
-     answering anything. Nothing is scored for a real student or sent to the
-     Sheet. Default code: WALK-TEACHER (not case-sensitive). To change it run
-       node tools/teacher-code.js "YOUR NEW CODE"
-     and paste the line it prints over the one below. Set '' to turn it off. */
+  /* ---- Teacher reset code ----------------------------------------------------
+     Settings (Aa) > Teacher reset wipes the attempt on this device so the student
+     can start over. It opens no questions or answers. Only a hash is kept here
+     (sha256('wwt-teacher:' + CODE)); the code is in the teacher's Drive START HERE doc. */
   teacherCodeHash: '333ce33c9211d3d5451c9b54fad80cc9a1dc3ea95e8f318f0e1da020e988b569',
 
   /* ---- Scoring -------------------------------------------------------------
@@ -65,7 +61,6 @@ export default {
     /* If the server cannot be reached when a student starts, may they begin
        anyway using the local list above? (They are flagged "unverified code".) */
     allowOfflineStart: true,
-    /* Passcode for /teacher.html is stored in the Apps Script project, not here. */
   },
 
   /* ---- Features ------------------------------------------------------------ */
@@ -98,7 +93,7 @@ export default {
   },
 
   /* ---- Remove questions without touching the content files ------------------
-     List item ids (shown in CONTENT-MAP.md and TIMING.md) that should be left
+     List item ids (shown in the private CONTENT-MAP.md and TIMING.md) that should be left
      out for everyone, e.g. after your pilot: disabledItems: ['s5-04', 's9-08'] */
   disabledItems: [
     // SHORT FORM (about 47 min instead of about 60). Delete a line to put those questions back, then run `npm run timing -- --write`.

@@ -1,18 +1,16 @@
 // Unit tests: scoring tiers, answer checking for EVERY question and variant, randomization equivalence, label math, plans, analytics.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import content from '../content/public.js';
+import content from '../private/content.js';
 import { CONFIG } from '../js/config.js';
 import { creditFor, earnedFor, totals, DOMAIN_NAME, masteryLabel } from '../js/scoring.js';
 import { canon, answerHash, isComplete } from '../js/canon.js';
 import { buildPlan, planParts, gradeLocal, Session, newState, presentation, subst, namesFor, buildSubmission } from '../js/engine.js';
-import { solve, describe, candidates } from '../js/solve.js';
+import { solve, describe, candidates } from '../tools/solve.js';
 import { evalPlan, ACTIVITY_BLOCKS } from '../js/plan.js';
 import { pctDV, scaled, dvLevel } from '../js/labeldata.js';
 import { sha256 } from '../js/sha256.js';
 import { makeStore } from '../js/storage.js';
-import * as A from '../js/analytics.js';
-import { sandboxData } from '../js/demo.js';
 import { allQuestions, canonOf, mods } from './helpers.js';
 
 const authored = Object.fromEntries(allQuestions().map((q) => [q.id, q]));
@@ -96,7 +94,7 @@ test('answers are not stored in plain text in the public bundle', () => {
 });
 
 test('server-grading content file contains no hashes, explanations or answers (set gradingMode: "server")', async () => {
-  const fs = await import('node:fs'); const txt = fs.readFileSync(new URL('../content/public.server.js', import.meta.url), 'utf8');
+  const fs = await import('node:fs'); const txt = fs.readFileSync(new URL('../private/content.server.js', import.meta.url), 'utf8');
   assert.ok(!/"h":\[/.test(txt) && !/"x":"/.test(txt) && !/"ans"/.test(txt)); assert.ok(/"mode":"server"/.test(txt));
   const srv = JSON.parse(txt.slice(txt.indexOf('export default ') + 15).replace(/;\s*$/, '')); let n = 0;
   (function walk(st) { for (const s of st) { if (s.kind === 'pool') s.groups.forEach((g) => walk(g.items)); else { for (const q of s.kind === 'q' ? [s.q] : s.qs || []) { n++; assert.equal(q.h, undefined); assert.equal(q.x, undefined); } } } })(srv.missions.flatMap((m) => m.stages));
@@ -195,37 +193,15 @@ test('health-sensitive design: no weights, BMI, dieting, calorie-restriction goa
   for (const bad of ['weigh yourself', 'your weight', 'lose weight', 'weight loss', 'diet plan', 'calorie deficit', 'calorie restriction', 'good food', 'bad food', 'junk food', 'clean eating', 'cheat day', 'skinny', 'fat-burning']) assert.ok(!txt.includes(bad), 'found: ' + bad);
 });
 
-test('config: default teacher codes hash correctly; four blocks exactly as specified', () => {
+test('config: no class code or teacher preview is published; four blocks exactly as specified', () => {
   assert.deepEqual(CONFIG.blocks, ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9']);
-  const h = (k, v) => sha256(CONFIG.hashSalt + '|' + k + '|' + v);
-  assert.equal(CONFIG.resetCodeHash, h('reset', 'WALK-TEACHER')); assert.equal(CONFIG.previewPasscodeHash, h('preview', 'WALK-TEACHER')); assert.equal(CONFIG.teacherPasscodeHash, h('dash', 'WALK-TEACHER'));
-  assert.ok(CONFIG.classCodeHashes.length >= 1); assert.ok(['full', 'score', 'hidden'].includes(CONFIG.studentResults));
+  assert.match(CONFIG.resetCodeHash, /^[0-9a-f]{64}$/); assert.equal(CONFIG.previewPasscodeHash, undefined); assert.equal(CONFIG.teacherPasscodeHash, undefined);
+  assert.equal(CONFIG.classCodeHashes.length, 0); assert.ok(['full', 'score', 'hidden'].includes(CONFIG.studentResults));
 });
 
 test('mastery labels and domain list', () => {
   assert.equal(masteryLabel(90), 'Strong Understanding'); assert.equal(masteryLabel(85), 'Strong Understanding'); assert.equal(masteryLabel(84.9), 'Developing'); assert.equal(masteryLabel(70), 'Developing'); assert.equal(masteryLabel(69.9), 'Review Recommended');
   assert.deepEqual(Object.values(DOMAIN_NAME), ['Nutrition Foundations', 'Nutrition Labels', 'Physical Activity & FITT', 'Marketing Literacy', 'SMART Goal Setting', 'Food Systems', 'Integrated Decision-Making']);
-});
-
-test('analytics: summary, domain means, item stats, most missed, reteach and block comparison are computed from the data', () => {
-  const d = sandboxData(content, { blocks: CONFIG.blocks, domainOrder: Object.keys(DOMAIN_NAME), domainNames: DOMAIN_NAME, options: { strongAt: 85, developingAt: 70 } });
-  const R = A.counted(d, { showDemo: true }); assert.equal(R.length, 28); assert.equal(A.counted(d, { showDemo: false }).length, 0, 'demo hidden by default');
-  const S = A.summary(R, d.options); assert.equal(S.n, 28); assert.ok(Math.abs(S.avg - R.reduce((a, s) => a + s.pct, 0) / 28) < 0.06); assert.ok(S.min <= S.median && S.median <= S.max);
-  assert.equal(A.counted(d, { block: 'Block 3/4', showDemo: true }).length, 7);
-  const stats = A.itemStats(d, R.map((s) => s.sid)); assert.ok(stats.length >= 35);   // a short-form student version has about 39 questions (53 in the full form)
-  const mm = A.mostMissed(stats, 5); assert.ok(mm[0].firstPct <= mm[4].firstPct);
-  const rt = A.reteach(stats, content.concepts, { scope: 'All Classes' }); assert.equal(rt.length, 5); assert.ok(rt[0].pct <= rt[4].pct); assert.match(rt[0].text, /Priority 1/);
-  const cmp = A.compareBlocks(d, { showDemo: true }); assert.equal(cmp.length, 4); assert.ok(cmp.every((b) => b.n === 7 && b.domains.length === 7));
-  const rep = A.studentReport(d, R[0].sid); assert.equal(rep.a1.length + rep.a2.length + rep.a3.length + rep.zero.length, rep.items.length);
-  assert.equal(rep.a1.length, R[0].f1);
-});
-
-test('CSV exports: master CSV, per-block CSV and the simplified grade export', () => {
-  const d = sandboxData(content, { blocks: CONFIG.blocks, domainOrder: Object.keys(DOMAIN_NAME), domainNames: DOMAIN_NAME, options: { strongAt: 85, developingAt: 70 } });
-  const R = A.counted(d, { showDemo: true }); const g = A.gradeCsv(R).replace('﻿', '').split('\r\n');
-  assert.equal(g[0], '"Student Last Name","Student First Name","Block","Final Percentage"'); assert.equal(g.length, 29);
-  const m = A.masterCsv(d, R.filter((s) => s.block === 'Block 6/7')).split('\r\n'); assert.equal(m.length, 8);
-  assert.ok(A.toCsv(['a'], [['x"y']]).includes('"x""y"'));
 });
 
 test('storage wrapper keeps a tamper checksum and never throws without localStorage', () => {

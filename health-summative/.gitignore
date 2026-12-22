@@ -1,3 +1,10 @@
 node_modules/
 dist.zip
 private/
+
+# Questions and answers: kept only in the private repo (health-tickets-private/health-summative-private).
+# The site gets the encrypted copy, content/sealed.json (tools/seal.js).
+content/*
+!content/sealed.json
+CONTENT-MAP.md
+TIMING.md

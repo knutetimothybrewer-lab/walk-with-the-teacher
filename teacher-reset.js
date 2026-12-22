@@ -1,19 +1,19 @@
 /* Teacher reset for the static (GitHub Pages) summatives.
  * Adds a small "Teacher reset" button. The teacher types the reset code and this device's saved attempt for this
  * summative is wiped, so the student starts over. Only a SHA-256 hash of the code is stored here
- * (sha256('walk-teacher-reset|' + CODE), code not case-sensitive). The code only clears this browser's saved work:
+ * (sha256('unit-test-reset|' + CODE), code not case-sensitive). The code only clears this browser's saved work:
  * it opens no answers, preview or teacher panel.
  * Use: <script src="../teacher-reset.js" data-local="prefix1,prefix2" data-session="prefix3"></script>
  */
 (function () {
   'use strict';
-  var HASH = '2ec292446ee38b43f965a5a3f128a2560432d082b69e051e415fbf3d823539d3';
+  var HASH = 'c590b2f6c2428155a9787ae3d07f6b772a718f7789a0d6385c59de8337f7b07f';
   var me = document.currentScript;
   var LOCAL = ((me && me.getAttribute('data-local')) || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   var SESSION = ((me && me.getAttribute('data-session')) || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
   function check(code) {
-    var t = 'walk-teacher-reset|' + String(code || '').trim().toUpperCase();
+    var t = 'unit-test-reset|' + String(code || '').trim().toUpperCase();
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (d) { return hex(d) === HASH; });
   }
   function matches(k, list) { return list.some(function (p) { return k.indexOf(p) === 0; }); }

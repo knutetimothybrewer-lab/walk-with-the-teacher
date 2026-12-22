@@ -6,7 +6,7 @@ Nothing in this file is hidden from you or from Teacher Mode: the **Reference** 
 
 ## How to review efficiently
 
-1. Open the page, type `WALK-TEACHER` in the class-code box, sign in, and choose **Preview**. Preview never touches student data. You get free navigation through every chapter, and your preview has no timer.
+1. Open the page, type `TEACHER-SIGN-IN` in the class-code box, sign in, and choose **Preview**. Preview never touches student data. You get free navigation through every chapter, and your preview has no timer.
 2. Press **Show answer key** inside Preview. It overlays the correct answer, the hints and the explanation on each question as you page through.
 3. The same keys, hints and explanations are in `private/ANSWER_KEY.md` (delivered to you separately; it is not in the repository). Read it side by side with your slides.
 4. For each question that does not match your slides, either fix the wording (tell me, or edit `authoring/` and rebuild) or switch the question off in **Settings**.

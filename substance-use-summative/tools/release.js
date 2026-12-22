@@ -11,7 +11,7 @@ const strip = process.argv.includes('--strip');
 execFileSync('node', [path.join(root, 'tools/build.js'), ...(strip ? ['--strip'] : [])], { stdio: 'inherit' });
 const out = path.join(root, 'dist'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 const copy = (rel) => { const s = path.join(root, rel), d = path.join(out, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.cpSync(s, d, { recursive: true }); };
-['index.html', 'css', 'js', 'content/public.js', 'assets', 'teacher'].forEach(copy);
+['index.html', 'css', 'js', 'content/sealed.json', 'assets'].forEach(copy);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 let cfg = fs.readFileSync(path.join(out, 'js/config.js'), 'utf8');
 if (strip) { cfg = cfg.replace("gradingMode: 'local'", "gradingMode: 'server'"); fs.writeFileSync(path.join(out, 'js/config.js'), cfg); }

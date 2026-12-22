@@ -13,7 +13,7 @@
 | Class access codes | **no** | Config tab |
 | Student records | **no** | `_Sessions`, report tabs |
 
-No admin password, answer key, API key or unrestricted grading credential is in any public file. The only things the page knows are the backend URL and the public shortcut text `WALK-TEACHER`. Keep the vault passphrase somewhere safe (a password manager). If it leaks, the encrypted file in git history can be decrypted; in that case, write new questions or rotate the bank.
+No admin password, answer key, API key or unrestricted grading credential is in any public file. The only things the page knows are the backend URL and the public shortcut text `TEACHER-SIGN-IN`. Keep the vault passphrase somewhere safe (a password manager). If it leaks, the encrypted file in git history can be decrypted; in that case, write new questions or rotate the bank.
 
 ## Authorization
 
