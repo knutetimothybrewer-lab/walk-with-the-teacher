@@ -184,6 +184,6 @@ window.ES=Object.assign(window.ES||{},{
 "When stress is too much": "Cuando el estrés es demasiado",
 "The alarm should turn off. If it won't, get help.": "La alarma debería apagarse. Si no se apaga, busca ayuda.",
 "<b>Talk to someone</b>A friend, family member, coach or teacher. Saying it out loud lowers the alarm.": "<b>Habla con alguien</b>Un amigo, un familiar, un entrenador o un maestro. Decirlo en voz alta baja la alarma.",
-"<b>School counselor</b>Stress, sleep, school pressure, home stuff. That's exactly their job.": "<b>Consejero escolar</b>Estrés, sueño, presión escolar, cosas de casa. Ese es justo su trabajo.",
+"<b>Trusted adult at school</b>Stress, sleep, school pressure, home stuff. They want to help.": "<b>Adulto de confianza en la escuela</b>Estrés, sueño, presión escolar, cosas de casa. Quieren ayudarte.",
 "<b>988</b>Call or text, 24/7, free. Not just for emergencies: also for “I'm overwhelmed.”": "<b>988</b>Llama o manda un mensaje, 24/7, gratis. No solo para emergencias: también para “estoy abrumado”."
 });

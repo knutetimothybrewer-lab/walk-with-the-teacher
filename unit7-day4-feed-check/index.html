@@ -93,8 +93,8 @@ function stepPhoto(app){
 function stepReset(app){
  app.innerHTML='<div class="card"><div class="eyebrow">Part 5 · Reset your feed</div><h2>Notice it, say it, get help</h2><p>Signs to notice: constant worry about food, weight or shape; skipping meals; exercising even when hurt or sick; pulling away from friends at meals.</p></div><div id="q"></div>';
  U7.chain($("q"),[
-  ["r1","Your friend Jordan (fictional) keeps skipping lunch and says he has to \"earn\" food by working out. What is a good first step?",["Tell him he looks totally fine, so he can stop worrying now","Say you care and offer to go see the counselor with him","Ignore it, because it's his business and not yours","Post about it in the group chat so others can help"],1,"Say what you noticed, that you care, and help him reach a trusted adult. Don't comment on his body."],
-  ["r2","Where can a teen get free eating-disorder support?",["Only from a private doctor, which always costs a lot of money","The ANAD Helpline, a counselor or the school nurse","Nowhere until they turn 18","A fitness influencer's DMs"],1,"ANAD Helpline 1-888-375-7767 is free. In a crisis, call or text 988."],
+  ["r1","Your friend Jordan (fictional) keeps skipping lunch and says he has to \"earn\" food by working out. What is a good first step?",["Tell him he looks totally fine, so he can stop worrying now","Say you care and offer to go see a trusted adult with him","Ignore it, because it's his business and not yours","Post about it in the group chat so others can help"],1,"Say what you noticed, that you care, and help him reach a trusted adult. Don't comment on his body."],
+  ["r2","Where can a teen get free eating-disorder support?",["Only from a private doctor, which always costs a lot of money","The ANAD Helpline, a trusted adult or the school nurse","Nowhere until they turn 18","A fitness influencer's DMs"],1,"ANAD Helpline 1-888-375-7767 is free. In a crisis, call or text 988."],
   ["r3","Which feed change is most likely to help how you feel?",["Follow more accounts that sell diet plans","Follow accounts about hobbies, skills and humor","Turn on notifications for every fitness account you follow","Save \"goal body\" photos to look at daily"],1,"Fill your feed with things you enjoy and learn from, not things that make you feel worse."]],
   function(){U7.nextBtn($("q"),"Next: exit check",true)});}
 
@@ -113,7 +113,7 @@ window.SIM={key:"feedCheck.u7d4.v1",title:"Feed Check",tag:"u7d4",unitDay:"Healt
  scored:["p1","p2","p3","p4","trick","f1","f2","f3","b1","b2","b3","r1","r2","r3","x1","x2"],weights:{trick:3},scoreOf:{trick:function(){return U7.sortScore("trick",TK.length)}},
  extra:function(){return [[T("Trick sort"),Math.round(U7.sortScore("trick",TK.length)*100)+"%"]]},
  written:[["My ad check:","exitAd"]],
- help:"Worried about food, body image or a friend? Talk to a counselor or the school nurse. ANAD Helpline 1-888-375-7767 (free). In a crisis, call or text 988.",
+ help:"Worried about food, body image or a friend? Talk to a trusted adult or the school nurse. ANAD Helpline 1-888-375-7767 (free). In a crisis, call or text 988.",
  challenge:[
   ["About how much of U.S. food advertising promotes fast food, sugary drinks, candy and unhealthy snacks?",["About 10%","About 30%","About 80%","About 50%"],2,"About 80% of nearly $14 billion a year (UConn Rudd Center)."],
   ["Are dietary supplements approved by the FDA for safety before they are sold?",["Yes, every single one is tested in a lab first","No, they can be sold without approval","Only protein powders are tested","Only if they are sold online"],1,"Companies can sell supplements without FDA approval. The FDA acts after problems are reported."],

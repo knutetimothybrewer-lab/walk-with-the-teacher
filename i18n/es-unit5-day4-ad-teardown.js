@@ -145,7 +145,7 @@ window.ES=Object.assign(window.ES||{},{
 "Any age online": "Cualquier edad en línea",
 "Delaware sports betting is 21 and up, while lottery tickets are 18 and up. Ads still reach teens through sports broadcasts and social media.": "En Delaware, las apuestas deportivas son para mayores de 21, y los billetes de lotería para mayores de 18. Aun así, los anuncios llegan a los jóvenes en transmisiones deportivas y redes sociales.",
 "Which ad line is the biggest red flag?": "¿Qué frase de anuncio es la mayor señal de alerta?",
-"“Must be 21+. Problem? Call 1-800-GAMBLER.”": "“Solo mayores de 21. ¿Problemas? Llama al 1-800-GAMBLER.”",
+"“Must be 21+. Problem? Call 1-800-MY-RESET.”": "“Solo mayores de 21. ¿Problemas? Llama al 1-800-MY-RESET.”",
 "“Know your limits and set a budget.”": "“Conoce tus límites y fija un presupuesto.”",
 "“Bet smarter and you’ll win.”": "“Apuesta con más inteligencia y ganarás.”",
 "“Terms and conditions apply to all offers.”": "“Se aplican términos y condiciones a todas las ofertas.”",

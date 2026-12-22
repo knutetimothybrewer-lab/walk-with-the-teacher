@@ -71,7 +71,7 @@ window.ES=Object.assign(window.ES||{},{
 "How much of the body is muscle, bone and fat. A health measure for doctors, <b>not</b> a classroom goal; bodies come in many healthy shapes.": "Cuánto del cuerpo es músculo, hueso y grasa. Una medida de salud para los médicos, <b>no</b> una meta de la clase; los cuerpos sanos vienen en muchas formas.",
 "Your turn": "Tu turno",
 "Maya (fictional) walks at an easy pace for <b>20 minutes, 2 days a week</b>. Which change raises her <b>Intensity</b>?": "Maya (ficticia) camina a paso tranquilo <b>20 minutos, 2 días a la semana</b>. ¿Qué cambio aumenta su <b>Intensidad</b>?",
-"Walking 4 days a week instead of 2": "Caminar 4 días a la semana en vez de 2",
+"Walking 4 days every week instead of 2": "Caminar 4 días cada semana en vez de 2",
 "Walking 40 minutes instead of 20": "Caminar 40 minutos en vez de 20",
 "Adding short uphill jogs to her walk": "Agregar trotes cortos de subida a su caminata",
 "Swimming instead of walking": "Nadar en vez de caminar",

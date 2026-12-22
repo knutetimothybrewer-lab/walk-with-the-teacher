@@ -43,7 +43,7 @@ window.ES=Object.assign(window.ES||{},{
 "Your smoke alarm goes off at 2 a.m. You feel your bedroom door and it’s hot. What now?": "Tu alarma de humo suena a las 2 a.m. Tocas la puerta de tu recámara y está caliente. ¿Y ahora?",
 "Open it fast and run for the front door": "Abrirla rápido y correr a la puerta principal",
 "Stay low and use your window, your second way out": "Agacharte y usar tu ventana, tu segunda salida",
-"Hide under the bed and wait for help to come in": "Esconderte debajo de la cama y esperar ayuda",
+"Hide under the bed and wait there for help to come in": "Esconderte debajo de la cama y esperar ahí la ayuda",
 "Grab your phone charger and your shoes first": "Agarrar primero tu cargador y tus zapatos",
 "A hot door means fire on the other side. Use your second way out, then go to the meeting spot and call 911.": "Una puerta caliente significa fuego del otro lado. Usa tu segunda salida, luego ve al punto de reunión y llama al 911.",
 "Poison and carbon monoxide: tap to flip": "Veneno y monóxido de carbono: toca para voltear",

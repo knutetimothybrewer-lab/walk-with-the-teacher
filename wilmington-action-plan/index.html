@@ -789,7 +789,7 @@ var STEPS = [
      if (!t) return html;
      html += '<div class="card">' + topicScene(t);
      if (t.id === 'other') html += F.line('issue.custom','Name your issue',{ph:'Short name'}) + F.box('issue.approved','My teacher approved this issue.');
-     if (t.care) html += '<div class="note care">This topic may be close to home for some people. Write about conditions and systems, not about people you know. If it brings anything up for you, talk with your teacher or counselor. You can switch topics.</div>';
+     if (t.care) html += '<div class="note care">This topic may be close to home for some people. Write about conditions and systems, not about people you know. If it brings anything up for you, talk with your teacher or another trusted adult. You can switch topics.</div>';
      html += look('Look it up (4 minutes): skim, don’t copy','<p>Open one or two of these and find out what is happening <b>in Wilmington</b> right now.</p>'+searches(t.s.slice(0,3))+linkChips(t.l.slice(0,3)));
      html += '<datalist id="hoods">'+HOODS.map(function(h){return '<option value="'+esc(h)+'">';}).join('')+'</datalist>'+
        '<div class="row">'+F.line('issue.hood','Part of Wilmington',{list:'hoods',ph:'Neighborhood or "Whole city"'})+F.line('lens.population','Who is affected most?',{ph:'An age group, neighborhood or group'})+'</div>'+
