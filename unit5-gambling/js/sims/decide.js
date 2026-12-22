@@ -33,10 +33,10 @@ const CHAT = [
 ];
 
 const HELP = [
-  { id: 'me', who: 'I’m worried about my own gambling', what: 'Talk to a **school counselor** or another trusted adult, and call the **National Problem Gambling Helpline**: 1-800-GAMBLER (1-800-426-2537) or 1-800-522-4700. It is free, confidential and open 24/7. You can also visit **ncpgambling.org**.', say: '“I’ve been betting more than I planned to and I want help cutting back.”' },
+  { id: 'me', who: 'I’m worried about my own gambling', what: 'Talk to a **trusted adult** at school or at home, and call the **National Problem Gambling Helpline**: 1-800-MY-RESET (1-800-697-3738). It is free, confidential and open 24/7. You can also visit **ncpgambling.org**.', say: '“I’ve been betting more than I planned to and I want help cutting back.”' },
   { id: 'friend', who: 'I’m worried about a friend', what: 'Say no to lending money for bets, tell your friend you are worried, and encourage them to talk to a counselor or trusted adult. You can offer to go with them. The helpline above also helps worried friends and family.', say: '“I care about you and I’m worried. I won’t lend money for bets, but I’ll go with you to talk to the counselor.”' },
-  { id: 'now', who: 'It’s late and I need to talk now', what: 'The helpline is open **24 hours a day, 7 days a week**: 1-800-GAMBLER (1-800-426-2537) or 1-800-522-4700. If you are in immediate danger, call 911 (or 988 in the U.S. for a mental-health crisis).', say: '“I don’t know where to start. I’ve been gambling and I’m scared.”' },
-  { id: 'info', who: 'I want to learn more first', what: 'Visit **ncpgambling.org** to read about warning signs and support options, or ask your school counselor for materials. You do not have to be sure there is a problem to ask a question.', say: '“Can you tell me more about gambling warning signs?”' }
+  { id: 'now', who: 'It’s late and I need to talk now', what: 'The helpline is open **24 hours a day, 7 days a week**: 1-800-MY-RESET (1-800-697-3738). If you are in immediate danger, call 911 (or 988 in the U.S. for a mental-health crisis).', say: '“I don’t know where to start. I’ve been gambling and I’m scared.”' },
+  { id: 'info', who: 'I want to learn more first', what: 'Visit **ncpgambling.org** to read about warning signs and support options, or ask your health teacher for materials. You do not have to be sure there is a problem to ask a question.', say: '“Can you tell me more about gambling warning signs?”' }
 ];
 
 export function mount(container, ctx) {

@@ -6,7 +6,7 @@ A mission-based, auto-graded summative for High School Health. Five missions, ea
 >
 > **Build status: all five missions are built** (20 questions, 100 points) (Predictable, Not Random: crash lab, 4 questions, 20 points; Chain of Survival: rescue scene and AED trainer, 5 questions, 25 points; Myth vs. Fact: a fictional feed and registry screen, 3 questions, 15 points; Home and School Safety: escape-plan editor, two fire runs and a first-aid bench, 4 questions, 20 points). Mission 5: Digital and Road Safety: phone-and-road scenes plus a ruler-drop test, 4 questions, 20 points. Each mission was checked in a headless browser. The live Google deployment has not been tested. Everything is built from your topic summary plus the Day 3 plan and Day 4 slides; read `docs/DISCREPANCIES.md` first.
 
-The hands-on CPR skills check (Day 6) stays in person. This test covers knowledge and decisions only.
+Students get their hands-on CPR and AED hours outside this class. This test covers knowledge and decisions only.
 
 ## Static mode (no Apps Script) — the default now
 `js/config.js` has `STATIC: true`. The page grades everything in the browser against the answer key in

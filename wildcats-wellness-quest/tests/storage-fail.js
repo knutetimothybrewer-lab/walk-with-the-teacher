@@ -1,11 +1,11 @@
 // Storage unavailable (private mode / blocked): honest messaging, recovery file still works, no false promise of locking. Also: avatar change cannot reset attempts.
-const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { BROWSER } = require('./helpers');
+const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { BROWSER, CODE } = require('./helpers');
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('  ok  :', m); } else { fails++; console.log('  FAIL:', m); } };
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(() => { Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); }; });
-  await page.addInitScript(BROWSER); await page.goto('file://' + path.resolve(__dirname, '../index.html')); await page.waitForSelector('#stage-title');
+  await page.addInitScript(BROWSER); await page.goto('file://' + path.resolve(__dirname, '../index.html')); await page.fill('#tg-code', CODE); await page.click('#tg-go'); await page.waitForSelector('#stage-title');
   ok((await page.locator('.hud .savechip').innerText()).toLowerCase().includes('not saved'), 'HUD says progress is NOT saved on this device');
   ok(await page.locator('text=not allowing saving').count() === 1, 'setup page explains device-level save/lock protection is unavailable');
   await page.fill('#alias', 'nostore'); await page.click('#btn-start'); await page.evaluate(() => { __T.start('nostore'); __T.completeMission(1, 'best'); });

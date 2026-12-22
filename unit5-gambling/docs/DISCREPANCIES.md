@@ -12,4 +12,4 @@ Things worth a second look before the next class. None blocks use of the assessm
 | 6 | Time budget | The brief asked for about 60 minutes. The model estimates 56–66 for a typical student and up to ≈88 for a slower reader | See [BLUEPRINT.md](BLUEPRINT.md) | Pilot with one class and tell us the real distribution |
 | 7 | Question count | The brief suggested about 35–45 scored interactions “adjusting for simulation complexity.” There are **32 scored questions** with **51 separately checked responses** | Fewer, richer questions so the six simulations can feed graded work inside 60 minutes | Add or remove questions in `authoring/` and rebuild |
 | 8 | Lab realism | Near-miss, reward and teen-brain labs are simplified models | Labeled “simplified model” / “teaching sketch” on screen | None |
-| 9 | Helpline numbers | Two numbers (1-800-GAMBLER and 1-800-522-4700) appear in the unit materials | Both are shown | Confirm they are current each year |
+| 9 | Helpline numbers | The older unit materials used 1-800-GAMBLER; the national number is now 1-800-MY-RESET | 1-800-MY-RESET is shown everywhere | Confirm they are current each year |

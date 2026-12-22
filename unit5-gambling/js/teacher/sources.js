@@ -12,8 +12,8 @@ const RESEARCH = [
     used: 'Neuroscience Lab, Station 4 (teen brain): the idea that reward-related systems and cognitive-control systems mature on different timelines.', status: 'Bibliographic record confirmed. The full text was not read in this build.', caveat: 'The lab’s curves are a teaching sketch, labeled as not measured data.' },
   { cite: 'National Institute of Mental Health. The Teen Brain: 7 Things to Know.', doi: '', url: 'https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know',
     used: 'Station 4 note and the “still developing” framing: development continues into the mid-to-late 20s; the prefrontal cortex is among the last regions to mature.', status: 'Current page read.', caveat: 'The unit slides say “mid-20s”; the current NIMH page says “mid-to-late 20s.” Both are approximate and vary by person. The assessment avoids a precise age.' },
-  { cite: 'National Council on Problem Gambling. National Problem Gambling Helpline: 1-800-GAMBLER (1-800-426-2537) and 1-800-522-4700; ncpgambling.org.', doi: '', url: 'https://www.ncpgambling.org/',
-    used: 'Chapter 6 help resources and the helpline note on several screens.', status: 'Numbers are those printed in the unit materials. Website not re-checked in this build.', caveat: 'Before each school year, confirm the numbers on ncpgambling.org and edit the text in the question bank if they change.' }
+  { cite: 'National Council on Problem Gambling. National Problem Gambling Helpline: 1-800-MY-RESET (1-800-697-3738); ncpgambling.org.', doi: '', url: 'https://www.ncpgambling.org/',
+    used: 'Chapter 6 help resources and the helpline note on several screens.', status: 'Updated Dec 2026 to match every Unit 5 lesson.', caveat: 'Before each school year, confirm the numbers on ncpgambling.org and edit the text in the question bank if they change.' }
 ];
 const STATS = [
   ['“Only about 3–5% of sports bettors are profitable over the long run.”', 'Day 2 student handout, citing “studies.”', 'Secondary claim; the primary studies are not named. The assessment does not ask students to recall it.'],

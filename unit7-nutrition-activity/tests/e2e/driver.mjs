@@ -59,7 +59,7 @@ export async function setAnswer(page, q, ans = q.ans) {
 }
 async function solvePlan(page, item) {
   // Mon & Fri soccer is set. Add vigorous+bone, muscle and MVPA minutes on the other days.
-  const plan = { Tue: ['hoops', 'bands', 'walk'], Wed: ['run', 'body', 'bike'], Thu: ['rope', 'bands', 'walk'], Sat: ['hoops', 'body', 'bike'], Sun: ['walk', 'bike', 'dance'], Mon: ['bands', 'walk'], Fri: ['body', 'walk'] };
+  const plan = { Mon: ['hoops', 'bands', 'walk'], Wed: ['run', 'body', 'bike'], Fri: ['rope', 'bands', 'walk'], Sat: ['hoops', 'body', 'bike'], Sun: ['walk', 'bike', 'dance'], Tue: ['bands', 'walk'], Thu: ['body', 'walk'] };
   for (const [day, blocks] of Object.entries(plan)) for (const b of blocks) {
     const sel = item.locator(`select[aria-label="Add an activity to ${day}"]`);
     if (!(await sel.count())) continue;

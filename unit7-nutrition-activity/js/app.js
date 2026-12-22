@@ -169,7 +169,7 @@ function screenEntry(message, kind = 'err') {
     h('div.grid2', h('div.field', h('label', { for: 'f-first' }, 'First name'), first), h('div.field', h('label', { for: 'f-last' }, 'Last name'), last)),
     h('div.grid2', h('div.field', h('label', { for: 'f-block' }, 'Class block'), block), codeField),
     isStatic() ? h('p.small.muted.static-note', 'At the end you will see a results card with your name and score. Take a screenshot of it and turn it in to your teacher.') : '',
-    msg, h('div.row', btn, h('span.small.muted', 'About 45 minutes. Your progress saves automatically if the page refreshes.')));
+    msg, h('div.row', btn, h('span.small.muted', 'About 50 minutes. Your progress saves automatically if the page refreshes.')));
   form.onsubmit = async (e) => {
     e.preventDefault();
     const f = normName(first.value), l = normName(last.value), cd = code.value.trim(), bl = block.value;
@@ -283,7 +283,7 @@ function screenOrient() {
       h('div.panel', h('h3', '3. Your progress is saved'), h('p', 'If the page refreshes or closes, reopen this link and sign in again with the same name and block. You will return to where you were, and used attempts stay used. Your grade is shown only after you submit.'))),
     h('div.panel', h('h3', 'Try it: practice question'), pi.el),
     h('div.panel', h('div.row.spread', h('div', h('strong', 'Need larger text, a different font, or less motion?'), h('div.small.muted', 'Open Settings (the gear in the top bar) at any time. Sources for the data are under the book icon.')), h('button.btn', { type: 'button', onclick: openSettings }, 'Open settings'))),
-    h('div.navrow', h('span.status', 'About 50 to 60 minutes. Take your time with the simulations.'), cont));
+    h('div.navrow', h('span.status', 'About 50 minutes. Take your time with the simulations.'), cont));
   setScreen(screen, { theme: 'entry' }); updateTrail();
 }
 

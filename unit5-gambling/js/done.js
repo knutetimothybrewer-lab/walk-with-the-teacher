@@ -40,7 +40,7 @@ export function renderDone(root) {
   } else card.append(h('p', { class: 'notice' }, 'Your teacher will share your results.'));
   kids.push(card);
   kids.push(h('div', { class: 'card enter muted small' }, h('p', null, S.preview ? 'This was a teacher preview. No grade was recorded and no student record was changed.' : (CONFIG.static ? 'Your screenshot is your record: turn it in to your teacher. You cannot change your answers.' : 'Your score is recorded in your teacher’s gradebook. You cannot change your answers. If you think something went wrong, tell your teacher; only a teacher can reopen the assessment.')),
-    h('p', null, md('If anything in this unit worried you, talk with your school counselor or another trusted adult. The National Problem Gambling Helpline is free, confidential and open 24/7: **1-800-GAMBLER** (1-800-426-2537) or **1-800-522-4700**, or visit ncpgambling.org.'))));
+    h('p', null, md('If anything in this unit worried you, talk with a trusted adult at school or at home. The National Problem Gambling Helpline is free, confidential and open 24/7: **1-800-MY-RESET** (1-800-697-3738), or visit ncpgambling.org.'))));
   const actions = h('div', { class: 'row', style: 'justify-content:center;margin-top:1rem' });
   if (S.preview) {
     actions.append(h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => { const { call } = await import('./api.js'); const r = await call('previewReset', { teacherToken: S.teacher.token }); if (r.ok) { S.sess = { sid: r.sessionId, token: r.token }; S.state = r.state; S.content = {}; S.sims = {}; S.pos = { ch: 1, step: 0 }; nav.go('assess'); } } }, 'Reset My Preview Progress'),

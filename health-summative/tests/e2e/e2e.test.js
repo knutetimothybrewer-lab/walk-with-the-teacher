@@ -154,7 +154,7 @@ test('offline: score and code still show; queued submission is retried and succe
   await page.waitForSelector('.station-intro');
   // shorten the run: disable all but a few items through config
   await ctx.close();
-  const p2 = await newPage({ withBackend: true, extra: { disabledItems: D.allItems().map(x => x.it.id).filter(id => !['s1-01', 's1-02'].includes(id)) } });
+  const p2 = await newPage({ withBackend: true, extra: { disabledItems: D.allBut(['s1-01', 's1-02']) } });
   await D.startStudent(p2.page, BASE, { first: 'Off', last: 'Line', code: 'TRAIL2' });
   await D.playThrough(p2.page, D.PERFECT);
   await p2.page.waitForSelector('.final h1');
@@ -170,7 +170,7 @@ test('offline: score and code still show; queued submission is retried and succe
 });
 
 test('duplicate prevention + teacher reset allows a retake with a reshuffle', { timeout: 300000 }, async () => {
-  const only = { disabledItems: D.allItems().map(x => x.it.id).filter(id => !['s1-01', 's1-03', 's2-01', 's2-05'].includes(id)) };
+  const only = { disabledItems: D.allBut(['s1-01', 's1-03', 's2-01', 's2-08']) };
   const student = { first: 'Dup', last: 'Check', code: 'TRAIL1' };
   const a = await newPage({ withBackend: true, extra: only });
   await D.startStudent(a.page, BASE, student);
@@ -218,7 +218,7 @@ test('help button works on every kind of screen and is offline-safe', async () =
   const dlg = page.locator('#help');
   assert.equal(await dlg.isVisible(), true);
   const text = await dlg.innerText();
-  for (const s of ['988', '741741', '911', 'school counselor']) assert.ok(text.toLowerCase().includes(s.toLowerCase()), `help dialog mentions ${s}`);
+  for (const s of ['988', '741741', '911', 'trusted adult']) assert.ok(text.toLowerCase().includes(s.toLowerCase()), `help dialog mentions ${s}`);
   await page.keyboard.press('Escape');
   assert.equal(await dlg.isVisible(), false);
   await D.startStudent(page, BASE, { first: 'Help', last: 'Test' });
@@ -301,7 +301,7 @@ test('reduced motion: no running animations, class applied', async () => {
 for (const [name, vp, touch] of [['phone 360x640', { width: 360, height: 640 }, true], ['Chromebook 1366x768', { width: 1366, height: 768 }, false], ['small Chromebook 1280x720', { width: 1280, height: 720 }, false]]) {
   test(`layout: ${name} has no horizontal overflow on every screen type`, { timeout: 300000 }, async () => {
     const keep = ['s1-02', 's3-03', 's4-06', 's5-03', 's6-07', 's7-01', 's8-c1a', 's9-02', 's9-04', 's10-c8'];
-    const { page, ctx, errors } = await newPage({ viewport: vp, touch, extra: { disabledItems: D.allItems().map(x => x.it.id).filter(id => !keep.includes(id)) } });
+    const { page, ctx, errors } = await newPage({ viewport: vp, touch, extra: { disabledItems: D.allBut(keep) } });
     await D.startStudent(page, BASE, { first: 'Lay', last: 'Out' });
     const bad = [];
     await D.playThrough(page, D.PERFECT, { shots: async (pg, id, kind) => {
@@ -319,7 +319,7 @@ for (const [name, vp, touch] of [['phone 360x640', { width: 360, height: 640 }, 
 
 test('finished stations can be reviewed (read-only); later stations stay locked', { timeout: 120000 }, async () => {
   const keep = ['s1-01', 's1-03', 's2-01', 's2-05'];
-  const { page, ctx, errors } = await newPage({ extra: { disabledItems: D.allItems().map(x => x.it.id).filter(id => !keep.includes(id)) } });
+  const { page, ctx, errors } = await newPage({ extra: { disabledItems: D.allBut(keep) } });
   await D.startStudent(page, BASE, { first: 'Rev', last: 'Iew' });
   await page.click('#btn-begin');
   for (let i = 0; i < 2; i++) {

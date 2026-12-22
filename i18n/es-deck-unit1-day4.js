@@ -165,5 +165,12 @@ window.ES=Object.assign(window.ES||{},{
 "<b>128 bpm</b> · Light. You could sing. Good for warming up.": "<b>128 lpm</b> · Ligera. Podrías cantar. Buena para calentar.",
 "<b>Speaker notes:</b> Pre-ticket first (U1-D4, 5 min). Day 3 was how much to move. Today is what moving actually does inside you, and how hard counts as moderate or vigorous.": "<b>Notas del orador:</b> Primero el boleto previo (U1-D4, 5 min). El Día 3 fue cuánto moverse. Hoy es lo que moverse hace dentro de ti y qué tan intenso cuenta como moderado o vigoroso.",
 "7 of 8": "7 de 8",
-"correctly.": "correctamente."
+"correctly.": "correctamente.",
+"Before you believe it": "Antes de creerlo",
+"Check a health post: 4 questions": "Revisa una publicación de salud: 4 preguntas",
+"<b>Who?</b>A <b>named</b> person or group with real training in this topic? Or no name at all?": "<b>¿Quién?</b>¿Una persona o grupo <b>con nombre</b> y preparación real en este tema? ¿O sin ningún nombre?",
+"<b>What evidence?</b>A study or guideline you can look up. <b>Before-and-after photos and likes</b> aren’t evidence.": "<b>¿Qué pruebas?</b>Un estudio o guía que puedas buscar. <b>Las fotos de antes y después y los “me gusta”</b> no son pruebas.",
+"<b>Why post it?</b>To inform, or to <b>sell</b> something? Watch for “today only!”": "<b>¿Para qué lo publican?</b>¿Para informar o para <b>vender</b> algo? Cuidado con “¡solo hoy!”",
+"<b>Who else agrees?</b>Do <b>independent</b> sources say the same? Ten copies of one post count as one.": "<b>¿Quién más está de acuerdo?</b>¿Fuentes <b>independientes</b> dicen lo mismo? Diez copias de una publicación cuentan como una.",
+"Selling something doesn’t prove a claim false, and a great-looking video doesn’t prove it true. Photos can be edited, and <b>AI can fake a real person’s face and voice</b>.": "Que vendan algo no prueba que sea falso, y un video muy bonito no prueba que sea verdad. Las fotos se pueden editar, y <b>la IA puede imitar la cara y la voz de una persona real</b>."
 });

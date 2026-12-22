@@ -77,5 +77,9 @@ window.ES=Object.assign(window.ES||{},{
 "Which hazard from the hunt have you actually seen in a home? How could it be fixed?": "¿Qué peligro de la caza has visto de verdad en una casa? ¿Cómo se podría arreglar?",
 "Does your family have a meeting spot? Why do so many families skip this?": "¿Tu familia tiene un punto de reunión? ¿Por qué tantas familias no lo tienen?",
 "Why might someone go back into a burning house? What would you say to stop them?": "¿Por qué alguien volvería a entrar a una casa en llamas? ¿Qué le dirías para detenerlo?",
-"Who in your home is most at risk (little kids, grandparents)? What would protect them?": "¿Quién en tu casa corre más riesgo (niños pequeños, abuelos)? ¿Qué los protegería?"
+"Who in your home is most at risk (little kids, grandparents)? What would protect them?": "¿Quién en tu casa corre más riesgo (niños pequeños, abuelos)? ¿Qué los protegería?",
+"Treat it yourself, or get help?": "¿Lo curas tú o pides ayuda?",
+"<b>Treat it yourself</b>Small scrapes and cuts that stop with light pressure. A burn <b>smaller than your palm</b> on an arm or leg. Clean it, cool it, cover it, watch it.": "<b>Cúralo tú</b>Raspones y cortes pequeños que paran con poca presión. Una quemadura <b>más pequeña que tu palma</b> en el brazo o la pierna. Límpiala, enfríala, cúbrela, vigílala.",
+"<b>Get help: 911 or urgent care</b>A cut that’s <b>deep or gapes open</b>, or still bleeds after <b>10 to 15 minutes</b> of steady pressure. A burn on the <b>face or hands</b>, from <b>chemicals or electricity</b>, or <b>bigger than your palm</b>.": "<b>Pide ayuda: 911 o atención de urgencia</b>Un corte <b>profundo o abierto</b>, o que sigue sangrando después de <b>10 a 15 minutos</b> de presión constante. Una quemadura en la <b>cara o las manos</b>, por <b>químicos o electricidad</b>, o <b>más grande que tu palma</b>.",
+"Not sure? Ask an adult, or call. Nobody gets in trouble for asking.": "¿No estás seguro? Pregunta a un adulto o llama. Nadie se mete en problemas por preguntar."
 });

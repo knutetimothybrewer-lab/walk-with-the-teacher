@@ -70,7 +70,7 @@ window.ES=Object.assign(window.ES||{},{
 "Done": "Listo",
 "Before the test": "Antes del examen",
 "Getting ready for the Wildcat Wellness Trail": "Prepárate para el Wildcat Wellness Trail",
-"10 stations, about <b>45 to 50 minutes</b>. Take your time: hints and retries are built in.": "10 estaciones, unos <b>45 a 50 minutos</b>. Tómate tu tiempo: hay pistas y más intentos.",
+"10 stations, about <b>50 minutes</b>. Take your time: hints and retries are built in.": "10 estaciones, unos <b>50 minutos</b>. Tómate tu tiempo: hay pistas y más intentos.",
 "Some questions are about heavy topics. Every story is <b>fictional</b>, and those questions have a <b>Skip</b> button.": "Algunas preguntas tratan temas difíciles. Todas las historias son <b>ficticias</b>, y esas preguntas tienen un botón para <b>saltar</b>.",
 "If something hits close to home, you can step out to see an adult you trust. That's always OK.": "Si algo te toca de cerca, puedes salir a ver a un adulto de confianza. Eso siempre está bien.",
 "When you finish, <b>screenshot your final screen</b> and submit it to Schoology.": "Cuando termines, <b>toma captura de tu pantalla final</b> y súbela a Schoology.",

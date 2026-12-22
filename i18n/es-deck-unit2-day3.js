@@ -159,5 +159,11 @@ window.ES=Object.assign(window.ES||{},{
 "Rest and recovery are real coping tools, like the ones in today's toolkit.": "Descansar y recuperarse son herramientas reales para enfrentar el estrés, como las de hoy.",
 "Saying it out loud fights stigma: brain health is health.": "Decirlo en voz alta combate el estigma: la salud del cerebro es salud.",
 "Avoiding stress can make it bigger next time; facing it with tools builds skill.": "Evitar el estrés puede hacerlo más grande la próxima vez; enfrentarlo con herramientas crea habilidad.",
-"A day off doesn't fix the cause. The effort could go to more counselors and support.": "Un día libre no arregla la causa. Ese esfuerzo podría ir a más consejeros y apoyo."
+"A day off doesn't fix the cause. The effort could go to more counselors and support.": "Un día libre no arregla la causa. Ese esfuerzo podría ir a más consejeros y apoyo.",
+"Read the numbers": "Lee los números",
+"<b>Linked</b> or <b>caused</b>?": "¿<b>Relacionado</b> o <b>causado</b>?",
+"<b>Linked</b>Two things show up <b>together</b>. Teens online the most also sleep less. That alone doesn't say which one started it.": "<b>Relacionado</b>Dos cosas aparecen <b>juntas</b>. Los adolescentes que más usan internet también duermen menos. Eso solo no dice cuál empezó.",
+"<b>A third thing</b>Something else could cause <b>both</b>. Stress can keep a teen up late <b>and</b> keep them on the phone.": "<b>Una tercera cosa</b>Algo más podría causar <b>las dos</b>. El estrés puede hacer que un adolescente se desvele <b>y</b> que siga en el teléfono.",
+"<b>Caused</b>Needs stronger proof: <b>change one thing</b> for a random group, <b>follow</b> people over time, and get the <b>same result again</b>.": "<b>Causado</b>Necesita pruebas más fuertes: <b>cambiar una sola cosa</b> en un grupo al azar, <b>seguir</b> a las personas con el tiempo y obtener <b>el mismo resultado otra vez</b>.",
+"A survey taken once can show a link. It can't prove a cause.": "Una encuesta hecha una sola vez puede mostrar una relación. No puede probar una causa."
 });

@@ -135,7 +135,7 @@ First name, last name or initial, class period, the class code, scores, per-ques
 
 * **Safe messaging** (AFSP / SAMHSA / reportingonsuicide.org): no methods, means, graphic detail or romanticized depictions; red-flag content is about recognizing signs and getting an adult.
 * **No diagnosing language**: patterns and D.I.I.S. only; the only place condition names appear is the "Patterns, Not Labels" match, which is labeled as matching clues, not people.
-* **Help / Take a break** on every screen: 988 (call or text), Crisis Text Line (text HOME to 741741), 911, and "talk to your school counselor or a trusted adult." It is static content and works offline.
+* **Help / Take a break** on every screen: 988 (call or text), Crisis Text Line (text HOME to 741741), 911, and "talk to a trusted adult at school or at home." It is static content and works offline.
 * **Skip** on sensitive questions and both conversation scenes (full credit, logged only as "skipped").
 * Keyboard operable everywhere (including sorting without drag), screen-reader live regions, visible focus, never color alone (every state has an icon and hidden text), text size and dyslexia-friendly font options, `prefers-reduced-motion` respected, optional read-aloud (browser voice, no network). Red and orange appear **only** on the Red Flags station and the Help dialog.
 
