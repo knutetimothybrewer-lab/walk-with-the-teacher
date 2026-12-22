@@ -1,5 +1,17 @@
 // Browser-side helpers injected with page.addInitScript / evaluate. They drive the REAL engine (WWQ.Policy / WWQ.Store).
+// The questions are published encrypted, so the tests seal the local js/data files with a practice code and answer the page's request
+// for content/sealed.json with that copy. The code is remembered on the "device" unless a test sets window.__GATE.
+const crypto = require('crypto'), { payload } = require('../tools/seal');
+const CODE = module.exports.CODE = 'TEST-CODE1';
+const sealSync = () => {
+  const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), key = crypto.pbkdf2Sync(CODE, salt, 300000, 32, 'sha256'), c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  return JSON.stringify({ s: salt.toString('base64'), i: iv.toString('base64'), n: 300000, c: Buffer.concat([c.update(payload(), 'utf8'), c.final(), c.getAuthTag()]).toString('base64') });
+};
+module.exports.CHROME = require('fs').existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
 module.exports.BROWSER = `
+{ const real = window.fetch, blob = ${JSON.stringify(sealSync())};
+  window.fetch = (u, o) => String(u).endsWith('content/sealed.json') ? Promise.resolve(new Response(blob)) : real(u, o);
+  if (!window.__GATE) try { localStorage.setItem('wwq:gate', '${CODE}'); } catch (e) { /* storage blocked */ } }
 // Tests run with the Sheet backend OFF unless a test sets window.__KEEP_BACKEND (so they never call the teacher's real Apps Script).
 document.addEventListener('DOMContentLoaded', () => { if (window.WWQ && !window.__KEEP_BACKEND) window.WWQ.CONFIG.backend.url = ''; });
 // Static mode (class code + screenshot) is OFF in tests unless a test sets window.__KEEP_STATIC; tests/e2e-static.js covers it.

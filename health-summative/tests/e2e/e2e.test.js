@@ -1,8 +1,8 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import crypto from 'node:crypto';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import { serve } from '../../tools/serve.js';
 import { mockBackend } from './mockBackend.js';
 import * as D from './driver.js';
@@ -10,21 +10,24 @@ import content from '../../content/index.js';
 
 const PORT = 8101;
 const BASE = `http://localhost:${PORT}/`;
-const STATIC_CODE = 'TEST-CODE1', STATIC_HASH = crypto.createHash('sha256').update('wwt-class:' + STATIC_CODE).digest('hex');
+const STATIC_CODE = 'TEST-CODE1', GATE_CODE = STATIC_CODE;   // the practice code the tests' copy of the questions is sealed with
+const RESET = JSON.parse(fs.readFileSync(new URL('../../private/static-codes.json', import.meta.url), 'utf8')).reset;   // the teacher reset code is kept out of this repo
 let server, browser, backend;
 
 before(async () => {
-  server = await serve(PORT);
+  server = await serve(PORT, undefined, { testCode: GATE_CODE });
   browser = await chromium.launch({ args: ['--no-sandbox'] });
   backend = await mockBackend();
 });
 after(async () => { await browser.close(); server.close(); backend.close(); });
 
 /** New page; optionally point config.js at the mock backend and add overrides. */
-async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion = 'reduce', withBackend = false, overrides = null, extra = null, touch = false, staticMode = false, hash = '' } = {}) {
+async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion = 'reduce', withBackend = false, overrides = null, extra = null, touch = false, staticMode = false, gate = false } = {}) {
   const ctx = await browser.newContext({ viewport, reducedMotion, hasTouch: touch, isMobile: touch });
+  if (!gate) await ctx.addInitScript((c) => localStorage.setItem('wwt:mh-1.0:gate', c), GATE_CODE);
   const page = await ctx.newPage();
   const errors = [];
+  const goto = page.goto.bind(page); page.goto = async (...a) => { const r = await goto(...a); await page.waitForSelector('#app h1, #tg-code'); return r; };   // the app starts once the questions are opened
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
   { // always intercept config.js so tests never depend on (or call) the teacher's real backend URL
@@ -33,9 +36,8 @@ async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion 
       src = src.replace(/url: '[^']*'/, `url: '${withBackend ? backend.url : ''}'`);
       // The tests were written for numbered periods ('3'); the shipped config uses block names.
       src = src.replace(/periods: \[[^\]]*\]/, "periods: ['1', '2', '3', '4', 'Other']");
-      // Tests use the sample codes TRAIL1..TRAIL4 (local list) unless a test exercises static mode with the hashed test code.
-      if (staticMode) src = src.replace(/classCodeHashes: \[/, `classCodeHashes: ['${STATIC_HASH}', `);
-      else src = src.replace('staticMode: true', 'staticMode: false').replace('classCodes: []', "classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4']");
+      // Tests use the sample codes TRAIL1..TRAIL4 (local list) unless a test exercises static mode.
+      if (!staticMode) src = src.replace('staticMode: true', 'staticMode: false').replace('classCodes: []', "classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4']");
       if (overrides) src = src.replace('studentOverrides: {', `studentOverrides: ${JSON.stringify(overrides)}, _unused: {`);
       if (extra) src = src.replace("assessmentVersion: 'mh-1.0'", `assessmentVersion: 'mh-1.0', ...${JSON.stringify(extra)}`);
       await route.fulfill({ contentType: 'text/javascript', body: src });
@@ -200,7 +202,7 @@ test('per-student override: extended time hides the pace indicator', async () =>
   assert.equal(await page.locator('#paceChip').isVisible(), false);
   assert.equal(await page.evaluate(() => document.documentElement.dataset.text), '2');
   await ctx.close();
-  const o = await newPage();
+  const o = await newPage({ extra: { timeLimitMinutes: 0 } });   // the pace hint is hidden while the time limit is on
   await D.startStudent(o.page, BASE, { first: 'Other', last: 'Kid' });
   await o.page.click('#btn-begin');
   await o.page.waitForSelector('article.item');
@@ -341,55 +343,22 @@ test('finished stations can be reviewed (read-only); later stations stay locked'
   await ctx.close();
 });
 
-test('teacher mode: the teacher code clicks through everything without answering, and sends nothing', { timeout: 120000 }, async () => {
-  const { page, ctx, errors } = await newPage({ withBackend: true });
-  const hits = [];
-  page.on('request', r => { if (r.url().startsWith(backend.url)) hits.push(r.postData() || ''); });
+test('no teacher preview: wrong codes and the teacher reset code open nothing; the class code opens the questions', { timeout: 60000 }, async () => {
+  const { page, ctx, errors } = await newPage({ staticMode: true, gate: true });
   await page.goto(BASE);
-  assert.equal(await page.locator('#teacherBar').count(), 0, 'no teacher controls for students');
-  await page.fill('#f-code', 'walk-teacher');          // names and period left blank
-  await page.click('button[type=submit]');
-  await page.click('text=Preview the assessment');     // the teacher code opens the teacher view first
-  await page.waitForSelector('.station-intro');
-  assert.equal(await page.locator('#teacherBar').count(), 1);
-  // Next → walks intro → questions → station end → next station without answering
-  const total = content.stations.length;
-  let guard = 0;
-  while (!(await page.locator('.final').count()) && guard++ < 400) {
-    await page.click('#tm-next');
-    await page.waitForTimeout(5);
+  for (const c of ['nope', RESET]) {
+    await page.fill('#tg-code', c); await page.click('#tg-go');
+    await page.waitForFunction(() => /not right/.test(document.querySelector('#tg-msg').textContent));
+    await page.evaluate(() => { document.querySelector('#tg-msg').textContent = ''; });
   }
-  await page.waitForSelector('.final h1');
-  assert.equal(await finalPercent(page) >= 0, true);
-  assert.match(await page.locator('#syncStatus').innerText(), /nothing was recorded/i);
-  assert.equal(hits.length, 0, 'teacher mode never calls the backend');
-  assert.ok(total > 0);
-  await page.click('#tm-exit');
-  await page.waitForSelector('#f-code');
-  assert.equal(await page.locator('#teacherBar').count(), 0);
-  // a wrong code is still just a wrong class code
-  await page.fill('#f-first', 'A'); await page.fill('#f-last', 'B'); await page.selectOption('#f-period', 'Block 1/2'); await page.fill('#f-code', 'nope');
-  await page.click('button[type=submit]');
-  await page.waitForSelector('.form-err:not([hidden])');
-  assert.deepEqual(errors, []);
-  await ctx.close();
-});
-
-test('teacher mode: skip station, jump and skip-to-results shortcuts', { timeout: 120000 }, async () => {
-  const { page, ctx, errors } = await newPage();
-  await page.goto(BASE);
-  await page.fill('#f-code', 'WALK-TEACHER');
-  await page.click('button[type=submit]');
-  await page.click('text=Preview the assessment');
-  await page.waitForSelector('.station-intro');
-  await page.click('#tm-station');
-  await page.waitForSelector('.station-end');
-  await page.selectOption('#tm-jump', '3');
-  await page.waitForSelector('.station-intro');
-  assert.match(await page.locator('#stationChip').innerText(), /Station 4/);
-  await page.click('#tm-results');
-  await page.waitForSelector('.final h1');
-  assert.equal(await finalPercent(page), 100);
+  assert.equal(await page.locator('#f-first').count(), 0);
+  await page.fill('#tg-code', STATIC_CODE.toLowerCase()); await page.click('#tg-go'); await page.waitForSelector('#f-first');
+  assert.equal(await page.locator('#f-code').isVisible(), false, 'the code is asked for once');
+  await D.startStudent(page, BASE, { first: 'Rae', code: '' }); await page.waitForSelector('.station-intro');
+  // Settings > Teacher reset still wipes the attempt
+  await page.click('#settingsBtn'); await page.fill('#set-reset-code', 'nope'); await page.click('#set-reset-go'); await page.waitForSelector('text=not correct');
+  await page.fill('#set-reset-code', RESET.toLowerCase()); await page.click('#set-reset-go'); await page.waitForSelector('#f-first');
+  assert.equal(await page.evaluate(() => window.__WWT__.app.session), null);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -399,16 +368,12 @@ test('static mode: typed or #CODE class code (hashed, no server), screenshot car
   assert.match(cfgSrc, /staticMode: true/, 'shipped config is static');
   assert.match(cfgSrc, /^\s*url: '',/m, 'shipped config has no backend URL');
   assert.doesNotMatch(cfgSrc, /classCodes: \['/, 'no plain-text class codes in the shipped config');
-  // wrong code refused, then the typed test code (any case) starts
+  // the code that opened the questions also starts the attempt
   let { page, ctx, errors } = await newPage({ staticMode: true });
   const remote = []; page.on('request', r => { if (!r.url().startsWith(BASE)) remote.push(r.url()); });
   await page.goto(BASE);
   assert.equal(await page.locator('#static-note').count(), 1);
-  await D.startStudent(page, BASE, { first: 'Jordan', last: 'Rivera', code: 'WRONG-CODE' });
-  await page.waitForSelector('.form-err:not([hidden])');
-  assert.match(await page.locator('.form-err').innerText(), /didn't work/i);
-  await page.fill('#f-code', STATIC_CODE.toLowerCase());
-  await page.click('button[type=submit]');
+  await D.startStudent(page, BASE, { first: 'Jordan', last: 'Rivera', code: '' });
   await page.waitForSelector('.station-intro');
   await D.playThrough(page, D.PERFECT);
   await waitFinal(page);
@@ -420,7 +385,7 @@ test('static mode: typed or #CODE class code (hashed, no server), screenshot car
   assert.deepEqual(remote, [], 'nothing leaves the site'); assert.deepEqual(errors, []);
   await ctx.close();
   // code in the link: box hidden, start works
-  ({ page, ctx, errors } = await newPage({ staticMode: true }));
+  ({ page, ctx, errors } = await newPage({ staticMode: true, gate: true }));
   await page.goto(BASE + '#' + STATIC_CODE);
   assert.equal(await page.locator('#f-code').isVisible(), false, 'code box hidden for a #CODE link');
   await page.fill('#f-first', 'Sam'); await page.fill('#f-last', 'Lee'); await page.selectOption('#f-period', { index: 1 });

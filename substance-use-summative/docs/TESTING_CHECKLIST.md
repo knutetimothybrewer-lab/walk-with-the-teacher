@@ -17,9 +17,9 @@ Automated (run before every release): `npm test` (unit and Apps Script tests), `
 
 ## FUNCTION
 - [ ] Invalid class code cannot begin; `DEMO2026` works.
-- [ ] Refresh restores the session. Randomization works. Every simulation and chart works (Preview Mode > Graphs & sims).
+- [ ] Refresh restores the session. Randomization works. Every simulation and chart works.
 - [ ] Final submission works; the Sheet receives Summary and Questions rows; duplicate submission is refused; completed assessment stays locked.
-- [ ] Teacher Reset lets the student start over.
+- [ ] *Settings > Teacher reset* lets the student start over.
 - [ ] Network failure at submission shows "Saved on this device. Waiting to send" and **Try again** succeeds (`backend.mjs`).
 
 ## UX (on a real Chromebook, in Chrome)

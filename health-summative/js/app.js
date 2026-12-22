@@ -1,6 +1,6 @@
 /* app.js — boot, navigation, chrome (header, sky, points, pace). */
 import config from '../config.js';
-import content from '../content/index.js';
+import '../../test-gate/gate.js';
 import { Session, studentKey } from './engine/session.js';
 import { buildPlan } from './engine/plan.js';
 import { estimateSeconds, INTRO_SECONDS } from './engine/timing.js';
@@ -12,10 +12,15 @@ import { checkClassCode, queueFinal, startRetryLoop, serverReset } from './engin
 import { completionCode } from './engine/code.js';
 import { plain } from './ui/dom.js';
 import { initSky, setSky } from './ui/sky.js';
-import { isTeacherCode, TEACHER_STUDENT } from './engine/teacher.js';
+import { isTeacherCode } from './engine/teacher.js';
 
 const cfg = config;
 const root = $('#app');
+
+/* The questions are published only as an encrypted file; the class code opens it (see test-gate/gate.js).
+   A student who is already part way through does not have to type the code again. */
+const content = JSON.parse(await window.TestGate.open({ url: 'content/sealed.json', key: `wwt:${cfg.assessmentVersion}:gate`, title: cfg.appTitle, candidates: [savedCode()] }));
+function savedCode() { const sk = Session.activeKey(cfg), s = sk ? Session.load(cfg, sk) : null; return s && s.student ? s.student.code : ''; }
 
 export const app = {
   cfg, content, session: null, plan: null, retry: null,
@@ -47,7 +52,7 @@ export const app = {
   },
   tickTimer() {
     const s = this.session, chip = $('#timeChip');
-    const lim = s && !s.teacher && s.status !== 'final' ? this.limitMinutes(s) : 0;
+    const lim = s && s.status !== 'final' ? this.limitMinutes(s) : 0;
     if (!lim) { chip.hidden = true; return; }
     const left = s.startedAt + lim * 60000 - Date.now(), mins = left / 60000;
     chip.hidden = false; $('#timeVal').textContent = this.fmtLeft(left);
@@ -83,59 +88,13 @@ export const app = {
     return this.begin(student, check, 0, override);
   },
 
-  /** Teacher mode: a fresh, throwaway session that never talks to the Sheet. */
-  async startTeacher(rawCode) {
-    if (!(await isTeacherCode(cfg, rawCode))) return false;
-    const student = { ...TEACHER_STUDENT };
-    Session.remove(cfg, studentKey(student));
-    const sess = Session.create(student, cfg, { codeVerified: 'teacher' });
-    sess.teacher = true;
-    this.session = sess; this.plan = buildPlan(content, sess, cfg);
-    sess.save();
-    return true;
-  },
-
-  /** Teacher mode: one button that moves forward from wherever you are. Questions are marked
-      as skipped (full points, nothing recorded). */
-  teacherNext() {
-    const s = this.session; if (!s || !s.teacher || s.status === 'final') return;
-    const { station, step, phase } = s.pos; const st = this.plan.stations[station];
-    if (phase === 'intro') return this.beginStation();
-    if (phase === 'end') return this.nextStation();
-    const rec = st.steps[step];
-    if (!rec.explore) s.skip(rec);
-    this.next();
-  },
-  teacherSkipStation() {
-    const s = this.session; if (!s || !s.teacher || s.status === 'final') return;
-    this.plan.stations[s.pos.station].steps.forEach(r => { if (!r.explore) s.skip(r); });
-    s.stationsDone[s.pos.station] = true;
-    this.go({ phase: 'end' });
-  },
-  teacherToResults() {
-    const s = this.session; if (!s || !s.teacher || s.status === 'final') return;
-    this.plan.all.forEach(r => { if (!r.explore) s.skip(r); });
-    this.plan.stations.forEach(st => { s.stationsDone[st.index] = true; });
-    this.finish();
-  },
-  teacherJump(stationIdx) {
-    const s = this.session; if (!s || !s.teacher || s.status === 'final') return;
-    this.go({ station: stationIdx, step: 0, phase: 'intro' });
-  },
-  teacherExit() {
-    const s = this.session; if (s) Session.remove(cfg, s.sk);
-    document.getElementById('teacherBar') && document.getElementById('teacherBar').remove();
-    this.switchStudent();
-  },
-
   /** Settings > Teacher reset: wipe this device's attempt and return to the welcome (dashboard) screen. */
   async teacherReset(rawCode) {
     if (!(await isTeacherCode(cfg, rawCode))) return false;
     const s = this.session;
-    if (s && !s.teacher && s.student) await serverReset(cfg, s.student, String(rawCode).trim());
+    if (s && s.student) await serverReset(cfg, s.student, String(rawCode).trim());
     if (s) Session.remove(cfg, s.sk);
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
-    document.getElementById('teacherBar') && document.getElementById('teacherBar').remove();
     this.switchStudent();
     announce('Attempt reset. Back to the start.');
     return true;
@@ -227,7 +186,6 @@ export const app = {
     s.completion = completionCode({ first: s.student.first, last: s.student.last, code: s.student.code, percent: t.percent, earned: t.earned, endedAt: s.endedAt });
     s.status = 'final';
     s.save();
-    if (s.teacher) { this.render(); return; }
     queueFinal(cfg, this.payload());
     this.retry = startRetryLoop(cfg, (r) => { s.sent = r.pending === 0 && !r.noBackend; s.save(); screens.updateSync && screens.updateSync(this, r); });
     this.render();
@@ -257,24 +215,7 @@ export const app = {
   /* ---------- chrome: header, progress, sky, pace ---------- */
   secondsFor(rec) { return rec.explore ? 30 : estimateSeconds(rec.item, content.passages); },
 
-  teacherBar() {
-    const s = this.session, old = document.getElementById('teacherBar');
-    if (!(s && s.teacher && this.plan)) { if (old) old.remove(); return; }
-    const fin = s.status === 'final';
-    const bar = old || h('div', { id: 'teacherBar', class: 'teacher-bar', role: 'region', 'aria-label': 'Teacher mode controls' });
-    const btn = (label, fn, id, primary) => { const b = h('button', { type: 'button', class: primary ? 'btn-primary' : 'btn-quiet', id }, label); b.addEventListener('click', fn); return b; };
-    const jump = h('select', { id: 'tm-jump', 'aria-label': 'Jump to station' }, h('option', { value: '' }, 'Jump to station…'),
-      ...this.plan.stations.map(st => h('option', { value: String(st.index) }, `${st.num}. ${st.short || st.title}`)));
-    jump.addEventListener('change', () => { if (jump.value !== '') this.teacherJump(Number(jump.value)); });
-    bar.replaceChildren(
-      h('strong', {}, 'Teacher mode'), h('span', { class: 'tm-note' }, 'Nothing is scored or sent.'),
-      ...(fin ? [] : [btn('Next →', () => this.teacherNext(), 'tm-next', true), btn('Skip station', () => this.teacherSkipStation(), 'tm-station'), btn('Skip to results', () => this.teacherToResults(), 'tm-results'), jump]),
-      btn('Exit teacher mode', () => this.teacherExit(), 'tm-exit'));
-    if (!old) document.body.append(bar);
-  },
-
   chrome(animatePts) {
-    this.teacherBar();
     const s = this.session, p = this.plan;
     const active = s && s.status !== 'final' && p;
     $('#barMid').hidden = !s;

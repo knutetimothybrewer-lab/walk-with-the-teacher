@@ -91,6 +91,6 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Unit 5 dev server: http://localhost:${PORT}/`);
   console.log('  class codes: ' + U5.BLOCKS.map((b, i) => `${b} = DEV${i + 1}-TEST`).join(', '));
-  console.log('  teacher entry code: WALK-TEACHER   teacher password: ' + (process.env.U5_TEACHER_PW || 'dev-teacher-pass-1'));
+  console.log('  teacher entry code: TEACHER-SIGN-IN   teacher password: ' + (process.env.U5_TEACHER_PW || 'dev-teacher-pass-1'));
 });
 module.exports = { server, engine, store, offset };

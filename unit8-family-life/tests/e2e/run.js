@@ -291,12 +291,12 @@ async function main() {
     await context.close();
   });
 
-  await scenario('teacher: password failure, WALK-TEACHER opens at once, monitor, reset (typed last name), student gets a fresh start', async () => {
+  await scenario('teacher: password failure, TEACHER-SIGN-IN opens at once, monitor, reset (typed last name), student gets a fresh start', async () => {
     const stu = await newPage(); await L.open(stu.page, demo); await L.beginAssessment(stu.page); await L.startChapter(stu.page); await submitTwoItems(stu.page);
     await stu.page.click('text=Submit assessment'); await stu.page.click('#confirm-submit'); await stu.page.waitForSelector('text=Your assessment is submitted');
 
     const { context, page } = await newPage(); await L.open(page, demo);
-    await page.fill('#code', 'WALK-TEACHER');
+    await page.fill('#code', 'TEACHER-SIGN-IN');
     await page.waitForSelector('[role=dialog] #tpw'); // opened immediately: no name, ID, or block needed
     assert.equal(await page.locator('#first').inputValue(), '');
     await page.fill('#tpw', 'wrong-password'); await page.click('[role=dialog] button[type=submit]');
@@ -332,7 +332,7 @@ async function main() {
   await scenario('teacher: preview never touches student data; answer-key overlay; free navigation; reset my preview', async () => {
     const stu = await newPage(); await L.open(stu.page, demo); await L.beginAssessment(stu.page);
     const { context, page } = await newPage(); await L.open(page, demo);
-    await page.fill('#code', 'WALK-TEACHER'); await page.fill('#tpw', 'teacher-pass-1'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
+    await page.fill('#code', 'TEACHER-SIGN-IN'); await page.fill('#tpw', 'teacher-pass-1'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
     await page.click('#open-preview'); await page.waitForSelector('.preview-ribbon');
     assert.equal(await page.locator('.timer').count(), 0, 'no timer in preview');
     await page.waitForSelector('.hero'); await L.startChapter(page);
@@ -358,7 +358,7 @@ async function main() {
 
   await scenario('teacher: settings, test connection, analytics, reference, CSV export', async () => {
     const { context, page } = await newPage(); await L.open(page, demo);
-    await page.fill('#code', 'WALK-TEACHER'); await page.fill('#tpw', 'teacher-pass-1'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
+    await page.fill('#code', 'TEACHER-SIGN-IN'); await page.fill('#tpw', 'teacher-pass-1'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
     await page.click('button[data-tab=settings]'); await page.waitForSelector('#save-settings');
     await page.click('#test-conn'); await page.waitForSelector('.check-row');
     const rows = await page.locator('.check-row').allInnerTexts();
@@ -424,7 +424,7 @@ async function main() {
     assert.match(await L.feedback(page, 'D1-02'), /Correct/);
     assert.equal(calls.length, 0, 'demo mode makes no network calls to any API');
     await page.click('button.menu-btn'); await page.click('text=Sign out'); await page.waitForSelector('#first');
-    await page.fill('#code', 'WALK-TEACHER'); await page.fill('#tpw', 'demo-teacher'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
+    await page.fill('#code', 'TEACHER-SIGN-IN'); await page.fill('#tpw', 'demo-teacher'); await page.click('[role=dialog] button[type=submit]'); await page.waitForSelector('.tdash');
     await page.click('button[data-tab=monitor]'); await page.waitForSelector('.ttable tbody tr'); assert.match(await page.locator('.ttable tbody tr').first().innerText(), /Lovelace/);
     await context.close(); await d.close();
   });

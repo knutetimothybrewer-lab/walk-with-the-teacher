@@ -12,7 +12,8 @@ export async function loadAuthored() {
 }
 export function findChromium() {
   const base = '/opt/pw-browsers';
-  for (const d of fs.readdirSync(base)) { const p = path.join(base, d, 'chrome-linux', 'chrome'); if (fs.existsSync(p) && d.startsWith('chromium-')) return p; }
+  for (const d of fs.readdirSync(fs.existsSync(base) ? base : '.')) { const p = path.join(base, d, 'chrome-linux', 'chrome'); if (fs.existsSync(p) && d.startsWith('chromium-')) return p; }
+  if (fs.existsSync('/opt/pw-browsers/chromium')) return '/opt/pw-browsers/chromium';
   return undefined;
 }
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

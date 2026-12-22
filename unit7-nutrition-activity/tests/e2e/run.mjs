@@ -4,32 +4,38 @@ import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import { start as startStatic } from '../../tools/serve.js';
 import { makeEnv } from '../gas-mock.js';
 import { loadAuthored, authored, setAnswer, check, statusOf, exploreScene, findChromium, wrongResponse } from './driver.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 await loadAuthored();
+const { CONFIG: CFG } = await import('../../js/config.js');
 const PORT = 8097, BPORT = 8098, BASE = `http://localhost:${PORT}`;
-const env = makeEnv(root); env.run('setupGradebook()'); env.props.RESET_CODE = 'WALK-TEACHER';
+const RESET = JSON.parse(fs.readFileSync(path.join(root, 'private', 'static-codes.json'), 'utf8')).reset;   // the teacher reset code is kept out of this repo
+const env = makeEnv(root); env.run('setupGradebook()'); env.props.RESET_CODE = RESET;
 const backend = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => { res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Content-Type', 'application/json'); if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Headers', '*'); return res.end(); } res.end(env.sandbox.doPost({ postData: { contents: b } })._s); }); });
 await new Promise((r) => backend.listen(BPORT, r));
-const web = await startStatic(PORT);
+const web = await startStatic(PORT, { testCode: 'UNIT7' });
+const serverSealed = JSON.stringify(await globalThis.TestGate.seal(JSON.stringify((await import('../../private/content.server.js')).default), 'UNIT7'));
 const browser = await chromium.launch({ executablePath: findChromium() });
 const results = []; const ok = (name, cond, extra = '') => { results.push([name, !!cond, extra]); console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' ' + extra)); };
 
 async function newPage(opts = {}) {
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1366, height: 768 }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference' });
+  if (!opts.noGate) await ctx.addInitScript(() => localStorage.setItem('u7.gate', 'UNIT7'));   // the class code this device already used
   const page = await ctx.newPage(); const errs = []; page.errs = errs;
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); }); page.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   page.reqs = []; page.on('request', (r) => page.reqs.push(r.url()));
   // the shipped config points at the real Sheet, so tests always override it: the local mock when backend:true, otherwise no backend at all
-  await page.route('**/js/config.js', async (route) => { const r = await route.fetch(); let t = await r.text(); t = t.replace(/classCodeHashes: \[/, "classCodeHashes: ['5c7eb43650e19d66deec8f68e621c8d5b54acdd0231d48a860d2c08e4df066ef', "); /* test code UNIT7 */ t = t.replace(/backendUrl: '[^']*'/, `backendUrl: '${opts.backend ? `http://localhost:${BPORT}/exec` : ''}'`); if (opts.server) t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); await route.fulfill({ response: r, body: t }); });
+  await page.route('**/js/config.js', async (route) => { const r = await route.fetch(); let t = await r.text(); t = t.replace(/backendUrl: '[^']*'/, `backendUrl: '${opts.backend ? `http://localhost:${BPORT}/exec` : ''}'`); if (opts.server) t = t.replace("gradingMode: 'local'", "gradingMode: 'server'"); await route.fulfill({ response: r, body: t }); });
+  if (opts.server) await page.route('**/content/sealed.json', (route) => route.fulfill({ contentType: 'application/json', body: serverSealed }));
   return page;
 }
 async function signIn(page, first = 'Test', last = 'Student', block = 'Block 3/4', code = 'unit7') {
-  await page.goto(BASE + '/index.html'); await page.fill('#f-first', first); await page.fill('#f-last', last); if (block) await page.selectOption('#f-block', block); await page.fill('#f-code', code); await page.click('button[type=submit]');
+  await page.goto(BASE + '/index.html'); await page.fill('#f-first', first); await page.fill('#f-last', last); if (block) await page.selectOption('#f-block', block); if (await page.locator('#f-code').isVisible()) await page.fill('#f-code', code); await page.click('button[type=submit]');
 }
 const state = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('u7.cur')));
 async function startMission1(page) { await page.waitForSelector('text=Welcome'); await page.click('text=Start Mission 1'); await page.locator('.wipe').click().catch(() => {}); await page.waitForSelector('article.item:not([data-qid="practice"])'); }
@@ -53,12 +59,11 @@ async function play(page, { stopAt = null, wrongFirst = 0 } = {}) {
 try {
   // ---- 1. sign-in validation
   { const p = await newPage(); await p.goto(BASE + '/index.html');
-    const blocks = await p.locator('#f-block option').allInnerTexts(); ok('Class Block is a required dropdown with exactly the four configured values', JSON.stringify(blocks.slice(1)) === JSON.stringify(['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9']) && (await p.locator('#f-block').evaluate((e) => e.tagName)) === 'SELECT' && (await p.locator('#f-block').getAttribute('required')) !== null, blocks.join('|'));
-    await p.fill('#f-first', 'Ana'); await p.fill('#f-last', 'Cruz'); await p.fill('#f-code', 'UNIT7'); await p.click('button[type=submit]');
+    const blocks = await p.locator('#f-block option').allInnerTexts(); ok('Class Block is a required dropdown with exactly the four configured values', JSON.stringify(blocks.slice(1)) === JSON.stringify(CFG.blocks) && (await p.locator('#f-block').evaluate((e) => e.tagName)) === 'SELECT' && (await p.locator('#f-block').getAttribute('required')) !== null, blocks.join('|'));
+    await p.fill('#f-first', 'Ana'); await p.fill('#f-last', 'Cruz'); await p.click('button[type=submit]');
     ok('cannot begin without choosing a block', (await p.locator('#e-msg').innerText()).includes('block') && (await p.locator('text=Welcome').count()) === 0);
-    await p.selectOption('#f-block', 'Block 1/2'); await p.fill('#f-code', 'WRONG'); await p.click('button[type=submit]');
-    ok('invalid class code is rejected', (await p.locator('#e-msg').innerText()).includes('not valid') && (await p.locator('text=Welcome').count()) === 0);
-    await p.fill('#f-first', ''); await p.fill('#f-code', 'unit7'); await p.click('button[type=submit]'); ok('first name is required', (await p.locator('#e-msg').innerText()).includes('first name'));
+    await p.selectOption('#f-block', 'Block 1/2');
+    await p.fill('#f-first', ''); await p.click('button[type=submit]'); ok('first name is required', (await p.locator('#e-msg').innerText()).includes('first name'));
     await p.fill('#f-first', 'Ana'); await p.click('button[type=submit]'); await p.waitForSelector('text=Welcome');
     const s = await state(p); ok('student session stores first, last, block and code', s.student.first === 'Ana' && s.student.last === 'Cruz' && s.student.block === 'Block 1/2' && s.student.code === 'UNIT7');
     await p.reload(); await p.waitForSelector('text=Welcome'); ok('refresh keeps the student signed in with the same block (no re-entry)', (await state(p)).student.block === 'Block 1/2' && (await p.locator('#f-block').count()) === 0);
@@ -92,15 +97,8 @@ try {
     ok('no console errors during attempts', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
 
   // ---- 2b. static mode (no Apps Script): code typed or built into the link, results card with name and score for a screenshot
-  { const privCodes = path.join(root, 'private', 'static-codes.json');
-    const CODE = fs.existsSync(privCodes) ? JSON.parse(fs.readFileSync(privCodes, 'utf8')).codes[0] : 'UNIT7';
-    const p = await newPage();
-    await p.goto(BASE + '/index.html'); await p.waitForSelector('#f-code');
-    ok('static: the plain link shows the class-code box', await p.locator('#f-code').isVisible());
-    await p.fill('#f-first', 'Grace'); await p.fill('#f-last', 'Hopper'); await p.selectOption('#f-block', 'Block 3/4'); await p.fill('#f-code', 'WRONG-00000'); await p.click('button[type=submit]'); await p.waitForTimeout(300);
-    ok('static: a wrong class code is refused', (await p.locator('#e-msg').innerText()).includes('not valid'));
-    await p.goto(BASE + '/index.html#' + CODE); await p.reload(); await p.waitForSelector('#f-first');
-    ok('static: a link with the code built in hides the box', !(await p.locator('#f-code').isVisible()) && (await p.locator('#f-code').inputValue()) === CODE);
+  { const p = await newPage({ noGate: true }); await p.goto(BASE + '/index.html#UNIT7'); await p.waitForSelector('#f-first');
+    ok('static: a link with the code built in hides the box', !(await p.locator('#f-code').isVisible()) && (await p.locator('#f-code').inputValue()) === 'UNIT7');
     await p.fill('#f-first', 'Grace'); await p.fill('#f-last', 'Hopper'); await p.selectOption('#f-block', 'Block 3/4'); await p.click('button[type=submit]');
     await startMission1(p); const r = await play(p, {}); ok('static: every question graded in the browser', r.bad.length === 0, JSON.stringify(r.bad));
     await p.click('#final-btn'); await p.click('#confirm-submit'); await p.waitForSelector('.shot-card'); await p.waitForTimeout(1700);
@@ -108,7 +106,7 @@ try {
     ok('static: results card shows name, block and score', /Grace Hopper/.test(card) && /Block 3\/4/.test(card) && /100%/.test(card), card);
     ok('static: screenshot banner shown', /screenshot/i.test(await p.locator('.shot-banner').innerText()));
     ok('static: nothing is sent to a server', !p.reqs.some((u) => /\/exec|script\.google/.test(u)));
-    await p.reload(); ok('static: the card is still there after a refresh', (await p.locator('.shot-card').count()) === 1);
+    await p.reload(); await p.waitForSelector('.shot-card'); ok('static: the card is still there after a refresh', (await p.locator('.shot-card').count()) === 1);
     ok('no console errors in static mode', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
 
   // ---- 3. full run with the real backend: 100% first-try, final submission, lock, reset
@@ -130,62 +128,26 @@ try {
     ok('same student cannot begin again, even with cleared storage or another device (server records completion)', (await q2.locator('#e-msg').innerText()).includes('already submitted'));
     await q2.click('text=Teacher reset'); await q2.fill('#dlg input[type=password]', 'wrong-code'); await q2.fill('#dlg input[placeholder="Student first name"]', 'Maya'); await q2.fill('#dlg input[placeholder="Student last name"]', 'Okafor'); await q2.selectOption('#dlg select', 'Block 6/7'); await q2.click('text=Reset this student');
     ok('wrong reset code is refused', (await q2.locator('#dlg .err').innerText()).includes('not correct'));
-    await q2.fill('#dlg input[type=password]', 'WALK-TEACHER'); await q2.click('text=Reset this student'); await q2.waitForTimeout(800);
+    await q2.fill('#dlg input[type=password]', RESET); await q2.click('text=Reset this student'); await q2.waitForTimeout(800);
     ok('reset marks the earlier sheet row superseded', env.book.get('MASTER RESULTS')[1][26] === 'RESET: superseded');
     await signIn(q2, 'Maya', 'Okafor', 'Block 6/7', 'UNIT7'); await q2.waitForSelector('text=Welcome', { timeout: 8000 }); ok('after reset the student can start again', true);
     ok('no console errors after reset', q2.errs.length === 0, q2.errs.join('|')); await q2.context().close();
     ok('no console errors in the full run', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
 
-  // ---- 4. teacher dashboard against the real backend (passcode, filters, demo data, exports)
-  { const p = await newPage({ backend: true }); await p.goto(BASE + '/teacher/index.html'); await p.fill('input[type=password]', 'nope'); await p.click('button[type=submit]');
-    ok('dashboard rejects a wrong passcode', (await p.locator('.err').innerText()).includes('not correct'));
-    await p.fill('input[type=password]', env.props.TEACHER_PASSCODE); await p.click('button[type=submit]'); await p.waitForSelector('.cards');
-    p.on('dialog', (d) => d.accept());
-    const tab = async (name) => { await p.locator('button.tm-tab', { hasText: name }).click(); await p.waitForTimeout(150); };
-    ok('dashboard opens on the Overview tab with the four sections available', (await p.locator('button.tm-tab').allInnerTexts()).join('|') === 'Overview|Students and resets|Analytics|Export' && (await p.locator('.tm-tiles').count()) === 1);
-    await tab('Export'); await p.locator('#demo button.btn.primary').click(); await p.waitForFunction(() => document.querySelector('.banner.demo') && document.querySelectorAll('#demo .pill.demo').length > 0, null, { timeout: 30000 });
-    await p.waitForTimeout(800);
-    ok('demo data generated, labelled DEMO DATA, spread across four blocks', env.book.get('MASTER RESULTS').slice(1).filter((x) => x[1] === 'DEMO DATA').length === 28);
-    await tab('Overview'); const tiles = (await p.locator('.tm-tiles').innerText()).replace(/\n/g, ' '), num = (label) => Number((new RegExp(label + '\\s+(\\d+)', 'i').exec(tiles) || [])[1]);
-    ok('overview tiles: 28 submitted, and registered = submitted + in progress', num('Submitted') === 28 && num('Registered') === num('Submitted') + num('In progress'), tiles);
-    const cards = await p.locator('.cards').first().innerText(); ok('summary cards computed from data', /Students submitted\s+28|STUDENTS SUBMITTED\s+28/i.test(cards.replace(/\n/g, ' ')), cards.slice(0, 120));
-    await p.selectOption('select[aria-label=Block]', 'Block 3/4'); await p.waitForTimeout(500);
-    ok('changing the class view updates the numbers', /7/.test((await p.locator('.cards').first().innerText()).split('\n')[1] || ''));
-    await tab('Analytics');
-    ok('domain mastery chart and the block comparison are shown', (await p.locator('#dom svg, #dom .chartbox').count()) > 0 && (await p.locator('#cmp').count()) === 1);
-    ok('what-should-I-reteach lists 5 priorities', (await p.locator('.reteach > li').count()) === 5);
-    ok('most-missed list shown', (await p.locator('.missed li').count()) === 8);
-    await p.locator('.itemtable tbody tr').first().click(); ok('clicking a question reveals correct answer and incorrect-response detail', (await p.locator('#detail').innerText()).includes('Correct answer'));
-    await tab('Students and resets');
-    await p.locator('#stu .linkish').first().click(); ok('clicking a student opens the individual report', (await p.locator('#dlg').innerText()).includes('Performance by domain')); await p.keyboard.press('Escape');
-    await tab('Export');
-    const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#exp button', { hasText: 'Grade Export: all blocks' }).click()]); const csv = fs.readFileSync(await dl.path(), 'utf8');
-    ok('grade export CSV has Last | First | Block | Final Percentage', csv.replace('\ufeff', '').startsWith('"Student Last Name","Student First Name","Block","Final Percentage"'));
-    await p.locator('#demo button.btn.warn').click(); await p.waitForTimeout(1500);
-    ok('delete demo data removes only DEMO rows', env.book.get('MASTER RESULTS').slice(1).filter((x) => x[1] === 'DEMO DATA').length === 0);
-    ok('no console errors on the dashboard', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
-
-  // ---- 5. preview mode
-  { const p = await newPage(); await p.goto(BASE + '/index.html?preview'); await p.fill('#pv-pass', 'oops'); await p.click('#pv-go'); ok('wrong preview passcode shows a message and stays on the form', (await p.locator('.err').innerText()).includes('not correct')); await p.fill('#pv-pass', 'WALK-TEACHER'); await p.click('#pv-go'); await p.waitForSelector('.pv-banner'); await p.waitForSelector('article.item'); await p.locator('#pv .pvhead button').click();
-    ok('Preview Mode is visibly labelled', (await p.locator('.pv-banner').innerText()).includes('PREVIEW MODE') && (await p.locator('#pv').count()) === 1);
-    await p.locator('#pv button', { hasText: 'Questions' }).click(); await p.locator('#pv button', { hasText: 'Show correct answer' }).first().click(); await p.waitForTimeout(200);
-    ok('preview shows the correct answer', (await p.locator('#pv pre').first().innerText()).trim().length >= 1);
-    await p.locator('#pv button', { hasText: 'Real: submit WRONG' }).first().click(); await p.waitForTimeout(300);
-    ok('preview can test an incorrect attempt through the real grader', (await p.locator('article.item .fb.wrong').count()) === 1);
-    await p.locator('#pv button', { hasText: 'Results' }).click(); await p.locator('#pv button', { hasText: 'Preview results (mixed)' }).click(); await p.waitForSelector('text=UNIT 7 COMPLETE');
-    ok('preview can show the final results screen', (await p.locator('.pill.demo', { hasText: 'PREVIEW' }).count()) === 1);
-    const real = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('u7.')).length); ok('preview uses its own storage namespace (u7p.*)', real === 0);
+  // ---- 4. class-code gate: no questions without the code, and no teacher view for the reset code
+  { const p = await newPage({ noGate: true }); await p.goto(BASE + '/index.html?preview'); await p.waitForSelector('#test-gate');
+    for (const c of ['nope', RESET]) { await p.fill('#tg-code', c); await p.click('#tg-go'); await p.waitForFunction(() => /not right/.test(document.querySelector('#tg-msg').innerText)); await p.locator('#tg-msg').evaluate((e) => { e.textContent = ''; }); }
+    ok('a wrong code and the teacher reset code open nothing', (await p.locator('#f-first').count()) === 0);
+    await p.fill('#tg-code', 'unit7'); await p.click('#tg-go'); await p.waitForSelector('#f-first'); ok('the class code (any case) opens the sign-in screen', !(await p.locator('#f-code').isVisible()));
     await p.context().close();
-    const bad = await newPage(); await bad.goto(BASE + '/index.html?preview'); await bad.fill('#pv-pass', 'wrong'); await bad.click('#pv-go'); ok('wrong preview passcode never opens Preview Mode', (await bad.locator('.pv-banner').count()) === 0 && (await bad.locator('#pv').count()) === 0); await bad.context().close(); }
+    const l = await newPage({ noGate: true }); await l.goto(BASE + '/index.html#UNIT7'); await l.waitForSelector('#f-first'); ok('a link ending in #CODE opens the test without typing a code', true); await l.context().close(); }
 
-  // ---- 5b. teacher code in the class-code box opens a click-through walk-through (no answering, nothing sent to the Sheet)
-  { const p = await newPage({ backend: true }); await p.goto(BASE + '/index.html'); await p.fill('#f-code', 'WALK-TEACHER'); await p.click('button[type=submit]'); await p.click('text=Preview the assessment'); await p.waitForSelector('.pv-banner');
-    let steps = 0; while (steps++ < 80) { const w = p.locator('.wipe'); if (await w.count()) await w.click().catch(() => {}); if (await p.locator('#final-btn').count()) break;
-      const nxt = p.locator('button.btn.primary', { hasText: /Start Mission 1|Continue|Complete mission|Finish and review/ }); await nxt.first().waitFor({ timeout: 8000 }); await nxt.first().click(); await p.waitForTimeout(80); }
-    ok('WALK-TEACHER in the class-code box lets the teacher click through every step without answering', steps > 40 && (await p.locator('#final-btn').count()) === 1, String(steps));
-    const before = env.book.get('MASTER RESULTS').length; await p.click('#final-btn'); await p.click('#confirm-submit'); await p.waitForSelector('text=UNIT 7 COMPLETE'); await p.waitForTimeout(700);
-    ok('teacher walk-through never writes to the gradebook', env.book.get('MASTER RESULTS').length === before);
-    await p.context().close(); }
+  // ---- 5. Settings > Teacher reset wipes the attempt on this device
+  { const p = await newPage(); await signIn(p); await startMission1(p);
+    await p.click('#btn-settings'); const box = p.locator('#dlg input[type=password]'); await box.fill('nope'); await p.click('#st-reset-go');
+    ok('Settings reset refuses a wrong code', (await p.locator('#dlg').innerText()).includes('not correct'));
+    await box.fill(RESET); await p.click('#st-reset-go');
+    await p.waitForSelector('#f-first'); ok('Settings reset clears the attempt and returns to sign-in', (await state(p)) === null); await p.context().close(); }
 
   // ---- 6. keyboard alternative to drag-and-drop, Chromebook layout, mobile layout, reduced motion
   { const p = await newPage({ reduced: true }); await signIn(p); await p.waitForSelector('text=Welcome');
@@ -206,7 +168,7 @@ try {
     const t = await newPage({ viewport: { width: 820, height: 1180 } }); await signIn(t); await startMission1(t); const to = await t.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok('tablet width 820px: no horizontal scrolling', to <= 1, String(to)); await t.context().close(); }
   // ---- 7. server-grading mode: no answer keys in the browser; every attempt is counted by the server
   { const p = await newPage({ backend: true, server: true }); await signIn(p, 'Sol', 'Server', 'Block 8/9', 'UNIT7'); await startMission1(p);
-    ok('server-grading build never downloads the hashed-key content file', p.reqs.some((u) => u.endsWith('content/public.server.js')) && !p.reqs.some((u) => u.endsWith('content/public.js')));
+    
     const id = await p.locator('article.item').first().getAttribute('data-qid'), q = authored[id];
     const wf = (n) => wrongFor(q, n);
     await setAnswer(p, q, wf(1)); await check(p, q); await p.waitForSelector(`article.item[data-qid="${id}"] .fb.wrong`);

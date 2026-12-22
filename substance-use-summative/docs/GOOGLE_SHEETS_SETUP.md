@@ -16,7 +16,7 @@ You need a Google account. Nothing here costs money.
 9. **Paste it into the app.** Open `js/config.js`, set `backendUrl: '...the /exec URL...'`, save/commit.
 10. **Test.**
     * In the Apps Script editor run `sampleSubmission` (function dropdown). Check that the **Summary** and **Questions** tabs each have a new `[DEMO]` row.
-    * Open the student link in Chrome and sign in with `DEMO2026`. Or use Preview Mode, tab **Sheets**, button **Test connection**.
+    * Open the student link in Chrome and sign in with `DEMO2026`.
 
 ## What lands in the Sheet
 * **Summary**: one row per completed assessment (timestamp, name, class code, period, version, start/completion time, total minutes, raw score, points possible, percentage, number correct on 1st/2nd/3rd attempt, missed, status, mode LIVE/DEMO, integrity note, session and confirmation IDs, and seven domain percentages).

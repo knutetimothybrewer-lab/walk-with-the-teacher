@@ -9,7 +9,7 @@ import { makeStore } from '../js/storage.js';
 import { simulate } from '../js/bacmodel.js';
 import { runChat, allPaths, passingPaths } from '../js/chatmodel.js';
 import { obf, deobf } from '../js/obf.js';
-import content from '../content/public.js';
+import content from '../private/content.js';
 
 const mods = [];
 for (const m of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']) mods.push((await import(`../authoring/${m}.js`)).default);

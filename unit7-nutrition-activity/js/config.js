@@ -15,20 +15,15 @@ export const CONFIG = {
   // These four names must match the tabs the Google Sheet creates (BLOCK 1-2, BLOCK 3-4, ...).
   blocks: ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'],
 
-  // ---- 3. CLASS CODE(S) ----------------------------------------------------------------------------
-  // Students type the class code to begin (not case sensitive), or open a link with it built in (.../#CODE).
-  // Stored only as a one-way hash so it is not readable here. The code itself is kept privately
-  // (private/static-codes.json, git-ignored, and the teacher's Drive). Hash = sha256(hashSalt|code|CODE).
-  classCodeHashes: ['6514dfc18d8c1dba7674bd7225d1962595c85b11c8fc9e0943b4b8923c516ca0'],
+  // ---- 3. CLASS CODE ------------------------------------------------------------------------------
+  // The class code opens the encrypted question file (content/sealed.json), so there is no list of codes here. It is not
+  // case-sensitive, and a link that ends in #CODE types it for the student. The code is kept privately (health-tickets-private
+  // repo and the teacher's Drive). To change it, put the new one in private/static-codes.json and run node tools/build.js.
+  classCodeHashes: [],
 
-  // ---- 4. TEACHER CODES (stored as one-way hashes so they are not readable in this file) -----------
-  // Make a hash: open  teacher/setup.html  in your site, type the code, copy the line it gives you.
-  //   RESET code:    WALK-TEACHER
-  //   PREVIEW (teacher mode) code:  WALK-TEACHER
-  //   Offline DASHBOARD code (sandbox only):  WALK-TEACHER
-  resetCodeHash: '75612e18810b17804293b21e1a4c7e6fb95d76a34e49a787586ba595164ef948',   // = WALK-TEACHER
-  previewPasscodeHash: 'e9cbdc47081386550e24c3f5602658f4b0090588bf01d2f18ffe23d68a128861', // = WALK-TEACHER
-  teacherPasscodeHash: 'd94a302ca56f4af1250602c6331cf60d25c0e5f9f03e389298bd3c802f791a56',  // = WALK-TEACHER
+  // ---- 4. TEACHER RESET CODE (only a one-way hash is kept here; the code is in the teacher's Drive, START HERE doc) ------
+  // It wipes the attempt on this device so the student starts over. It opens no questions or answers.
+  resetCodeHash: '75612e18810b17804293b21e1a4c7e6fb95d76a34e49a787586ba595164ef948',
   hashSalt: 'u7-v1',          // do not change after you have made hashes
 
   // ---- 5. GOOGLE SHEETS CONNECTION -------------------------------------------------------------------

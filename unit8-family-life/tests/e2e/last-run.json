@@ -87,7 +87,7 @@
       "error": "console errors/warnings (includes CSP violations): [\"Failed to load resource: the server responded with a status of 404 (Not Found)\"] | + actual - expected |  | + [ | +   'Failed to load resource: the server responded with a status of 404 (Not Found)' | + ]"
     },
     {
-      "name": "teacher: password failure, WALK-TEACHER opens at once, monitor, reset (typed last name), student gets a fresh start",
+      "name": "teacher: password failure, TEACHER-SIGN-IN opens at once, monitor, reset (typed last name), student gets a fresh start",
       "ok": false,
       "ms": 6913,
       "error": "console errors/warnings (includes CSP violations): [\"Failed to load resource: the server responded with a status of 404 (Not Found)\",\"Failed to load resource: the server responded with a status of 404 (Not Found)\",\"Failed to load resource: the server responded with a status of 404 (Not Found)\"] | + actual - expected |  | + [ | +   'Failed to load resource: the server responded with a status of 404 (Not Found)', | +   'Failed to load resource: the server responded with a status of 404 (Not Found)',"

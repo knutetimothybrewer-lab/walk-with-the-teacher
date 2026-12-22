@@ -18,7 +18,7 @@ This is written for a teacher, not a security professional. It says what is prot
 
 After 5 wrong passwords within 10 minutes the server starts delaying its answers (up to 8 seconds). It does **not** lock you out. A determined attacker could still try roughly one password every few seconds, so use a long, unique password (at least 8 characters is enforced, and I would use 16 or more). The web app has to be reachable by "Anyone" for students to use it, so this endpoint is on the open internet.
 
-`WALK-TEACHER` typed in the class-code box only reveals the teacher sign-in form. It is visible in the page's source and is not a secret; the password is.
+`TEACHER-SIGN-IN` typed in the class-code box only reveals the teacher sign-in form. It is visible in the page's source and is not a secret; the password is.
 
 ## What is deliberately public
 

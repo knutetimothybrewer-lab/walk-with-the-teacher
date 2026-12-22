@@ -3,7 +3,7 @@
 // The fixtures in tests/fixtures/ were written by the ORIGINAL full-form code (before the short form existed). They prove that
 // a student's saved work (submitted or in progress) still opens exactly as it was, with the same items and the same score.
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { load } = require('./load'); const { BROWSER } = require('./helpers');
-const URL_ = 'file://' + path.resolve(__dirname, '../index.html'), CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const URL_ = 'file://' + path.resolve(__dirname, '../index.html'), CHROME = '/opt/pw-browsers/chromium';
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('  ok  :', m); } else { fails++; console.log('  FAIL:', m); } };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 const FIX = n => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', n + '.json'), 'utf8'));

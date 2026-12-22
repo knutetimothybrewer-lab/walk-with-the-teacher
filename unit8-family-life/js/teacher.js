@@ -1,4 +1,4 @@
-// Teacher mode. Opened by typing WALK-TEACHER in the class-code field. The password is checked on the SERVER;
+// Teacher mode. Opened by typing TEACHER-SIGN-IN in the class-code field. The password is checked on the SERVER;
 // every action below carries a short-lived teacher token that the server re-checks on every call.
 import { h, mount, $, trapFocus, announce, fmtClock, fmtTime, fmtMinutes, pct, toCsv, download, session } from './util.js';
 import { call, clock } from './api.js';

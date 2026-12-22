@@ -1,13 +1,14 @@
 /* Screenshots of every screen at desktop, Chromebook and phone sizes. */
 import fs from 'node:fs';
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import { serve } from '../../tools/serve.js';
 import * as D from './driver.js';
 
 const out = process.argv[2] || '/tmp/shots';
 const sizes = { desktop: { width: 1366, height: 768 }, phone: { width: 360, height: 640 } };
 const which = (process.argv[3] || 'desktop,phone').split(',');
-const server = await serve(8097);
+const server = await serve(8097, undefined, { testCode: 'TRAIL1' });
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 for (const name of which) {
   const dir = `${out}/${name}`; fs.mkdirSync(dir, { recursive: true });

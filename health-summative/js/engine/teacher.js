@@ -1,8 +1,5 @@
-/* teacher.js — Teacher mode: a private code that lets the teacher click through
-   the whole assessment without answering anything. Nothing is scored for a real
-   student, nothing is sent to the Sheet. The code is stored as a SHA-256 hash in
-   config.js (teacherCodeHash); make a new one with `node tools/teacher-code.js "NEW CODE"`.
-   This is a classroom gate, not real security: the app runs in the browser. */
+/* teacher.js — the teacher reset code (Settings > Teacher reset): wipes this device's attempt so a student can start
+   over. It opens no questions or answers. Only a SHA-256 hash is stored, in config.js (teacherCodeHash). */
 
 const enc = new TextEncoder();
 export const TEACHER_SALT = 'wwt-teacher:';
@@ -17,5 +14,3 @@ export async function isTeacherCode(cfg, raw) {
   if (!cfg.teacherCodeHash || !raw || !String(raw).trim()) return false;
   try { return (await hashTeacherCode(raw)) === cfg.teacherCodeHash; } catch { return false; }
 }
-
-export const TEACHER_STUDENT = { first: 'Teacher', last: 'Preview', period: 'Other', code: 'TEACHER-MODE' };

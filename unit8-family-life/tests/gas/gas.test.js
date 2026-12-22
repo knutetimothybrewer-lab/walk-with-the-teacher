@@ -31,7 +31,7 @@ test('the committed Code.gs is exactly what the build produces (never stale) and
   const committed = fs.readFileSync(path.join(ROOT, 'apps-script/Code.gs'), 'utf8');
   assert.equal(committed, buildText(), 'run: node tools/build-apps-script.js');
   Object.keys(demo.bank.items).forEach((id) => assert.equal(committed.includes(demo.bank.items[id].explanation), false));
-  assert.equal(/teacher-pass|WALK-TEACHER-SECRET/.test(committed), false);
+  assert.equal(/teacher-pass|TEACHER-SIGN-IN-SECRET/.test(committed), false);
   const live = path.join(ROOT, 'private/itembank.json');
   if (fs.existsSync(live)) { const b = JSON.parse(fs.readFileSync(live, 'utf8')); Object.keys(b.items).forEach((id) => assert.equal(committed.includes(b.items[id].explanation.slice(0, 60)), false, 'live explanation in Code.gs: ' + id)); }
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps-script/appsscript.json'), 'utf8'));

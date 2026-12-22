@@ -292,7 +292,7 @@ test('the teacher password is stored hashed and a changed password takes effect'
 test('class codes: validation, per-block edit, reserved teacher code refused', () => {
   const S = setup(); const tt = S.teacher();
   assert.equal(S.api('tSetSettings', { tt, settings: { classCodes: { 'Block 1/2': 'ab' } } }).error.code, 'BAD_INPUT');
-  assert.equal(S.api('tSetSettings', { tt, settings: { classCodes: { 'Block 1/2': 'WALK-TEACHER' } } }).error.code, 'BAD_INPUT');
+  assert.equal(S.api('tSetSettings', { tt, settings: { classCodes: { 'Block 1/2': 'TEACHER-SIGN-IN' } } }).error.code, 'BAD_INPUT');
   assert.equal(S.api('tSetSettings', { tt, settings: { classCodes: { 'Block 1/2': 'new code!' } } }).error.code, 'BAD_INPUT');
   assert.equal(S.api('tSetSettings', { tt, settings: { classCodes: { 'Block 1/2': 'Fresh-77' } } }).ok, true);
   assert.equal(S.login({ classCode: 'CODE12' }).error.code, 'BAD_CODE');

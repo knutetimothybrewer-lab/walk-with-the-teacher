@@ -79,7 +79,7 @@ The choices I made where your build brief left room, or where I could not follow
 
 ## Teacher Mode
 
-**Opened by typing `WALK-TEACHER` in the class-code box** (hyphens and case ignored), then the password. The password is checked on the server only. Tabs: Preview, Monitor, Reset student, Settings, Analytics, Reference.
+**Opened by typing `TEACHER-SIGN-IN` in the class-code box** (hyphens and case ignored), then the password. The password is checked on the server only. Tabs: Preview, Monitor, Reset student, Settings, Analytics, Reference.
 
 **Preview** is a full walk-through with free navigation, an optional "Show answer key" overlay, and no timer. Preview answers are stored in a separate tab and never appear in student records, the Master Dashboard, the roster, analytics or exports.
 

@@ -46,7 +46,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000/
 4. Open the link in Chrome and walk through it once. All paths are relative, so it works under the repository subpath (tested).
 5. *Alternative:* copy the **contents** of this folder into its own repository and publish from root; the link is then `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
-Optional: if you do not want students to be able to browse the teacher answer keys on your public site, keep `docs/` and `tools/` in a private repository or branch and publish only `index.html`, `css/`, `js/` and `teacher/` (the keys are still inspectable inside `js/data/` because the app scores in the browser; see limits below).
+The answer keys are not on the public site: `js/data/`, `docs/ANSWER_KEY.md` and `docs/COVERAGE_MATRIX.md` are kept in the private repository and published only as the encrypted `content/sealed.json`.
 
 ### Send results to a Google Sheet (optional, about 10 minutes, once)
 Full steps: [docs/TEACHER_SETUP.md](docs/TEACHER_SETUP.md) section 8. In short: make a Sheet, paste `apps-script/Code.gs` into **Extensions -> Apps Script**, run **Wildcats Quest -> 1. Set up tabs**, put your class codes on the **ClassCodes** tab, deploy as a **Web app** (Execute as: Me, Access: Anyone), then paste the `/exec` URL into `backend: { url: '...' }` in `js/teacher-config.js`. Students then enter a **class code** at the start, and their result is sent when they submit (with a "Try sending again" button if the network fails). The downloadable JSON file still works as a backup.
@@ -62,7 +62,7 @@ Give students **one link**. Each student enters the alias or ID you assign, work
 2. Do the quest. Grading happens in the browser; nothing is sent anywhere.
 3. At the end, the results page shows a box with their name, block, date and score. They take a **screenshot** and turn it in.
 
-Only a SHA-256 hash of the class code is stored (`classCodeHashes`). To change the code, run `node tools/make-class-code.js NEW-CODE` and paste the printed hash. The real code is kept out of this repository (`private/` is git-ignored) and in the teacher's Drive. The teacher passcode typed in the class-code box still opens teacher mode.
+The class code opens the encrypted question file (`content/sealed.json`); it is not stored here. To change it, edit `private/static-codes.json` (from the private repo) and run `node tools/seal.js`. The teacher passcode typed in the class-code box still opens teacher mode.
 
 ## Teacher setup in brief (full guide: [docs/TEACHER_SETUP.md](docs/TEACHER_SETUP.md))
 
@@ -144,7 +144,8 @@ js/config.js            default configuration (do not edit)
 js/teacher-config.js    YOUR settings and passcode verifier (edit this)
 js/policy.js            attempt policy + deterministic scoring engine
 js/sim.js               Thousand Choices model (weights preserved)
-js/data/                all authored content: mission items, keys, case weeks, examples
+js/data/                PRIVATE (git-ignored): mission items, keys, case weeks, examples
+content/sealed.json     js/data encrypted with the class code; rebuild with tools/seal.js
 js/store-core.js        state, autosave, one-session lock, import/export, passcode, reset
 js/report-core.js       report builder (completion / first attempt / score)
 js/art.js, vis.js, ...  illustrations, charts, UI
@@ -168,7 +169,7 @@ Always re-run the tests and regenerate the docs after editing content.
 
 ## Further documentation
 
-- [Teacher setup](docs/TEACHER_SETUP.md) &middot; [Answer key and compatibility matrices](docs/ANSWER_KEY.md) &middot; [Coverage matrix and demand audit](docs/COVERAGE_MATRIX.md)
+- [Teacher setup](docs/TEACHER_SETUP.md)
 - [Source register](docs/SOURCE_REGISTER.md) &middot; [Content notes](docs/CONTENT_NOTES.md) &middot; [Test report](docs/TEST_REPORT.md) &middot; [Pilot checklist](docs/PILOT_CHECKLIST.md)
 
 All people, posts, products, studies and numbers in the assessment are fictional teaching examples and are labeled as such. Reference values are general adult examples for education, not medical advice.

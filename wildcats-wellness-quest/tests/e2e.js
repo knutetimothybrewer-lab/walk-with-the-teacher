@@ -1,7 +1,7 @@
 // End-to-end tests in real Chromium. Run: NODE_PATH=$(npm root -g) node tests/e2e.js
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const vm = require('vm');
 const { BROWSER } = require('./helpers'); const { load } = require('./load');
-const URL_ = 'file://' + path.resolve(__dirname, '../index.html'), CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const URL_ = 'file://' + path.resolve(__dirname, '../index.html'), CHROME = '/opt/pw-browsers/chromium';
 let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log('  ok  :', m); } else { fails++; console.log('  FAIL:', m); } };
 const W0 = load(); const SALT = 'a1b2c3d4e5f60718293a4b5c6d7e8f90', ITER = 3000, PASS = 'Wildcat-Test-Passcode';
 const VERIFIER = W0.U.deriveVerifier(PASS, SALT, ITER);

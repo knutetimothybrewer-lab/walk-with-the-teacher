@@ -1,33 +1,35 @@
 // Static mode (no Apps Script): the class code can be typed or built into the link (#CODE), a wrong code is refused,
 // nothing is sent anywhere, and the results screen shows a screenshot banner and a card with name, block, date and score.
-// Uses the real class code from private/static-codes.json when present (git-ignored), otherwise the DEMO code.
-import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
 import { start } from '../../tools/serve.js';
 import { playAll } from './driver.mjs';
-const priv = new URL('../../private/static-codes.json', import.meta.url);
-const CODE = fs.existsSync(priv) ? JSON.parse(fs.readFileSync(priv, 'utf8')).codes[0] : 'DEMO2026';
+const CODE = 'DEMO2026'; // the test server seals the questions with this practice code
 const shots = process.argv[2];
 const srv = await start(8125, { testDemo: true });
 const URL0 = 'http://localhost:8125/index.html';
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 const p = await ctx.newPage();
 const calls = []; p.on('request', (r) => { if (/script\.google|\/exec/.test(r.url())) calls.push(r.url()); });
 const errs = []; p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
-// 1. plain link: the code box shows and a wrong code is refused
-await p.goto(URL0); await p.waitForSelector('#f-code');
-assert.ok(await p.locator('#f-code').isVisible(), 'plain link shows the class-code box');
-await p.fill('#f-name', 'Grace Hopper'); await p.selectOption('#f-period', 'Block 3/4'); await p.fill('#f-code', 'WRONG-00000');
-await p.getByRole('button', { name: /Begin/ }).click(); await p.waitForTimeout(400);
-assert.match(await p.locator('#e-msg').innerText(), /not valid/);
-// 2. link with the code built in: the box is hidden
-await p.goto(URL0 + '#' + CODE); await p.reload(); await p.waitForSelector('#f-name');
-assert.equal(await p.locator('#f-code').isVisible(), false, 'code from the link hides the box');
+// 1. plain link: only the class-code gate shows, and wrong codes (the teacher reset code included) open nothing
+await p.goto(URL0); await p.waitForSelector('#test-gate #tg-code');
+assert.equal(await p.locator('#f-name').count(), 0, 'nothing of the test is there before the code');
+for (const bad of ['WRONG-00000', 'teacher']) {
+  await p.fill('#tg-code', bad); await p.click('#tg-go'); await p.waitForSelector('#tg-msg:has-text("not right")');
+}
+assert.equal(await p.locator('#f-name').count(), 0);
+await p.fill('#tg-code', CODE.toLowerCase()); await p.click('#tg-go'); await p.waitForSelector('#f-name');
+assert.equal(await p.locator('#f-code').isVisible(), false, 'the code is not asked for twice');
+await p.reload(); await p.waitForSelector('#f-name'); // remembered after a refresh
+// 2. link with the code built in opens straight to sign-in; a wrong link code asks for the right one
+await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(URL0 + '#' + CODE); await p.waitForSelector('#f-name');
 assert.equal(await p.locator('#f-code').inputValue(), CODE);
-// 3. full run with the code typed (lower case) on the plain link
-const seen = await playAll(p, { url: URL0, name: 'Grace Hopper', period: 'Block 3/4', code: CODE.toLowerCase() });
+await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(URL0 + '#NOPE-1'); await p.waitForSelector('#tg-msg:has-text("link did not work")');
+await p.evaluate((c) => localStorage.setItem('sig.gate', c), CODE);
+// 3. full run
+const seen = await playAll(p, { url: URL0, name: 'Grace Hopper', period: 'Block 3/4', code: CODE });
 await p.getByRole('button', { name: 'Submit final answers' }).click();
 await p.getByRole('button', { name: 'Yes, submit' }).click();
 await p.waitForSelector('.shot-card'); await p.waitForTimeout(1800);

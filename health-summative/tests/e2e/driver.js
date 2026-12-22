@@ -20,7 +20,7 @@ export function allItems(stationIds) {
   const out = [];
   for (const st of content.stations) {
     if (stationIds && !stationIds.includes(st.id)) continue;
-    for (const e of st.entries) for (const it of (e.block || [e])) if (it.type !== 'explore') out.push({ it, station: st.id });
+    for (const e of st.entries) for (const it of (e.block || [e])) if (it.type !== 'explore' && !cfg.disabledItems.includes(it.id)) out.push({ it, station: st.id });
   }
   return out;
 }
@@ -73,7 +73,7 @@ export async function answerItem(page, it, mode) {
   const art = article(page, it.id);
   await art.waitFor();
   if (mode === 'skip' && (it.sensitive || (it._scene && it._scene.sensitiveScene))) {
-    await art.locator('.item-foot .btn-quiet').click();
+    await art.locator('.item-foot .btn-quiet:not(.back-btn)').click();
     return { attempts: [], skipped: true };
   }
   if (mode === 'skip') mode = 'perfect';
@@ -176,7 +176,7 @@ export const expectedPercent = (earned, possible) => Math.floor((earned / possib
 export async function startStudent(page, url, { first = 'Alex', last = 'Rivera', period = '3', code = 'TRAIL1' } = {}) {
   await page.goto(url);
   await page.fill('#f-first', first); await page.fill('#f-last', last);
-  await page.selectOption('#f-period', period); await page.fill('#f-code', code);
+  await page.selectOption('#f-period', period); if (code && await page.locator('#f-code').isVisible()) await page.fill('#f-code', code);
   await page.click('button[type=submit]');
 }
 
@@ -225,6 +225,7 @@ export async function playThrough(page, strategy, { onItem, stopAfterStation, sh
     const next = page.locator('article.item .item-foot button.btn-primary', { hasText: /Next|Finish station/ });
     await next.waitFor({ state: 'visible' });
     if (shots) await shots(page, id, 'done');
+    await page.mouse.move(1, 1);   // a mouse resting on the button's edge makes the 1px hover lift flicker
     await next.click();
   }
   return results;

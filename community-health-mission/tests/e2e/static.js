@@ -58,7 +58,7 @@ const ok = n => console.log('  ✓ ' + n);
   assert(/Turn this in/.test(head) && !/gradebook/i.test(head) && !/on server/i.test(head), head); ok('results page shows name, score, receipt and the screenshot instruction; no gradebook/server claims');
   const rid = await page.textContent('.res-head .mono'); await page.reload(); await page.waitForSelector('.res-head'); assert.equal(await page.textContent('.res-head .mono'), rid); ok('refreshing after submit returns the same receipt');
   await page.waitForSelector('.rvd'); assert((await page.$$('.rvd')).length === n); ok('explanations unlock after submit');
-  const tp = await (await browser.newContext()).newPage(); await tp.goto(FILE); await tp.fill('input[name=code]', 'WALK-TEACHER'); await tp.fill('input[name=name]', 'x'); await tp.click('button[type=submit]');
+  const tp = await (await browser.newContext()).newPage(); await tp.goto(FILE); await tp.fill('input[name=code]', 'TEACHER-SIGN-IN'); await tp.fill('input[name=name]', 'x'); await tp.click('button[type=submit]');
   await tp.waitForSelector('input[type=password]'); await tp.fill('input[type=password]', 'demo-teacher'); await tp.click('button[type=submit]'); await tp.waitForSelector('.error, p.error, [role=alert]:not(:empty)'); assert(!(await tp.$('.tm-tab'))); ok('teacher panel cannot be opened on the static page');
   assert.deepEqual(errs.filter(e => !/Failed to load resource/.test(e)), []); await browser.close(); console.log('static: ok');
 })().catch(e => { console.error('STATIC E2E FAIL', e); process.exit(1); });

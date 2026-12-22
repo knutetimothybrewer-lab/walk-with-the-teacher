@@ -9,7 +9,7 @@ A digital summative assessment for the Gambling unit. Students investigate six �
 | Questions | 32 scored questions (51 separately checked responses), 100 points |
 | Attempts | 3 per question. Credit 100% / 85% / 75% / 0%. Hints after a miss, explanation after the question locks |
 | Timer | Starts when the student presses **Begin Assessment**. Kept by the server. At 0:00 finished work is submitted automatically, even if the student’s computer is off |
-| Teacher Mode | Type `WALK-TEACHER` in the class-code box, then your private password. Full preview with answers, class monitor, analytics, resets, code management, exports |
+| Teacher Mode | Type `TEACHER-SIGN-IN` in the class-code box, then your private password. Full preview with answers, class monitor, analytics, resets, code management, exports |
 | Sheets | Five primary tabs: **Master Dashboard**, **Block 1/2**, **Block 3/4**, **Block 6/7**, **Block 8/9** (plus protected support tabs) |
 
 > **Read this first.** The answer key is *not* in this public repository and must never be. The question bank is delivered to you as one private file (`private/KeyData.gs`) that you paste into your own Google Apps Script project. See [docs/SECURITY.md](docs/SECURITY.md).
@@ -91,7 +91,7 @@ Commit and push. GitHub Pages republishes in about a minute. The student link is
 
 ### Step 6. Test everything before students arrive
 
-1. Open the student link. In **Class access code** type `WALK-TEACHER`. The page switches to the teacher password screen immediately. Enter your password.
+1. Open the student link. In **Class access code** type `TEACHER-SIGN-IN`. The page switches to the teacher password screen immediately. Enter your password.
 2. **Preview and testing → Test the Google Sheets connection.** You should see a green confirmation and a labeled row in the protected **Test Records** tab.
 3. **Open my preview.** Click through all six chapters. Under every question you can see the answer key. Use the toolbar to jump anywhere, set the timer to 0:20 and watch the auto-submit, and fill the preview with right or wrong answers to test scoring.
 4. **Generate fictional students**, then open **Analytics → Fictional test students** to see the dashboards populated. These records are labeled `[DEMO]` and never enter the gradebook tabs.

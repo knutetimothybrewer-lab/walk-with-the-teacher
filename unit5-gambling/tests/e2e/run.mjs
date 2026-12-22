@@ -122,7 +122,7 @@ scenario('expiry: server deadline, late answers refused, offline student auto-su
 
 async function teacherLoginUI(page, srv) {
   await page.goto(srv.base + '/'); await page.waitForSelector('form');
-  await page.fill('input[name=code]', 'WALK-TEACHER'); await page.waitForSelector('input[type=password]');
+  await page.fill('input[name=code]', 'TEACHER-SIGN-IN'); await page.waitForSelector('input[type=password]');
   check('the teacher code opens the password screen immediately (no student fields)', (await page.locator('input[name=firstName]').count()) === 0);
   await page.fill('input[type=password]', 'wrong-password'); await page.click('button[type=submit]'); await page.waitForSelector('.notice.bad:visible');
   check('a wrong teacher password is refused by the server', (await page.locator('.t-tabs').count()) === 0);
@@ -246,7 +246,7 @@ scenario('layout: no horizontal overflow on any screen at Chromebook and phone s
     await page.goto(srv.base + '/'); await page.waitForSelector('form'); await page.waitForTimeout(500);
     const over = async (label) => { const o = await page.evaluate(() => { const w = document.documentElement.clientWidth, bad = []; document.querySelectorAll('body *').forEach((e) => { if (e.closest('.t-scroll, .t-table, .b-tablewrap, .chart-data, .sr-only, .skip, .odds-bg, svg, .ghost, .wipe')) return; const inScroller = (() => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; })(); const r = e.getBoundingClientRect(); if (r.width && r.right > w + 1 && !inScroller && getComputedStyle(e).position !== 'fixed') bad.push(e.tagName + '.' + String(e.className).slice(0, 24)); }); return { sw: document.documentElement.scrollWidth, w, bad: bad.slice(0, 4) }; }); return { label, ...o, ok: o.sw <= o.w + 1 && !o.bad.length }; };
     const bad = []; let r = await over('login'); if (!r.ok) bad.push(r);
-    await page.fill('input[name=code]', 'WALK-TEACHER'); await page.waitForSelector('input[type=password]'); r = await over('teacher sign-in'); if (!r.ok) bad.push(r);
+    await page.fill('input[name=code]', 'TEACHER-SIGN-IN'); await page.waitForSelector('input[type=password]'); r = await over('teacher sign-in'); if (!r.ok) bad.push(r);
     await page.fill('input[type=password]', TEACHER_PW); await page.click('button[type=submit]'); await page.waitForSelector('.t-tabs'); await page.waitForTimeout(600);
     for (const t of ['overview', 'analytics', 'students', 'codes', 'testing', 'key', 'sources', 'export']) { await page.click('#tt-' + t); await page.waitForTimeout(500); r = await over('teacher ' + t); if (!r.ok) bad.push(r); }
     await page.click('#tt-testing'); await page.click('button:has-text("Open my preview")'); await page.waitForSelector('.pvbar'); await page.addStyleTag({ content: '#pvbar{display:none!important}' });

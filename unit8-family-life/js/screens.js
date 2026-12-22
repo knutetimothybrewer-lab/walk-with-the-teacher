@@ -29,7 +29,7 @@ export function loginScreen(root, app) {
   const fromLink = app.isStatic && app.linkCode;
   if (fromLink) code.input.value = app.linkCode;
   code.input.addEventListener('input', () => {
-    if (!app.isStatic && normCode(code.input.value).replace(/[^A-Z0-9]/g, '') === 'WALKTEACHER' && !teacherOpened) { teacherOpened = true; code.input.value = ''; app.openTeacher(() => { teacherOpened = false; }); }
+    if (!app.isStatic && normCode(code.input.value).replace(/[^A-Z0-9]/g, '') === 'TEACHERSIGNIN' && !teacherOpened) { teacherOpened = true; code.input.value = ''; app.openTeacher(() => { teacherOpened = false; }); }
   });
 
   const form = h('form.form', { novalidate: true, 'aria-labelledby': 'signin-h' },

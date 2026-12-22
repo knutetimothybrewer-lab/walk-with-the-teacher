@@ -20,13 +20,14 @@ WWQ.applyConfig({
   // identifierLabel: 'Student alias or teacher-approved ID',
   // Static mode: no Apps Script and no Sheet. Students type the class code you give them (or open a link ending in #CODE),
   // the quest grades in the browser, and the results page shows their name, block, date and score for a screenshot.
-  // Only a SHA-256 hash of the code is stored here: sha256('wwq-v1|code|' + CODE). Make a new one with tools/make-class-code.js.
+  // The code opens the encrypted question file (content/sealed.json); it is not listed here. It is kept in the private repo and in
+  // the teacher's Drive. To change it: edit private/static-codes.json, then run node tools/seal.js.
   // The old Google Sheet backend (turned off): backend: { url: 'https://script.google.com/macros/s/AKfycbxghgAsmhwO5H8kAB9BH5yQnzVtTt330Y9Hr0RZrcLGUHzRB4JFAd2X6a16ZUJJIK1K/exec' },
   staticMode: true,
-  classCodeHashes: ['152e15ab95d2fea56a31b5b8c09af734f01dbac06da48e4693ba6b0eceec6637'],
+  classCodeHashes: [],
   identifierLabel: 'Your first and last name',
 
-  // Settings > Teacher reset ALSO accepts this shared reset code (WALK-TEACHER, not case-sensitive; Dec 2026). Only its hash is
+  // Settings > Teacher reset ALSO accepts the shared teacher reset code (see the teacher's Drive START HERE doc). Only its hash is
   // stored: sha256('wwq-v1|reset|' + CODE). It only resets an attempt; it does not open teacher mode.
   resetCodeHash: 'a89d6ab04467e8942ed2f2146c09967dbaadcf7f6dd84204a3b3df7097f8b811',
 

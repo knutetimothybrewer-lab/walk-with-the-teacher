@@ -4,7 +4,6 @@ import { settings } from './settings.js';
 import { renderReviewCard } from './runner.js';
 import { queueLength } from '../engine/sync.js';
 import { estimateSeconds, INTRO_SECONDS } from '../engine/timing.js';
-import { isTeacherCode } from '../engine/teacher.js';
 
 const root = () => document.getElementById('app');
 const pctText = (m) => `${Math.round(m * 100)}%`;
@@ -47,8 +46,8 @@ function welcome(app, existing) {
       h('div', { class: 'grid2' }, field('f-period', 'Class period', period), field('f-code', 'Class code', code, 'Your teacher gave you this.')),
       isStatic(cfg) ? h('p', { class: 'small', id: 'static-note' }, 'Nothing is sent anywhere. When you finish, the last screen shows your name and score. Take a screenshot of it and turn that in the way your teacher tells you.') : null,
       err, submit);
-    /* A link that ends in #CODE fills in the class code and hides that box (it comes back if the code is wrong). */
-    const linkCode = isStatic(cfg) ? codeFromLink() : '';
+    /* The code that opened the questions (or a link that ends in #CODE) fills in the class code and hides that box (it comes back if the code is wrong). */
+    const linkCode = isStatic(cfg) ? (window.TestGate.code() || codeFromLink()) : '';
     if (linkCode) { code.value = linkCode; code.closest('.field').hidden = true; }
   }
 
@@ -56,7 +55,7 @@ function welcome(app, existing) {
   const node = h('section', { class: 'card hero' },
     h('p', { class: 'eyebrow' }, `${cfg.schoolName} ${cfg.mascot} · ${cfg.unitName}`),
     h('h1', {}, cfg.appTitle),
-    h('p', { class: 'lead' }, 'Walk the trail from storm to sunrise. Ten short stations, about an hour. The sky gets brighter as you go.'),
+    h('p', { class: 'lead' }, 'Walk the trail from storm to sunrise. Ten short stations. Plan on most of the class period. The sky gets brighter as you go.'),
     h('div', { class: 'note calm' }, h('strong', {}, 'A quick note. '), 'This assessment includes scenarios about stress, sadness, and safety. You can take a break or skip any scenario. The "Need help? / Take a break" button is always at the top of the screen.'),
     form,
     h('details', { class: 'how' }, h('summary', {}, 'How scoring works'),
@@ -65,7 +64,7 @@ function welcome(app, existing) {
         h('li', {}, 'After a wrong try you get a hint, not the answer. After the last try we show you the answer and why.'),
         h('li', {}, 'For sorting and matching, cards you get right stay put so you only fix what is wrong.'),
         h('li', {}, 'Your progress saves automatically. If the page refreshes, you pick up where you left off.'),
-        h('li', {}, 'There is no timer that locks you out. The "time left" note is only a gentle guide.'))),
+        h('li', {}, cfg.timeLimitMinutes ? `You have ${cfg.timeLimitMinutes} minutes from when you start. The clock is at the top of the screen, and your work is turned in automatically at zero.` : 'There is no time limit.'))),
     h('p', { class: 'privacy' }, h('strong', {}, 'Privacy: '), 'we save only your name, period, and your answers to these questions for your teacher. No ads, no trackers, and we never ask about your own feelings or experiences.'),
     h('p', { class: 'links' }, h('button', { type: 'button', class: 'linkish', id: 'btn-sources' }, 'See our sources')));
   mount(node);
@@ -76,12 +75,6 @@ function welcome(app, existing) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     err.hidden = true;
-    if (await isTeacherCode(cfg, code.value)) {   // teacher code: open the in-app teacher view (preview is one click away)
-      const raw = code.value;
-      const { mountTeacher } = await import('./teacherview.js');
-      mountTeacher({ root: root(), cfg, onPreview: async () => { if (await app.startTeacher(raw)) app.render(); }, onExit: () => app.render() });
-      return;
-    }
     const student = { first: first.value.trim(), last: last.value.trim(), period: period.value, code: code.value.trim() };
     if (!student.first || !student.last || !student.period || !student.code) {
       return showErr(err, 'Please fill in all four boxes.');
@@ -203,8 +196,7 @@ function final(app) {
     h('div', { class: 'shot-card', id: 'shot-card' },
       h('div', { class: 'shot-name' }, `${s.student.first} ${s.student.last}`),
       h('div', { class: 'shot-meta' }, `Unit 2 · ${cfg.appTitle} · ${/^\d+$/.test(s.student.period) ? 'Period ' + s.student.period : s.student.period} · ${isNaN(when) ? '' : when.toLocaleString()}`),
-      h('div', { class: 'shot-score' }, h('span', { class: 'shot-pct' }, `${r.percent}%`), h('span', { class: 'shot-pts' }, `${fmtPts(r.earned)} / ${fmtPts(r.possible)} points`)),
-      s.teacher ? h('div', { class: 'shot-meta' }, 'Teacher preview, not a student record') : null)] : [];
+      h('div', { class: 'shot-score' }, h('span', { class: 'shot-pct' }, `${r.percent}%`), h('span', { class: 'shot-pts' }, `${fmtPts(r.earned)} / ${fmtPts(r.possible)} points`)))] : [];
   const node = h('section', { class: 'card final' },
     ...shot,
     h('p', { class: 'eyebrow' }, `${s.student.first} ${s.student.last} · Period ${s.student.period}`),
@@ -251,7 +243,7 @@ function final(app) {
   $('#btn-src2').addEventListener('click', (e) => { sources(app); openDialog($('#sources'), e.currentTarget); });
   $('#btn-resend').addEventListener('click', () => app.retry && app.retry.retryNow());
   updateSync(app, { pending: queueLength(cfg), noBackend: !(cfg.backend && cfg.backend.url) });
-  if (!app.retry && !s.teacher) {
+  if (!app.retry) {
     import('../engine/sync.js').then(m => {
       app.retry = m.startRetryLoop(cfg, (st) => { s.sent = st.pending === 0 && !st.noBackend; s.save(); updateSync(app, st); });
     });
@@ -263,11 +255,7 @@ function updateSync(app, r) {
   if (!el) return;
   const s = app.session;
   const resend = document.getElementById('btn-resend');
-  if (s.teacher) {
-    el.className = 'sync warn';
-    el.textContent = 'Teacher mode: nothing was recorded or sent.';
-    if (resend) resend.hidden = true;
-  } else if (r.noBackend && isStatic(app.cfg)) {
+  if (r.noBackend && isStatic(app.cfg)) {
     el.className = 'sync warn';
     el.textContent = 'Take a screenshot of the box with your name and score at the top, and turn it in the way your teacher told you. (Results are saved on this device.)';
     if (resend) resend.hidden = true;

@@ -727,7 +727,7 @@ var W8Core = (function () {
             if (inp.classCodes[b] != null) {
               var c = normCode(inp.classCodes[b]);
               if (c.length < 4 || c.length > 24 || !/^[A-Z0-9_-]+$/.test(c)) fail('BAD_INPUT', 'Class codes must be 4 to 24 letters or numbers (' + b + ').');
-              if (c === 'WALKTEACHER' || c === 'WALK-TEACHER') fail('BAD_INPUT', 'That code is reserved for teacher sign-in. Pick another.');
+              if (c === 'TEACHERSIGNIN' || c === 'TEACHER-SIGN-IN') fail('BAD_INPUT', 'That code is reserved for teacher sign-in. Pick another.');
               cfg.classCodes[b] = c;
             }
           });

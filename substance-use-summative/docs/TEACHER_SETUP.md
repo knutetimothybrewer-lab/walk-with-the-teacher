@@ -23,15 +23,15 @@ Class codes live in the **Config** tab of your Google Sheet (one per row). The `
 node tools/hash.js MYCODE1 MYCODE2
 ```
 
-(or use Preview Mode, tab **Tools**, no command line needed) and paste the lines into `classCodeHashes`.
+and paste the lines into `classCodeHashes`.
 
 **Do change the example codes** (`HEALTH2`, `HEALTH3`, `HEALTH5`). They are examples and appear in this documentation.
 
 ## 4. Test with the demo code
 Open the student link, sign in with `DEMO2026`. Finish a few questions. Your Sheet's **Summary** tab gets a row marked **DEMO** when you submit. Demo rows never mix with real data and never block a real student.
 
-## 5. Run through Preview Mode once
-See [`PREVIEW_MODE.md`](PREVIEW_MODE.md). Check every simulation and the results screen.
+## 5. Take the test once yourself
+Use a private window and the class code. Check every simulation and the results screen, then wipe the attempt with *Settings > Teacher reset*.
 
 ## 6. Give students
 The link and their class code. Nothing else. Tell them: use Chrome, do not use private/incognito windows, do not clear browsing data, and a refresh will not lose progress.
@@ -43,7 +43,7 @@ The link and their class code. Nothing else. Tell them: use Chrome, do not use p
 * Accommodations: students can turn on larger text, a dyslexia-friendly font and reduced motion in Settings (the gear). There is a 90-minute limit counted from the moment the student starts (set `timeLimitMinutes` in `js/config.js`; 0 turns it off). A countdown shows in the top bar, and at zero the work so far is submitted automatically.
 
 ## Changing questions
-Edit `authoring/mN.js`, run `npm run build`, and (if you use the Sheet backend) paste the regenerated `google-apps-script/KeyData.gs` into Apps Script and redeploy. Rebuild changes the content version, which keeps scores from different versions separate.
+Edit `authoring/mN.js`, run `npm run build` (it publishes the encrypted `content/sealed.json`), and (if you use the Sheet backend) paste the regenerated `google-apps-script/KeyData.gs` into Apps Script and redeploy. Rebuild changes the content version, which keeps scores from different versions separate.
 
 ## Naming
 The title students see on the sign-in page and top bar is `appName` in `js/config.js` (default "Substance Abuse Summative"). Change it to whatever your course calls the assessment.

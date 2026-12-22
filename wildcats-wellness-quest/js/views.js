@@ -81,6 +81,7 @@
   };
   Views.validStaticCode = function (v) {
     var hashes = W.CONFIG.classCodeHashes || []; v = String(v || '').trim().toUpperCase(); if (!v) return false;
+    if (root.TestGate && root.TestGate.matches(v)) return true;   // the code that opened the questions
     var hx = U.sha256hex('wwq-v1|code|' + v); return hashes.some(function (x) { return U.constEq(String(x).toLowerCase(), hx); });
   };
 
@@ -91,7 +92,7 @@
     var BLOCKS = C.blocks || ['Block 1/2', 'Block 3/4', 'Block 6/7', 'Block 8/9'];
     var period = h('select.txt#period', { 'data-fk': 'period', disabled: ro || null, onchange: function (e) { st.student.period = e.target.value.slice(0, 20); env.save(); if (env.refreshStart) env.refreshStart(); } }, h('option', { value: '' }, 'Choose your block\u2026'), BLOCKS.map(function (b) { return h('option', { value: b, selected: st.student.period === b ? true : null }, b); }));
     var isStatic = !!C.staticMode && !W.Sync.enabled();
-    if (isStatic && !started && !ro) { var linkCode = Views.codeFromLink(); if (linkCode && !st.student.code) st.student.code = linkCode; }
+    if (isStatic && !started && !ro) { var linkCode = Views.codeFromLink() || (root.TestGate ? root.TestGate.code() : ''); if (linkCode && !st.student.code) st.student.code = linkCode; }
     var useCode = W.Sync.enabled() || isStatic, codeMsg = h('p.hint-line#code-msg', { role: 'status' }, 'Your teacher will give you the class code.');
     var code = h('input.txt#classcode', { type: 'text', maxlength: '40', autocomplete: 'off', autocapitalize: 'characters', 'data-fk': 'code', value: st.student.code || '', disabled: ro || started || null, 'aria-describedby': 'code-msg', oninput: function (e) { st.student.code = e.target.value.slice(0, 40); env.save(); env.refresh(); } });
     /* Teacher code typed in the Class code box opens teacher mode (no alias needed). Checked without counting toward the reset cooldown. */

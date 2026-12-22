@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const { BROWSER } = require('./helpers');
 const OUT = process.argv[2] || '/tmp/claude-0/shots', WIDTH = +process.argv[3] || 1366, HEIGHT = +process.argv[4] || 768;
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } }); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); page.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
   await page.addInitScript(BROWSER);
