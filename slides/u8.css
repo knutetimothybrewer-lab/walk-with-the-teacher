@@ -16,7 +16,7 @@ body.th-clinic .title::after{content:"";position:absolute;right:70px;top:90px;wi
 .u8lab.on{opacity:1}
 .u8side{display:flex;flex-direction:column;gap:16px}
 .u8card{background:var(--soft);border-left:10px solid var(--teal);border-radius:16px;padding:24px 26px;min-height:200px}
-.u8card b{display:block;font:700 32px var(--fd);color:var(--navy);margin-bottom:8px}
+.u8card>b{display:block;font:700 32px var(--fd);color:var(--navy);margin-bottom:8px}
 .u8card p{font-size:24px;line-height:1.35;margin:0}
 .u8all{align-self:flex-start;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 19px var(--fb);cursor:pointer}
 /* ranges */

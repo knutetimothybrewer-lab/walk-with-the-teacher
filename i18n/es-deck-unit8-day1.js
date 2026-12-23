@@ -107,7 +107,7 @@ window.ES=Object.assign(window.ES||{},{
 "Tube that carries sperm up from the epididymis toward the urethra.": "Tubo que lleva los espermatozoides desde el epidídimo hacia la uretra.",
 "Adds fluid that, with fluid from the seminal vesicles, makes up <b>semen</b>.": "Agrega líquido que, junto con el de las vesículas seminales, forma el <b>semen</b>.",
 "Tube through the penis that carries <b>urine or semen</b> out of the body, never both at once.": "Tubo dentro del pene que lleva la <b>orina o el semen</b> fuera del cuerpo, nunca los dos a la vez.",
-"Simplified side view, not to scale. The bladder is labeled for reference.": "Vista lateral simplificada, no a escala. La vejiga está marcada como referencia.",
+"Simplified side view, not to scale. The bladder is labeled for reference; the bones and rectum are shown faintly.": "Vista lateral simplificada, no a escala. La vejiga está marcada como referencia; los huesos y el recto se muestran tenues.",
 "bladder": "vejiga",
 "The monthly cycle": "El ciclo mensual",
 "What a period actually is": "Qué es realmente la regla",
