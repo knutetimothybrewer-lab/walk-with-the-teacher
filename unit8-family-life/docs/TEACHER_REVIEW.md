@@ -23,8 +23,8 @@ I drew three SVG figures myself. None comes from a textbook or a licensed source
 
 | File | Used by | What it shows |
 |---|---|---|
-| `assets/fig-female-repro.svg` | C1-01 (2 pts) | Simplified front view: uterus, two fallopian tubes, two ovaries, cervix, vagina; five numbered markers |
-| `assets/fig-male-repro.svg` | C1-02 (2 pts) | Simplified side-view cross-section: bladder, prostate, urethra, testis, epididymis, vas deferens, an unmarked seminal vesicle; five numbered markers |
+| `assets/fig-female-repro.svg` | C1-01 (2 pts) | Shaded front view, partly cut open: uterus, two fallopian tubes, two ovaries, cervix, vagina; five numbered markers |
+| `assets/fig-male-repro.svg` | C1-02 (2 pts) | Shaded side-view cross-section: bladder, prostate, urethra, testis, epididymis, vas deferens, an unmarked seminal vesicle, faint pubic bone, spine and rectum; five numbered markers |
 | `assets/fig-demo-house.svg` | Practice set only (not in the live 40) | A plain house plan used to show the label widget in demo mode. It is not anatomical |
 
 Please look at the two anatomy drawings at full size and decide:
