@@ -136,5 +136,15 @@ window.ES=Object.assign(window.ES||{},{
 "Ads make betting look normal and fun, and teens see them all game long.": "Los anuncios hacen que apostar parezca normal y divertido, y los adolescentes los ven todo el partido.",
 "“Risk-free” offers hide the catch, as today's teardown showed.": "Las ofertas “sin riesgo” esconden la trampa, como mostró el análisis de hoy.",
 "Betting is legal for adults, and companies have a right to advertise.": "Apostar es legal para adultos, y las empresas tienen derecho a anunciar.",
-"Teaching teens to see through ads works on every screen, not just during games.": "Enseñar a los adolescentes a ver a través de los anuncios funciona en todas las pantallas, no solo en los partidos."
+"Teaching teens to see through ads works on every screen, not just during games.": "Enseñar a los adolescentes a ver a través de los anuncios funciona en todas las pantallas, no solo en los partidos.",
+"Do the math together": "Hagamos las cuentas juntos",
+"The break-even win rate": "El porcentaje de aciertos para no perder",
+"Odds": "Momios",
+"You risk": "Arriesgas",
+"To win": "Para ganar",
+"Break-even win rate": "Aciertos para no perder",
+"110 ÷ (110 + 100) = <b>52.4%</b>": "110 ÷ (110 + 100) = <b>52.4%</b>",
+"150 ÷ (150 + 100) = <b>60%</b>": "150 ÷ (150 + 100) = <b>60%</b>",
+"100 ÷ (150 + 100) = <b>40%</b>": "100 ÷ (150 + 100) = <b>40%</b>",
+"Minus odds: odds ÷ (odds + 100). Plus odds: 100 ÷ (odds + 100). A coin-flip picker wins 50%, so at −110 they lose money over time.": "Momios negativos: momio ÷ (momio + 100). Momios positivos: 100 ÷ (momio + 100). Quien adivina como con una moneda acierta el 50%, así que con −110 pierde dinero con el tiempo.",
 });

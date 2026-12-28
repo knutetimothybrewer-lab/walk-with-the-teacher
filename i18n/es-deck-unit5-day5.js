@@ -154,5 +154,11 @@ window.ES=Object.assign(window.ES||{},{
 "You can call if you’re worried about someone else.<small>TAP TO FLIP</small>": "Puedes llamar si te preocupa otra persona.<small>TOCA PARA VOLTEAR</small>",
 "You can block yourself from betting.<small>TAP TO FLIP</small>": "Puedes bloquearte a ti mismo para no apostar.<small>TOCA PARA VOLTEAR</small>",
 "Winning it back fixes the problem.<small>TAP TO FLIP</small>": "Recuperar lo perdido resuelve el problema.<small>TOCA PARA VOLTEAR</small>",
-"Gambling problems can be treated.<small>TAP TO FLIP</small>": "Los problemas con el juego se pueden tratar.<small>TOCA PARA VOLTEAR</small>"
+"Gambling problems can be treated.<small>TAP TO FLIP</small>": "Los problemas con el juego se pueden tratar.<small>TOCA PARA VOLTEAR</small>",
+"Say it out loud · pairs": "Dilo en voz alta · en parejas",
+"Practice your refusal line": "Practica tu frase para decir que no",
+"Partner A reads Dev’s line: <b>“c’mon, put in $20, everybody’s in.”</b>": "La pareja A lee lo que dice Dev: <b>“ándale, pon $20, todos están dentro.”</b>",
+"Partner B says their refusal line <b>out loud</b>: a clear no plus something else to do.": "La pareja B dice su frase <b>en voz alta</b>: un no claro y otra cosa que hacer.",
+"Partner A pushes back once: <b>“it’s literally just $20.”</b> B says it again, short.": "La pareja A insiste una vez: <b>“son solo $20.”</b> B lo repite, corto.",
+"Switch roles. No one has to share with the class.": "Cambien de papel. Nadie tiene que compartir con la clase.",
 });
