@@ -260,7 +260,7 @@ export const app = {
 
 function countTo(el, from, to) {
   const t0 = performance.now(), dur = 600;
-  const f = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = String(Math.round((from + (to - from) * k) * 10) / 10); if (k < 1) requestAnimationFrame(f); };
+  const f = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / dur)); el.textContent = String(Math.round((from + (to - from) * k) * 10) / 10); if (k < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
 

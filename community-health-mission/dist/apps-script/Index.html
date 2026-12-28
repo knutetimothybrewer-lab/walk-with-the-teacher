@@ -1570,7 +1570,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var cm = CHM.countyMap({ progress: prog, current: last, onGo: function (id) { travel(id); } });
     var total = CHM.content.totalPoints, doneCount = mods.reduce(function (a, m) { return a + prog[m.id].done; }, 0), nUnits = mods.reduce(function (a, m) { return a + m.units.length; }, 0);
     var list = h('ol.missions', mods.map(function (m) {
-      var p = prog[m.id], st = p.done === p.total ? 'Complete' : p.done ? 'In progress' : 'Not started';
+      var p = prog[m.id], st = p.done === p.total ? 'Complete' : p.done || m.units.some(function (u) { var s = CHM.state.units[u.id]; return s && (s.partsDone || s.attempts); }) ? 'In progress' : 'Not started';
       return h('li', h('button.mission', { type: 'button', style: { '--c': m.colors.a }, onclick: function () { travel(m.id); } },
         h('span.mnum', m.id), h('span.mt', h('strong', m.title), h('span.small', m.points + ' pts · ' + pacingText(m) + ' · ' + p.done + '/' + p.total + ' finished')), h('span.mstat ' + (p.done === p.total ? 'ok' : ''), (p.done === p.total ? '✓ ' : '') + st)));
     }));

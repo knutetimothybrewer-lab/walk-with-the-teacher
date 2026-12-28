@@ -156,7 +156,7 @@ function stationEnd(app, st) {
 function animateNumber(el, from, to, dur = 900, fmt = fmtPts) {
   if (settings.reducedMotion()) { el.textContent = fmt(to); return; }
   const t0 = performance.now();
-  const f = (now) => { const k = Math.min(1, (now - t0) / dur); const e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); };
+  const f = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / dur)); const e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
 

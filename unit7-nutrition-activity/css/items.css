@@ -190,6 +190,9 @@ button.pdot { cursor: pointer; }
 .partrow { font-size: 1.12rem; margin: 0 0 .75rem; padding: .6rem .9rem; border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .opts.inline { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .split .opt { align-items: center; }
+.split .opts.inline .opt { flex-wrap: wrap; gap: .4rem .8rem; } /* the right / not this one tag drops to its own line instead of covering the next choice */
+.split .opt.mk-bad[aria-checked="true"] { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.split .opt.mk-bad[aria-checked="true"] .mark { background: var(--bad); border-color: var(--bad); color: transparent; }
 .split .opt .mk-badge { margin-left: auto; }
 .partrecap { list-style: none; margin: 0 0 .6rem; padding: 0; color: var(--ink-dim); }
 .partbtn { min-width: 10.5rem; }

@@ -14,7 +14,7 @@ function countUp(el, to, dur = 1400, suffix = '', decimals = 0) {
   const reduced = document.documentElement.dataset.motion === 'reduced' || (matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.motion !== 'full');
   if (reduced) { el.textContent = to.toFixed(decimals) + suffix; return; }
   const t0 = performance.now();
-  (function f(now) { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(decimals) + suffix; if (k < 1) requestAnimationFrame(f); })(t0);
+  (function f(now) { const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(decimals) + suffix; if (k < 1) requestAnimationFrame(f); })(t0);
 }
 
 export function renderResults(host, { session, totals, submit, onRetry, onDownload }) {
