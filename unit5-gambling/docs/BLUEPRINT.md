@@ -7,29 +7,32 @@
 | Item | Value |
 |---|---|
 | Scored items (graded activities) | **23** |
-| Individually checked responses (parts) | **37** |
+| Single questions asked, one at a time (parts) | **80** |
 | Total points | **100** |
 | Estimated working time, typical student | **46 min** |
 | Estimated working time, slower reader | **64 min** |
 | Hard limit (enforced by the server) | **90 min** from the moment the student presses Begin |
-| Attempts per item | 3, with credit 100% / 85% / 75% / 0% |
+| Tries per question | 3 (2 with three choices, 1 for Yes/No), with credit 100% / 85% / 75% / 0% |
 
 ### Honest note on timing and item count
-The time figures are computed by `tools/timing.js` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has 23 items (37 checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
+The time figures do not add the seconds a student spends reading the feedback after each part. They are computed by `tools/timing.js` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has 23 items (80 checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
 
 ### Cognitive-level distribution (share of the 100 points)
 
 | Level | Target | This bank |
 |---|---:|---:|
-| Remember / Understand | 15 | 13.3 |
-| Apply | 30 | 29.2 |
-| Analyze | 35 | 34 |
-| Evaluate | 20 | 23.5 |
+| Remember / Understand | 15 | 16 |
+| Apply | 30 | 34.3 |
+| Analyze | 35 | 29.5 |
+| Evaluate | 20 | 20.2 |
 
-Each part of each item is tagged with a level. An item's points are split among its parts by weight (`w`), and the table is the weighted sum. A test (`tests/bank.test.js`) fails if any level drifts more than 3 points from its target.
+Each question is tagged with a level. An item's points are shared equally by its questions, and the table is the sum. A test (`authoring/bank.test.js`) fails if any level drifts more than 6 points from its target (8 for the full bank).
 
-### Scoring rule (identical for every item)
-Pressing **Check answer** is one attempt. An attempt earns accuracy *f* (the weighted fraction of the item's parts that are right; always 0 or 1 for a single-answer item). Credit for that attempt is the attempt multiplier (1.00, 0.85, 0.75 for attempts 1-3) times *f*. The item's credit is the **best** attempt credit. An item locks when it is fully correct, when attempt 3 is used, or when no later attempt could raise the credit already earned. Blank or malformed answers never use an attempt. Unanswered items earn 0.
+### Scoring rule
+An item with several decisions (matching, select-all, several numbers, a number plus a choice) is asked as a run of single questions, one on screen at a time, with feedback after each. A question earns 100% on the first try, 85% on the second and 75% on the third. Tries = the number of choices minus 1, at most 3 and at least 1, so Yes/No has one try. The questions of an item share its points equally, and nothing is rounded until the total. An item with one decision has three tries and the same credit.
+
+### Apps Script build only (not used in static mode)
+The Apps Script build still asks a whole item at once. Pressing **Check answer** is one attempt. An attempt earns accuracy *f* (the weighted fraction of the item's parts that are right; always 0 or 1 for a single-answer item). Credit for that attempt is the attempt multiplier (1.00, 0.85, 0.75 for attempts 1-3) times *f*. The item's credit is the **best** attempt credit. An item locks when it is fully correct, when attempt 3 is used, or when no later attempt could raise the credit already earned. Blank or malformed answers never use an attempt. Unanswered items earn 0.
 
 ## Chapters
 
@@ -38,82 +41,82 @@ Pressing **Check answer** is one attempt. An attempt earns accuracy *f* (the wei
 
 Visual identity: `navy-gold` | points: **14** | target 6 min | estimate (typical / slower reader): **6.9 / 9.6 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c1-intro | *Chapter opening* | reading | 0 | | 0.3 / 0.4 | |  |
-| c1-test | Apply the three-part test | drag-and-drop sort (select alternative) | 4 | P 4 | 1.9 / 2.6 | L1.1, L1.2 |  |
-| c1-ledger | Read the sportsbook’s ledger | calculation (1 field) + multiple choice | 3 | P 1.5, N 1.5 | 1.5 / 2.1 | L1.5, L2.6 |  |
-| c1-lootbox | Loot boxes: what does the evidence support? | select all | 4 | E 4 | 1.7 / 2.4 | L1.2, L1.4 |  |
-| c1-market | Is “trading on events” still gambling? | calculation (1 field) + multiple choice | 3 | P 1.5, N 1.5 | 1.5 / 2.1 | L1.2, L1.3 |  |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c1-intro | *Chapter opening* | reading | | 0 | | 0.3 / 0.4 | |  |
+| c1-test | Apply the three-part test | drag-and-drop sort (select alternative) | 5 | 4 | P 4 | 1.9 / 2.6 | L1.1, L1.2 |  |
+| c1-ledger | Read the sportsbook’s ledger | calculation (1 field) + multiple choice | 2 | 3 | P 1.5, N 1.5 | 1.5 / 2.1 | L1.5, L2.6 |  |
+| c1-lootbox | Loot boxes: what does the evidence support? | select all | 5 | 4 | E 4 | 1.7 / 2.4 | L1.2, L1.4 |  |
+| c1-market | Is “trading on events” still gambling? | calculation (1 field) + multiple choice | 2 | 3 | P 1.5, N 1.5 | 1.5 / 2.1 | L1.2, L1.3 |  |
 
 ### Chapter 2: Probability, Odds, and House Edge
 *The Probability Laboratory: test the math every betting game depends on*
 
 Visual identity: `teal-lab` | points: **20** | target 7 min | estimate (typical / slower reader): **6.8 / 9.8 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c2-intro | *Chapter opening* | reading | 0 | | 0.3 / 0.4 | |  |
-| c2-basics | Probability and odds | calculation (2 fields) | 5 | P 5 | 1.1 / 1.7 | L2.1, L2.2 |  |
-| sim-house | *Simulation: B. House Edge Investigation* | interactive exploration (feeds the graded items) | 0 | | 1.2 / 1.68 | | B |
-| c2-house | The house edge in your lab | calculation (2 fields) + select all | 8 | P 2.4, N 5.6 | 2.4 / 3.4 | L2.5, L2.6 | B |
-| c2-roulette | Roulette and the Law of Large Numbers | calculation (2 fields) + multiple choice | 7 | P 2.8, N 4.2 | 1.8 / 2.6 | L2.3, L2.6 |  |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c2-intro | *Chapter opening* | reading | | 0 | | 0.3 / 0.4 | |  |
+| c2-basics | Probability and odds | calculation (2 fields) | 2 | 5 | P 5 | 1.1 / 1.7 | L2.1, L2.2 |  |
+| sim-house | *Simulation: B. House Edge Investigation* | interactive exploration (feeds the graded items) | | 0 | | 1.2 / 1.68 | | B |
+| c2-house | The house edge in your lab | calculation (2 fields) + select all | 6 | 8 | P 2.7, N 5.3 | 2.4 / 3.4 | L2.5, L2.6 | B |
+| c2-roulette | Roulette and the Law of Large Numbers | calculation (2 fields) + multiple choice | 3 | 7 | P 4.7, N 2.3 | 1.8 / 2.6 | L2.3, L2.6 |  |
 
 ### Chapter 3: Psychology and Brain Science
 *The Neuroscience Lab: why people keep playing even when they are losing*
 
 Visual identity: `purple-lab` | points: **16** | target 8 min | estimate (typical / slower reader): **8.0 / 11.2 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c3-intro | *Chapter opening* | reading | 0 | | 0.4 / 0.5 | |  |
-| sim-brain | *Simulation: D. Neuroscience Lab* | interactive exploration (feeds the graded items) | 0 | | 1.2 / 1.68 | | D |
-| c3-nearmiss | Near misses: what does the data show? | calculation (2 fields) + multiple choice | 5 | P 1.7, N 3.3 | 2 / 2.9 | L3.3 | D |
-| c3-hot | Which machine is “hot”? | multiple choice | 3 | N 3 | 1 / 1.4 | L3.4, L2.4 | D |
-| c3-chase | Chasing losses | calculation (1 field) + multiple choice | 4 | P 1.3, E 2.7 | 1.4 / 2 | L3.5, L2.7 | D |
-| c3-teen | The teen brain | matching/classifying + multiple choice | 4 | U 1.3, E 2.7 | 2 / 2.7 | L3.1, L3.6 | D |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c3-intro | *Chapter opening* | reading | | 0 | | 0.4 / 0.5 | |  |
+| sim-brain | *Simulation: D. Neuroscience Lab* | interactive exploration (feeds the graded items) | | 0 | | 1.2 / 1.68 | | D |
+| c3-nearmiss | Near misses: what does the data show? | calculation (2 fields) + multiple choice | 3 | 5 | P 3.3, N 1.7 | 2 / 2.9 | L3.3 | D |
+| c3-hot | Which machine is “hot”? | multiple choice | 1 | 3 | N 3 | 1 / 1.4 | L3.4, L2.4 | D |
+| c3-chase | Chasing losses | calculation (1 field) + multiple choice | 2 | 4 | P 2, E 2 | 1.4 / 2 | L3.5, L2.7 | D |
+| c3-teen | The teen brain | matching/classifying + multiple choice | 4 | 4 | U 3, E 1 | 2 / 2.7 | L3.1, L3.6 | D |
 
 ### Chapter 4: Sports Betting and Parlays
 *The Sports Analytics Desk: odds, the break-even trap, parlays and the lottery*
 
 Visual identity: `green-desk` | points: **20** | target 7 min | estimate (typical / slower reader): **7.6 / 10.6 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c4-intro | *Chapter opening* | reading | 0 | | 0.3 / 0.4 | |  |
-| c4-implied | Implied probability and the break-even trap | calculation (2 fields) + multiple choice | 6 | P 3, N 3 | 1.8 / 2.6 | L4.1, L4.2 |  |
-| c4-brief | *Briefing* | reading | 0 | | 0.5 / 0.6 | |  |
-| c4-parlay-table | What happens as you add legs? | calculation (2 fields) + multiple choice | 4 | P 2, N 2 | 2.1 / 2.9 | L4.3 |  |
-| c4-eval | Has she proven she’s skilled? | calculation (1 field) + select all | 5 | N 0.8, E 4.2 | 2 / 2.9 | L4.5, L4.1 |  |
-| c4-regress | Who spends the most on tickets? | multiple choice | 5 | N 5 | 0.9 / 1.2 | L4.7 |  |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c4-intro | *Chapter opening* | reading | | 0 | | 0.3 / 0.4 | |  |
+| c4-implied | Implied probability and the break-even trap | calculation (2 fields) + multiple choice | 3 | 6 | P 4, N 2 | 1.8 / 2.6 | L4.1, L4.2 |  |
+| c4-brief | *Briefing* | reading | | 0 | | 0.5 / 0.6 | |  |
+| c4-parlay-table | What happens as you add legs? | calculation (2 fields) + multiple choice | 3 | 4 | P 2.7, N 1.3 | 2.1 / 2.9 | L4.3 |  |
+| c4-eval | Has she proven she’s skilled? | calculation (1 field) + select all | 6 | 5 | N 0.8, E 4.2 | 2 / 2.9 | L4.5, L4.1 |  |
+| c4-regress | Who spends the most on tickets? | multiple choice | 1 | 5 | N 5 | 0.9 / 1.2 | L4.7 |  |
 
 ### Chapter 5: Advertising and Marketing
 *The Persuasion Studio: how betting ads are designed to reach you*
 
 Visual identity: `studio` | points: **14** | target 6 min | estimate (typical / slower reader): **5.6 / 7.8 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c5-intro | *Chapter opening* | reading | 0 | | 0.3 / 0.4 | |  |
-| sim-adlab | *Simulation: E. Ad Investigation Lab* | interactive exploration (feeds the graded items) | 0 | | 1 / 1.4 | | E |
-| c5-slogans | What is the hook? | matching/classifying | 4 | U 4 | 1.1 / 1.5 | L5.3 |  |
-| c5-riskfree | How “risk-free” is risk-free? | calculation (1 field) + select all | 6 | P 2, N 4 | 2.2 / 3.1 | L5.5, L5.2 | E |
-| c5-psa | Judge the counter-message (PSA) | multiple choice | 4 | E 4 | 1 / 1.4 | L5.6 |  |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c5-intro | *Chapter opening* | reading | | 0 | | 0.3 / 0.4 | |  |
+| sim-adlab | *Simulation: E. Ad Investigation Lab* | interactive exploration (feeds the graded items) | | 0 | | 1 / 1.4 | | E |
+| c5-slogans | What is the hook? | matching/classifying | 3 | 4 | U 4 | 1.1 / 1.5 | L5.3 |  |
+| c5-riskfree | How “risk-free” is risk-free? | calculation (1 field) + select all | 6 | 6 | P 1, N 5 | 2.2 / 3.1 | L5.5, L5.2 | E |
+| c5-psa | Judge the counter-message (PSA) | multiple choice | 1 | 4 | E 4 | 1 / 1.4 | L5.6 |  |
 
 ### Chapter 6: Problem Gambling and Healthy Decisions
 *The Decision Studio: spot it, decide well, speak up*
 
 Visual identity: `calm` | points: **16** | target 10 min | estimate (typical / slower reader): **10.8 / 15.1 min**
 
-| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |
-|---|---|---|---:|---|---|---|---|
-| c6-intro | *Chapter opening* | reading | 0 | | 0.4 / 0.6 | |  |
-| sim-decide | *Simulation: F. Story Studio and Decision Lab* | interactive exploration (feeds the graded items) | 0 | | 1.2 / 1.68 | | F |
-| c6-signs | Spot the warning sign | matching/classifying | 3 | U 3 | 1.8 / 2.6 | L6.1 | F |
-| c6-help | A friend asks for $100 | multiple choice + matching/classifying | 4 | U 2, E 2 | 2.2 / 3 | L6.5, L6.2 | F |
-| c6-model | The 5-step decision model | drag-and-drop sort (select alternative) | 3 | U 3 | 1.9 / 2.6 | L6.3 | F |
-| c6-refuse | Say no and mean it | multiple choice + multiple choice | 2 | P 2 | 1.2 / 1.7 | L6.4 | F |
-| c6-synth | Final synthesis: is the claim too simple? | multiple choice + select all | 4 | E 4 | 2.1 / 2.9 | L6.6, L2.6, L3.2, L4.3, L5.4, L6.2 |  |
+| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |
+|---|---|---|---:|---:|---|---|---|---|
+| c6-intro | *Chapter opening* | reading | | 0 | | 0.4 / 0.6 | |  |
+| sim-decide | *Simulation: F. Story Studio and Decision Lab* | interactive exploration (feeds the graded items) | | 0 | | 1.2 / 1.68 | | F |
+| c6-signs | Spot the warning sign | matching/classifying | 5 | 3 | U 3 | 1.8 / 2.6 | L6.1 | F |
+| c6-help | A friend asks for $100 | multiple choice + matching/classifying | 4 | 4 | U 3, E 1 | 2.2 / 3 | L6.5, L6.2 | F |
+| c6-model | The 5-step decision model | drag-and-drop sort (select alternative) | 5 | 3 | U 3 | 1.9 / 2.6 | L6.3 | F |
+| c6-refuse | Say no and mean it | multiple choice + multiple choice | 2 | 2 | P 2 | 1.2 / 1.7 | L6.4 | F |
+| c6-synth | Final synthesis: is the claim too simple? | multiple choice + select all | 6 | 4 | E 4 | 2.1 / 2.9 | L6.6, L2.6, L3.2, L4.3, L5.4, L6.2 |  |
 
 ## Simulations
 

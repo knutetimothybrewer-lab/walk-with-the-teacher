@@ -11,15 +11,15 @@
     var confirm = false, btn, err = h('p.error', { role: 'alert' }), sub;
     var rows = mods.map(function (m) {
       return h('section.rv', h('h3', m.id + '. ' + m.title), h('ul.rvl', m.units.map(function (u, i) {
-        var s = CHM.state.units[u.id], t = s.status === 'correct' ? '✓ Completed · correct (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? '✕ Completed · not correct (3 attempts used)' : s.attempts ? '◐ In progress · ' + s.attempts + ' attempt(s) used' : '○ Not started';
-        return h('li', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: i }); } }, u.title), h('span.rvs ' + (s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : ''), t));
+        var s = CHM.state.units[u.id], t = u.steps ? CHM.stepWord(s) : s.status === 'correct' ? '✓ Completed · correct (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? '✕ Completed · not correct (3 attempts used)' : s.attempts ? '◐ In progress · ' + s.attempts + ' attempt(s) used' : '○ Not started';
+        return h('li', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: i }); } }, u.title), h('span.rvs ' + (u.steps ? CHM.stepClass(s) : s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : ''), t));
       })));
     });
     function update() { btn.disabled = !(confirm && (all || preview)); }
     btn = h('button.btn.primary', { type: 'button', disabled: true, onclick: function () { submitFinal(btn, err); } }, preview ? 'Submit (preview: simulated)' : 'Submit final answers');
     var box = h('label.chk', h('input', { type: 'checkbox', onchange: function (e) { confirm = e.target.checked; update(); } }), ' I am ready to submit. I understand my answers will be locked' + (CHM.config.transport === 'static' ? '. Then I will take a screenshot of my results to turn in.' : ' and sent to my teacher\'s gradebook.'));
-    var view = h('div.review', h('h1', 'Final review'), h('p', all ? 'Every question is finished. Check the list, then submit.' : 'Some questions are not finished. Finish each question (or use its three attempts) before submitting.'),
-      h('p.small', 'Completed means finished (correct, or all three attempts used). Correct is shown separately. Explanations appear after you submit' + (CHM.session.cls && CHM.session.cls.revealMode === 'onLock' ? ' and when each question locks.' : '.')), rows,
+    var view = h('div.review', h('h1', 'Final review'), h('p', all ? 'Every question is finished. Check the list, then submit.' : CHM.content.stepped ? 'Some questions are not finished. Finish every part before submitting.' : 'Some questions are not finished. Finish each question (or use its three attempts) before submitting.'),
+      CHM.content.stepped ? h('p.small', 'Partly correct questions still earn points for every part you got right. The full answer list appears after you submit.') : h('p.small', 'Completed means finished (correct, or all three attempts used). Correct is shown separately. Explanations appear after you submit' + (CHM.session.cls && CHM.session.cls.revealMode === 'onLock' ? ' and when each question locks.' : '.')), rows,
       h('div.card.submitbox', box, err, h('div.row', btn, h('button.btn.ghost', { type: 'button', onclick: function () { CHM.go('map'); } }, 'Back to map'))));
     mount(view, 'Final review');
   };
@@ -50,7 +50,7 @@
       preview ? h('div.previewlabel', 'Teacher Preview — No Student Grade Recorded') : null,
       h('h1', 'Mission report'), h('p', f.student.name + (STATIC ? '' : ' · Roster ID ' + f.student.rosterId) + (f.student.period ? ' · Period ' + f.student.period : '') + (f.student.section ? ' · ' + f.student.section : '')),
       h('div.scorebox', h('div.big', r.pctDisplay + '%'), h('div', h('strong', CHM.pts(r.earned) + ' of ' + r.possible + ' points'), h('div.small', 'Earned grade = points earned ÷ total points × 100')),
-        h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.correct), ' answered correctly'), h('span', h('strong', r.firstTryCorrect), ' correct on the first attempt'), h('span', h('strong', r.attempts), ' attempts submitted in all'))),
+        h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.partsTotal ? r.partsRight + ' of ' + r.partsTotal : r.correct), r.partsTotal ? ' parts right' : ' answered correctly'), h('span', h('strong', r.partsTotal ? r.correct : r.firstTryCorrect), r.partsTotal ? ' questions fully correct' : ' correct on the first attempt'), h('span', h('strong', r.partsTotal ? r.firstTryCorrect : r.attempts), r.partsTotal ? ' perfect on the first try' : ' attempts submitted in all'))),
       f.timedOut ? h('p.fbox.warn', { role: 'status' }, h('strong', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unfinished counts as 0.') : null,
       h('div.statusrow', chip('ok', STATIC ? '✓ Progress saved on this device' : '✓ Progress saved'), chip('ok', (STATIC ? '✓ Finalized · ' : '✓ Finalized on server · ') + stamp(f.finalizedAt)), gbChip, retry),
       STATIC ? h('p.fbox.ok.noprint', { role: 'note' }, h('strong', 'Turn this in: '), 'take a screenshot that shows your name, your score and the Receipt ID below, then submit the screenshot. Your teacher does not receive anything automatically.') : null,
@@ -61,7 +61,7 @@
     })));
     var feed = h('section.card', h('h2', 'Strengths and areas to review'), h('div.cols2', h('div', h('h3', 'Strengths'), r.strengths.length ? h('ul', r.strengths.map(function (x) { return h('li', x); })) : h('p', 'No location reached 85% yet. Review the explanations below.')), h('div', h('h3', 'Areas to review'), r.review.length ? h('ul', r.review.map(function (x) { return h('li', x); })) : h('p', 'Nice work. Nothing below 85%.'))));
     var attempts = h('details.card', h('summary', h('strong', 'Attempts summary by question')), h('table.dt', h('caption', 'Each question: completion, correctness, attempts and credit'), h('thead', h('tr', ['Question', 'Completed', 'Correct', 'Attempts', 'Credit'].map(function (x) { return h('th', { scope: 'col' }, x); }))),
-      h('tbody', CHM.content.modules.reduce(function (a, m) { return a.concat(m.units.map(function (u) { var s = CHM.state.units[u.id]; return h('tr', h('th', { scope: 'row' }, u.id + ' ' + u.title), h('td', s.status !== 'open' ? 'Yes' : 'No'), h('td', s.status === 'correct' ? 'Yes (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? 'No' : '—'), h('td.n', s.attempts), h('td.n', CHM.pts(s.earned || 0) + ' / ' + u.points)); })); }, []))));
+      h('tbody', CHM.content.modules.reduce(function (a, m) { return a.concat(m.units.map(function (u) { var s = CHM.state.units[u.id]; return h('tr', h('th', { scope: 'row' }, u.id + ' ' + u.title), h('td', s.status !== 'open' ? 'Yes' : 'No'), h('td', u.steps ? s.partsRight + ' of ' + s.partsTotal + ' parts' : s.status === 'correct' ? 'Yes (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? 'No' : '—'), h('td.n', s.attempts), h('td.n', CHM.pts(s.earned || 0) + ' / ' + u.points)); })); }, []))));
     var reviewHost = h('section.card', h('h2', 'Answers and explanations'), h('p.small', 'Loading…'));
     CHM.api('getReview', {}, { retries: 3 }).then(function (res) {
       CHM.clear(reviewHost); reviewHost.appendChild(h('h2', 'Answers and explanations'));
@@ -69,8 +69,8 @@
       CHM.content.modules.forEach(function (m) {
         reviewHost.appendChild(h('h3', m.id + '. ' + m.title));
         res.units.filter(function (u) { return u.module === m.id; }).forEach(function (u) {
-          reviewHost.appendChild(h('details.rvd', h('summary', u.title + ' — ' + (u.status === 'correct' ? '✓ correct (attempt ' + u.correctOn + ')' : u.status === 'exhausted' ? '✕ not correct' : 'not finished') + ' · ' + CHM.pts(u.earned) + '/' + u.points),
-            u.answer.map(function (a) { return h('div.ans', h('strong', 'Correct answer' + (a.label && a.label !== u.title ? ' (' + a.label + ')' : '') + ':'), h('pre.answer', a.text)); }), h('p', h('strong', 'Why: '), u.explanation)));
+          reviewHost.appendChild(h('details.rvd', h('summary', u.title + ' — ' + (CHM.state.units[u.id].steps ? CHM.stepWord(CHM.state.units[u.id]) : u.status === 'correct' ? '✓ correct (attempt ' + u.correctOn + ')' : u.status === 'exhausted' ? '✕ not correct' : 'not finished') + ' · ' + CHM.pts(u.earned) + '/' + u.points),
+            u.answer.map(function (a) { if (a.part) return h('div.ans.pt', h('span.mkb.' + (a.status === 'right' ? 'ok' : 'bad'), a.status === 'right' ? '✓' : a.status === 'lost' ? '✕' : '–'), h('div', a.ask ? h('div.small', a.ask) : null, a.label, h('div', h('strong', a.text)))); return h('div.ans', h('strong', 'Correct answer' + (a.label && a.label !== u.title ? ' (' + a.label + ')' : '') + ':'), h('pre.answer', a.text)); }), h('p', h('strong', 'Why: '), u.explanation)));
         });
       });
     });
@@ -100,7 +100,7 @@
     var rows = [['Problem', d.problem], ['Evidence', ev ? CHM.optText(d.evidence, ev) : 'Not completed'], ['Audience', o(d.advocacyControls, 'aud', adv && adv.aud)], ['Solution', o(d.advocacyControls, 'sol', adv && adv.sol)],
       ['Message', o(d.advocacyControls, 'msg', adv && adv.msg)], ['Action', 'Present the proposal and ask the decision-makers for a vote at their next meeting.'], ['Evaluation', o(d.advocacyControls, 'eval', adv && adv.eval)], ['Personal protection', o(d.advocacyControls, 'pers', adv && adv.pers)]];
     var cr = [['Fact and source', 'fact'], ['Healthier alternative', 'alt'], ['Visual', 'vis'], ['Call to action', 'cta'], ['Tone', 'tone']];
-    return h('section.card.planprod', h('h2', 'Your Community Health Action Plan'), h('p.small', 'Built from your last submitted choices. A choice shown here may not be the best one; compare with the explanations below.'),
+    return h('section.card.planprod', h('h2', 'Your Community Health Action Plan'), h('p.small', CHM.content.stepped ? 'Built from your answers. Where you missed a part, the right answer is filled in.' : 'Built from your last submitted choices. A choice shown here may not be the best one; compare with the explanations below.'),
       h('dl.plan', rows.map(function (r) { return [h('dt', r[0]), h('dd', r[1])]; })), h('h3', 'Counter-message to the SparkUp post'), h('dl.plan', cr.map(function (r) { return [h('dt', r[0]), h('dd', o(d.counterControls, r[1], cm && cm[r[1]]))]; })),
       h('button.btn.sm.noprint', { type: 'button', onclick: function () { CHM.download('my-action-plan.txt', rows.map(function (r) { return r[0] + ': ' + r[1]; }).concat(['', 'Counter-message:']).concat(cr.map(function (r) { return r[0] + ': ' + o(d.counterControls, r[1], cm && cm[r[1]]); })).join('\r\n')); } }, '⬇ Download my plan'));
   };

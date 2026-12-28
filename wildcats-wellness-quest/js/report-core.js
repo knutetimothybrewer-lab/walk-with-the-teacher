@@ -1,7 +1,7 @@
 /* Report building (DOM-free). Builds the three distinct displays:
  *   1. Completion        = required activities finalized / all required activities (independent of correctness)
- *   2. First-attempt evidence = initial responses and points (preserved separately)
- *   3. Grade-bearing score = all 100 auto-scored points, retry-adjusted (best earned value per item retained)
+ *   2. First-try evidence    = points from parts that were right on the first try (kept separately)
+ *   3. Grade-bearing score = all 100 auto-scored points, part by part, with the try caps applied
  * Practice and optional post-completion practice never enter any of these.
  */
 (function (root) {
@@ -39,18 +39,18 @@
     var earned = tot.earned;                       // UNROUNDED; used for grade boundaries
     var percent = earned / tot.max * 100;
     var items = W.ITEMS.map(function (it) {
-      var rec = state.items[it.id] || P.newRec(), f = rec.attempts[0];
+      var rec = state.items[it.id] || P.newRec(), t = P.tally(it, rec);
       var d = it.variants[0].parts.reduce(function (o, p) { var tw = it.variants[0].parts.reduce(function (s, q) { return s + q.w; }, 0); var k = p.d || it.d; o[k] = (o[k] || 0) + it.pts * p.w / tw; return o; }, {});
       return {
         id: it.id, mission: it.m, stage: it.st, topic: it.topic, group: R.groupOf(it.id).g, pts: it.pts, class: it.cls, attemptLimit: P.limitFor(it), demand: d,
-        finalized: !!rec.finalized, finalizedReason: rec.finalizedReason || '', best: rec.best,
-        attempts: rec.attempts.map(function (a) { return { n: a.n, variantId: a.variantId, response: a.response, rawFraction: a.raw, rawPoints: a.rawPoints, cap: a.cap, awarded: a.awarded, hintShown: !!a.hintShown, at: a.at, parts: a.parts }; }),
-        firstAttempt: f ? { response: f.response, rawFraction: f.raw, points: f.awarded, variantId: f.variantId } : null
+        finalized: !!rec.finalized, finalizedReason: rec.finalizedReason || '', best: rec.best, firstPoints: t.firstPoints,
+        partsRight: t.right, partsFirstTry: t.first, partsTotal: t.n, result: P.resultText(t), triesUsed: P.triesUsed(rec),
+        parts: P.steps(it).map(function (st, i) { var s = P.partState(it, rec, i); return { id: st.id, tries: s.tries.slice(), triesAllowed: s.max, right: s.right, credit: s.credit }; })
       };
     });
     var checkpoints = W.CHECKS.map(function (ck) {
-      var rec = (state.checks || {})[ck.id] || P.newRec(), f = rec.attempts[0], l = rec.attempts[rec.attempts.length - 1];
-      return { id: ck.id, mission: ck.m, stage: ck.st, topic: ck.topic, scored: false, finalized: !!rec.finalized, tries: rec.attempts.length, firstTryFit: f ? f.raw : null, lastTryFit: l ? l.raw : null };
+      var rec = (state.checks || {})[ck.id] || P.newRec(), t = P.tally(ck, rec);
+      return { id: ck.id, mission: ck.m, stage: ck.st, topic: ck.topic, scored: false, finalized: !!rec.finalized, partsRight: t.right, partsFirstTry: t.first, partsTotal: t.n };
     });
     var missions = W.MISSIONS.filter(function (m) { return m.id >= 1; }).map(function (m) {
       var b = tot.byMission[m.id], st = P.missionStatus(state, m.id);
@@ -64,20 +64,20 @@
     var letter = P.letter(earned);
     var s = state.session, firstEarned = tot.first;
     return {
-      format: 'wwq-report', schema: 1, assessmentVersion: state.assessmentVersion, app: W.CONFIG.appName + ' — ' + W.CONFIG.subtitle,
+      format: 'wwq-report', schema: 2, assessmentVersion: state.assessmentVersion, app: W.CONFIG.appName + ' — ' + W.CONFIG.subtitle,
       student: { identifier: state.student.alias, period: state.student.period },
       session: { id: s.id, createdAt: s.createdAt, submittedAt: s.submittedAt || opts.submittedAt || null, status: s.status, timedOut: !!s.timedOut, teacherAuthorizedReset: s.reset || null, resetCount: s.resetCount || 0, exportedAt: U.nowISO() },
       scores: { earnedPoints: earned, earnedDisplay: U.fmt1(earned), maxPoints: tot.max, percent: percent, percentDisplay: U.fmt1(percent), letter: letter, autoScoredPoints: tot.max, manualReviewPoints: 0, pendingPoints: 0,
         rounding: 'Displayed to one decimal place. Grade boundaries use the unrounded total.' },
       completion: { done: comp.done, total: comp.total, percent: comp.pct, note: 'Completion counts required activities finalized, independent of correctness. It is separate from the earned grade.' },
-      firstAttemptEvidence: { points: firstEarned, maxPoints: tot.max, percent: firstEarned / tot.max * 100, note: 'Points earned from initial responses only (attempt 1, full-credit cap), before any retries.' },
-      attemptUsage: { attemptsUsed: tot.attemptsUsed, attemptsAllowed: tot.attemptsAllowed, itemsFinalizedWithUnusedRetries: tot.unusedRetryItems.length },
-      policy: { caps: W.CONFIG.caps, limits: W.CONFIG.attemptLimits, rule: 'earned = rubric fraction x item points x attempt cap; the greatest earned value across attempts is retained; only the final total is rounded.' },
+      firstAttemptEvidence: { points: firstEarned, maxPoints: tot.max, percent: firstEarned / tot.max * 100, note: 'Points from parts answered right on the first try only.' },
+      attemptUsage: { attemptsUsed: tot.attemptsUsed, attemptsAllowed: tot.attemptsAllowed },
+      policy: { caps: W.CONFIG.caps, limits: W.CONFIG.attemptLimits, rule: 'The parts of a question share its points equally. A part earns 100% / 90% / 75% when it is right on try 1 / 2 / 3, and 0 when its tries run out. Only the final total is rounded.' },
       missions: missions, topics: topics, strengths: strengths, nextSteps: next, items: items,
       checkpoints: { note: 'Required but unscored checkpoints. They never change the score; they count toward completion only.', list: checkpoints },
       simulation: { picks: state.sim.picks || {}, note: 'The unscored week Jordan played. Simulation points are fictional teaching weights and never convert into assessment points.' },
       reflections: state.reflections && state.reflections.share ? { m3: state.reflections.m3 || '', m7: state.reflections.m7 || '', plan: state.reflections.plan && state.reflections.plan.saved ? state.reflections.plan : null, note: 'Optional, ungraded; included because the student chose to share.' } : null,
-      timing: state.timing || {},
+      timing: U.clone(state.timing || {}),   // a copy: the final report is frozen, and the live record still notes visits while the student reviews
       notes: ['This is a client-side record. It is not independently verified and can be altered by a technically capable user.', 'Optional practice and required checkpoints are never part of this record’s scores.']
     };
   };

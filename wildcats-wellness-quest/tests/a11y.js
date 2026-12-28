@@ -36,7 +36,9 @@ const AUDIT = () => {
   const run = async (label) => { const r = await page.evaluate(AUDIT); Object.keys(agg).forEach(k => r[k].forEach(x => agg[k].add(label + ': ' + x))); };
   for (const [m, s] of targets) { await page.evaluate(([m]) => { for (let k = 1; k < m; k++) __T.completeMission(k, 'best'); }, [m]); await page.evaluate(([m, s]) => __T.go(m, s), [m, s]); await page.waitForTimeout(80); await run(s); }
   // after submission states (feedback colors)
-  await page.evaluate(() => { __T.go(2, '2.2'); }); await page.evaluate(() => { const it = WWQ.ITEM_BY_ID['m2.read.1'], rec = WWQ.Store.ensureItem(WWQ.App.state, 'm2.read.1'); if (!rec.attempts.length) { WWQ.Policy.submit(it, rec, __T.extreme(it.variants[0], -1)); } WWQ.App.go({ m: 2, s: '2.2' }); }); await run('2.2 review');
+  await page.evaluate(() => { __T.go(2, '2.2'); }); await page.evaluate(() => { WWQ.App.state.items = {}; __T.completeMission(1, 'best'); const it = WWQ.ITEM_BY_ID['m2.read.1'], rec = WWQ.Store.ensureItem(WWQ.App.state, 'm2.read.1'), D = __T.D(); WWQ.Policy.check(it, rec, D.pick(it, rec, false)); WWQ.App.go({ m: 2, s: '2.2' }); }); await run('2.2 after a miss');
+  await page.evaluate(() => { const it = WWQ.ITEM_BY_ID['m2.read.1'], rec = WWQ.App.state.items['m2.read.1'], D = __T.D(); while (!WWQ.Policy.partState(it, rec, 0).done) WWQ.Policy.check(it, rec, D.pick(it, rec, false)); WWQ.App.render(false); }); await run('2.2 part lost');
+  await page.evaluate(() => { __T.answerItem('m2.read.1', 'best'); __T.answerItem('m2.read.2', 'wrongfirst'); WWQ.App.render(false); document.querySelector('.qdot').click(); }); await run('2.2 look back');
   for (const v of ['map', 'review']) { await page.evaluate(v => __T.go(v), v); await run(v); }
   await page.evaluate(() => { for (let m = 1; m <= 7; m++) __T.completeMission(m, 'best'); WWQ.Store.submitFinal(WWQ.App.state); WWQ.App.go({ view: 'results' }); }); await run('results');
   await page.evaluate(() => WWQ.Shell.myWork()); await run('myWork'); await page.keyboard.press('Escape');

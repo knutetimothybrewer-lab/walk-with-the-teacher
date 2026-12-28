@@ -1,11 +1,14 @@
 // Question renderers and the CHECK-ANSWER flow (3 attempts, no answer reveal until locked).
+// Questions published with `parts` are asked one part at a time by partrunner.js. The multi, sort, match, seq, slots, spots and
+// plan renderers below draw a whole question at once; they are used only when the Apps Script backend is connected.
 import { h } from './util.js';
 import { canon, isComplete } from './canon.js';
 import { marksFor, hasParts } from './partmarks.js';
 import { presentation } from './engine.js';
 import { MAX_ATTEMPTS, creditFor } from './scoring.js';
 import { sfx } from './sound.js';
-import { figureFor, plateFig, chartEl, CHARTS } from './figs.js';
+import { figureFor, plateFig, weekFig, chartEl, CHARTS } from './figs.js';
+import { buildPartItem } from './partrunner.js';
 import { ACTIVITY_BLOCKS, WEEK, evalPlan } from './plan.js';
 
 const TYPE_LABEL = { mc: 'Multiple choice', multi: 'Select all that apply', sort: 'Sort', match: 'Match', seq: 'Rank / order', slots: 'Build your answer', hotspot: 'Click the answer', spots: 'Click all that apply', slider: 'Slider', num: 'Enter a number', plan: 'Plan builder' };
@@ -290,7 +293,22 @@ R.plan = (q, p, st) => {
 
 // ---------- item card ----------
 const pctText = (n) => Math.round(creditFor(n) * 100) + '%';
+/** The pictures that belong to a question asked in parts. `paint` keeps them in step with the part on screen:
+ *  placed = the accepted choice of every finished part, sel = what is picked right now. */
+function partView(q) {
+  const res = renderStim(q.stim), stim = res && res.el, fns = [];
+  const textOf = (k, choice) => q.parts.find((p) => p.k === k).opts.find((o) => o[0] === choice)[1];
+  let side = null, top = null;
+  if (q.plate) { const f = plateFig(); side = f.el; fns.push((v) => { const on = { ...v.placed, ...(v.sel ? { [v.part.k]: v.sel } : {}) }; f.update(on, Object.fromEntries(Object.entries(on).map(([k, c]) => [k, textOf(k, c)]))); }); }
+  else if (q.week) { const f = weekFig(q.week); side = f.el; fns.push((v) => f.update(q.parts.filter((p) => v.placed[p.k]).map((p) => p.add[v.placed[p.k]]))); }
+  else if (q.type === 'spots') { side = stim; fns.push((v) => side.querySelectorAll('[data-region]').forEach((n) => n.classList.toggle('asking', n.dataset.region === v.part.k))); }
+  else if (q.goalPreview) { top = h('div.preview-bubble'); fns.push((v) => { const t = q.parts.filter((p) => v.placed[p.k]).map((p) => textOf(p.k, v.placed[p.k])); top.replaceChildren(h('span.who', 'Your goal so far'), t.length ? t.reduce((a, x) => a + (/^[a-z]/.test(x) ? ' ' : '. ') + x) + '.' : 'Nothing yet. Each part you finish is added here.'); }); }
+  if (res) fns.push((v) => res.updates.forEach((u) => u(q.parts.filter((p) => v.placed[p.k] === 'yes').map((p) => p.k), v.finished ? null : v.part.k)));
+  return { stim: side === stim ? top : top ? h('div', stim, top) : stim, side, paint: (v) => fns.forEach((f) => f(v)) };
+}
+
 export function buildItem(q, ctx) {
+  if (q.parts) return buildPartItem(q, ctx, partView(q));
   const { session, seed } = ctx;
   const rec = () => session.rec(q.id);
   const pres = presentation(q, seed);

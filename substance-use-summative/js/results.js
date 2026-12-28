@@ -49,7 +49,7 @@ export function renderResults(host, { session, totals, submit, onRetry, onDownlo
     s.timedOut ? h('div.panel', { role: 'status' }, h('strong', 'Time limit reached.'), ` The ${Math.round((s.completedAt - s.startedAt) / 60000)}-minute limit ended, so your answers so far were submitted automatically. Anything left unanswered counts as 0.`) : '',
     h('div.grid2', { style: { alignItems: 'stretch' } },
       h('div.panel', big, pts, h('p.muted', { style: { marginTop: '.5rem' } }, `Completion time: ${fmtDur(s.activeMs)} active (${fmtDur(wall)} total)`),
-        h('p.small.muted', `Version ${s.versionId}. First try: ${t.first} • second try: ${t.second} • third try: ${t.third} • not answered correctly: ${t.missed}`)),
+        h('p.small.muted', `Version ${s.versionId}. First try: ${t.first} • second try: ${t.second} • third try: ${t.third} • partly correct: ${t.partly} • not answered correctly: ${t.missed}`)),
       statusBox),
     h('h2', { style: { marginTop: '1.4rem' } }, 'Performance by area'),
     h('div.panel.bars', rows),

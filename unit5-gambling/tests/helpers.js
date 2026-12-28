@@ -15,7 +15,7 @@ function setup(bank, opts) {
   opts = opts || {};
   const clock = opts.clock || makeClock();
   const store = new MemoryStore({ now: clock.now, roster: opts.roster });
-  const engine = createEngine({ bank, store, env, now: clock.now, debug: true, pwIter: 5, timeLimitMin: opts.timeLimitMin });
+  const engine = createEngine({ bank, store, env, now: clock.now, debug: true, pwIter: 5, timeLimitMin: opts.timeLimitMin, split: opts.split });
   const codes = {}; U5.BLOCKS.forEach((b) => { codes[b] = { code: CODES[b], open: true }; });
   store.saveConfig({ codes, settings: {} });
   const salt = 'salt123';

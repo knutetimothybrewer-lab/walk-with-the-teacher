@@ -448,7 +448,7 @@ async function main() {
         const ids = await page.$$eval('section.item', (s) => s.map((x) => x.id.replace('item-', '')));
         const heads = await page.locator('.doc-head').count();
         for (let i = 0; i < heads; i++) await page.locator('.doc-head').nth(i).click();
-        for (const id of ids) { await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted through the UI'); }
+        for (const id of ids) { await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct|parts right/, id + ' was not accepted through the UI'); }
         await page.click('#next-btn'); await page.waitForTimeout(40);
       }
       assert.equal(solved, 42, 'solved ' + solved + ' of 42');
@@ -487,7 +487,7 @@ async function main() {
           for (const id of ids) {
             seen.add(id);
             if (!wrongOnce && pubLive[id].type === 'assign') { await L.answer(page, pubLive[id], bankLive[id], false); assert.doesNotMatch(await L.feedback(page, id), /^Correct/); wrongOnce = true; await page.reload(); await page.waitForSelector('#item-' + id); const h2 = await page.locator('.doc-head').count(); for (let i = 0; i < h2; i++) await page.locator('.doc-head').nth(i).click(); }
-            await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted in static mode');
+            await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct|parts right/, id + ' was not accepted in static mode');
           }
           await page.click('#next-btn'); await page.waitForTimeout(40);
         }

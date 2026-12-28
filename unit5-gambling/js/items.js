@@ -4,7 +4,9 @@ import { h, md, announce, uid, clear, fmt, money } from './util.js';
 import { skinFor, helperFor } from './helpers.js';
 import { call } from './api.js';
 import { S, payload } from './state.js';
+import { CONFIG } from './config.js';
 
+const TRY = CONFIG.static ? 'Try' : 'Attempt';
 const MAXA = 3, CREDIT = [1, 0.85, 0.75];
 
 // ------------------------------------------------------------------------------------------ widgets
@@ -216,7 +218,19 @@ export function makeWidget(part) {
   return { el: h('p', null, 'Unsupported question part.'), get: () => null, set() {}, disable() {}, onChange() {} };
 }
 
+/** Title, picture, data, prompt and helpers: the same for whole questions and for questions asked in parts (run.js). */
+export function itemLeft(item, hooks) {
+  return h('div', { class: 'item-left' },
+    h('div', { class: 'step-head' }, h('div', { class: 'kicker' }, `Question · ${item.pts} point${item.pts === 1 ? '' : 's'}`), h('h2', { id: 'step-title', tabindex: '-1' }, item.title)),
+    item.sim && hooks.openLab ? h('p', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => hooks.openLab(item.sim) }, '\u{1F52C} Open the lab for this question')) : null,
+    gameFx(item.id),
+    skinFor(item),
+    item.prompt ? h('div', { class: 'prompt' }, md(item.prompt)) : null,
+    helperFor(item));
+}
+
 // ------------------------------------------------------------------------------------------ item runner
+// Whole question at once: single questions everywhere, and every question on the Apps Script build.
 /**
  * renderItem(root, item, hooks)
  * hooks: { onChange(), openLab(simId), extra(item) -> Node|null, onTimeUp(), onDone(res) }
@@ -230,13 +244,7 @@ export function renderItem(root, item, hooks) {
   const bar = h('div', { class: 'checkbar' }, attemptLine, btn);
   const pending = { rid: null, sig: null };
 
-  const left = h('div', { class: 'item-left' },
-    h('div', { class: 'step-head' }, h('div', { class: 'kicker' }, `Question · ${item.pts} point${item.pts === 1 ? '' : 's'}`), h('h2', { id: 'step-title', tabindex: '-1' }, item.title)),
-    item.sim && hooks.openLab ? h('p', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => hooks.openLab(item.sim) }, '\u{1F52C} Open the lab for this question')) : null,
-    gameFx(item.id),
-    skinFor(item),
-    item.prompt ? h('div', { class: 'prompt' }, md(item.prompt)) : null,
-    helperFor(item));
+  const left = itemLeft(item, hooks);
   const right = h('div', { class: 'item-right' }, widgets.map((x) => x.w.el), feedback, bar, hooks.extra ? hooks.extra(item) : null);
   const wide = item.parts.some((p) => p.type === 'map' && p.ui === 'drag');
   root.append(h('section', { class: 'item enter', 'aria-labelledby': 'step-title', 'data-item': item.id }, h('div', { class: 'item-grid' + (wide ? ' wide' : '') }, left, right)));
@@ -250,7 +258,7 @@ export function renderItem(root, item, hooks) {
     btn.hidden = false; attemptLine.hidden = false;
     const n = r.n + 1;
     const same = !!(r.last && r.last.parts) && complete() && JSON.stringify(responseObj()) === JSON.stringify(r.last);
-    attemptLine.textContent = `Attempt ${n} of ${MAXA} · worth up to ${fmt(r.next.maxCredit, 2)} of ${item.pts} points` + (same ? ' · change a part marked \u2717 to check again' : '');
+    attemptLine.textContent = `${TRY} ${n} of ${MAXA} · worth up to ${fmt(r.next.maxCredit, 2)} of ${item.pts} points` + (same ? ' · change a part marked \u2717 to check again' : '');
     btn.disabled = !complete() || same;
   }
   // Marks from the last wrong attempt: a check or cross on every piece the student has not changed since then.
@@ -280,7 +288,7 @@ export function renderItem(root, item, hooks) {
   }
   function applyState() {
     const r = rec();
-    if (r.st === 'correct') showFeedback('good', [`✅ Correct. You earned ${fmt(r.earned, 2)} of ${item.pts} points (attempt ${r.n}).`]);
+    if (r.st === 'correct') showFeedback('good', [`✅ Correct. You earned ${fmt(r.earned, 2)} of ${item.pts} points (${TRY.toLowerCase()} ${r.n}).`]);
     else if (r.st === 'locked') showFeedback('bad', [`\u{1F512} This question is finished. You earned ${fmt(r.earned, 2)} of ${item.pts} points.`], r.explain ? h('div', { class: 'explain' }, h('strong', null, 'Explanation'), h('div', null, md(r.explain))) : null);
     else if (r.hint || r.detail) showFeedback('warn', hintLines(r));
     else clear(feedback);

@@ -41,7 +41,7 @@ CHM.explorers.neighborhood = function (data, ctx) {
       return h('label.segopt', h('input', { type: 'radio', name: 'route', value: r[0], checked: r[0] === 'none', onchange: function () { route = r[0]; drawMap(); CHM.announce(r[1] + ' routes shown'); } }), h('span', r[1]));
     }));
   function seenList() { return h('p.small', 'Evidence cards you have opened: ', seen.length ? seen.map(function (id) { return CHM.optText(data.spots.map(function (s) { return { id: s.id, t: s.t }; }), id); }).join(', ') : 'none yet.'); }
-  return CHM.tabs([
+  var tabs = CHM.tabs([
     { id: 'compare', label: 'County profiles', render: function () {
       return h('div', h('p.small', 'Brief comparison of three communities in the case files. Only Riverbend is scored; the others show how conditions differ from place to place.'),
         h('div.cards3', data.profiles.map(function (p) { return h('article.pcard' + (p.id === 'riverbend' ? '.hl' : ''), h('span.badge', p.tag), h('h4', p.name), h('p.sub', p.summary), h('ul', p.facts.map(function (f) { return h('li', f); }))); })),
@@ -53,9 +53,13 @@ CHM.explorers.neighborhood = function (data, ctx) {
         h('tbody', data.budgetOptions.map(function (o) { return h('tr', h('td', o.t), h('td.n', '$' + o.cost + 'k'), h('td', o.note)); })));
       var live = h('p.callout', { 'aria-live': 'polite' }, 'Your current selection appears here once you start Question 5.');
       CHM.onBudget = function () { var b = CHM.bus.budget; if (live.isConnected) live.textContent = b && b.selected.length ? 'Your current selection: ' + b.selected.map(function (id) { return CHM.optText(data.budgetOptions, id); }).join(' + ') + ' = $' + b.total + 'k' : 'Nothing selected yet.'; };
-      return h('div', tb, live);
+      return h('div', tb, CHM.content.stepped ? null : live);
     } }
   ], ctx.saved && ctx.saved.tab, function (t) { ctx.save({ tab: t }); });
+  // The part being asked about a place lights up that place on the map.
+  function light(id) { active = id; var s = data.spots.filter(function (x) { return x.id === id; })[0]; CHM.clear(info).appendChild(h('div', h('h4', s.t), h('p', s.info))); if (tabs.current() !== 'map') tabs.select('map'); else drawMap(); }
+  var off = CHM.on('spot', function (id) { if (!tabs.isConnected) { off(); return; } light(id); });
+  return tabs;
 };
 
 // ---------------------------------------------------------------------------------------------- M2
@@ -98,7 +102,7 @@ CHM.explorers.ops = function (data, ctx) {
         });
         bars.appendChild(h('p.small', 'Bars use the same scale for every food (one block = one person). ✚ = ill, plain = well.'));
       }
-      CHM.clear(host); host.appendChild(h('p.small', 'For each food, compare the share ill among those who ate it with the share ill among those who did not. Work out the percentages yourself for Question 2.'));
+      CHM.clear(host); host.appendChild(h('p.small', 'For each food, compare the share ill among those who ate it with the share ill among those who did not. Work out the percentages yourself' + (CHM.content.stepped ? '.' : ' for Question 2.')));
       host.appendChild(h('label.chk', h('input', { type: 'checkbox', checked: showBars, onchange: function (e) { showBars = e.target.checked; drawTable(); } }), ' Show picture view'));
       host.appendChild(tb); host.appendChild(bars);
     }

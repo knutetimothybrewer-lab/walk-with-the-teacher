@@ -9,6 +9,10 @@
    Credit for that try = points x fraction x attemptCredit[tryNumber-1].
    The item's score is the BEST credit over its tries.
    Skipped items earn full points.
+
+   An item split into PARTS (parts.js) is scored part by part instead: the parts
+   share the item's points equally, and each part earns its share x the credit
+   for the try it was solved on. Nothing is rounded before the shares are added.
    ========================================================================== */
 
 /** Points an item is worth, from its number of sub-parts (or its own `points`). */
@@ -56,6 +60,26 @@ export function itemOutcome(points, attempts, cfg, skipped = false) {
   const solved = attempts.some(a => a.fraction >= 1 - 1e-9);
   return { earned, solved, attemptsUsed: attempts.length, skipped: false };
 }
+
+/**
+ * Record for an item answered in parts. parts: [{picks: [...], ok, done}] (finished and current ones only), count: how many parts it has.
+ * Returns {earned, right, first, done, solved}: right/first = parts solved / solved on the first try.
+ */
+export function partsOutcome(points, parts, count, cfg) {
+  const won = parts.filter(p => p.ok);
+  const credit = won.reduce((s, p) => s + multiplier(p.picks.length, cfg), 0);
+  const done = parts.filter(p => p.done).length === count;
+  return { earned: points * credit / count, right: won.length, first: won.filter(p => p.picks.length === 1).length, done, solved: done && won.length === count };
+}
+
+/** Whole question right on the first try (for a question in parts: every part on its first try). */
+export function firstTryRight(st) {
+  if (!st || st.skipped) return false;
+  if (st.parts) return !!st.solved && st.parts.every(p => p.picks.length === 1);
+  return !!st.attempts[0] && st.attempts[0].fraction >= 1;
+}
+/** Tries used on a question (for a question in parts: the most used on any one part). */
+export const triesUsed = (st) => (st.parts ? Math.max(0, ...st.parts.map(p => p.picks.length)) : st.attempts.length);
 
 /** Percent shown to students: half-up rounding of earned/possible x 100. */
 export function percentOf(earned, possible) {

@@ -43,6 +43,17 @@ GitHub Pages only serves static files. Anything a student could read in the page
 - any request after the deadline is refused (`TIME_UP`) and **finalizes** the session: finished answers kept, unanswered questions 0, label *Time Expired — Auto-Submitted*;
 - a student who never reconnects is finalized by the server anyway: a one-minute time trigger (`u5Tick`) sweeps sessions past their deadline, and the teacher dashboard sweeps on every load.
 
+## One question at a time (static build)
+
+With `split: true` (set in `js/static-api.js`), `runOf()` in `server/grading.js` turns every item with more than one decision into a run of single questions: one per matching row, one Yes/No per select-all option, one per number field, one per ordering step. Nothing is listed by hand: new items are split the same way, and the bank only adds optional wording (`ask`, `askPrompt`, `lead`, `tip`). `js/run.js` shows the run for every item type; `js/items.js` still shows items with a single decision.
+
+- Tries per question: choices minus 1, at most 3, at least 1. Credit per question: 1, 0.85, 0.75, 0. The questions of an item share its points equally and nothing is rounded before the total.
+- The page receives the finished questions and the current one only (`publicRun`). A submit names its part (`part`, `expectedAttempt`); a finished or later part is refused, and repeating the same wrong answer costs no try.
+- Each answer is saved with the tries, credit and place in the test, so a reload returns to the same part. Saved work is stored under the bank version and content hash, so a new bank never reads an old attempt.
+- At 0:00 finished parts keep their points, also in a question that is not complete.
+
+The Apps Script build leaves `split` off. Everything in the next section describes that build, and single-decision items in both.
+
 ## Attempts and scoring
 
 One press of **Check answer** is one attempt, but only if every part is answered. Credit for an attempt = attempt multiplier (1, 0.85, 0.75) × fraction right. The item keeps the best credit. A question locks when it is fully correct or the third attempt is used, and only then is the explanation released. Multi-part questions use weighted partial credit on the same scale. Attempt numbers are stored server-side (`expectedAttempt` guards stale pages), so refreshing cannot restore an attempt.

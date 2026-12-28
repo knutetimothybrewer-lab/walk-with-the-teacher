@@ -118,6 +118,8 @@ function createSheetsStore_() {
         rows.forEach(function (r) {
           var j = parse(r[6]); if (!j) return;
           bank.items[String(r[0])] = { id: String(r[0]), chapter: r[1], type: r[2], points: Number(r[3]), order: Number(r[4]), unlockAfter: r[5] ? String(r[5]) : null, struct: j.struct, key: j.key, hints: j.hints, explanation: j.explanation, feedback: j.feedback || null };
+          if (j.split) bank.items[String(r[0])].split = j.split;
+          if (j.partHints) bank.items[String(r[0])].partHints = j.partHints;
         });
         var s = JSON.stringify(bank), chunks = Math.ceil(s.length / 90000);
         try { for (var c = 0; c < chunks; c++) cache.put('bank:' + c, s.slice(c * 90000, (c + 1) * 90000), W8_CACHE_TTL); cache.put('bank:n', String(chunks), W8_CACHE_TTL); } catch (e) { /* best effort */ }

@@ -80,3 +80,6 @@ The unit was rebuilt as six v2 days (D1 Not an Accident, D2 Eyes Up, D3 First Fi
 | 5 Eyes Up | D2 | 20 | Title only |
 
 No ordering questions. Mission order stays as built (Day 2 content is Mission 5).
+
+## One part at a time (Dec 28 2026)
+The ten questions with several decisions (M1-03, M1-04, M2-01, M3-04, M3-05, M4-01, M4-05, M4-04, M5-01, M5-04) are now asked one part at a time with feedback after each part, and earn partial credit. The other twelve were already one decision and did not change. Points, standards and question content are the same; one wrong choice was dropped from M5-04 so it has six Yes/No parts.

@@ -34,6 +34,10 @@ const M = [
   { id: 'disabled-ignored', file: 'server/core.js', find: 'return s.preview || !disabled[id];', rep: 'return true;', what: 'turned-off questions are still asked' },
   { id: 'stage-lock-off', file: 'server/core.js', find: 'if (bi.unlockAfter && !s.preview) {', rep: 'if (false) {', what: 'a staged step can be answered before the earlier one' },
   { id: 'dup-reqid-off', file: 'server/core.js', find: 'if (rid && st.rid === rid && st.last) {', rep: 'if (false) {', what: 'a retried request counts as a new attempt' },
+  { id: 'part-tries', file: 'server/core.js', find: 'return Math.max(1, Math.min(MAX_ATTEMPTS, partChoices(item, ref).length - 1));', rep: 'return MAX_ATTEMPTS;', what: 'a Yes/No part gets three tries' },
+  { id: 'part-share', file: 'server/core.js', find: 'st.c = sum / n;', rep: 'st.c = right === n ? 1 : 0;', what: 'parts earn no partial credit' },
+  { id: 'part-order-off', file: 'server/core.js', find: "if (bi.split[i] !== ref) fail('BAD_RESPONSE'", rep: "if (false) fail('BAD_RESPONSE'", what: 'a later part can be answered before the current one' },
+  { id: 'part-relock-off', file: 'server/core.js', find: 'if (st.ok || st.l || (partSt && (partSt.ok || partSt.l))) {', rep: 'if (st.ok || st.l) {', what: 'a finished part is not reported as finished' },
   // ---- time
   { id: 'submit-grace', file: 'server/core.js', find: 'if (!s.preview && s.status === STATUS.IN_PROGRESS && s.deadline && t > s.deadline) {\n          finalize(s, \'auto\', t);', rep: 'if (!s.preview && s.status === STATUS.IN_PROGRESS && s.deadline && t > s.deadline + 600000) {\n          finalize(s, \'auto\', t);', what: 'a late answer is accepted for 10 extra minutes' },
   { id: 'sweep-late', file: 'server/core.js', find: "if (s.status === STATUS.IN_PROGRESS && s.deadline && t > s.deadline) { finalize(s, 'auto', t); n++; }", rep: "if (s.status === STATUS.IN_PROGRESS && s.deadline && t > s.deadline + 3600000) { finalize(s, 'auto', t); n++; }", what: 'the timer waits an hour past the deadline' },

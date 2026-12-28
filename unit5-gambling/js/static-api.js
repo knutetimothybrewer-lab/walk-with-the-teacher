@@ -92,7 +92,7 @@ export async function createStatic(blocks) {
     store.onChange = flush; // saved after every change, so a refresh or a closed tab loses nothing
     const codes = {}; blocks.forEach((b) => { codes[b] = { code, open: true }; });
     const cfg = store.getConfig() || {}; store.saveConfig({ codes, settings: cfg.settings || {} });
-    engine = window.U5E.createEngine({ bank, store, env: { sha256: sha256Hex, randomId }, now: () => Date.now(), timeLimitMin: sealed.meta.minutes || 90 });
+    engine = window.U5E.createEngine({ bank, store, env: { sha256: sha256Hex, randomId }, now: () => Date.now(), timeLimitMin: sealed.meta.minutes || 90, split: true });   // split: one small question at a time (js/run.js)
     engineCode = code;
     try { ls.setItem(CODE_KEY, code); } catch (e) { /* ignore */ }
     return true;
@@ -113,6 +113,7 @@ export async function createStatic(blocks) {
       if (!(await unlock(saved))) return fail('NO_SESSION', 'Please sign in again.');
     }
     const r = JSON.parse(JSON.stringify(engine.handle(action, payload)));
+    if (action === 'heartbeat') flush();        // place in the test and lab progress survive a refresh too
     if (action === 'config' && r.ok) r.static = true;
     return r;
   };

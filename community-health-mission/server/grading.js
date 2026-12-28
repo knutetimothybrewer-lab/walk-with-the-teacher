@@ -130,6 +130,24 @@
     return out;
   }
 
+  // ---- single parts (static build, tools/steps.js) ----
+  // Tries: the normal maximum, but never more than the number of wrong choices, and at least one. A second pick (after) has one choice fewer.
+  function stepTries(st) { return st.type === 'num' ? MAX_ATTEMPTS : Math.max(1, Math.min(st.tries || MAX_ATTEMPTS, st.options.length - (st.after ? 2 : 1))); }
+  function numOf(v) { return typeof v === 'number' ? v : (isStr(v) && v.trim() !== '' ? Number(v.replace(/,/g, '')) : NaN); }
+  function validateStep(st, v, other) {
+    if (st.type === 'num') { var n = numOf(v); return !isFinite(n) ? 'Type a number first.' : Math.abs(n) > 1e9 ? 'That number is out of range.' : null; }
+    if (!isStr(v) || !v) return 'Pick an answer first.';
+    if (ids(st.options).indexOf(v) < 0) return 'That choice is not valid.';
+    if (other && v === other) return 'You already funded that one. Pick a different project.';
+    return null;
+  }
+  function gradeStep(st, key, v, other) {
+    if (st.type === 'num') return Math.abs(numOf(v) - key.v) <= key.tol + 1e-9;
+    return key.ok.indexOf(v) >= 0 && v !== other;
+  }
+  function stepAnswer(st, key, other) { return st.type === 'num' ? key.v : key.ok.filter(function (x) { return x !== other; })[0]; }
+  function stepText(st, v) { return st.type === 'num' ? v + (st.unit ? ' ' + st.unit : '') : optText(st.options, v); }
+
   function creditFor(attempt) { return CREDIT[attempt - 1] || 0; }
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -202,6 +220,7 @@
   }
 
   var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField, gradeParts: gradeParts,
-    creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong };
+    creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong,
+    stepTries: stepTries, validateStep: validateStep, gradeStep: gradeStep, stepAnswer: stepAnswer, stepText: stepText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CHM_grading = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

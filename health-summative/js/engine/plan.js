@@ -3,6 +3,7 @@
    student's seed; option/token order is shuffled per item.                  */
 import { orderEntries, rngFrom, shuffle } from './rng.js';
 import { pointsFor } from './scoring.js';
+import { partsOf } from './parts.js';
 
 /** Number of gradable sub-parts of an item (drives points). */
 export function subparts(item) {
@@ -68,10 +69,11 @@ export function buildPlan(content, session, cfg) {
     const steps = flatten(ordered).map((s, i) => {
       const it = resolveVariant(s.item, seed);
       if (it.type === 'explore') return { id: it.id || `${st.id}-explore-${i}`, item: it, explore: true, station: st.id, stationIndex: stations.length, step: i, blockId: null, blockIndex: 0, blockSize: 1, points: 0, view: {} };
+      const view = viewFor(it, seed);
       const rec = {
         id: it.id, item: it, station: st.id, stationIndex: stations.length,
         step: i, blockId: s.blockId, blockIndex: s.blockIndex, blockSize: s.blockSize,
-        points: pointsFor(it, subparts(it), cfg), view: viewFor(it, seed),
+        points: pointsFor(it, subparts(it), cfg), view, parts: partsOf(it, view),
         topic: it.topic || st.topic, num: ++num, sensitiveScene: s.sensitiveScene,
       };
       itemsById[it.id] = rec;

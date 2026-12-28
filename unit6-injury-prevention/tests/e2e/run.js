@@ -452,7 +452,7 @@ async function main() {
         if (await page.locator('.sim').count()) await L.completeSim(page);
         const heads = await page.locator('.doc-head').count();
         for (let i = 0; i < heads; i++) await page.locator('.doc-head').nth(i).click();
-        for (const id of ids) { await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted through the UI'); }
+        for (const id of ids) { await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct|parts right/, id + ' was not accepted through the UI'); }
         await page.click('#next-btn'); await page.waitForTimeout(40);
       }
       assert.equal(solved, N, 'solved ' + solved + ' of ' + N);
@@ -493,7 +493,7 @@ async function main() {
           for (let i = 0; i < heads; i++) await page.locator('.doc-head').nth(i).click();
           for (const id of ids) {
             if (!wrongOnce && pubLive[id].type === 'assign') { await L.answer(page, pubLive[id], bankLive[id], false); assert.doesNotMatch(await L.feedback(page, id), /^Correct/); assert.ok(await page.locator('#item-' + id + ' .mk-ok, #item-' + id + ' .mk-bad').count(), 'part marks show in static mode'); wrongOnce = true; await page.reload(); await page.waitForSelector('#item-' + id); }
-            await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct/, id + ' was not accepted in static mode');
+            await L.answer(page, pubLive[id], bankLive[id], true); solved++; assert.match(await L.feedback(page, id), /Correct|parts right/, id + ' was not accepted in static mode');
           }
           await page.click('#next-btn'); await page.waitForTimeout(40);
         }

@@ -44,23 +44,10 @@
     state.progress.view = 'map';
   };
 
-  /* ---------- answering for the teacher (always the best response, full marks) ---------- */
-  function bestResponse(v) {
-    var r = {}, order = v.parts.slice().sort(function (a, b) { return (a.dep ? 1 : 0) - (b.dep ? 1 : 0); });
-    order.forEach(function (p) {
-      if (p.type === 'num') { r[p.id] = p.key; return; }
-      var credit = function (o) { return P.optionCredit(p, o.id, r); };
-      var sorted = p.opts.slice().sort(function (a, b) { return credit(b) - credit(a); });
-      r[p.id] = p.type === 'multi' ? sorted.slice(0, p.pick).map(function (o) { return o.id; }) : sorted[0].id;
-    });
-    return r;
-  }
+  /* ---------- answering for the teacher (always an accepted answer, full marks) ---------- */
   function doItem(state, it) {
-    var rec = St.ensureItem(state, it.id), guard = 0;
-    while (!rec.finalized && guard++ < 6) {
-      if (rec.attempts.length && !rec.retryReady) P.startRetry(it, rec);
-      P.submit(it, rec, bestResponse(P.currentVariant(it, rec)));
-    }
+    var rec = St.ensureItem(state, it.id);
+    while (!P.moved(it, rec)) { P.check(it, rec, P.answerOf(it, { parts: rec.parts.slice(0, rec.at) }, rec.at)); if (!P.next(it, rec)) break; }
   }
   function doActivities(state, pred) {
     W.ACTIVITIES.forEach(function (a) { if (pred(a)) state.progress.activities[a.id] = true; });

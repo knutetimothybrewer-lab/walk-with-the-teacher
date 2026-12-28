@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canon, answerHash } from '../js/canon.js';
 import { partHashes } from '../js/partmarks.js';
+import { partHash } from '../js/parts.js';
+import { needsSplit, splitQuestion, publicParts, partsForKey } from './split.js';
 import { obf } from '../js/obf.js';
 import { passingPaths } from '../js/chatmodel.js';
 import { sha256 } from '../js/sha256.js';
@@ -24,6 +26,7 @@ const mods = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
 const missions = [];
 for (const m of mods) missions.push((await import(`../authoring/${m}.js`)).default);
 const chat = (await import('../authoring/chat.js')).default;
+const PARTS = (await import('../authoring/parts.js')).default;
 
 const errors = [], warns = [];
 const err = (m) => errors.push(m);
@@ -93,6 +96,9 @@ for (const mi of missions) for (const st of stagesIn(mi.stages)) for (const q of
   seen.add(q.id); validate(q); q.mission = mi.id; q.stageKey = st.kind === 'q' ? st.q.id : st.id; all.push(q);
 }
 
+for (const q of all) if (needsSplit(q)) try { splitQuestion(q, PARTS[q.id]); } catch (e) { err(e.message); }
+for (const id of Object.keys(PARTS)) if (!all.some((q) => q.id === id && needsSplit(q))) err(`parts.js: ${id} is not a question with several decisions in this build`);
+
 // pool fairness: all items in a group must be equal in points and domain mix
 function itemPts(stage) { let p = 0; for (const q of qsOf(stage)) p += q.pts; return p; }
 function itemSec(stage) { let p = 0; for (const q of qsOf(stage)) p += q.sec; return p; }
@@ -138,6 +144,7 @@ function pubQ(q) {
   const o = {};
   for (const k of PUBLIC_Q) if (q[k] !== undefined) o[k] = q[k];
   if (!strip) { o.h = hashesFor(q); o.x = obf(q.explain, SALT + q.id); const ph = partHashes(SALT, q); if (ph) o.ph = ph; }
+  if (!strip && needsSplit(q)) Object.assign(o, publicParts(q, PARTS[q.id], (id, k, ans) => partHash(SALT, id, k, ans)));   // the server scores whole questions, so no parts there
   return o;
 }
 function pubStage(s) {
@@ -237,7 +244,7 @@ for (const mi of missions) {
     qb += `${q.prompt}\n\n`;
     const list = q.opts || q.choices || q.steps || q.items || [];
     for (const [k, t] of list) qb += `- (${k}) ${t}${(q.type === 'mc' || q.type === 'predict') && k === q.ans ? '  **← correct**' : ''}${q.type === 'multi' && q.ans.includes(k) ? '  **← correct**' : ''}\n`;
-    qb += `\n**Answer:** ${answerText(q)}\n\n**Why:** ${q.explain}\n`;
+    qb += `\n**Answer:** ${answerText(q)}\n\n${needsSplit(q) ? partsForKey(q, PARTS[q.id]) + '\n' : ''}**Why:** ${q.explain}\n`;
   }
 }
 fs.writeFileSync(path.join(root, 'teacher-private', 'QUESTION_BANK.md'), qb);

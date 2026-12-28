@@ -275,6 +275,63 @@ var W8Core = (function () {
     return null;
   }
 
+  /* ---------------------------------------------------------------------------------------- split questions */
+  /*
+   * A multi-part question whose bank entry has `split` (an ordered list of part ids) is asked ONE part at a time, with feedback
+   * after each part. Which questions are split is decided by the content alone; an item without `split` is graded all at once.
+   *   assign: one part per card (classify) or per box (match, label)     choices: the groups, or all the labels
+   *   multi : one part per option                                        choices: yes, no
+   *   order : one part per position, '#1' .. '#n-1' (the last step left over is placed for free)   choices: the steps left
+   * Tries per part: MAX_ATTEMPTS, but never more than the number of choices minus one. Credit per try is CREDIT, as for any
+   * question, and the parts share the item's points equally. Kept per part: { a: tries, ok, l, w: wrong choices so far }.
+   */
+  function partChoices(item, ref) {
+    var st = item.struct || {};
+    if (item.type === 'multi') return ['yes', 'no'];
+    if (item.type === 'order') {
+      var placed = setOf(item.key.order.slice(0, item.split.indexOf(ref)));
+      return st.stepIds.filter(function (id) { return !placed[id]; });
+    }
+    return st.fill === 'targets' ? st.cardIds : st.targetIds;
+  }
+  function partAnswer(item, ref) {
+    if (item.type === 'multi') return item.key.correct.indexOf(ref) >= 0 ? 'yes' : 'no';
+    if (item.type === 'order') return item.key.order[item.split.indexOf(ref)];
+    return item.key.map[ref];
+  }
+  /** Optional partHints: { ref: [hint1, hint2] } in the bank replace the item's hints where those would not fit the part. */
+  function partHint(item, ref, tries) { return (((item.partHints || {})[ref] || item.hints || [])[tries - 1]) || ''; }
+  function partTries(item, ref) { return Math.max(1, Math.min(MAX_ATTEMPTS, partChoices(item, ref).length - 1)); }
+  function partState(st, ref) { return (st && st.p && st.p[ref]) || { a: 0, ok: 0, l: 0, w: [] }; }
+  function currentPart(item, st) {
+    for (var i = 0; i < item.split.length; i++) { var p = partState(st, item.split[i]); if (!p.ok && !p.l) return i; }
+    return -1;
+  }
+  /** Grades one part and updates st, including the item's own totals. The answer must already be checked for shape. */
+  function gradePart(item, st, ref, choice) {
+    var p = partState(st, ref), n = item.split.length, sum = 0, right = 0;
+    st.p = st.p || {}; st.p[ref] = p;
+    p.a += 1; st.a += 1;
+    if (choice === partAnswer(item, ref)) p.ok = 1;
+    else { p.w.push(choice); if (p.a >= partTries(item, ref)) p.l = 1; }
+    item.split.forEach(function (r) { var q = partState(st, r); if (q.ok) { right++; sum += CREDIT[q.a - 1]; } });
+    st.c = sum / n; // never rounded here: points are rounded only after they are added up
+    if (currentPart(item, st) < 0) { if (right === n) st.ok = 1; else st.l = 1; }
+    return p;
+  }
+  /** What the page may see: tries, choices already ruled out, and the answer of a FINISHED part only. */
+  function partsView(item, st) {
+    var cur = currentPart(item, st), right = 0, done = 0;
+    var list = item.split.map(function (ref) {
+      var p = partState(st, ref), v = { id: ref, a: p.a, ok: p.ok, l: p.l, max: partTries(item, ref), tried: p.w.slice() };
+      if (p.ok) { right++; v.c = CREDIT[p.a - 1]; }
+      if (p.ok || p.l) { done++; v.ans = partAnswer(item, ref); }
+      else if (p.a) v.hint = partHint(item, ref, p.a);
+      return v;
+    });
+    return { cur: cur, total: list.length, done: done, right: right, list: list };
+  }
+
   /* ---------------------------------------------------------------------------------------- scoring */
   function computeResult(session, bank) {
     var pts = 0, possible = 0, answered = 0, byCh = {}, chOrder = [];
@@ -321,6 +378,12 @@ var W8Core = (function () {
     /* ---------- views ---------- */
     function itemView(session, bi, st) {
       var v = { a: 0, ok: 0, l: 0, c: null };
+      if (bi.split) {
+        v.parts = partsView(bi, st);
+        if (st) { v.a = st.a; v.ok = st.ok ? 1 : 0; v.l = st.l ? 1 : 0; }
+        if (v.ok || v.l) { v.c = st.c; v.ex = bi.explanation || ''; }
+        return v;
+      }
       if (!st) return v;
       v.a = st.a || 0; v.ok = st.ok ? 1 : 0; v.l = st.l ? 1 : 0;
       var done = v.ok || v.l;
@@ -506,19 +569,21 @@ var W8Core = (function () {
         if (rid && st.rid === rid && st.last) {
           // A retried request (the first answer was lost on the way back). Rebuild the full reply from the bank; only a compact copy is stored.
           var dup = clone(st.last); dup.duplicate = true; dup.serverNow = t; dup.deadline = s.deadline;
-          if (dup.hintLevel) dup.hint = (bi.hints || [])[dup.hintLevel - 1] || null;
+          if (dup.hintLevel) dup.hint = dup.part ? partHint(bi, dup.part, dup.hintLevel) : (bi.hints || [])[dup.hintLevel - 1] || null;
           if (st.ok || st.l) dup.explanation = bi.explanation || '';
           if (st.fb) dup.narrative = st.fb;
           dup.state = itemView(s, bi, st);
           return dup;
         }
-        if (st.ok || st.l) {
+        var partRef = bi.split && req.response ? String(req.response.part) : '', partSt = bi.split ? partState(st, partRef) : null;
+        if (st.ok || st.l || (partSt && (partSt.ok || partSt.l))) {
           return { itemId: id, alreadyDone: true, state: itemView(s, bi, st), serverNow: t, deadline: s.deadline };
         }
         if (bi.unlockAfter && !s.preview) {
           var prev = s.items[bi.unlockAfter];
           if (!prev || !(prev.ok || prev.l)) fail('STAGE_LOCKED', 'Finish the earlier step first.');
         }
+        if (bi.split) return submitPart(s, bi, st, req, rid, t);
         var problem = validateResponse(bi, req.response);
         if (problem) fail('BAD_RESPONSE', problem);
 
@@ -556,6 +621,33 @@ var W8Core = (function () {
         return res;
       });
     };
+
+    /** One part of a split question. Same reply shape as a whole question: `locked` and `creditEarned` are about the part. */
+    function submitPart(s, bi, st, req, rid, t) {
+      var ref = String((req.response && req.response.part) || ''), choice = req.response && req.response.choice, i = currentPart(bi, st);
+      if (bi.split.indexOf(ref) < 0) fail('BAD_RESPONSE', 'This question has changed. Reload the page and try again.');
+      if (bi.split[i] !== ref) fail('BAD_RESPONSE', 'Answer part ' + (i + 1) + ' first.');
+      if (!isStr(choice) || partChoices(bi, ref).indexOf(choice) < 0) fail('BAD_RESPONSE', 'Choose one of the answers, then press Check.');
+      if (partState(st, ref).w.indexOf(choice) >= 0) fail('BAD_RESPONSE', 'You already tried that one. Choose a different answer.');
+      var p = gradePart(bi, st, ref, choice), max = partTries(bi, ref), done = p.ok || p.l;
+      var res = {
+        itemId: bi.id, part: ref, correct: !!p.ok, attempt: p.a, serverNow: t, deadline: s.deadline,
+        attemptsRemaining: done ? 0 : max - p.a, locked: !!p.l, creditEarned: p.ok ? CREDIT[p.a - 1] : p.l ? 0 : null
+      };
+      if (!done) { res.hint = partHint(bi, ref, p.a); res.hintLevel = p.a; }
+      if (st.ok || st.l) res.explanation = bi.explanation || '';
+      st.ts = t; st.rid = rid || undefined;
+      res.state = itemView(s, bi, st);
+      st.last = clone(res); delete st.last.state; delete st.last.explanation; delete st.last.hint;
+      if (req.pos && typeof req.pos === 'object') s.pos = cleanPos(req.pos);
+      s.lastActionAt = t; s.dirty = true;
+      store.saveSession(s);
+      store.appendResponse({
+        ts: t, studentId: s.studentId, block: s.block, epoch: s.epoch || 1, itemId: bi.id, attempt: p.a,
+        correct: p.ok ? 1 : 0, credit: res.creditEarned, response: { part: ref, choice: choice }, reqId: rid, preview: s.preview ? 1 : 0
+      });
+      return res;
+    }
 
     function cleanPos(p) {
       return { ch: cleanText(p.ch, 24), unit: cleanText(p.unit, 40), item: cleanText(p.item, 24) };
@@ -899,7 +991,7 @@ var W8Core = (function () {
             if ((s.itemSet || []).indexOf(id) < 0) return;
             var st = s.items[id], ia = itemAcc[id];
             ia.n++;
-            if (st) { ia.attempts += st.a || 0; ia.credit += st.c || 0; if (st.l) ia.locked++; if (st.ok && st.a === 1) ia.first++; }
+            if (st) { var np = (bank.items[id].split || [0]).length; ia.attempts += (st.a || 0) / np; ia.credit += st.c || 0; if (st.l && !st.c) ia.locked++; if (st.ok && st.a === np) ia.first++; }
           });
         }
       });
@@ -1088,6 +1180,8 @@ function createSheetsStore_() {
         rows.forEach(function (r) {
           var j = parse(r[6]); if (!j) return;
           bank.items[String(r[0])] = { id: String(r[0]), chapter: r[1], type: r[2], points: Number(r[3]), order: Number(r[4]), unlockAfter: r[5] ? String(r[5]) : null, struct: j.struct, key: j.key, hints: j.hints, explanation: j.explanation, feedback: j.feedback || null };
+          if (j.split) bank.items[String(r[0])].split = j.split;
+          if (j.partHints) bank.items[String(r[0])].partHints = j.partHints;
         });
         var s = JSON.stringify(bank), chunks = Math.ceil(s.length / 90000);
         try { for (var c = 0; c < chunks; c++) cache.put('bank:' + c, s.slice(c * 90000, (c + 1) * 90000), W8_CACHE_TTL); cache.put('bank:n', String(chunks), W8_CACHE_TTL); } catch (e) { /* best effort */ }
@@ -1333,7 +1427,7 @@ function seedItemBank() {
   var seed = ITEM_BANK_SEED, ids = Object.keys(seed.items).sort(function (a, b) { return seed.items[a].order - seed.items[b].order; });
   var sh = w8Ensure_(W8_TABS.BANK), n = ids.length;
   sh.getRange(2, 1, Math.max(sh.getMaxRows() - 1, n), 7).clearContent();
-  var rows = ids.map(function (id) { var b = seed.items[id]; return [id, b.chapter, b.type, b.points, b.order, b.unlockAfter || '', JSON.stringify({ struct: b.struct, key: b.key, hints: b.hints, explanation: b.explanation, feedback: b.feedback || null })]; });
+  var rows = ids.map(function (id) { var b = seed.items[id]; return [id, b.chapter, b.type, b.points, b.order, b.unlockAfter || '', JSON.stringify({ struct: b.struct, key: b.key, hints: b.hints, explanation: b.explanation, feedback: b.feedback || null, split: b.split, partHints: b.partHints })]; }); // split and partHints only exist on questions asked in parts
   sh.getRange(2, 1, n, 7).setValues(rows);
   PropertiesService.getScriptProperties().setProperty('BANK_META', JSON.stringify(seed.meta));
   CacheService.getScriptCache().removeAll(['bank:n', 'bank:0', 'bank:1', 'bank:2', 'bank:3', 'bank:4']);

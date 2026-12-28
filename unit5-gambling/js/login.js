@@ -107,13 +107,14 @@ export function renderBriefing(root) {
       h('ul', null,
         h('li', null, md(`**You have a maximum of 90 minutes.** The clock starts only when you press *Begin Assessment*. Most students need about 45 to 60 minutes. The timer is kept by the server, so refreshing, closing the tab, or switching tabs does not pause or reset it.`)),
         h('li', null, md('**Six case files** (chapters) with six short simulations. Each question is worth points and every simulation feeds real questions.')),
-        h('li', null, md('**Three attempts per question.** Press *Check answer* to submit an attempt. Incomplete answers never use an attempt. You get a hint after a miss, and an explanation if a question locks.')),
+        CONFIG.static ? h('li', null, md('**One small question at a time.** Most questions have a few short parts. Press *Check answer* and you see right away if that part is right. You get up to three tries: two if there are only three choices, and one for Yes or No. A miss with a try left gives you a hint.'))
+          : h('li', null, md('**Three attempts per question.** Press *Check answer* to submit an attempt. Incomplete answers never use an attempt. You get a hint after a miss, and an explanation if a question locks.')),
         h('li', null, md(CONFIG.static ? '**Your work saves in this browser** after every answer. Use the same computer and browser until you finish. At the end, **take a screenshot** of the results page (with your name) and turn it in.' : '**Your work saves automatically** after every answer. If something goes wrong, sign in again with the same information and carry on.')),
-        h('li', null, md('**At 0:00** your finished answers are submitted automatically and the assessment locks. Unanswered questions earn 0.')),
+        h('li', null, md('**At 0:00** your finished answers are submitted automatically and the assessment locks. Anything not finished earns 0.')),
         h('li', null, md('Everything with a **FICTIONAL** label is invented. Tokens are pretend. A calculator and a formula sheet are in the top bar.'))),
-      h('table', { class: 'credit-table', 'aria-label': 'Credit for each attempt' }, h('thead', null, h('tr', null, h('th', null, 'Correct on'), h('th', null, 'Credit'))),
-        h('tbody', null, [['1st attempt', '100%'], ['2nd attempt', '85%'], ['3rd attempt', '75%'], ['Not correct after 3', '0%']].map((r) => h('tr', null, h('td', null, r[0]), h('td', null, h('strong', null, r[1])))))),
-      h('p', { class: 'muted small' }, 'Questions with several parts give partial credit using the same 100 / 85 / 75 scale.'),
+      h('table', { class: 'credit-table', 'aria-label': 'Credit for each try' }, h('thead', null, h('tr', null, h('th', null, 'Correct on'), h('th', null, 'Credit'))),
+        h('tbody', null, [['1st try', '100%'], ['2nd try', '85%'], ['3rd try', '75%'], ['Not correct', '0%']].map((r) => h('tr', null, h('td', null, r[0]), h('td', null, h('strong', null, r[1])))))),
+      h('p', { class: 'muted small' }, CONFIG.static ? 'The parts of a question share its points equally, so you keep the points for every part you get right.' : 'Questions with several parts give partial credit using the same 100 / 85 / 75 scale.'),
       h('div', { class: 'row', style: 'margin-top:1rem' }, beginBtn, h('button', { class: 'btn-link', type: 'button', onclick: () => { store.del('u5.sess'); S.sess = null; nav.go('login'); } }, 'Not you? Sign out')))));
 }
 

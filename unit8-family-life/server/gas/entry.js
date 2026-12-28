@@ -152,7 +152,7 @@ function seedItemBank() {
   var seed = ITEM_BANK_SEED, ids = Object.keys(seed.items).sort(function (a, b) { return seed.items[a].order - seed.items[b].order; });
   var sh = w8Ensure_(W8_TABS.BANK), n = ids.length;
   sh.getRange(2, 1, Math.max(sh.getMaxRows() - 1, n), 7).clearContent();
-  var rows = ids.map(function (id) { var b = seed.items[id]; return [id, b.chapter, b.type, b.points, b.order, b.unlockAfter || '', JSON.stringify({ struct: b.struct, key: b.key, hints: b.hints, explanation: b.explanation, feedback: b.feedback || null })]; });
+  var rows = ids.map(function (id) { var b = seed.items[id]; return [id, b.chapter, b.type, b.points, b.order, b.unlockAfter || '', JSON.stringify({ struct: b.struct, key: b.key, hints: b.hints, explanation: b.explanation, feedback: b.feedback || null, split: b.split, partHints: b.partHints })]; }); // split and partHints only exist on questions asked in parts
   sh.getRange(2, 1, n, 7).setValues(rows);
   PropertiesService.getScriptProperties().setProperty('BANK_META', JSON.stringify(seed.meta));
   CacheService.getScriptCache().removeAll(['bank:n', 'bank:0', 'bank:1', 'bank:2', 'bank:3', 'bank:4']);

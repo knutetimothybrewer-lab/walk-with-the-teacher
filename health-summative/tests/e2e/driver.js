@@ -3,6 +3,7 @@
    it expects. The expected score does NOT call the app's grading code. */
 import content from '../../content/index.js';
 import cfg from '../../config.js';
+import { inParts, partCount, partTries, rightChoice, plain } from '../partKey.js';
 
 /* ---------- independent expectations (do not import js/engine) ---------- */
 export function subpartCount(it) {
@@ -80,6 +81,7 @@ export async function answerItem(page, it, mode) {
   }
   if (mode === 'skip') mode = 'perfect';
   const wantWrong = { perfect: 0, second: 1, third: 2, fail: 3 }[mode];
+  if (inParts(it)) return answerParts(page, it, wantWrong);
   const attempts = [];
   const finalAttempt = () => attempts.length >= cfg.maxAttempts;
 
@@ -165,9 +167,31 @@ export async function answerItem(page, it, mode) {
   return { attempts, skipped: false };
 }
 
+/** Answer a question one part at a time: `wantWrong` wrong tries on every part (as many as it allows), then the right one.
+ *  Returns {parts: [try it was solved on, or 0], attempts: []}. */
+async function answerParts(page, it, wantWrong) {
+  const art = article(page, it.id), n = partCount(it), max = partTries(it, cfg), wrong = Math.min(wantWrong, max);
+  const check = art.locator('.item-foot button.btn-primary', { hasText: /^Check$/ });
+  const parts = [];
+  for (let k = 0; k < n; k++) {
+    await art.locator('.part-count', { hasText: `Part ${k + 1} of ${n}` }).waitFor();
+    const right = rightChoice(it, await art.locator('.part-text').innerText());
+    const labels = (await art.locator('.part-body .opt').evaluateAll(els => els.map(e => [e.dataset.opt, e.querySelector('.otext').firstChild.textContent])));
+    const wrongOpts = labels.filter(([, t]) => plain(t) !== right).map(([o]) => o), rightOpt = labels.find(([, t]) => plain(t) === right)[0];
+    for (const o of [...wrongOpts.slice(0, wrong), ...(wrong < max ? [rightOpt] : [])]) {
+      await art.locator(`.part-body .opt[data-opt="${o}"]`).click();
+      await check.click();
+    }
+    parts.push(wrong < max ? wrong + 1 : 0);
+    if (k < n - 1) { await page.mouse.move(1, 1); await art.locator('.item-foot button.btn-primary', { hasText: 'Next part' }).click(); }
+  }
+  return { attempts: [], parts, skipped: false };
+}
+
 export function expectedEarned(it, res) {
   const pts = itemPoints(it);
   if (res.skipped) return pts;
+  if (res.parts) return pts * res.parts.reduce((t, n) => t + (n ? CREDIT[n - 1] : 0), 0) / res.parts.length;
   let best = 0;
   res.attempts.forEach((f, i) => { best = Math.max(best, pts * f * (CREDIT[i] ?? 0)); });
   return best;

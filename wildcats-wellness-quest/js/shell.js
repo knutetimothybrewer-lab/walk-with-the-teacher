@@ -31,7 +31,7 @@
     var cur = state.progress.pos.m, ol = h('ol');
     W.MISSIONS.forEach(function (m) {
       var st = P.missionStatus(state, m.id), unlocked = App().unlocked(m.id), done = m.id === 0 ? !!state.progress.activities.tutorial : st.complete;
-      ol.appendChild(h('li', h('button.pip' + (m.id === cur && state.progress.view === 'stage' ? '.cur' : '') + (done ? '.done' : '') + (unlocked ? '' : '.lock'), { type: 'button', 'aria-disabled': unlocked ? null : 'true', 'aria-label': (m.id ? 'Mission ' + m.id + ': ' : '') + m.title + (done ? ', submitted' : unlocked ? '' : ', locked'), onclick: function () { App().openMission(m.id); } },
+      ol.appendChild(h('li', h('button.pip' + (m.id === cur && state.progress.view === 'stage' ? '.cur' : '') + (done ? '.done' : '') + (unlocked ? '' : '.lock'), { type: 'button', 'aria-disabled': unlocked ? null : 'true', 'aria-label': (m.id ? 'Mission ' + m.id + ': ' : '') + m.title + (done ? ', finished' : unlocked ? '' : ', locked'), onclick: function () { App().openMission(m.id); } },
         h('span.n', done ? A.iconEl('check') : unlocked ? String(m.id) : A.iconEl('lock')), h('span', m.short || m.title))));
     });
     ol.appendChild(h('li', h('button.pip' + (state.progress.view === 'review' || state.progress.view === 'results' ? '.cur' : '') + (state.session.status === 'SUBMITTED' ? '.done' : App().canReview() ? '' : '.lock'), { type: 'button', onclick: function () { App().go({ view: state.session.status === 'SUBMITTED' ? 'results' : 'review' }); } }, h('span.n', A.iconEl('flag')), h('span', state.session.status === 'SUBMITTED' ? 'Results' : 'Submit'))));
@@ -41,15 +41,15 @@
   /* ---------- campus map ---------- */
   Sh.map = function (state, ro) {
     var wrap = h('div.page'), cur = state.progress.pos.m, comp = P.completion(state);
-    wrap.appendChild(h('div.stagehead', h('div', h('div.crumb', 'Wildcat High'), h('h1#stage-title', { tabindex: '-1' }, 'Campus map')), h('div.chip.brand', comp.done + ' of ' + comp.total + ' required activities submitted')));
-    wrap.appendChild(h('p.lead', ro ? 'Your assessment is submitted. You can still open any mission to read your work and the explanations.' : 'Pick your next mission. A mission opens once the one before it is submitted, whether or not every answer was right.'));
+    wrap.appendChild(h('div.stagehead', h('div', h('div.crumb', 'Wildcat High'), h('h1#stage-title', { tabindex: '-1' }, 'Campus map')), h('div.chip.brand', comp.done + ' of ' + comp.total + ' required activities finished')));
+    wrap.appendChild(h('p.lead', ro ? 'Your assessment is submitted. You can still open any mission to read your work and the explanations.' : 'Pick your next mission. A mission opens once the one before it is finished, whether or not every answer was right.'));
     var mw = h('div.mapwrap'); mw.appendChild(U.svg(A.campus()));
     var walkerEl;
     for (var k = 0; k <= 7; k++) (function (k) {
       var m = W.MISSION[k], node = A.NODES[k], st = P.missionStatus(state, k), unlocked = App().unlocked(k), done = k === 0 ? !!state.progress.activities.tutorial : st.complete;
       if (k === 0) return;
-      var b = h('button.nodebtn' + (done ? '.done' : '') + (!unlocked ? '.lock' : '') + (k === cur && !done ? '.cur' : ''), { type: 'button', style: { left: node.x + '%', top: node.y + '%' }, 'aria-disabled': unlocked ? null : 'true', 'aria-label': 'Mission ' + k + ': ' + m.title + ' at the ' + m.placeName + (done ? ', submitted' : unlocked ? '' : ', locked'),
-        onclick: function () { if (!unlocked) { UI.toast('Submit all the work in Mission ' + (k - 1) + ' first.', 'bad'); return; } Sh.walkTo(mw, walkerEl, k); } }, done ? A.iconEl('check') : unlocked ? String(k) : A.iconEl('lock'));
+      var b = h('button.nodebtn' + (done ? '.done' : '') + (!unlocked ? '.lock' : '') + (k === cur && !done ? '.cur' : ''), { type: 'button', style: { left: node.x + '%', top: node.y + '%' }, 'aria-disabled': unlocked ? null : 'true', 'aria-label': 'Mission ' + k + ': ' + m.title + ' at the ' + m.placeName + (done ? ', finished' : unlocked ? '' : ', locked'),
+        onclick: function () { if (!unlocked) { UI.toast('Finish Mission ' + (k - 1) + ' first.', 'bad'); return; } Sh.walkTo(mw, walkerEl, k); } }, done ? A.iconEl('check') : unlocked ? String(k) : A.iconEl('lock'));
       mw.appendChild(b);
       mw.appendChild(h('div.nodelabel', { style: { left: node.x + '%', top: 'calc(' + node.y + '% + 34px)' }, 'aria-hidden': 'true' }, m.placeName));
     })(k);
@@ -60,7 +60,7 @@
     W.MISSIONS.forEach(function (m) {
       if (!m.id) return; var st = P.missionStatus(state, m.id), unlocked = App().unlocked(m.id), done = st.complete;
       list.appendChild(h('div.maprow' + (done ? '.done' : '') + (m.id === cur && !done ? '.cur' : '') + (!unlocked ? '.lock' : ''), h('div.num', done ? A.iconEl('check') : String(m.id)),
-        h('div', h('b', m.title), h('div.small.muted', m.placeName + ' · about ' + m.est + ' min · ' + st.done + ' of ' + st.total + ' steps submitted')),
+        h('div', h('b', m.title), h('div.small.muted', m.placeName + ' · about ' + m.est + ' min · ' + st.done + ' of ' + st.total + ' questions and activities finished')),
         UI.btn(done ? (ro ? 'Review' : 'Revisit') : unlocked ? (st.done ? 'Continue' : 'Start') : 'Locked', { cls: unlocked && !done ? 'primary' : '', disabled: !unlocked, icon: unlocked ? 'right' : 'lock', onclick: function () { App().openMission(m.id); } })));
     });
     wrap.appendChild(list);
@@ -91,12 +91,12 @@
       var box = h('div.card.flat', h('div.row.between', h('h3', 'Mission ' + m.id + ' · ' + m.title), h('span.chip.brand', U.fmt1(b.earned) + ' / ' + b.max + ' pts so far')));
       var ul = h('ul', { style: { listStyle: 'none', padding: 0, margin: '8px 0 0' } });
       items.forEach(function (it) {
-        var rec = st.items[it.id], status = !rec || !rec.attempts.length ? ['Not started', ''] : rec.finalized ? ['Submitted · ' + U.fmt1(rec.best) + '/' + it.pts, 'ok'] : ['In review', 'warn'];
+        var rec = st.items[it.id], t = rec && P.tally(it, rec), status = !P.hasTries(rec) && !(rec && rec.finalized) ? ['Not started', ''] : rec.finalized ? [P.resultText(t) + ' · ' + U.fmt1(rec.best) + '/' + it.pts, t.right === t.n ? 'ok' : 'warn'] : ['Part ' + Math.min(rec.at + 1, t.n) + ' of ' + t.n, 'warn'];
         ul.appendChild(h('li', { style: { display: 'flex', justifyContent: 'space-between', gap: '8px', padding: '4px 0', borderBottom: '1px solid var(--line)', alignItems: 'center' } }, h('span.small', it.topic + ' (' + it.id.replace('m', '').split('.').slice(1).join('.') + ')'), h('span.row', UI.chip(status[0], status[1]), UI.btn('Open', { cls: 'sm', onclick: function () { modal.close(); App().go({ m: it.m, s: it.st }); } }))));
       });
       box.appendChild(ul); body.appendChild(box);
     });
-    var modal = UI.modal({ title: 'My work', wide: true, body: [h('p.small.muted', 'Everything you have submitted, with the points each item has earned so far. Open an item to read your answer and, once it is finished, the explanation.'), body], actions: [UI.btn('Close', { cls: 'primary', onclick: function () { modal.close(); } })] });
+    var modal = UI.modal({ title: 'My work', wide: true, body: [h('p.small.muted', 'Every question, with the points it has earned so far. Open one to read your answers and, once it is finished, the explanation.'), body], actions: [UI.btn('Close', { cls: 'primary', onclick: function () { modal.close(); } })] });
   };
 
   /* ---------- settings + recovery files ---------- */
@@ -109,7 +109,7 @@
     var pace = h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', fontWeight: '600' } }, h('input', { type: 'checkbox', checked: st.settings.pacing, onchange: function (e) { st.settings.pacing = e.target.checked; App().save(true); App().render(); } }), 'Show a pacing guide (guidance only)');
     var file = h('input', { type: 'file', accept: 'application/json,.json', style: { display: 'none' }, id: 'import-file', onchange: function (e) { var f = e.target.files && e.target.files[0]; if (f) { var r = new FileReader(); r.onload = function () { Sh.importText(String(r.result)); }; r.onerror = function () { Sh.importText(''); }; r.readAsText(f); } e.target.value = ''; } });
     body.appendChild(mot); body.appendChild(txt); body.appendChild(pace);
-    body.appendChild(h('div.card.flat', h('h3', 'Recovery file'), h('p.small', 'A recovery file lets you restore your work if this browser’s saved data is cleared. It is for recovery only. It can never start you over or lower your attempt counts.'),
+    body.appendChild(h('div.card.flat', h('h3', 'Recovery file'), h('p.small', 'A recovery file lets you restore your work if this browser’s saved data is cleared. It is for recovery only. It can never start you over or give tries back.'),
       h('div.row', UI.btn('Download recovery file', { icon: 'download', onclick: function () { Sh.downloadRecord(); } }), UI.btn('Load a recovery file', { icon: 'upload', onclick: function () { file.click(); } }), file)));
     if (St.passcodeConfigured() && !W.Teacher.active) {
       var rpw = h('input.txt', { type: 'password', id: 'set-reset-code', autocomplete: 'off', 'aria-label': 'Teacher reset code', placeholder: 'Teacher code', 'data-fk': 'set-reset-code' });
@@ -119,7 +119,7 @@
         var r = (rh && rv && U.constEq(U.sha256hex('wwq-v1|reset|' + rv), rh)) ? { ok: true } : St.attemptPasscode(rpw.value); rpw.value = '';
         if (r.locked) { rmsg.textContent = 'Too many wrong entries. Try again in ' + r.wait + ' seconds.'; UI.announce(rmsg.textContent); return; }
         if (!r.ok) { rmsg.textContent = 'That teacher code is not correct.'; UI.announce(rmsg.textContent); return; }
-        var ns = St.teacherReset(App().state); App().state = ns; Views.sel = null; W.Vis.openTab = {}; W.Vis.seenTabs = {}; IU.reconsider = {}; Sh.pdraft = {}; Sh.pchecked = {};
+        var ns = St.teacherReset(App().state); App().state = ns; W.Vis.openTab = {}; W.Vis.seenTabs = {}; IU.look = null;
         modal.close(); UI.applyMotion(); UI.applyText(); App().go({ m: 0, s: '0.1' }); UI.toast('Attempt reset. Back to the start.', 'ok', 6000);
       } });
       rpw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); rgo.click(); } });
@@ -145,18 +145,12 @@
   Sh.review = function (state, ro) {
     var wrap = h('div.page.narrow'), can = St.canSubmit(state), comp = P.completion(state), tot = P.totals(state);
     wrap.appendChild(h('div.stagehead', h('div', h('div.crumb', 'Final step'), h('h1#stage-title', { tabindex: '-1' }, 'Review and submit'))));
-    wrap.appendChild(h('p.lead', 'Check that every required activity is submitted. You can still go back and change anything that is not finished.'));
-    var list = h('div.card.stack-sm', h('div.row.between', h('h2', 'Required work'), h('span.chip.' + (can.ok ? 'ok' : 'warn'), comp.done + ' of ' + comp.total + ' submitted')));
+    wrap.appendChild(h('p.lead', 'Check that every required activity is finished. You can still go back to anything that is not.'));
+    var list = h('div.card.stack-sm', h('div.row.between', h('h2', 'Required work'), h('span.chip.' + (can.ok ? 'ok' : 'warn'), comp.done + ' of ' + comp.total + ' finished')));
     W.MISSIONS.forEach(function (m) { var s = P.missionStatus(state, m.id); if (!s.total) return; list.appendChild(h('div.row.between', { style: { borderBottom: '1px solid var(--line)', padding: '6px 0' } }, h('span', (m.id ? 'Mission ' + m.id + ' · ' : '') + m.title), h('span.row', UI.chip(s.done + ' / ' + s.total, s.complete ? 'ok' : 'warn'), s.complete ? null : UI.btn('Go', { cls: 'sm', onclick: function () { var first = m.stages.filter(function (x) { return !Views.stageDone(x, state); })[0] || m.stages[0]; App().go({ m: m.id, s: first.id }); } })))); });
     wrap.appendChild(list);
     var open = (can.openItems || []).concat(can.openChecks || []);
-    if (open.length) wrap.appendChild(h('div.callout.warn', { style: { marginTop: '16px' } }, A.iconEl('alert'), h('div', h('b', open.length + ' item' + (open.length === 1 ? ' is' : 's are') + ' not finished yet. '), 'Submitting is available after every required item is submitted and finished (you may finish an item at any time by keeping your score).')));
-    // unused retries (kept items)
-    var unused = W.ITEMS.filter(function (it) { var r = state.items[it.id]; return r && P.canReopen(it, r); });
-    if (unused.length) {
-      var ul = h('ul', { style: { margin: '8px 0 0', paddingLeft: '20px' } }); unused.forEach(function (it) { var r = state.items[it.id]; ul.appendChild(h('li', h('span', it.topic + ' (' + P.attemptsLeft(it, r) + ' attempt' + (P.attemptsLeft(it, r) === 1 ? '' : 's') + ' left, best ' + U.fmt1(r.best) + '/' + it.pts + ') '), UI.btn('Reopen to retry', { cls: 'sm', onclick: function () { P.reopen(it, r); App().save(true); App().go({ m: it.m, s: it.st }); } }))); });
-      wrap.appendChild(h('div.callout.info', { style: { marginTop: '16px' } }, A.iconEl('info'), h('div', h('b', 'Unused retry opportunities (' + unused.length + '). '), 'You chose to keep these scores. You may reopen any of them now. After you submit, they can no longer be changed.', ul)));
-    }
+    if (open.length) wrap.appendChild(h('div.callout.warn', { style: { marginTop: '16px' } }, A.iconEl('alert'), h('div', h('b', open.length + ' question' + (open.length === 1 ? ' is' : 's are') + ' not finished yet. '), 'You can submit after every part of every question is done.')));
     wrap.appendChild(h('div.callout.bad', { style: { marginTop: '16px' } }, A.iconEl('lock'), h('div', h('b', 'Submitting locks your assessment. You will not be able to change answers or start over without a teacher reset.'), h('p.small', 'Your score is calculated from your recorded answers, you see your results right away, and a locked record is saved on this device.'))));
     var ack = h('input', { type: 'checkbox', id: 'ack', 'data-fk': 'ack', onchange: function () { btn.disabled = !(can.ok && ack.checked) || App().submitting; } });
     var btn = UI.btn('Submit my assessment', { cls: 'danger big', icon: 'lock', disabled: true, id: 'btn-final', onclick: function () { Sh.confirmSubmit(btn); } });
@@ -205,7 +199,7 @@
     wrap.appendChild(h('div.lockbanner.noprint', A.iconEl('lock'), h('div', h('b', 'Submitted and locked. '), 'This report is read-only. You can view explanations and download your results, but answers cannot be changed.')));
     wrap.appendChild(h('div.stagehead', h('div', h('div.crumb', 'Wildcats Wellness Quest · Final results'), h('h1#stage-title', { tabindex: '-1' }, 'Your results')),
       h('div.row.noprint', UI.btn('Download results (JSON)', { icon: 'download', cls: 'primary', onclick: Sh.downloadRecord }), UI.btn('Print / Save as PDF', { icon: 'print', onclick: function () { root.print(); } }), UI.btn('Review my answers', { icon: 'eye', onclick: function () { App().go({ m: 1, s: '1.1' }); } }))));
-    if (state.session.timedOut) wrap.appendChild(h('div.callout.warn', { style: { marginBottom: '16px' } }, A.iconEl('alert'), h('div', h('b', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unanswered counts as 0.')));
+    if (state.session.timedOut) wrap.appendChild(h('div.callout.warn', { style: { marginBottom: '16px' } }, A.iconEl('alert'), h('div', h('b', 'Time limit reached. '), 'Your time ran out, so your work was locked automatically. Every part you checked still counts. Anything unanswered counts as 0.')));
     if (W.Sync.enabled() && !W.Teacher.active) wrap.appendChild(Sh.syncCard());
     if (Sh.isStatic()) {
       wrap.appendChild(h('div.shot-banner', { role: 'status' }, A.iconEl('check'), h('div', h('b', 'Take a screenshot of this box now. '), 'Turn it in the way your teacher tells you. Nothing is sent automatically.')));
@@ -220,8 +214,8 @@
     var letter = rep.scores.letter ? h('div.sub', 'Letter grade (teacher-configured): ', h('b', rep.scores.letter)) : null;
     wrap.appendChild(h('div.score-hero.stagger',
       h('div.card', h('div.lbl', 'Assessment score'), scoreNum, h('div.sub', h('b', rep.scores.percentDisplay + '%'), ' of 100 automatically scored points'), letter, h('div.xs.muted', { style: { marginTop: '6px' } }, rep.scores.rounding + ' No points are pending or reviewed by hand.')),
-      h('div.card', h('div.lbl', 'Completion'), h('div.num', rep.completion.percent.toFixed(0), h('small', '%')), h('div.sub', rep.completion.done + ' of ' + rep.completion.total + ' required activities submitted. Completion is separate from the grade.')),
-      h('div.card', h('div.lbl', 'First-attempt evidence'), h('div.num', U.fmt1(rep.firstAttemptEvidence.points), h('small', ' / 100')), h('div.sub', 'What your first answers earned, before any retries. Kept separately in your report.'))));
+      h('div.card', h('div.lbl', 'Completion'), h('div.num', rep.completion.percent.toFixed(0), h('small', '%')), h('div.sub', rep.completion.done + ' of ' + rep.completion.total + ' required activities finished. Completion is separate from the grade.')),
+      h('div.card', h('div.lbl', 'First-try evidence'), h('div.num', U.fmt1(rep.firstAttemptEvidence.points), h('small', ' / 100')), h('div.sub', 'Points from the parts you got right on the first try.'))));
     var nums = scoreNum.firstChild; UI.count(nums, rep.scores.earnedPoints, 900, U.fmt1);
     // missions
     var mb = h('div.card', h('h2', 'Mission breakdown'));
@@ -231,12 +225,12 @@
       h('div.card', h('h2', 'Strengths'), rep.strengths.length ? h('ul', rep.strengths.map(function (s) { return h('li', s); })) : h('p.small', 'Your strongest areas will show here when a topic reaches 85% or more of its points.')),
       h('div.card', h('h2', 'Targeted next steps'), rep.nextSteps.length ? h('ul', rep.nextSteps.map(function (n) { return h('li', h('b', n.group + ': '), n.step); })) : h('p.small', 'No topic is below 70%. Keep applying evidence and STOP in real situations.')));
     wrap.appendChild(col);
-    wrap.appendChild(h('div.card', { style: { marginTop: '16px' } }, h('h2', 'Attempt usage'), h('p', 'You used ', h('b', rep.attemptUsage.attemptsUsed + ' of ' + rep.attemptUsage.attemptsAllowed), ' permitted attempts. ' + rep.attemptUsage.itemsFinalizedWithUnusedRetries + ' item(s) were finished with retries unused. Retry caps: ' + rep.policy.caps.map(function (c) { return Math.round(c * 100) + '%'; }).join(' / ') + '. Your best score on each item was kept.')));
+    wrap.appendChild(h('div.card', { style: { marginTop: '16px' } }, h('h2', 'Tries used'), h('p', 'You used ', h('b', String(rep.attemptUsage.attemptsUsed)), ' tries on ' + rep.items.reduce(function (n, i) { return n + i.partsTotal; }, 0) + ' question parts. A right answer earned ' + rep.policy.caps.map(function (c, i) { return Math.round(c * 100) + '% on try ' + (i + 1); }).join(', ') + '.')));
     // topics
     var tb = h('table.itemtable', h('thead', h('tr', h('th', 'Topic'), h('th', 'Points'), h('th', 'Share'))), h('tbody', rep.topics.map(function (t) { return h('tr', h('td', t.group), h('td', U.fmt1(t.earned) + ' / ' + t.max), h('td', Math.round(t.earned / t.max * 100) + '%')); })));
     wrap.appendChild(h('details.card', { style: { marginTop: '16px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: '800' } }, 'Breakdown by topic'), tb));
-    var it = h('table.itemtable', h('thead', h('tr', h('th', 'Item'), h('th', 'Attempts'), h('th', 'First try'), h('th', 'Final'))), h('tbody', rep.items.map(function (i) { return h('tr', h('td', i.id + ' · ' + i.topic), h('td', i.attempts.length + ' / ' + i.attemptLimit), h('td', i.firstAttempt ? U.fmt1(i.firstAttempt.points) : '—'), h('td', U.fmt1(i.best) + ' / ' + i.pts)); })));
-    wrap.appendChild(h('details.card', { style: { marginTop: '16px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: '800' } }, 'Every item: attempts, first try and final points'), it));
+    var it = h('table.itemtable', h('thead', h('tr', h('th', 'Question'), h('th', 'Result'), h('th', 'First try'), h('th', 'Points'))), h('tbody', rep.items.map(function (i) { return h('tr', h('td', i.id + ' · ' + i.topic), h('td', i.result.charAt(0).toUpperCase() + i.result.slice(1)), h('td', U.fmt1(i.firstPoints)), h('td', U.fmt1(i.best) + ' / ' + i.pts)); })));
+    wrap.appendChild(h('details.card', { style: { marginTop: '16px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: '800' } }, 'Every question: result, first-try points and final points'), it));
     var pl = state.reflections && state.reflections.plan;
     if (pl && pl.saved && W.PLAN.ready(pl)) {
       var PL = W.PLAN;
@@ -252,25 +246,13 @@
   };
 
   /* ---------- optional practice (after submission; never scored) ---------- */
-  Sh.pdraft = {}; Sh.pchecked = {};
   Sh.practiceSection = function (state) {
+    var env = App().makeEnv(); env.readOnly = false;   // practice stays open after the assessment is locked; its records are never saved, scored or exported
     var box = h('details.card.noprint', { style: { marginTop: '16px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: '800' } }, 'Optional practice (does not change your grade)'));
-    box.appendChild(h('p.small.muted', { style: { marginTop: '8px' } }, 'Extra practice you can do anytime. You may try as often as you like. It is separate from your assessment and can never change your score or your record.'));
+    box.appendChild(h('p.small.muted', { style: { marginTop: '8px' } }, 'Extra practice you can do anytime, as often as you like. It is separate from your assessment and can never change your score or your record.'));
     W.PRACTICE.opt.forEach(function (it) {
-      var v = it.variants[0], draft = Sh.pdraft[it.id] = Sh.pdraft[it.id] || {}, checked = Sh.pchecked[it.id];
-      var card = h('div.card.flat', { style: { marginTop: '12px' } }, h('h3', it.title), v.ctx ? h('div', U.rich(v.ctx)) : null);
-      var res = checked ? P.scoreResponse(v, draft) : null;
-      v.parts.forEach(function (p) {
-        var fs = h('fieldset.part', h('legend', p.label)), list = h('div.opts' + (p.opts.every(function (o) { return o.t.length <= 28; }) ? '.chips' : ''));
-        p.opts.forEach(function (o) {
-          var isBest = checked && o.c >= 1; list.appendChild(h('label.opt' + (isBest ? '.best' : '') + (checked && draft[p.id] === o.id ? '.picked' : ''), h('input', { type: 'radio', name: it.id + p.id, value: o.id, checked: draft[p.id] === o.id, 'data-fk': 'po-' + it.id + p.id + o.id, onchange: function () { draft[p.id] = o.id; Sh.pchecked[it.id] = false; App().render(); } }), h('span.mark', A.iconEl('check')), h('span.txt', o.t), isBest ? h('span.chip.ok.tag', 'Best-supported') : null));
-        });
-        fs.appendChild(list); card.appendChild(fs);
-      });
-      var ready = v.parts.every(function (p) { return draft[p.id]; });
-      card.appendChild(h('div.row', UI.btn('Check my answer', { cls: 'primary', disabled: !ready, onclick: function () { Sh.pchecked[it.id] = true; App().render(); } }), UI.btn('Clear', { onclick: function () { Sh.pdraft[it.id] = {}; Sh.pchecked[it.id] = false; App().render(); } })));
-      if (checked && res && res.valid) card.appendChild(h('div.result.' + (res.raw >= 1 ? 'full' : 'partial'), { role: 'status' }, h('b', Math.round(res.raw * 100) + '% (practice only). '), it.why));
-      box.appendChild(card);
+      box.appendChild(IU.run([it], env, { title: it.title, saves: false }));
+      if (P.hasTries((state.optPractice || {})[it.id])) box.appendChild(h('div.row', UI.btn('Start this one over', { onclick: function () { delete state.optPractice[it.id]; IU.look = null; env.rerender(); } })));
     });
     return box;
   };
@@ -311,7 +293,7 @@
         var sk = h('input', { type: 'checkbox', id: 'skipx', checked: exported, 'data-fk': 'skipx', onchange: function () { go2.disabled = !(sk.checked); } });
         body.appendChild(h('div.callout.bad', A.iconEl('alert'), h('div', h('b', 'This permanently clears the saved assessment on this device. '), 'The next person starts a brand-new session. Exported files are unaffected.')));
         body.appendChild(h('label', { 'for': 'skipx', style: { display: 'flex', gap: '8px', fontWeight: '700' } }, sk, exported ? 'I downloaded the report (or do not need it).' : 'I understand I have NOT exported this report and do not need it.'));
-        var go2 = UI.btn('Yes, reset and start a new session', { cls: 'danger', disabled: !sk.checked, onclick: function () { var ns = St.teacherReset(st); App().state = ns; Views.sel = null; W.Vis.openTab = {}; W.Vis.seenTabs = {}; IU.reconsider = {}; Sh.pdraft = {}; Sh.pchecked = {}; m.close(); UI.applyMotion(); UI.applyText(); App().go({ m: 0, s: '0.1' }); UI.toast('Device reset. A new session was started and recorded as teacher-authorized.', 'ok', 6000); } });
+        var go2 = UI.btn('Yes, reset and start a new session', { cls: 'danger', disabled: !sk.checked, onclick: function () { var ns = St.teacherReset(st); App().state = ns; W.Vis.openTab = {}; W.Vis.seenTabs = {}; IU.look = null; m.close(); UI.applyMotion(); UI.applyText(); App().go({ m: 0, s: '0.1' }); UI.toast('Device reset. A new session was started and recorded as teacher-authorized.', 'ok', 6000); } });
         m.actions.appendChild(UI.btn('Back', { onclick: function () { step = 'menu'; paint(); } })); m.actions.appendChild(go2);
       }
     }

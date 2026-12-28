@@ -25,17 +25,17 @@
   App.canReview = function () { return App.ro() || W.Teacher.active || St.canSubmit(App.state).ok; };
   App.openMission = function (m) {
     var st = App.state;
-    if (!App.unlocked(m)) { UI.toast(m === 1 ? 'Finish the welcome practice first.' : 'Submit all the work in Mission ' + (m - 1) + ' first.', 'bad'); return; }
+    if (!App.unlocked(m)) { UI.toast(m === 1 ? 'Finish the welcome practice first.' : 'Finish Mission ' + (m - 1) + ' first.', 'bad'); return; }
     var mi = W.MISSION[m], stage = null;
     if (st.progress.pos.m === m) stage = mi.stages.filter(function (s) { return s.id === st.progress.pos.s; })[0];
     if (!stage) stage = mi.stages.filter(function (s) { return !Views.stageDone(s, st); })[0] || mi.stages[0];
     App.go({ m: m, s: stage.id });
   };
   App.go = function (to) {
-    var st = App.state, pr = st.progress;
+    var st = App.state, pr = st.progress; W.ItemsUI.look = null;
     if (to.view) { pr.view = to.view === 'results' && !App.ro() ? 'review' : to.view === 'review' && App.ro() ? 'results' : to.view; }
     else {
-      if (!App.unlocked(to.m)) { UI.toast('That mission is locked until the earlier work is submitted.', 'bad'); return; }
+      if (!App.unlocked(to.m)) { UI.toast('That mission is locked until the earlier work is finished.', 'bad'); return; }
       pr.view = 'stage'; pr.pos = { m: to.m, s: to.s };
       var tm = st.timing.missions[to.m] = st.timing.missions[to.m] || { first: U.nowISO(), last: '' }; tm.last = U.nowISO();
     }
@@ -66,7 +66,7 @@
     var st = App.state; if (!st || App.ro() || App.submitting) return;
     App.submitting = true;
     UI.modalStack.slice().forEach(function (m) { m.close(); });
-    W.ITEMS.concat(W.CHECKS).forEach(function (it) { var rec = St.ensureItem(st, it.id); if (W.ItemsUI.status(it, rec) === 'ready') P.submit(it, rec, W.ItemsUI.responseOf(it, rec)); });
+    W.ITEMS.concat(W.CHECKS).forEach(function (it) { var rec = St.ensureItem(st, it.id); P.check(it, rec, rec.draft); });   // an answer that is picked but not checked yet still counts
     var res = St.submitFinal(st, { force: true });
     App.submitting = false;
     if (!res.ok) return;
@@ -91,15 +91,9 @@
 
   /* ---------- rendering ---------- */
   App.makeEnv = function () {
-    var env = { state: App.state, readOnly: App.ro(), busy: false,
+    var env = { state: App.state, readOnly: App.ro(),
       rerender: function () { UI.keepFocus(function () { App.renderMain(false); }); },
-      save: function (now) { App.save(now); },
-      afterSubmit: function (s) {
-        if (s.submitted) { UI.announce('Submitted ' + s.submitted + ' answer' + (s.submitted === 1 ? '' : 's') + '. Review the result below.'); }
-        if (s.incomplete.length) UI.toast(s.incomplete.length + ' item' + (s.incomplete.length === 1 ? ' still needs' : 's still need') + ' every part answered. Nothing was used.', 'bad');
-        App.renderMain(false); App.refreshChip();
-        var r = document.querySelector('.result'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'center', behavior: UI.motionOn() ? 'smooth' : 'auto' });
-      } };
+      save: function (now) { App.save(now); } };
     env.refresh = function () { if (env.refreshStart) env.refreshStart(); else env.rerender(); };
     return env;
   };
@@ -116,7 +110,8 @@
       var body = Views[stage.kind] ? Views[stage.kind](m, stage, env) : Views.form(m, stage, env);
       var say = idx === 0 ? HOOK[m.id] : m.guide, who = idx === 0 ? 'Jordan' : 'Pounce';
       if (stage.kind === 'howto' || stage.kind === 'practice') { say = stage.kind === 'howto' ? 'Here’s how the quest works. Short and simple.' : 'Go ahead and try the practice question. Nothing here counts.'; who = 'Pounce'; }
-      page = h('div.page', Views.banner(m, env, say, who), Views.header(m, stage, env, idx === 0 && m.id ? m.intro : null));
+      var banner = Views.banner(m, env, say, who); if (idx > 0 && W.itemsForStage(stage.id).length) banner.firstChild.classList.add('slim');   // leaves room for the question on a small screen
+      page = h('div.page', banner, Views.header(m, stage, env, idx === 0 && m.id ? m.intro : null));
       if (stage.example) { var ex = Views.example(stage.example, stage, env); if (ex) page.appendChild(ex); }
       page.appendChild(body); page.appendChild(Views.nav(m, stage, env));
       var cel = idx === m.stages.length - 1 ? Views.celebrate(m, env) : null; if (cel) page.appendChild(cel);

@@ -7,7 +7,7 @@
     "seeds": "node tools/seeds.js",
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "test": "node --test tests/engine.test.js tests/gas.test.js tests/contrast.test.js authoring/bank.test.js",
+    "test": "node --test tests/engine.test.js tests/split.test.js tests/split-page.test.js tests/gas.test.js tests/contrast.test.js authoring/bank.test.js",
     "vault:lock": "node tools/vault.js lock",
     "vault:unlock": "node tools/vault.js unlock",
     "test:e2e": "node tests/e2e/run.mjs",

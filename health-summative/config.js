@@ -37,7 +37,9 @@ export default {
   /* ---- Scoring -------------------------------------------------------------
      attemptCredit[0] = share of the points earned if right on attempt 1, etc.
      A question not solved after the last attempt earns 0 (the answer and
-     explanation are then shown). */
+     explanation are then shown). A question with several parts (sort, match,
+     select all) is answered one part at a time: the parts share its points
+     equally, and a part with only two choices gets 1 try. */
   maxAttempts: 2,
   attemptCredit: [1.0, 0.5],      // right on try 1 = 100%, right on try 2 = 50%. (It was [1.0, 0.9, 0.75] with 3 tries.)
 
@@ -96,7 +98,7 @@ export default {
      List item ids (shown in the private CONTENT-MAP.md and TIMING.md) that should be left
      out for everyone, e.g. after your pilot: disabledItems: ['s5-04', 's9-08'] */
   disabledItems: [
-    // SHORT FORM (about 47 min instead of about 60). Delete a line to put those questions back, then run `npm run timing -- --write`.
+    // SHORT FORM (estimated about 58 min instead of about 72). Delete a line to put those questions back, then run `npm run timing -- --write`.
     // 1) The unscored practice checkpoints ('more practice' repeats; worth 0 points, so no grade changes).
     's1-k1', 's1-k2', 's2-k1', 's2-k2', 's3-k1', 's3-k2', 's4-k1', 's4-k2', 's5-k1', 's5-k2',
     's6-k1', 's6-k2', 's7-k1', 's8-k1', 's8-k2', 's9-k1', 's9-k2',
@@ -117,5 +119,5 @@ export default {
   targetMinutes: 45,
 
   /* ---- Versioning: change only when you want everyone to start fresh -------- */
-  assessmentVersion: 'mh-1.0',
+  assessmentVersion: 'mh-1.1',
 };

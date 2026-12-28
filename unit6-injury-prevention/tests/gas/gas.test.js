@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { createWorld, ROOT } = require('./sim.js');
-const { demoBuild, correctResponse, wrongResponse } = require('../unit/helpers.js');
+const { demoBuild, correctResponse, wrongResponse, rightResponses } = require('../unit/helpers.js');
 const { buildText } = require('../../tools/build-apps-script.js');
 
 const MIN = 60000;
@@ -287,7 +287,7 @@ test('the full real-size bank fits Sheets/Cache limits: wide block tabs grow the
   const gates = new Set(); Object.values(bank.items).forEach((i) => (i.gate || []).forEach((g) => gates.add(g)));
   assert.equal(w.post({ action: 'position', token: r.token, ui: { ev: Array.from(gates) } }).saved, true);
   const ids = Object.keys(bank.items).sort((x, y) => bank.items[x].order - bank.items[y].order);
-  ids.forEach((id) => { const it = bank.items[id]; const resp = it.type === 'single' ? { choice: it.key.correct } : it.type === 'multi' ? { choices: it.key.correct } : it.type === 'assign' ? { map: it.key.map } : it.type === 'order' ? { order: it.key.order } : { value: it.key.value }; const s = w.post({ action: 'submit', token: r.token, itemId: id, response: resp, reqId: id }); assert.equal(s.correct, true, id); });
+  ids.forEach((id) => rightResponses(bank.items[id]).forEach((resp, i) => { const r2 = w.post({ action: 'submit', token: r.token, itemId: id, response: resp, reqId: id + i }); assert.equal(r2.correct, true, id); }));
   const fin = w.post({ action: 'finish', token: r.token, confirm: true });
   assert.equal(fin.completion.points, PTS); assert.equal(fin.completion.percent, 100);
   const sessJson = w.table('Sessions', 2)[0][7];

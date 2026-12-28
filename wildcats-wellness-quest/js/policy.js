@@ -1,12 +1,16 @@
-/* Attempt policy + deterministic scoring engine.
+/* Part runner rules + deterministic scoring engine.
  *
- *   earned points = raw correctness fraction x item maximum x attempt cap     (cap = 100% / 90% / 75%)
- *   best earned value across permitted attempts is retained; decimals are kept, only the final total is rounded.
+ * Every question is a run of one or more PARTS. A part is one decision with its own Check, its own tries and its own feedback.
+ *   earned points = item points x (sum of part credit) / (number of parts)
+ *   part credit   = 100% / 90% / 75% when the right answer comes on try 1 / 2 / 3, and 0 when the tries run out (CONFIG.caps)
+ * Decimals are kept; only the final total is rounded.
  *
- * Items are authored declaratively (see data/*.js). Every graded response is scored from an explicit key:
- *   - radio/select/chips : opts[].c credit map, or a compatibility matrix keyed by the student's other selections
- *   - multi              : choose exactly `pick`; credit = sum of option credits / best possible sum
- *   - num                : exact numeric key (optional tolerance)
+ * Parts are compiled from the content (see data/*.js), first variant of each item:
+ *   - radio / select / chips : one part. opts[].c === 1 marks an accepted answer (more than one may be accepted); 0 < c < 1 marks a
+ *                              near miss, which is not accepted but gets a "you are close" note.
+ *   - multi with pick: N     : N parts. Each picks one option; an option already used is taken out of the list.
+ *   - num                    : one part, exact numeric key (optional tolerance).
+ *   - dep + matrix           : the accepted answers depend on the settled answer of an earlier part, which is shown with the question.
  */
 (function (root) {
   'use strict';
@@ -14,7 +18,7 @@
   var U = W.U, EPS = 1e-9;
 
   W.ITEMS = []; W.ITEM_BY_ID = {}; W.ACTIVITIES = [];
-  // Checkpoints: required but UNSCORED tasks. Same engine (hints, retries, explanations) but worth 0 points, so the 100-point total never changes.
+  // Checkpoints: required but UNSCORED tasks. Same engine (parts, hints, explanations) but worth 0 points, so the 100-point total never changes.
   W.CHECKS = []; W.CHECK_BY_ID = {};
 
   /* ---------- authoring helpers ---------- */
@@ -59,164 +63,141 @@
   W.Policy = P;
 
   /* ---------- limits and caps ---------- */
+  /* The most tries any part of this item can have. */
   P.limitFor = function (item) {
     var cfg = W.CONFIG.attemptLimits[item.cls === 'short' ? 'short' : 'complex'];
     cfg = Math.max(2, Math.min(3, cfg | 0));
-    return Math.min(cfg, item.variants.length, 3);
+    return Math.min(cfg, item.practiceLimit || item.variants.length, 3);
   };
   P.capFor = function (n) { var c = W.CONFIG.caps; return c[Math.max(0, Math.min(n, c.length) - 1)]; };
 
-  /* ---------- scoring of one response against one variant ---------- */
-  function depKey(part, all) {
-    var deps = Array.isArray(part.dep) ? part.dep : [part.dep];
-    return deps.map(function (d) { var v = all[d]; return Array.isArray(v) ? v.slice().sort().join('+') : v; }).join('|');
-  }
-  function row(part, all) {
-    if (!part.dep) return null;
-    var m = part.matrix || {};
-    return m[depKey(part, all)] || m['*'] || {};
-  }
-  function optCredit(part, id, all) {
-    var r = row(part, all);
-    if (r) return r[id] || 0;
+  /* ---------- parts of an item ---------- */
+  P.variant = function (item) { return item.variants[0]; };
+  /* [{ id, part, pick }]: pick is 0, or the 0-based position inside a pick-N question. */
+  P.steps = function (item) {
+    var v = P.variant(item);
+    if (v._steps) return v._steps;
+    var out = [];
+    v.parts.forEach(function (p) {
+      for (var k = 0, n = p.type === 'multi' ? p.pick : 1; k < n; k++) out.push({ id: p.id + (n > 1 ? '.' + (k + 1) : ''), part: p, pick: k });
+    });
+    return (v._steps = out);
+  };
+  function credit(part, id, answers) {
+    if (part.dep) {
+      var key = [].concat(part.dep).map(function (d) { return answers[d]; }).join('|'), m = part.matrix || {};
+      return (m[key] || m['*'] || {})[id] || 0;
+    }
     for (var i = 0; i < part.opts.length; i++) if (part.opts[i].id === id) return part.opts[i].c || 0;
     return 0;
   }
-  function isAnswered(part, v) {
-    if (part.type === 'num') return v !== undefined && v !== null && v !== '' && isFinite(Number(v));
-    if (part.type === 'multi') return Array.isArray(v) && v.length > 0;
-    return v !== undefined && v !== null && v !== '';
+  function accepted(part, v, answers) {
+    if (part.type === 'num') return Math.abs(Number(v) - part.key) <= (part.tol || 0) + EPS;
+    return credit(part, v, answers) >= 1 - EPS;
   }
-  function validPart(part, v) {
-    if (!isAnswered(part, v)) return false;
-    if (part.type === 'num') return true;
-    var ids = part.opts.map(function (o) { return o.id; });
-    if (part.type === 'multi') {
-      if (v.length !== part.pick) return false;
-      for (var i = 0; i < v.length; i++) if (ids.indexOf(v[i]) < 0 || v.indexOf(v[i]) !== i) return false;
-      return true;
+  /* Settled answers of the parts before part `upto`: the student's own accepted answer, or the one that was shown when the tries ran out. */
+  P.answersBefore = function (item, rec, upto) {
+    var steps = P.steps(item), out = {};
+    for (var i = 0; i < upto && i < steps.length; i++) {
+      var a = P.answerOf(item, rec, i, out), st = steps[i];
+      if (st.part.type === 'multi') (out[st.part.id] = out[st.part.id] || []).push(a); else out[st.part.id] = a;
     }
-    return typeof v === 'string' && ids.indexOf(v) >= 0;
-  }
-  function basePartCredit(part, v, all) {
-    if (part.type === 'num') return Math.abs(Number(v) - part.key) <= (part.tol || 0) + EPS ? 1 : 0;
-    if (part.type === 'multi') {
-      var credits = part.opts.map(function (o) { return optCredit(part, o.id, all); }).sort(function (a, b) { return b - a; });
-      var best = U.sum(credits.slice(0, part.pick));
-      var got = U.sum(v.map(function (id) { return optCredit(part, id, all); }));
-      return best > 0 ? Math.min(1, got / best) : 0;
-    }
-    return Math.min(1, optCredit(part, v, all));
-  }
-
-  P.optionCredit = function (part, id, all) { return optCredit(part, id, all || {}); };
-  P.scoreResponse = function (variant, response) {
-    response = response || {};
-    var missing = [], invalid = [];
-    variant.parts.forEach(function (p) {
-      if (!isAnswered(p, response[p.id])) missing.push(p.id);
-      else if (!validPart(p, response[p.id])) invalid.push(p.id);
-    });
-    if (missing.length || invalid.length) return { valid: false, missing: missing, invalid: invalid, raw: 0, parts: [] };
-    var memo = {}, byId = {};
-    variant.parts.forEach(function (p) { byId[p.id] = p; });
-    function credit(p) {
-      if (memo[p.id] !== undefined) return memo[p.id];
-      var c = basePartCredit(p, response[p.id], response);
-      if (p.dep && p.depCap !== undefined) {
-        var deps = Array.isArray(p.dep) ? p.dep : [p.dep];
-        var depZero = deps.some(function (d) { return byId[d] && credit(byId[d]) <= EPS; });
-        if (depZero) c *= p.depCap;
-      }
-      memo[p.id] = c; return c;
-    }
-    var totalW = 0, got = 0, parts = variant.parts.map(function (p) {
-      var c = credit(p); totalW += p.w; got += p.w * c;
-      return { id: p.id, credit: c, w: p.w };
-    });
-    return { valid: true, raw: totalW ? got / totalW : 0, parts: parts };
+    return out;
+  };
+  P.optsOf = function (item, rec, i, answers) {
+    var st = P.steps(item)[i]; if (st.part.type !== 'multi') return st.part.opts;
+    var used = (answers || P.answersBefore(item, rec, i))[st.part.id] || [];
+    return st.part.opts.filter(function (o) { return used.indexOf(o.id) < 0; });
+  };
+  P.answerOf = function (item, rec, i, answers) {
+    answers = answers || P.answersBefore(item, rec, i);
+    var part = P.steps(item)[i].part, tries = rec.parts[i] || [], last = tries[tries.length - 1];
+    if (tries.length && accepted(part, last, answers)) return last;
+    if (part.type === 'num') return part.key;
+    var ok = P.optsOf(item, rec, i, answers).filter(function (o) { return accepted(part, o.id, answers); })[0];
+    return ok ? ok.id : '';
+  };
+  /* Tries for one part: the item's normal limit, but never so many that wrong choices alone would run out (Yes/No = 1, three choices = 2). */
+  P.triesFor = function (item, rec, i) {
+    var part = P.steps(item)[i].part, lim = P.limitFor(item); if (part.type === 'num') return lim;
+    var ans = P.answersBefore(item, rec, i), wrong = P.optsOf(item, rec, i, ans).filter(function (o) { return !accepted(part, o.id, ans); }).length;
+    return Math.max(1, Math.min(lim, wrong));
   };
 
   /* ---------- per-item record ---------- */
-  P.newRec = function () { return { attempts: [], draft: {}, finalized: false, best: 0, retryReady: false, finalizedReason: '', finalizedAt: null }; };
-  P.variantAt = function (item, idx) { return item.variants[Math.min(idx, item.variants.length - 1)]; };
-  P.mode = function (item, rec) {
-    if (rec.finalized) return 'final';
-    return rec.attempts.length > 0 && !rec.retryReady ? 'review' : 'draft';
+  /* parts[i] = the answers tried on part i, in order; near = the last one was a near miss. at = the part on screen (it stays on a finished part until Next is pressed; at === number of parts means the student has moved on). */
+  P.newRec = function () { return { parts: [], at: 0, draft: null, best: 0, finalized: false, finalizedReason: '', finalizedAt: null }; };
+  P.partState = function (item, rec, i) {
+    var tries = rec.parts[i] || [], n = tries.length, part = P.steps(item)[i].part, ans = P.answersBefore(item, rec, i), max = P.triesFor(item, rec, i);
+    var right = n > 0 && accepted(part, tries[n - 1], ans), near = n > 0 && !right && part.type !== 'num' && credit(part, tries[n - 1], ans) > 0;
+    return { tries: tries, max: max, left: right ? 0 : Math.max(0, max - n), right: right, near: near, done: right || n >= max, credit: right ? P.capFor(n) : 0 };
   };
-  P.currentVariant = function (item, rec) {
-    var idx = P.mode(item, rec) === 'draft' ? rec.attempts.length : Math.max(0, rec.attempts.length - 1);
-    return P.variantAt(item, idx);
+  P.hasTries = function (rec) { return !!rec && rec.parts.some(function (t) { return t.length; }); };
+  P.triesUsed = function (rec) { return U.sum(rec.parts.map(function (t) { return t.length; })); };
+  P.moved = function (item, rec) { return rec.at >= P.steps(item).length; };
+  /* { n, right, first, done, points, firstPoints }: parts in all, right, right on the first try, finished; points so far. */
+  P.tally = function (item, rec) {
+    var n = P.steps(item).length, t = { n: n, right: 0, first: 0, done: 0, points: 0, firstPoints: 0 }, sum = 0;
+    for (var i = 0; i < n; i++) { var s = P.partState(item, rec, i); if (s.done) t.done++; if (s.right) { t.right++; sum += s.credit; if (s.tries.length === 1) t.first++; } }
+    t.points = item.pts * sum / n; t.firstPoints = item.pts * t.first / n;
+    return t;
   };
-  P.attemptsLeft = function (item, rec) { return Math.max(0, P.limitFor(item) - rec.attempts.length); };
-  P.nextCap = function (item, rec) { return P.capFor(rec.attempts.length + 1); };
+  P.resultText = function (t) { return t.right === t.n ? 'correct' : t.right ? 'partly correct (' + t.right + ' of ' + t.n + ' parts)' : 'not correct'; };
 
-  P.awarded = function (raw, pts, n) { return raw * pts * P.capFor(n); };
-
-  P.submit = function (item, rec, response, nowIso) {
+  function readValue(part, opts, v) {
+    if (part.type === 'num') { if (typeof v === 'string') v = v.trim() === '' ? NaN : Number(v); return typeof v === 'number' && isFinite(v) ? v : null; }
+    return typeof v === 'string' && opts.some(function (o) { return o.id === v; }) ? v : null;
+  }
+  /* The value if it could be checked now, else null (blank, not a choice, or already tried on this part). */
+  P.usable = function (item, rec, v) {
+    if (rec.finalized || P.moved(item, rec) || P.partState(item, rec, rec.at).done) return null;
+    var x = readValue(P.steps(item)[rec.at].part, P.optsOf(item, rec, rec.at), v);
+    return x === null || (rec.parts[rec.at] || []).indexOf(x) >= 0 ? null : x;
+  };
+  /* Check one answer on the part the student is on. Blank, unknown or repeated answers never use a try. */
+  P.check = function (item, rec, value, nowIso) {
     if (rec.finalized) return { ok: false, reason: 'finalized' };
-    if (P.mode(item, rec) !== 'draft') return { ok: false, reason: 'not-in-draft' };
-    var limit = P.limitFor(item), n = rec.attempts.length + 1;
-    if (n > limit) return { ok: false, reason: 'exhausted' };
-    var variant = P.variantAt(item, n - 1), res = P.scoreResponse(variant, response);
-    if (!res.valid) return { ok: false, reason: 'incomplete', missing: res.missing, invalid: res.invalid };
-    var cap = P.capFor(n), awarded = res.raw * item.pts * cap, hintShown = res.raw < 1 - EPS;
-    rec.attempts.push({
-      n: n, variantId: variant.id, response: U.clone(response), raw: res.raw, rawPoints: res.raw * item.pts,
-      cap: cap, awarded: awarded, parts: res.parts.map(function (p) { return { id: p.id, credit: p.credit }; }),
-      hintShown: hintShown, at: nowIso || U.nowISO()
-    });
-    rec.best = Math.max(rec.best, awarded);
-    rec.retryReady = false; rec.draft = {};
-    if (n >= limit) P.finalize(rec, 'exhausted', nowIso);
-    else if (res.raw >= 1 - EPS) P.finalize(rec, n === 1 ? 'full' : 'full-on-retry', nowIso);
-    else if (!item.unscored && rec.best >= item.pts * P.capFor(n + 1) - EPS) P.finalize(rec, 'no-gain', nowIso);
-    return { ok: true, attempt: rec.attempts[rec.attempts.length - 1], finalized: rec.finalized };
+    var i = rec.at, steps = P.steps(item);
+    if (P.moved(item, rec) || P.partState(item, rec, i).done) return { ok: false, reason: 'part-done' };
+    var x = P.usable(item, rec, value); if (x === null) return { ok: false, reason: 'unusable' };
+    (rec.parts[i] = rec.parts[i] || []).push(x); rec.draft = null;
+    var s = P.partState(item, rec, i);
+    rec.best = P.tally(item, rec).points;
+    if (s.done && i === steps.length - 1) P.finalize(rec, 'done', nowIso);
+    return { ok: true, part: i, right: s.right, done: s.done, left: s.left, near: s.near, finalized: rec.finalized };
   };
-  P.finalize = function (rec, reason, nowIso) { rec.finalized = true; rec.finalizedReason = reason; rec.finalizedAt = nowIso || U.nowISO(); rec.retryReady = false; };
-  P.keep = function (item, rec, nowIso) {
-    if (rec.finalized || !rec.attempts.length) return false;
-    P.finalize(rec, 'kept', nowIso); return true;
+  P.next = function (item, rec) {
+    if (P.moved(item, rec) || !P.partState(item, rec, rec.at).done) return false;
+    rec.at++; rec.draft = null; return true;
   };
-  /* A voluntarily kept item can be reopened BEFORE final submission. Attempt counts never reset; only attempts that remain can be used. */
-  P.canReopen = function (item, rec) { return rec.finalized && rec.finalizedReason === 'kept' && P.attemptsLeft(item, rec) > 0; };
-  P.reopen = function (item, rec) { if (!P.canReopen(item, rec)) return false; rec.finalized = false; rec.finalizedReason = ''; rec.finalizedAt = null; rec.retryReady = false; return true; };
-  P.startRetry = function (item, rec) {
-    if (rec.finalized || P.mode(item, rec) !== 'review' || P.attemptsLeft(item, rec) < 1) return false;
-    rec.retryReady = true; rec.draft = {}; return true;
-  };
-
-  /* ---------- hints (conceptual; never reveal the key) ---------- */
-  P.hintsFor = function (item, rec) {
-    var last = rec.attempts[rec.attempts.length - 1];
-    if (!last) return { general: '', parts: [] };
-    var v = P.variantAt(item, last.n - 1), out = [];
-    last.parts.forEach(function (pr) {
-      if (pr.credit < 1 - EPS) {
-        var part = v.parts.filter(function (p) { return p.id === pr.id; })[0];
-        out.push({ id: pr.id, label: part.label, hint: part.hint || '', credit: pr.credit });
-      }
-    });
-    return { general: item.hint || '', parts: out };
+  P.finalize = function (rec, reason, nowIso) { rec.finalized = true; rec.finalizedReason = reason; rec.finalizedAt = nowIso || U.nowISO(); rec.draft = null; };
+  /* Rebuild a record from stored tries by replaying them, so stored points are never trusted. Returns null when the tries do not fit the item. */
+  P.replay = function (item, src) {
+    var rec = P.newRec(), n = P.steps(item).length, list = src && Array.isArray(src.parts) ? src.parts : null; if (!list || list.length > n) return null;
+    for (var i = 0; i < list.length; i++) {
+      if (!Array.isArray(list[i]) || !list[i].length) return null;
+      if (i > 0 && !P.next(item, rec)) return null;
+      for (var k = 0; k < list[i].length; k++) if (!P.check(item, rec, list[i][k], src.finalizedAt).ok) return null;
+    }
+    if (src.at > rec.at) P.next(item, rec);
+    return rec;
   };
 
   /* ---------- totals / completion ---------- */
   var MISSION_MAX = { 1: 12, 2: 16, 3: 18, 4: 18, 5: 14, 6: 16, 7: 6 };
   P.MISSION_MAX = MISSION_MAX;
   P.totals = function (state) {
-    var byMission = {}, earned = 0, first = 0, max = 0, finalized = 0, attemptsUsed = 0, attemptsAllowed = 0, unused = [];
+    var byMission = {}, earned = 0, first = 0, max = 0, finalized = 0, used = 0, allowed = 0;
     for (var m = 1; m <= 7; m++) byMission[m] = { earned: 0, max: 0, first: 0, items: 0, finalized: 0 };
     W.ITEMS.forEach(function (it) {
-      var rec = state.items[it.id] || P.newRec(), bm = byMission[it.m];
+      var rec = state.items[it.id] || P.newRec(), bm = byMission[it.m], f = P.tally(it, rec).firstPoints;
       bm.max += it.pts; bm.items++; max += it.pts;
       bm.earned += rec.best; earned += rec.best;
-      var f = rec.attempts[0] ? rec.attempts[0].awarded : 0; bm.first += f; first += f;
+      bm.first += f; first += f;
       if (rec.finalized) { bm.finalized++; finalized++; }
-      attemptsUsed += rec.attempts.length; attemptsAllowed += P.limitFor(it);
-      if (rec.finalized && rec.attempts.length < P.limitFor(it) && rec.finalizedReason !== 'full' && rec.finalizedReason !== 'full-on-retry' && rec.finalizedReason !== 'no-gain') unused.push(it.id);
-      else if (!rec.finalized && rec.attempts.length) unused.push(it.id);
+      used += P.triesUsed(rec); P.steps(it).forEach(function (_, i) { allowed += P.triesFor(it, rec, i); });
     });
-    return { earned: earned, max: max, first: first, byMission: byMission, finalized: finalized, items: W.ITEMS.length, attemptsUsed: attemptsUsed, attemptsAllowed: attemptsAllowed, unusedRetryItems: unused };
+    return { earned: earned, max: max, first: first, byMission: byMission, finalized: finalized, items: W.ITEMS.length, attemptsUsed: used, attemptsAllowed: allowed };
   };
   P.completion = function (state) {
     var done = 0, total = W.ITEMS.length + W.CHECKS.length + W.ACTIVITIES.length;

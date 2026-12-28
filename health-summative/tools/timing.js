@@ -32,13 +32,13 @@ perStation.forEach((p, i) => {
   md += `| ${i + 1} | ${p.st.title} | ${n} | ${min(p.sec)} |\n`;
 });
 md += `| 11 | Final score + calm next-step card | — | ${min(fin)} |\n| | **Total** | **${perStation.reduce((s, p) => s + p.items.filter(x => x.type !== 'explore').length, 0)}** | **${min(grand)}** |\n\n`;
-md += `Target: about 45 minutes (40 to 50) with the short form in \`disabledItems\`. ${grand / 60 <= 50 && grand / 60 >= 40 ? '✅ Within range.' : '⚠️ Outside range; adjust items.'}\n\n## Per-item estimates (seconds)\n\n`;
+md += `Limit: ${cfg.timeLimitMinutes} minutes (\`timeLimitMinutes\`), with the short form in \`disabledItems\`. ${grand / 60 <= cfg.timeLimitMinutes * 0.75 ? '✅ Leaves at least a quarter of the time spare.' : '⚠️ Tight; adjust items.'} Questions with parts are timed as one short question per part (an estimate until you pilot it).\n\n## Per-item estimates (seconds)\n\n`;
 perStation.forEach(p => {
   md += `### ${p.st.title}\n\n| Item | Type | Level | Seconds |\n|---|---|---|---|\n`;
   p.items.forEach(x => { md += `| ${x.id} | ${x.type} | ${x.level} | ${x.sec} |\n`; });
   md += '\n';
 });
-md += `## If you need it shorter\n\nThe estimate sits near the top of the 45 ±5 minute target. The least essential questions (their topics are also assessed elsewhere) are \`s2-05\` (resilience is a skill), \`s7-06\` (why sudden calm is a flag), \`s9-08\` (988 facts), \`s4-07\` (coping-loop order) and \`s6-08\` (bottom line). Add any of their ids to \`disabledItems\` in \`config.js\` (together about 2.5 minutes). See CONTENT-MAP.md for what each one covers.\n\n## How to use pilot data\n\nAfter the 3–5 student pilot (see ROLLOUT.md), compare the students' actual times with this table. If students are consistently faster or slower, change \`WPS\` or the base seconds in \`js/engine/timing.js\`, or add or remove items. Then re-run \`node tools/timing.js --write\`.\n`;
+md += `## If you need it shorter\n\nThe least essential questions (their topics are also assessed elsewhere) are \`s2-05\` (resilience is a skill), \`s7-06\` (why sudden calm is a flag), \`s9-08\` (988 facts), \`s4-07\` (coping-loop order) and \`s6-08\` (bottom line). They are already in \`disabledItems\` in \`config.js\`; add more ids there to cut further. See CONTENT-MAP.md for what each one covers.\n\n## How to use pilot data\n\nAfter the 3–5 student pilot (see ROLLOUT.md), compare the students' actual times with this table. If students are consistently faster or slower, change \`WPS\` or the base seconds in \`js/engine/timing.js\`, or add or remove items. Then re-run \`node tools/timing.js --write\`.\n`;
 
 console.log(perStation.map((p, i) => `${i + 1} ${p.st.id}: ${min(p.sec)} min (${p.items.length} entries)`).join('\n'));
 console.log(`TOTAL ${min(grand)} min`);

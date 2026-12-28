@@ -87,7 +87,8 @@
       h('p.small', STATIC ? 'Privacy: type your name so your teacher can match your screenshot. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.' : 'Privacy: use only the roster ID and name your teacher asked for. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.'));
     var intro = h('section.hero', h('div.hero-art', CHM.guideSvg(84)), h('h1', 'Community Health Mission'),
       h('p.lead', 'Join the youth advisory team. Investigate a fictional county, make evidence-based decisions, and present a plan to the community.'),
-      h('ul.facts', h('li', 'You have 90 minutes from the moment you start. A countdown shows at the top, and your answers are submitted automatically when it reaches zero.'), h('li', 'Every graded question gives you 3 submitted attempts.'), h('li', 'Exploring is free; only pressing Submit uses an attempt.')),
+      h('ul.facts', h('li', 'You have 90 minutes from the moment you start. A countdown shows at the top, and your answers are submitted automatically when it reaches zero.'), STEPPED() ? h('li', 'Questions come in short parts, one at a time. Press Check and you find out right away.') : h('li', 'Every graded question gives you 3 submitted attempts.'),
+        STEPPED() ? h('li', 'Every part you get right earns points. Exploring is free.') : h('li', 'Exploring is free; only pressing Submit uses an attempt.')),
       h('p.small', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('teacher'); } }, 'Teacher sign-in')));
     mount(h('div.login', intro, form), 'Sign in', { noNav: true });
   }
@@ -99,6 +100,7 @@
     if (r.version !== CHM.content.version) { CHM.session = null; return renderLogin('This page has a different assessment version than your class. Ask your teacher.'); }
     // restore drafts cached locally if newer than server
     Object.keys(CHM.state.activity).forEach(function (k) { if (/^d\d$/.test(k)) Object.assign(drafts, CHM.state.activity[k]); });
+    if (CHM.content.stepped) CHM.stepRestore();
     CHM.timerStart(r.serverTime);
     resendOutbox().then(function () {
       var done = CHM.state.activity.t || CHM.session.preview;
@@ -124,12 +126,15 @@
       return h('label.opt', h('input', { type: 'radio', name: 'prac', value: o.id, onchange: function () { picked = o.id; fb.textContent = picked === T.practice.correct ? '✓ ' + T.practice.feedback : 'Not quite. Try again; practice questions never use real attempts.'; fb.className = 'fb ' + (picked === T.practice.correct ? 'ok' : 'warn'); } }), h('span.opt-t', o.t));
     }), fb);
     var view = h('section.card.tut', h('h2', 'Entry briefing (ungraded, about ' + T.minutes + ' minutes)'), h('ol.tsteps', T.steps.map(function (s) { return h('li', s); })),
-      h('div.cards3', h('div.keycard', h('strong', 'Keyboard'), h('p', 'Tab moves between controls. Arrow keys change tabs and options. Space/Enter selects.')), h('div.keycard', h('strong', 'Credit'), h('p', 'Attempt 1 = 100% · Attempt 2 = 85% · Attempt 3 = 75% · Never correct = 0%.')), h('div.keycard', h('strong', 'Nothing is a trap'), h('p', 'After three attempts a question locks, and you move on. You can always finish.'))),
+      T.cards ? h('div.cards3', T.cards.map(function (c) { return h('div.keycard', h('strong', c[0]), h('p', c[1])); })) : h('div.cards3', h('div.keycard', h('strong', 'Keyboard'), h('p', 'Tab moves between controls. Arrow keys change tabs and options. Space/Enter selects.')), h('div.keycard', h('strong', 'Credit'), h('p', 'Attempt 1 = 100% · Attempt 2 = 85% · Attempt 3 = 75% · Never correct = 0%.')), h('div.keycard', h('strong', 'Nothing is a trap'), h('p', 'After three attempts a question locks, and you move on. You can always finish.'))),
       prac, h('div.row', h('button.btn.primary', { type: 'button', onclick: function () { CHM.markDirty('t', 1); checkpointNow(); CHM.go('map'); } }, 'Begin the mission'), h('span.small', 'You can reopen this briefing from the map.')));
     mount(view, 'Entry briefing');
   }
 
   // ------------------------------------------------------------------------------------ progress helpers
+  var STEPPED = function () { return !!CHM.content.stepped; };
+  // Which investigation tab helps with a question (opened for the student in the one-part-at-a-time build).
+  var TAB = { 'M1-U3': 'map', 'M1-U5': 'budget', 'M4-U1': 'charts', 'M4-U2': 'table', 'M4-U3': 'table', 'M5-U2': 'feed', 'M5-U5': 'cards' };
   CHM.modProgress = function (m) {
     var done = 0, correct = 0; m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status !== 'open') done++; if (s.status === 'correct') correct++; });
     return { done: done, total: m.units.length, correct: correct };
@@ -153,7 +158,7 @@
     var view = h('div.hub',
       h('div.hub-map', h('h1.sr-h', 'County map'), cm.svg, h('p.small', 'Click a glowing place, or use the mission list. You may visit places in any order; the numbers suggest a route.')),
       h('aside.hub-side', h('h2', 'Your mission'), h('p', 'Investigate the county, then present an evidence-based plan. ' + doneCount + ' of ' + nUnits + ' questions finished.'), list,
-        h('p.small', 'Suggested pacing is about 35–45 minutes in all. You have a 90-minute limit, shown in the top bar; your answers are submitted automatically when it ends.'),
+        h('p.small', 'Suggested pacing is ' + (CHM.content.paceText || 'about 35–45 minutes') + ' in all. You have a 90-minute limit, shown in the top bar; your answers are submitted automatically when it ends.'),
         fin, h('p.small', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('tutorial'); } }, 'Reopen the briefing'))));
     mount(view, 'County map');
     CHM.hubMap = cm;
@@ -181,7 +186,15 @@
     document.documentElement.style.setProperty('--mod-a', m.colors.a); document.documentElement.style.setProperty('--mod-b', m.colors.b);
     var u = m.units[ui];
     var save = function (obj) { var k = 'x' + m.id; CHM.markDirty(k, Object.assign({}, CHM.state.activity[k] || {}, obj)); };
-    var ex = CHM.explorers[m.explorer.kind](m.explorer.data, { moduleId: m.id, saved: CHM.state.activity['x' + m.id], save: save, currentUnit: u.id });
+    var savedX = CHM.state.activity['x' + m.id]; if (STEPPED() && TAB[u.id]) savedX = Object.assign({}, savedX, { tab: TAB[u.id] });
+    var ex = CHM.explorers[m.explorer.kind](m.explorer.data, { moduleId: m.id, saved: savedX, save: save, currentUnit: u.id });
+    if (u.steps) {
+      var fresh = m.units.every(function (x) { return !CHM.state.units[x.id].attempts; });
+      var hd = h('section.mhead.slim', { style: { '--mod-a': m.colors.a, '--mod-b': m.colors.b } }, h('div.mh-guide', CHM.guideSvg(fresh ? 54 : 34)), h('div.mh-t', h('h1', m.id + '. ' + m.title), h('div#mprog.small'), fresh ? h('p.mission', m.mission) : null));
+      mount(h('div.module', hd, h('div.mgrid', h('section.explore', { 'aria-label': 'Investigation tools' }, h('h2.sec', 'Investigate'), ex), h('section.qcol', { 'aria-label': 'Question' }, h('nav#mstep.stepper', { 'aria-label': 'Questions in this location' }), h('div#qslot')))), m.title);
+      document.getElementById('qslot').appendChild(CHM.stepCard(u, m, ui));
+      CHM.moduleHead(m, ui); CHM.emit('unit', u.id); checkpointSoon(); return;
+    }
     var stepper = h('nav.stepper', { 'aria-label': 'Questions in this location' }, m.units.map(function (x, i) {
       var s = CHM.state.units[x.id], cls = s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : s.attempts ? 'prog' : '';
       var label = 'Question ' + (i + 1) + ': ' + (s.status === 'correct' ? 'completed, correct' : s.status === 'exhausted' ? 'completed, not correct' : s.attempts ? 'in progress, attempt ' + (s.attempts + 1) + ' of 3' : 'not started');
@@ -193,6 +206,17 @@
     CHM.emit('unit', u.id);
     checkpointSoon();
   }
+
+  // Question buttons and the progress line for a location; redrawn after every checked part without touching the investigation panel.
+  CHM.moduleHead = function (m, ui) {
+    var nav = CHM.clear(document.getElementById('mstep')), p = CHM.modProgress(m), got = m.units.reduce(function (a, x) { return a + (CHM.state.units[x.id].earned || 0); }, 0);
+    m.units.forEach(function (x, i) {
+      var s = CHM.state.units[x.id];
+      nav.appendChild(h('button.step ' + CHM.stepClass(s) + (i === ui ? ' cur' : ''), { type: 'button', 'aria-label': 'Question ' + (i + 1) + ': ' + CHM.stepWord(s), 'aria-current': i === ui ? 'step' : null, onclick: function () { CHM.go('module', { id: m.id, unit: i }); } },
+        h('span', { 'aria-hidden': 'true' }, s.status === 'correct' ? '✓' : s.status === 'exhausted' ? '✕' : s.status === 'partial' ? '◐' : String(i + 1)), h('span.sl', s.partsDone ? (s.status === 'open' ? s.partsDone + '/' + s.partsTotal + ' done' : s.partsRight + '/' + s.partsTotal + ' right') : 'Open')));
+    });
+    document.getElementById('mprog').textContent = m.place + ' · ' + CHM.pts(got) + ' of ' + m.points + ' points so far · ' + p.done + '/' + p.total + ' questions finished · ' + pacingText(m) + ' (guide only)';
+  };
 
   // ------------------------------------------------------------------------------------ question card
   function requirement(u) {

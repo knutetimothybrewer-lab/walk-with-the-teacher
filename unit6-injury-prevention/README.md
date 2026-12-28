@@ -1,6 +1,6 @@
 # Mission Safe: Unit 6 Injury Prevention and Safety (digital summative)
 
-A mission-based, auto-graded summative for High School Health. Five missions, each with an interactive simulation that unlocks its scored questions. 100 points over 20 questions when finished, a 90-minute server-enforced limit (designed to take about 70), three attempts per question scoring 100% / 85% / 75%. A static front end (GitHub Pages) talks to a Google Apps Script web app bound to a Google Sheet you own.
+A mission-based, auto-graded summative for High School Health. Five missions, each with an interactive simulation that unlocks its scored questions. 100 points over 20 questions when finished, a 90-minute server-enforced limit (designed to take about 70), up to three tries scoring 100% / 85% / 75%. A static front end (GitHub Pages) talks to a Google Apps Script web app bound to a Google Sheet you own.
 
 > **Dec 17 2026: realigned to the v2 unit (see the end of `docs/BLUEPRINT.md`). Missions are now Not an Accident, First Five Minutes, Safe at Work and in the Shop, Home Base, and Eyes Up; 22 questions, 100 points.**
 >
@@ -13,12 +13,15 @@ Students get their hands-on CPR and AED hours outside this class. This test cove
 `content/sealed-bank.json`, which is encrypted (AES-GCM) and opens only with the class code. Nothing is sent to Google:
 at the end each student sees a results card with their **name, block, date and score** and takes a screenshot to turn in.
 
+**One part at a time.** Matching, sorting, labeling and select-all questions are asked one part at a time, with feedback after each part. Yes/No and two-choice parts give 1 try, three choices give 2, four or more give 3. Credit per part is 100% / 85% / 75% / 0, and the parts share the question's points equally, so 5 of 6 parts right on the first try earns 5/6 of the points. The test is still 100 points.
 - **Student link:** post `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit6-injury-prevention/#CLASSCODE`.
   With the code in the link, students only type their name and pick their block.
 - Progress is saved in the student's browser, so a refresh or a closed tab resumes. Students should finish on the same computer.
 - Teacher Mode, the Sheet and the Monitor are not used in static mode. To go back to Apps Script, set `STATIC: false`.
 - Rebuild after changing the key or the code: `node tools/build-static.js` (needs `private/itembank.json`; `--new-code` makes a new code).
   If only the printable key is at hand: `node tools/bank-from-answerkey.js private/ANSWER_KEY.md` rebuilds `private/itembank.json`.
+- **Change a question without `authoring/`** (the encrypted vault copy is older than the live test): edit the text in `content/items.json` and the key, hints and explanation in
+  `private/itembank.json`, then run `node tools/sync-bank.js && node tools/build-static.js`. `"split": true` in `content/items.json` is what makes a question run one part at a time.
 - Like any page that grades in the browser, this is a speed bump, not a vault: a student with the class code and the browser
   console could dig the key out.
 
@@ -45,6 +48,7 @@ Follow `docs/SETUP.md` (about 30 minutes): create the Sheet, paste `apps-script/
 ## Layout
 ```
 index.html, css/, js/          student and teacher front end (vanilla ES modules, strict CSP, no build step)
+js/parts.js                    the part runner: one part at a time, feedback after each (questions marked "split" in the content)
 js/sims/                       one simulation per mission (crash.js + crash-physics.js; rescue.js + rescue-model.js; feed.js; home.js + home-model.js; road.js + road-model.js)
 server/core.js                 ALL grading, sessions, timer and teacher logic (runs in Node, the browser demo and Apps Script)
 server/gas/                    Google Sheets adapter

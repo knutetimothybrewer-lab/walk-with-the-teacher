@@ -59,7 +59,7 @@ You need: a Google account allowed by your school to use Apps Script, and the pr
 Class code → entry briefing (3 min, ungraded) → county map with a guide character → six locations → final review → submit → results with module breakdown, attempts, strengths/areas, server timestamp, receipt ID, printable/downloadable receipt, answers and explanations, and the student's own **Community Health Action Plan**. Status chips separate **Progress saved**, **Finalized on server**, and **Recorded in teacher gradebook**.
 
 ## Scoring rules (enforced on the server)
-Three submitted attempts per unit. Correct on attempt 1 = 100% of the unit's points, attempt 2 = 85%, attempt 3 = 75%, never correct = 0%. All-or-nothing correctness per unit. Blank/incomplete answers and network failures never use an attempt. Grade = earned ÷ 100 × 100, displayed to one decimal, stored with full precision. “Completed” and “Correct” are shown separately.
+Three submitted attempts per unit. Correct on attempt 1 = 100% of the unit's points, attempt 2 = 85%, attempt 3 = 75%, never correct = 0%. All-or-nothing correctness per unit. (The GitHub Pages version students use asks one part at a time and gives partial credit: see `docs/STATIC_HOSTING.md`.) Blank/incomplete answers and network failures never use an attempt. Grade = earned ÷ 100 × 100, displayed to one decimal, stored with full precision. “Completed” and “Correct” are shown separately.
 
 ## Running locally (optional, needs Node 18+ and the private bundle)
 ```

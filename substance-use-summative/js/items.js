@@ -1,4 +1,6 @@
 // Question renderers and the CHECK-ANSWER flow (3 attempts, no answer reveal until locked).
+// Questions published with `parts` are asked one part at a time by partrunner.js. The multi, sort, match, seq, pick and slots
+// renderers below draw a whole question at once; they are used only when the Apps Script backend is connected.
 import { h } from './util.js';
 import { canon, isComplete } from './canon.js';
 import { marksFor, hasParts } from './partmarks.js';
@@ -6,6 +8,7 @@ import { presentation } from './engine.js';
 import { MAX_ATTEMPTS, creditFor } from './scoring.js';
 import { brainDiagram, icon } from './visuals.js';
 import { sfx } from './sound.js';
+import { buildPartItem } from './partrunner.js';
 
 const TYPE_LABEL = { mc: 'Multiple choice', predict: 'Predict', multi: 'Select all that apply', sort: 'Sort', match: 'Match', seq: 'Sequence', pick: 'Build the response', slots: 'Build your reply', hotspot: 'Hotspot', run: 'Simulation' };
 
@@ -238,6 +241,7 @@ R.run = (q, p, st) => ({ el: h('p.hintline', 'Complete the conversation in the s
 // ---------- item card ----------
 const pctText = (n) => Math.round(creditFor(n) * 100) + '%';
 export function buildItem(q, ctx) {
+  if (q.parts) return buildPartItem(q, ctx, { stim: renderStim(q.stim) });
   const { session, seed } = ctx;
   const rec = () => session.rec(q.id);
   const pres = presentation(q, seed);

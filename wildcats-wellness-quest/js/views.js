@@ -2,8 +2,9 @@
 (function (root) {
   'use strict';
   var W = root.WWQ, U = W.U, h = U.h, S = W.Sim, P = W.Policy, St = W.Store, A = W.Art, UI = W.UI, IU = W.ItemsUI, V = W.Vis;
-  var Views = W.Views = { sel: null, overlapSeen: {}, showExtreme: null };
+  var Views = W.Views = { overlapSeen: {}, showExtreme: null };
   var M = U.fmtSigned;
+  function pctTxt(x) { return Math.round(x * 100) + '%'; }
 
   /* ---------- shared pieces ---------- */
   Views.banner = function (m, env, say, who, mood) {
@@ -16,7 +17,7 @@
   };
   Views.example = function (n, stage, env) {
     var ex = W.EXAMPLES[n]; if (!ex) return null;
-    var items = W.itemsForStage(stage.id), started = items.some(function (i) { return (St.peek(env.state, i.id) || { attempts: [] }).attempts.length; });
+    var items = W.itemsForStage(stage.id), started = items.some(function (i) { return P.hasTries(St.peek(env.state, i.id)); });
     return h('details.example', { open: started ? null : true },
       h('summary', A.iconEl('bulb'), ex.title + ' — ' + (stage.title)),
       h('div.body', U.rich(ex.scenario), h('ol', ex.steps.map(function (s) { return h('li', s); })), h('div.ans', h('b', 'Example answer: '), ex.answer + '. ', ex.reasoning), h('p.hint-line', 'This example uses different content from the graded questions and is never scored.')));
@@ -25,7 +26,7 @@
     var ol = h('ol.stepper', { 'aria-label': 'Steps in this mission' });
     m.stages.forEach(function (s, i) {
       var done = Views.stageDone(s, env.state), cur = s.id === stage.id;
-      ol.appendChild(h('li', h('button.step' + (cur ? '.cur' : '') + (done ? '.done' : ''), { type: 'button', 'aria-current': cur ? 'step' : null, 'aria-label': 'Step ' + (i + 1) + ': ' + s.title + (done ? ' (submitted)' : ''), onclick: function () { W.App.go({ m: m.id, s: s.id }); } },
+      ol.appendChild(h('li', h('button.step' + (cur ? '.cur' : '') + (done ? '.done' : ''), { type: 'button', 'aria-current': cur ? 'step' : null, 'aria-label': 'Step ' + (i + 1) + ': ' + s.title + (done ? ' (finished)' : ''), onclick: function () { W.App.go({ m: m.id, s: s.id }); } },
         h('span.n', done ? A.iconEl('check') : String(i + 1)), s.title)));
     });
     return ol;
@@ -44,17 +45,20 @@
   Views.header = function (m, stage, env, lead) {
     return h('div', h('div.stagehead', h('div', h('div.crumb', m.id ? 'Mission ' + m.id + ' · ' + m.title : m.title), h('h1', { id: 'stage-title', tabindex: '-1' }, stage.title)), Views.stepper(m, stage, env)), lead ? h('p.lead', lead) : null);
   };
+  /* Where "next" goes from this step: { label, go, done }. Used by the step navigation and by the button after the last part. */
+  Views.nextStep = function (m, stage, env) {
+    var next = m.stages[m.stages.indexOf(stage) + 1], mdone = P.missionStatus(env.state, m.id).complete || m.id === 0 && Views.stageDone(stage, env.state);
+    if (next) return { label: 'Next: ' + next.title, icon: 'right', primary: Views.stageDone(stage, env.state), go: function () { W.App.go({ m: m.id, s: next.id }); } };
+    return { label: m.id === 7 && mdone ? 'Review and submit my assessment' : mdone ? 'Mission done: back to the map' : 'Back to the map', icon: 'map', primary: mdone, go: function () { W.App.go({ view: m.id === 7 && mdone ? 'review' : 'map' }); } };
+  };
   Views.nav = function (m, stage, env) {
-    var idx = m.stages.indexOf(stage), prev = m.stages[idx - 1], next = m.stages[idx + 1], row = h('div.stagenav');
-    row.appendChild(UI.btn(prev ? 'Back: ' + prev.title : 'Back to map', { icon: 'left', onclick: function () { prev ? W.App.go({ m: m.id, s: prev.id }) : W.App.go({ view: 'map' }); } }));
-    var mdone = P.missionStatus(env.state, m.id).complete || m.id === 0 && Views.stageDone(stage, env.state);
-    if (next) row.appendChild(UI.btn('Next: ' + next.title, { icon: 'right', cls: Views.stageDone(stage, env.state) ? 'primary' : '', onclick: function () { W.App.go({ m: m.id, s: next.id }); } }));
-    else row.appendChild(UI.btn(m.id === 7 && mdone ? 'Review and submit my assessment' : mdone ? 'Mission done: back to the map' : 'Back to the map', { icon: 'map', cls: mdone ? 'primary' : '', onclick: function () { m.id === 7 && mdone ? W.App.go({ view: 'review' }) : W.App.go({ view: 'map' }); } }));
-    return row;
+    var prev = m.stages[m.stages.indexOf(stage) - 1], n = Views.nextStep(m, stage, env);
+    return h('div.stagenav', UI.btn(prev ? 'Back: ' + prev.title : 'Back to map', { icon: 'left', onclick: function () { prev ? W.App.go({ m: m.id, s: prev.id }) : W.App.go({ view: 'map' }); } }),
+      UI.btn(n.label, { icon: n.icon, cls: n.primary ? 'primary' : '', onclick: n.go }));
   };
   Views.celebrate = function (m, env) {
     if (!P.missionStatus(env.state, m.id).complete || m.id === 0) return null;
-    return h('div.celebrate.pop', { role: 'status' }, A.iconEl('flag'), h('h2', 'Mission ' + m.id + ' submitted'), h('p', 'Completion badge earned: you finished all the required work in this mission. This badge shows completion only. It is not your grade, and your points are shown separately.'));
+    return h('div.celebrate.pop', { role: 'status' }, A.iconEl('flag'), h('h2', 'Mission ' + m.id + ' finished'), h('p', 'Completion badge earned: you finished all the required work in this mission. This badge shows completion only. It is not your grade, and your points are shown separately.'));
   };
   Views.reflection = function (m, key, env, label) {
     var st = env.state.reflections;
@@ -143,89 +147,36 @@
   /* ---------- 0.2 how it works ---------- */
   Views.howto = function (m, stage, env) {
     var caps = W.CONFIG.caps, lim = W.CONFIG.attemptLimits;
-    var tbl = h('table.tbl-policy', h('caption.sr-only', 'How attempts change credit for a 5-point item'), h('thead', h('tr', h('th', 'Attempt'), h('th', 'Highest credit'), h('th', 'Example: 5-point item answered fully correct on this attempt'))),
-      h('tbody', caps.map(function (c, i) { return h('tr', h('td', String(i + 1)), h('td', Math.round(c * 100) + '%'), h('td', U.fmt2(5 * c) + ' points')); })));
+    var tbl = h('table.tbl-policy', h('caption.sr-only', 'How tries change the points for one part'), h('thead', h('tr', h('th', 'Right on'), h('th', 'You earn'), h('th', 'Example: a part worth 2 points'))),
+      h('tbody', caps.map(function (c, i) { return h('tr', h('td', 'Try ' + (i + 1)), h('td', pctTxt(c)), h('td', U.fmt2(2 * c) + ' points')); }), h('tr', h('td', 'Out of tries'), h('td', '0%'), h('td', '0 points'))));
     var cards = h('div.howgrid.stagger',
-      h('div.how', A.iconEl('map'), h('h2', 'Walk the campus'), h('p', 'Seven missions. The next one opens when you have submitted the work in the one before, right or wrong.')),
-      h('div.how', A.iconEl('search'), h('h2', 'Investigate, then submit'), h('p', 'Nothing counts until you press Submit. Opening tabs earns no points. A few steps are unscored checkpoints: required, but worth no points.')),
-      h('div.how', A.iconEl('undo'), h('h2', 'Hints and retries'), h('p', 'Short questions allow ' + lim.short + ' attempts, complex ones ' + lim.complex + '. A retry is a similar new question. Your best score stays.')),
-      h('div.how', A.iconEl('save'), h('h2', 'Saved on this device'), h('p', 'Progress saves in this browser. Download a recovery file now and then.')),
+      h('div.how', A.iconEl('map'), h('h2', 'Walk the campus'), h('p', 'Seven missions. The next one opens when you finish the work in the one before, right or wrong.')),
+      h('div.how', A.iconEl('search'), h('h2', 'One part at a time'), h('p', 'Most questions have a few short parts. Pick an answer, press Check, and see right away if it is right. Then go on to the next part.')),
+      h('div.how', A.iconEl('undo'), h('h2', 'Hints and tries'), h('p', 'If you miss, you get a hint and can try again. A part has 1 to ' + Math.max(lim.short, lim.complex) + ' tries (Yes or No questions have 1). The screen always shows how many are left.')),
+      h('div.how', A.iconEl('save'), h('h2', 'Saved on this device'), h('p', 'Progress saves in this browser. Reloading brings you back to the same part. It does not give tries back.')),
       h('div.how', A.iconEl('eye'), h('h2', 'Comfortable to use'), h('p', 'Works with a keyboard. Settings can turn animation off or enlarge text.')),
-      h('div.how', A.iconEl('shield'), h('h2', 'Submit once'), h('p', 'When everything is submitted you lock your assessment and see your results.')));
+      h('div.how', A.iconEl('shield'), h('h2', 'Submit once'), h('p', 'When every part is done you lock your assessment and see your results.')));
     var page = h('div.stack', cards,
-      h('div.card', h('h2', 'How credit works'), h('p', 'Your score for an item is ', h('b', 'how correct you are × the item’s points × the attempt cap'), '. The best value across your attempts is kept, and only the final total is rounded.'), tbl,
-        h('p.hint-line', 'These caps are a teacher-chosen grading policy. When attempts run out, your best score is kept and you move on.')),
-      h('div.card', h('h2', 'Three different numbers'), h('div.grid.c3', h('div', h('b', 'Completion'), h('p.small', 'How much required work you have submitted. It does not depend on being correct.')), h('div', h('b', 'First-attempt evidence'), h('p.small', 'What your first answers earned, kept separately in your report.')), h('div', h('b', 'Assessment score'), h('p.small', 'All 100 automatically scored points, with the attempt caps applied.')))));
+      h('div.card', h('h2', 'How points work'), h('p', 'The parts of a question share its points equally. If you get 5 of 6 parts right on the first try, you earn 5/6 of the points.'), tbl,
+        h('p.hint-line', 'Only the final total is rounded. A few steps are checkpoints: you have to do them, but they are worth no points.')),
+      h('div.card', h('h2', 'Three different numbers'), h('div.grid.c3', h('div', h('b', 'Completion'), h('p.small', 'How much required work you have finished. It does not depend on being correct.')), h('div', h('b', 'First-try evidence'), h('p.small', 'The points from parts you got right on the first try.')), h('div', h('b', 'Assessment score'), h('p.small', 'All 100 points, including parts you got right on a later try.')))));
     if (!env.readOnly) page.appendChild(h('div.row', UI.btn('Next: try a practice question', { cls: 'primary big', icon: 'right', onclick: function () { env.state.progress.howto = true; env.save(true); W.App.go({ m: 0, s: '0.3' }); } })));
     return page;
   };
 
-  /* ---------- 0.3 practice (ungraded; uses the real attempt engine) ---------- */
+  /* ---------- 0.3 practice (ungraded; uses the real part runner) ---------- */
   Views.practice = function (m, stage, env) {
     var item = W.PRACTICE.tut, rec = env.state.practice.tut, wrap = h('div.stack');
-    wrap.appendChild(h('div.callout.gold', A.iconEl('sparkle'), h('div', h('b', 'Practice only: this does not count. '), 'Try an answer you are not sure about, read the hint, and try a retry to see how credit changes. This practice item is pretend-worth 5 points.')));
-    var penv = Object.assign({}, env, { state: env.state });
-    wrap.appendChild(IU.renderItem(item, penv, { title: 'Practice question (not graded)' }));
-    wrap.appendChild(IU.actionBar([item], penv));
-    if (rec.finalized) { if (!env.state.progress.activities.tutorial && !env.readOnly) { env.state.progress.activities.tutorial = true; env.save(true); } wrap.appendChild(h('div.callout.ok', A.iconEl('check'), h('div', h('b', 'Practice complete. '), 'Now you know how attempts, hints and caps work. Walk to the map to start Mission 1.'))); }
+    if (rec.finalized && !env.state.progress.activities.tutorial && !env.readOnly) { env.state.progress.activities.tutorial = true; env.save(true); }
+    wrap.appendChild(h('div.callout.gold', A.iconEl('sparkle'), h('div', h('b', 'Practice only: this does not count. '), 'Pick an answer you are not sure about, press Check, and read the hint. This practice question is pretend-worth 5 points.')));
+    wrap.appendChild(IU.run([item], env, { title: 'Practice question (not graded)', next: Views.nextStep(m, stage, env) }));
+    if (rec.finalized) wrap.appendChild(h('div.callout.ok', A.iconEl('check'), h('div', h('b', 'Practice complete. '), 'Now you know how parts, tries and hints work. Go to the map to start Mission 1.')));
     return wrap;
   };
 
-  /* ---------- 1.1 sort board ---------- */
+  /* ---------- 1.1 sort: one situation at a time ---------- */
   Views.sort = function (m, stage, env) {
-    var items = W.itemsForStage(stage.id), ro = env.readOnly, wrap = h('div.stack');
-    var SB = W.SORT || {}, DOM = SB.bins || S.DOMAINS, BY = SB.by || S.DOM, NOUN = SB.noun || 'dimension';
-    var cardData = items.map(function (it) {
-      var rec = St.ensureItem(env.state, it.id), mode = P.mode(it, rec), v = P.currentVariant(it, rec), last = rec.attempts[rec.attempts.length - 1];
-      var dom = mode === 'draft' ? rec.draft.dom : last && last.response.dom;
-      return { it: it, rec: rec, mode: mode, v: v, dom: dom, last: last };
-    });
-    var selCard = cardData.filter(function (c) { return c.it.id === Views.sel && c.mode === 'draft'; })[0];
-    if (!selCard) Views.sel = null;
-    var live = h('div.sr-only', { 'aria-live': 'polite', id: 'sort-live' }, selCard ? 'Selected: ' + selCard.v.ctx + '. Now choose a ' + NOUN + '.' : '');
-    function place(c, dom) { c.rec.draft.dom = dom; Views.sel = null; env.save(); env.rerender(); UI.announce('Placed in ' + BY[dom].n + '.'); }
-    function cardEl(c, inTray) {
-      var cls = 'sortcard' + (c.it.id === Views.sel ? '.sel' : '') + (c.mode === 'final' ? '.final' : '') + (c.last && c.mode !== 'draft' ? (c.last.raw >= 1 ? '.ok' : '.bad') : '');
-      var status = null;
-      if (c.mode !== 'draft' && c.last) status = c.last.raw >= 1 - 1e-9 ? h('span.st', A.iconEl('check'), 'Correct · ' + U.fmt2(c.last.awarded) + ' pt') : c.mode === 'final' ? h('span.st', A.iconEl('x'), 'Not matched · ' + U.fmt2(c.rec.best) + ' pt · answer: ' + BY[c.v.key].n) : h('span.st', A.iconEl('x'), 'Try again after the hint');
-      var b = h('button.' + cls.replace('sortcard', 'sortcard'), { type: 'button', 'data-fk': 'card-' + c.it.id, draggable: c.mode === 'draft' && !ro ? 'true' : null, 'aria-pressed': c.mode === 'draft' ? String(c.it.id === Views.sel) : null, disabled: (c.mode !== 'draft' || ro) ? true : null,
-        'aria-label': c.v.ctx + (c.mode === 'draft' ? (inTray ? ' (unplaced)' : ' (placed in ' + BY[c.dom].n + ', press to move back)') : ''),
-        onclick: function () { if (c.mode !== 'draft') return; if (!inTray) { delete c.rec.draft.dom; Views.sel = c.it.id; env.save(); env.rerender(); return; } Views.sel = Views.sel === c.it.id ? null : c.it.id; env.rerender(); },
-        ondragstart: function (e) { e.dataTransfer.setData('text/plain', c.it.id); e.dataTransfer.effectAllowed = 'move'; b.classList.add('dragging'); }, ondragend: function () { b.classList.remove('dragging'); } }, c.v.ctx, status);
-      return b;
-    }
-    var bins = h('div.bins');
-    DOM.forEach(function (d) {
-      var drop = h('div.bin-drop'); cardData.filter(function (c) { return c.dom === d.id; }).forEach(function (c) { drop.appendChild(cardEl(c, false)); });
-      var place_ = h('div.place', UI.btn('Place here', { cls: 'sm', icon: 'right', disabled: !selCard || ro, 'aria-label': 'Place selected card in ' + d.n, fk: 'bin-' + d.id, onclick: function () { if (selCard) place(selCard, d.id); } }));
-      var bin = h('div.bin.dom-' + (d.cls || d.id), { role: 'group', 'aria-label': d.n + ' ' + NOUN, ondragover: function (e) { if (!ro) { e.preventDefault(); bin.classList.add('over'); } }, ondragleave: function () { bin.classList.remove('over'); },
-        ondrop: function (e) { e.preventDefault(); bin.classList.remove('over'); var id = e.dataTransfer.getData('text/plain'); var c = cardData.filter(function (x) { return x.it.id === id && x.mode === 'draft'; })[0]; if (c) place(c, d.id); } },
-        h('div.bin-head', A.iconEl(d.ico), d.n), drop, place_);
-      bins.appendChild(bin);
-    });
-    var tray = h('div.tray', { 'aria-label': 'Situations to sort' }), grid = h('div.tray-grid');
-    var unplaced = cardData.filter(function (c) { return c.mode === 'draft' && !c.dom; });
-    unplaced.forEach(function (c) { grid.appendChild(cardEl(c, true)); });
-    tray.appendChild(h('div.row.between', h('b', unplaced.length ? 'Situations to sort (' + unplaced.length + ')' : 'All situations are placed or submitted'), h('span.hint-line', ro ? '' : 'Click a card, then “Place here” (or drag it). Keyboard: Tab to a card, Enter, then Tab to a ' + NOUN + ' and Enter.')));
-    tray.appendChild(grid);
-    wrap.appendChild(h('div.callout.info', A.iconEl('info'), h('div', SB.callout || 'Pick the dimension that is ', SB.callout ? null : h('b', 'MOST directly involved'), SB.callout ? ' ' : ' in what the person is doing. Other dimensions may also be touched. ', h('b', 'Only cards you place are submitted. '), 'Untouched cards never use an attempt. Each card is its own 1-point question with 2 attempts.')));
-    wrap.appendChild(live); wrap.appendChild(h('div.board', tray, bins));
-    // review panel for submitted-but-not-final cards
-    var review = cardData.filter(function (c) { return c.mode === 'review'; });
-    if (review.length) {
-      var left = Math.min.apply(null, review.map(function (c) { return P.attemptsLeft(c.it, c.rec); })), nextCap = P.capFor(2);
-      var hb = h('div.hintbox', h('b', 'Hints (no answers revealed):'), h('ul', review.map(function (c) { return h('li', h('b', 'Card “' + c.v.ctx.slice(0, 48) + (c.v.ctx.length > 48 ? '…' : '') + '”: '), c.it.hint); })));
-      var rid = 'rc-sort', cb = h('input', { type: 'checkbox', id: rid, checked: !!IU.reconsider.sort, 'data-fk': rid, disabled: ro || null, onchange: function (e) { IU.reconsider.sort = e.target.checked; env.rerender(); } });
-      wrap.appendChild(h('div.result.partial', h('div.big', review.length + ' card' + (review.length === 1 ? '' : 's') + ' did not match yet'), hb,
-        ro ? null : h('div.stack-sm', { style: { marginTop: '12px' } }, h('label', { 'for': rid, style: { display: 'flex', gap: '8px', fontWeight: '600' } }, cb, h('span', 'I re-read these situations and the hints and I am ready to reconsider.')),
-          h('div.row', UI.btn('Retry ' + review.length + ' card' + (review.length === 1 ? '' : 's') + ' with similar new situations (up to ' + Math.round(nextCap * 100) + '%)', { cls: 'primary', disabled: !IU.reconsider.sort, onclick: function () { review.forEach(function (c) { P.startRetry(c.it, c.rec); }); IU.reconsider.sort = false; env.save(true); env.rerender(); UI.announce('Retry started with similar new situations.'); } }),
-            UI.btn('Keep these scores and move on', { onclick: function () { review.forEach(function (c) { P.keep(c.it, c.rec); }); env.save(true); env.rerender(); } })),
-          h('p.hint-line', 'Retries use similar new situations in the same ' + NOUN + 's. Your best score for each card is kept.'))));
-    }
-    var fin = cardData.filter(function (c) { return c.mode === 'final'; });
-    if (fin.length === items.length) wrap.appendChild(h('div.explain', h('h4', SB.whyHead || 'Why classification asks for the primary dimension'), U.rich(items[0].why), h('p.small', h('b', 'Cards: '), fin.map(function (c) { return U.fmt2(c.rec.best) + '/1'; }).join(' · '))));
-    wrap.appendChild(IU.actionBar(items, env));
-    return wrap;
+    return h('div.stack', h('div.callout.info', A.iconEl('info'), h('div', W.SORT.callout)), IU.run(W.itemsForStage(stage.id), env, { noun: 'Situation', next: Views.nextStep(m, stage, env) }));
   };
 
   /* ---------- 1.2 overlap lab (unscored, required) ---------- */
@@ -403,12 +354,8 @@
   Views.form = function (m, stage, env) {
     var items = W.itemsForStage(stage.id), wrap = h('div.stack');
     if (m.id === 2) wrap.appendChild(Views.refPanel(false));
-    items.forEach(function (it, i) {
-      var title = items.length > 1 ? 'Question ' + (i + 1) + ' of ' + items.length : (it.caseType ? 'Post: ' + it.caseType : stage.title);
-      wrap.appendChild(IU.renderItem(it, env, { compact: items.length > 1, title: title }));
-    });
+    wrap.appendChild(IU.run(items, env, { title: items[0] && items[0].caseType ? 'Post: ' + items[0].caseType : stage.title, next: stage.reflection ? null : Views.nextStep(m, stage, env) }));
     if (stage.reflection) wrap.appendChild(Views.reflection(m, m.id === 3 ? 'm3' : 'm7', env, m.id === 3 ? 'What small, realistic habit might you (or a fictional person) try, and what would make it easier?' : 'What is one thing from this assessment you would want to remember?'));
-    wrap.appendChild(IU.actionBar(items, env));
     return wrap;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

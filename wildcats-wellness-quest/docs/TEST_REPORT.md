@@ -6,46 +6,41 @@ Environment: Node 22, Playwright 1.56 with Chromium 1194 (Linux), viewports 1366
 
 Run everything: `NODE_PATH=$(npm root -g) node tests/run-all.js` (Playwright and Chromium required for the browser suites; `--no-browser` runs the Node suites only).
 
-## 1. Automated suites (10/10 pass)
+> **v3.0 (Dec 28, 2026), one part at a time.** The five Node suites below pass. The browser suites were rewritten for the new screens but **have not been run since the change** (no browser in that build environment), so layout, real-browser keyboard use, contrast and printing still need a run or a manual look.
 
-| Suite | Checks | What it proves |
+## 1. Automated suites
+
+| Suite | Last run | What it proves |
 |---|---|---|
-| `tests/content-tests.js` | 32,585 | Blueprint = 100 pts (12/16/18/18/14/16/6); 49 items, 0 manual points; every variant has the same part structure; an exhaustive search finds a perfect response for every variant; hints exist for every part; demand mix exactly 25/55/20 (A+D = 75, at least 70); attempt-policy maths; compatibility scoring; simulation model; case-week uniqueness |
-| `tests/store-tests.js` | 59 | State save/resume, one-session lock, duplicate-submit protection, import validation and recomputation, older-backup protection, passcode cooldown, teacher reset, storage failure, report contents |
-| `tests/e2e.js` | 70 | Real clicks: setup, practice, retry with variant, refresh persistence, sort board by click/keyboard/drag, overlap, ripple, locks, downloads, malformed/different-session imports, final submit with confirmation and double-click, locked reopen, marker-only lock, teacher passcode and cooldown, reset hand-off, no-passcode state, reduced motion, no horizontal overflow at 4 viewports |
-| `tests/e2e-full.js best` | 21 | Complete run of all 7 missions through the UI = exactly **100.0**; first-attempt evidence 100 |
-| `tests/e2e-full.js wrongfirst` | 21 | Every item wrong first, then right on the retry = exactly **90.0**; first-attempt evidence reported separately (3.0) |
-| `tests/e2e-keyboard.js` | 13 | Complete run using only Tab/Space/Enter/arrow keys and typing (1,040 key presses) = **100.0** and a locked report; dialog focus trap and Escape |
-| `tests/a11y.js` | 9 | Names on all controls, labelled inputs, no duplicate ids, heading order, SVG names, computed text contrast WCAG AA across 25+ screens, focus ring, target size |
-| `tests/subpath-and-network.js` | 7 | Served under `/<repo>/wildcats-wellness-quest/` with relative paths: no 404s, no external requests, no fetch/XHR/WebSocket, no root-absolute paths |
-| `tests/print-and-tools.js` | 9 | Print hides chrome and expands sections; PDF generated; passcode tool rejects short/easy/mismatched and its verifier re-derives independently |
-| `tests/storage-fail.js` | 6 | Storage blocked: honest warnings, recovery download still works, avatar change cannot reset attempts |
+| `tests/content-tests.js` | v3.0, 5,381 pass | Blueprint = 100 pts; 49 items; every part of every version has a right and a wrong answer, whichever accepted answer led to it; every part is one stand-alone question with a hint; demand mix 25/55/20; simulation model |
+| `tests/store-tests.js` | v3.0, 63 pass | Save/resume, one-session lock, impossible or tampered records refused, old-version records refused, backups cannot give tries back, passcode cooldown, teacher reset, storage failure |
+| `tests/sync-tests.js` | v3.0, 46 pass | Optional Google Sheet payload and script still work together |
+| `tests/parts-tests.js` | v3.0, 1,404 pass | Perfect run = exactly 100 on both forms; all lost = 0; random mixed runs match the hand-worked credit; tries rule; locked parts; 414 save-and-restore comparisons; no answers or codes in public files; the sealed bank opens with the class code only |
+| `tests/parts-page.js` | v3.0, 39 pass | The real page in jsdom: class code, miss then right, lost Yes/No part, reload partway, finish, exact score on the screenshot box, time limit, 407 screens checked for duplicate ids, labels and headings |
+| `tests/short-form.js` | Node half passes; browser half not run | Short and full forms, old-version records left alone |
+| `tests/e2e*.js`, `a11y.js`, `print-and-tools.js`, `storage-fail.js`, `subpath-and-network.js` | not run on v3.0 | Full runs with real clicks and with the keyboard only, contrast, layout at 4 sizes, print, network |
 
-## 2. Attempt-policy verification (tested)
+## 2. Parts and tries (tested)
 
 | Requirement | Result |
 |---|---|
-| 5-pt item, correct on attempt 1 / 2 / 3 | 5.0 / 4.5 / 3.75 (tested) |
-| Short items: 2 total attempts; complex: 3 | Default config; complex may be set to 2 |
-| Partial credit retention | 4/5 on attempt 1 stays 4.0 after a weaker retry (tested) |
-| Exhausted attempts | Item finalizes, score kept, progress allowed even if wrong (tested) |
-| No further gain possible | Item auto-finalizes with a plain-language reason (tested) |
-| Blank/invalid submissions | Do not consume an attempt (tested, also in UI) |
-| Untouched items in a batch | Not submitted and never burn attempts (UI test: 3 of 10 cards submitted, 7 unaffected) |
-| Hints | Conceptual only; no answer revealed while attempts remain; explanation withheld until finalization (UI test) |
-| Reconsider before retry | Retry button disabled until the "I re-read the evidence and hint" box is ticked (UI test) |
-| Equivalent variants | Retry shows a different checked variant; stored in state and survives refresh (UI test) |
-| Refresh / navigate / import / avatar change | Never reset attempt counts (UI + store tests) |
-| Final report | Three displays: completion, first-attempt evidence, assessment score; one-decimal display from the unrounded total |
-| Optional practice | Held outside graded state; cannot change the grade |
+| One part on screen; later parts not on the page | Tested in jsdom on every step |
+| Right on try 1 / 2 / 3 | 100% / 90% / 75% of the part; out of tries = 0 |
+| Yes/No = 1 try, three choices = 2, more choices = the normal limit | Tested on every part; with several accepted answers, tries never exceed the wrong choices |
+| 5 of 6 parts right on the first try | Exactly 5/6 of the points; nothing is rounded before the final total |
+| Blank, unknown or repeated answers | Never use a try |
+| Finished parts | Locked; can be looked back at |
+| Refresh, import, avatar change | Never give a try back |
+| Hints | Shown after a miss; the answer only appears when the part is finished |
+| Time limit | An answer that is picked but not checked is checked; finished parts keep their points |
 
 ## 3. Final submission, lock, import and reset (tested)
 
 - Exact warning shown: "Submitting locks your assessment. You will not be able to change answers or start over without a teacher reset."
-- Submit is disabled until every required item is finalized and the acknowledgement box is ticked; a confirmation dialog follows; a double-click produces exactly one submitted marker.
+- Submit is disabled until every part of every required item is done and the acknowledgement box is ticked; a confirmation dialog follows; a double-click produces exactly one submitted marker.
 - Reload opens the locked read-only report; removing the active record still shows the locked report (the submitted marker wins); a new alias cannot bypass it.
-- Malformed JSON, wrong format, wrong schema, invalid responses, extra attempts and tampered points are rejected or recomputed from the key, with a "your current work was not changed" message.
-- An older backup merges monotonically (attempt counts can only rise). A record from a different session cannot replace work in progress. Any import is blocked while a submitted marker exists unless it is the same final record.
+- Malformed JSON, wrong format, wrong schema, invalid responses, impossible tries and tampered points are rejected or recomputed from the key, with a "your current work was not changed" message.
+- An older backup merges monotonically (tries used can only rise). A record from a different session cannot replace work in progress. Any import is blocked while a submitted marker exists unless it is the same final record.
 - Teacher reset: wrong passcodes change nothing; cooldown after 3 wrong entries; the correct passcode is also refused during cooldown; export-first prompt; explicit confirmation; new session ID labeled teacher-authorized (local, unverified); previous student data not in the next export; passcode never stored. With no passcode configured the control refuses (no default like 1234).
 
 ## 4. Simulation verification (tested)
@@ -58,10 +53,12 @@ Run everything: `NODE_PATH=$(npm root -g) node tests/run-all.js` (Playwright and
 
 ## 5. Guessing resistance and cognitive demand
 
-- Uniform random answers on first attempts: mean 33.1 / 100. Random answers using **every permitted retry** (best retained, 400 simulated students): mean 48.5, 95th percentile 54.7, maximum 59.1. Random guessing never reached 70 (asserted). The baseline is not low because the policy gives retries, hints and partial credit; a student who also reads hints will score higher, so treat low-50s as the guessing floor when setting expectations.
+- Random answers, full form, first tries only: mean 29.4 / 100. Random answers using **every try** (400 simulated students): mean 59.8, 95th percentile 65.7, maximum 70.8. This floor is **higher than before v3.0** (mean 48.5, maximum 59.1), because a second try is now on the same question with one choice already ruled out, instead of on a new question. Treat scores around 60 as possible by guessing.
 - Demand mix (points): foundational 25, application in context 55, analysis/evaluation/construction 20; knowledge used in context = 75 (target at least 70). Per-item table: `docs/COVERAGE_MATRIX.md`.
 
 ## 6. Pacing estimate (design estimate, NOT a measured duration)
+
+> For v3.0, `node tools/pacing.js` estimates about **51 minutes** for the short form and **65** for the full form at 220 words per minute (it now counts one Check per part). The table below is the older all-at-once estimate.
 
 `node tools/pacing.js` counts the words a student reads in the primary variants, the number of selections, and applies stated assumptions.
 

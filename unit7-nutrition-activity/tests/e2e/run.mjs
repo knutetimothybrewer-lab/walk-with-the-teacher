@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { start as startStatic } from '../../tools/serve.js';
 import { makeEnv } from '../gas-mock.js';
-import { loadAuthored, authored, setAnswer, check, statusOf, exploreScene, findChromium, wrongResponse } from './driver.mjs';
+import { loadAuthored, authored, setAnswer, check, statusOf, isSplit, solveParts, exploreScene, findChromium, wrongResponse } from './driver.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 await loadAuthored();
@@ -48,7 +48,7 @@ async function play(page, { stopAt = null, wrongFirst = 0 } = {}) {
     await exploreScene(page);
     const ids = await page.locator('article.item').evaluateAll((els) => els.map((e) => e.dataset.qid));
     if (stopAt && ids.includes(stopAt)) return { stoppedAt: stopAt, bad };
-    for (const id of ids) { const q = authored[id]; await page.locator(`article.item[data-qid="${id}"]:not(.gated)`).waitFor({ timeout: 8000 }).catch(() => bad.push('gated ' + id)); await setAnswer(page, q); await check(page, q); if ((await statusOf(page, id)) !== 'correct') bad.push(id); }
+    for (const id of ids) { const q = authored[id]; await page.locator(`article.item[data-qid="${id}"]:not(.gated)`).waitFor({ timeout: 8000 }).catch(() => bad.push('gated ' + id)); if (await isSplit(page, id)) { await solveParts(page, id); if (!/All \d+ parts right/.test(await page.locator(`article.item[data-qid="${id}"] .partsum`).innerText())) bad.push(id); continue; } await setAnswer(page, q); await check(page, q); if ((await statusOf(page, id)) !== 'correct') bad.push(id); }
     if (!ids.length) await page.locator('.opts[aria-label] .opt').first().click();
     await page.locator('button.btn.primary', { hasText: /Continue|Complete mission|Finish and review/ }).click({ timeout: 5000 });
     await page.waitForTimeout(100);
@@ -72,27 +72,16 @@ try {
   // ---- 2. attempts, hints, locking, refresh recovery
   { const p = await newPage(); await signIn(p); await startMission1(p);
     const ids = await p.locator('article.item').evaluateAll((els) => els.map((e) => e.dataset.qid)); const id = ids[0], q = authored[id];
-    const item = p.locator(`article.item[data-qid="${id}"]`);
-    // a wrong answer for any type: swap two assignments / pick another option
-    const wrongAns = () => wrongFor(q, 1);
-    const w = wrongAns(); ok('first question is wrong-answerable in the test', w != null, q.type);
-    await setAnswer(p, q, w); await check(p, q);
-    ok('wrong answer 1: hint shown, no answer or explanation revealed', (await item.locator('.hintbox').count()) === 1 && (await item.locator('.why').count()) === 0 && (await item.innerText()).includes('2 attempts remaining') && (await item.innerText()).includes('85%'));
-    if (['sort', 'match', 'slots'].includes(q.type)) {
-      const nParts = Object.keys(q.ans).length, marks = async () => [await item.locator('.mk-badge.ok').count(), await item.locator('.mk-badge.bad').count()];
-      let [mOk, mBad] = await marks();
-      ok('part marks: the one wrong part is crossed and every other part is checked', mBad === 1 && mOk === nParts - 1, mOk + '/' + mBad + ' of ' + nParts);
-      ok('part marks: the feedback counts the parts that are right', (await item.innerText()).includes((nParts - 1) + ' of ' + nParts + ' parts right'));
-      await p.reload(); await p.waitForSelector('article.item[data-qid="' + id + '"] .mk-badge');
-      [mOk, mBad] = await marks(); ok('part marks survive a refresh', mBad === 1 && mOk === nParts - 1, mOk + '/' + mBad);
-    } else ok('first question has parts to mark (sort, match or slots)', false, q.type);
-    await p.reload(); await p.waitForSelector('article.item[data-qid="' + id + '"]');
-    ok('refresh does not restore attempts (1 attempt still used)', (await state(p)).answers[id].attempts.length === 1 && (await p.locator(`article.item[data-qid="${id}"] .pip.used`).count()) === 1);
-    await setAnswer(p, q, wrongFor(q, 2)); await check(p, q);
-    ok('wrong answer 2: still no reveal; 75% tier shown', (await p.locator(`article.item[data-qid="${id}"] .why`).count()) === 0 && (await p.locator(`article.item[data-qid="${id}"]`).innerText()).includes('75%'));
-    await setAnswer(p, q, wrongFor(q, 3)); await check(p, q);
-    ok('wrong answer 3: question locks at zero and shows the explanation', (await p.locator(`article.item[data-qid="${id}"] .fb.out .why`).count()) === 1 && (await state(p)).answers[id].status === 'locked');
-    ok('locked question cannot be changed', (await p.locator(`article.item[data-qid="${id}"] button.btn.primary`).count()) === 0 || (await p.locator(`article.item[data-qid="${id}"] button.btn.primary`).isHidden()));
+    const item = p.locator(`article.item[data-qid="${id}"]`), btn = item.locator('.partbtn'), box = item.locator('.partbox'), text = () => item.innerText();
+    ok('first question is asked in parts', await isSplit(p, id), q.type);
+    const k = await box.getAttribute('data-part'), wrong = q.bins.map((x) => x[0]).filter((x) => x !== q.ans[k]), miss = async (n) => { await item.locator(`.opt[data-k="${wrong[n]}"]`).click(); await btn.click(); };
+    await miss(0);
+    ok('wrong try 1: "Not yet" and a hint, no answer', (await item.locator('.hintbox').count()) === 1 && (await text()).includes('Not yet.') && !(await text()).includes('The answer is') && (await btn.isDisabled()));
+    await p.reload(); await box.waitFor();
+    ok('refresh keeps the part on screen and does not give the try back', (await box.getAttribute('data-part')) === k && (await state(p)).answers[id].parts[k].attempts.length === 1 && (await text()).includes('2 tries left'));
+    await miss(1); ok('wrong try 2: still no answer', !(await text()).includes('The answer is') && (await text()).includes('1 try left'));
+    await miss(2); ok('wrong try 3: the part locks and shows its answer', (await item.locator('.fb.out').innerText()).includes('The answer is') && (await state(p)).answers[id].parts[k].status === 'locked' && (await item.locator('.opt:not([disabled])').count()) === 0);
+    await btn.click(); ok('the same button goes to the next part', (await box.getAttribute('data-part')) !== k);
     ok('HUD shows progress but never a grade', (await p.locator('#hud').innerText()).includes('% done') && !/score|grade|points earned/i.test(await p.locator('#hud').innerText()));
     ok('no console errors during attempts', p.errs.length === 0, p.errs.join('|')); await p.context().close(); }
 
@@ -149,17 +138,11 @@ try {
     await box.fill(RESET); await p.click('#st-reset-go');
     await p.waitForSelector('#f-first'); ok('Settings reset clears the attempt and returns to sign-in', (await state(p)) === null); await p.context().close(); }
 
-  // ---- 6. keyboard alternative to drag-and-drop, Chromebook layout, mobile layout, reduced motion
+  // ---- 6. keyboard, Chromebook layout, mobile layout, reduced motion
   { const p = await newPage({ reduced: true }); await signIn(p); await p.waitForSelector('text=Welcome');
-    const tile = p.locator('article.item[data-qid="practice"] .tile[data-k="a"]'); await tile.focus(); await p.keyboard.press('Enter');
-    const bin = p.locator('article.item[data-qid="practice"] .bin[data-bin="f"]'); await bin.focus(); await p.keyboard.press('Enter');
-    ok('sort works from the keyboard (no dragging required)', (await p.locator('article.item[data-qid="practice"] .bin[data-bin="f"] .tile[data-k="a"]').count()) === 1);
-    await p.locator('article.item[data-qid="practice"]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(900);
-    const t2 = p.locator('article.item[data-qid="practice"] .tile[data-k="b"]'), box = await t2.boundingBox(), vb = await p.locator('article.item[data-qid="practice"] .bin[data-bin="v"]').boundingBox();
-    await p.mouse.move(box.x + 10, box.y + 10); await p.mouse.down(); await p.mouse.move(vb.x + 40, vb.y + 40, { steps: 8 }); await p.mouse.up();
-    ok('sort works with real mouse drag-and-drop', (await p.locator('article.item[data-qid="practice"] .bin[data-bin="v"] .tile[data-k="b"]').count()) === 1);
-    const prac = p.locator('article.item[data-qid="practice"]'); for (const [k, bn] of [['c', 'f'], ['d', 'v'], ['a', 'f']]) { await prac.locator(`.tile[data-k="${k}"]`).click(); await prac.locator(`[data-bin="${bn}"]`).first().click(); }
-    await prac.locator('button.btn.primary', { hasText: 'Check answer' }).click(); await p.waitForSelector('article.item[data-qid="practice"] .fb.right'); ok('practice question is graded (unscored)', true);
+    const prac = p.locator('article.item[data-qid="practice"]'), btn = prac.locator('.partbtn');
+    for (const [n, key] of ['f', 'v', 'g'].entries()) { await prac.locator(`.opt[data-k="${key}"]`).focus(); await p.keyboard.press('Space'); await btn.focus(); await p.keyboard.press('Enter'); await prac.locator('.fb.right').waitFor(); if (n < 2) await p.keyboard.press('Enter'); }
+    ok('practice works from the keyboard alone, and Enter moves on after Check', /All 3 parts right/.test(await prac.locator('.partsum').innerText()));
     await startMission1(p);
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok('Chromebook 1366x768: no horizontal scrolling', overflow <= 1, String(overflow));
     ok('visible focus outline defined', await p.evaluate(() => { const s = [...document.styleSheets].flatMap((x) => [...x.cssRules]).some((r) => r.selectorText && r.selectorText.includes(':focus-visible')); return s; }));

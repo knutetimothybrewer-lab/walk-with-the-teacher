@@ -175,3 +175,31 @@
 .mk-bad { box-shadow: inset 4px 0 0 var(--bad); }
 .matchrow .mk-badge { justify-self: start; width: max-content; margin-left: 0; }
 .fb .partsline { margin-top: .45rem; font-weight: 600; }
+
+/* ---------- one part at a time (js/partrunner.js) ---------- */
+.item.split header { margin-bottom: .45rem; flex-wrap: wrap; }
+.partdots { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 auto 0 0; padding: 0; }
+.pdot { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; color: var(--ink-dim); font-size: .78rem; font-weight: 800; line-height: 1; }
+button.pdot { cursor: pointer; }
+.pdot.ok { color: var(--good); border-color: var(--good); }
+.pdot.bad { color: var(--bad); border-color: var(--bad); }
+.pdot.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 55%, transparent); }
+.partintro { color: var(--ink-dim); margin: 0 0 .6rem; }
+.partbox:focus { outline: none; }
+.partbox .prompt { margin-bottom: .55rem; }
+.partrow { font-size: 1.12rem; margin: 0 0 .75rem; padding: .6rem .9rem; border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.opts.inline { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.split .opt { align-items: center; }
+.split .opt .mk-badge { margin-left: auto; }
+.partrecap { list-style: none; margin: 0 0 .6rem; padding: 0; color: var(--ink-dim); }
+.partbtn { min-width: 10.5rem; }
+.partsum .stim { margin: .8rem 0 0; }
+.partsum .why { color: var(--ink-dim); }
+.partside { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.1rem; align-items: start; }
+.partside:has(.weekplan) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .partside, .partside:has(.weekplan) { grid-template-columns: 1fr; } }
+.partfig .plate { display: block; width: min(100%, 320px); margin: 0 auto; }
+.weekplan { font-size: .84rem; } .weekplan th, .weekplan td { padding: .25rem .45rem; } .weekplan .new b { color: var(--good); }
+.split .stimwrap .chartbox, .split .netwrap { max-width: 600px; margin-left: auto; margin-right: auto; }
+.split .post-reg { pointer-events: none; } .split .post-reg.asking { box-shadow: 0 0 0 4px #ffb020; }
+.split .preview-bubble { margin: .5rem 0 .8rem; }

@@ -1,7 +1,7 @@
 // Google Sheet backend: client (js/sync.js) + Apps Script (apps-script/Code.gs) against an in-memory fake of Apps Script.
 // Run: node tests/sync-tests.js   (cannot prove the deployed script runs in Google; it checks logic and syntax)
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const { load } = require('./load');
+const { load } = require('./load'); const { makeDriver } = require('./drive');
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log('  FAIL:', m); } };
 
@@ -35,7 +35,7 @@ function makeBackend() {
 }
 
 (async () => {
-  const W = load(), ctx = load.ctx, Y = W.Sync, P = W.Policy, St = W.Store;
+  const W = load(), ctx = load.ctx, Y = W.Sync, St = W.Store;
   const be = makeBackend();
   ok(!Y.enabled(), 'backend is off by default (config.backend.url is empty)');
   W.applyConfig({ backend: { url: 'https://script.example/exec' } }); ok(Y.enabled(), 'backend on once a url is set');
@@ -58,19 +58,12 @@ function makeBackend() {
   console.log('== real run -> payload -> Sheet');
   function finish(alias, code, mode) {
     const s = St.newState(); s.student.alias = alias; s.student.period = '3'; s.student.code = code; s.progress.started = true;
-    W.ITEMS.concat(W.CHECKS).forEach(it => { const rec = St.ensureItem(s, it.id); while (!rec.finalized) { if (rec.attempts.length && !rec.retryReady) P.startRetry(it, rec); const dir = mode === 'best' ? 1 : -1; P.submit(it, rec, extreme(P.currentVariant(it, rec), dir)); } });
-    W.ACTIVITIES.forEach(a => s.progress.activities[a.id] = true);
+    makeDriver(W).all(s, mode);
     const r = St.submitFinal(s); if (!r.ok) throw new Error('submit failed'); return r.state;
-  }
-  function extreme(v, dir) {
-    const r = {}; v.parts.slice().sort((a, b) => (a.dep ? 1 : 0) - (b.dep ? 1 : 0)).forEach(p => {
-      if (p.type === 'num') { r[p.id] = dir > 0 ? p.key : p.key + 999; return; }
-      const credit = o => { if (p.dep) { const k = Array.isArray(p.dep) ? p.dep.map(d => r[d]).join('|') : r[p.dep]; const row = (p.matrix || {})[k] || (p.matrix || {})['*'] || {}; return row[o.id] || 0; } return o.c || 0; };
-      const s = p.opts.slice().sort((a, b) => dir * (credit(b) - credit(a))); r[p.id] = p.type === 'multi' ? s.slice(0, p.pick).map(o => o.id) : s[0].id;
-    }); return r;
   }
   const best = finish('Stu-01', 'quest1', 'best'), pl = Y.payload(best, best.final.report);
   ok(Math.abs(pl.scores.earned - 100) < 1e-6 && pl.items.length === W.ITEMS.length, 'payload carries 100 points and every item');
+  ok(pl.items.every(i => i.n >= 1 && i.n <= i.limit && typeof i.first === 'number'), 'payload keeps the Sheet columns: tries used (most on any part), limit and first-try points');
   ok(!JSON.stringify(pl).match(/reflection|response/i), 'payload contains no responses or reflections');
   ok(JSON.stringify(pl).length < 40000, 'payload is small (' + JSON.stringify(pl).length + ' bytes)');
   Y.queue(pl); ok(Y.pending() === 1, 'queued before sending');

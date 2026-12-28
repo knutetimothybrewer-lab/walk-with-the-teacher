@@ -14,6 +14,7 @@ export function partsSummary(item, pk) {
   if (v.length < 2) return null;
   return 'You have ' + right + ' of ' + v.length + (pk.pos ? ' steps in the right spot' : ' parts right') + '. \u2713 marks what is right and \u2717 marks what needs another look. Your answer is still in place, so change only the \u2717 parts.';
 }
+export const GATE_TEXT = 'Finish the simulation at the start of this mission to unlock this question.';
 // The same answer twice would only use up an attempt.
 function sameAnswer(a, b) {
   const canon = (r) => JSON.stringify(r && r.choices ? { choices: r.choices.slice().sort() } : r && r.map ? { map: Object.keys(r.map).sort().map((k) => [k, r.map[k]]) } : r);
@@ -61,7 +62,7 @@ export function createItemView(item, env) {
   const zone = h('div.widget-zone', widget.el);
   const actions = h('div.actions', checkBtn, pips, pipsText, status);
   const lockedBox = h('div.stage-lock', h('span', { 'aria-hidden': 'true' }, '🔒'), h('span', 'This step opens when you finish the step above.'));
-  const gateBox = h('div.gate-cover', 'Finish the simulation at the start of this mission to unlock this question.');
+  const gateBox = h('div.gate-cover', GATE_TEXT);
   const sceneBox = item.scene ? h('div.scene', item.sceneTitle ? h('div.scene-title', item.sceneTitle) : null, [].concat(item.scene).map((p) => h('p', rich(p)))) : null;
   const root = h('section.item', { id: 'item-' + item.id, 'aria-labelledby': 'prompt-' + item.id },
     headTags, sceneBox, h('h3.prompt', { id: 'prompt-' + item.id }, item.prompt), lockedBox, gateBox, zone, actions, feedback, keyBox);

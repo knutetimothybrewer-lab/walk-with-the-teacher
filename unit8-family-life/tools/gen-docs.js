@@ -23,7 +23,7 @@ if (fs.existsSync(path.join(root, 'authoring/index.js'))) {
 }
 
 const TYPE_NAME = {
-  'single': 'Single-answer MC', 'multi': 'Select all that apply', 'order': 'Ordering', 'numeric': 'Numeric entry',
+  'single': 'Single-answer MC', 'multi': 'Yes or no for each statement', 'order': 'Ordering', 'numeric': 'Numeric entry',
   'assign/label': 'Label a diagram', 'assign/match': 'Match', 'assign/classify': 'Classify / tag'
 };
 const COG_NAME = { remember: 'Remember', understand: 'Understand', apply: 'Apply', analyze: 'Analyze', evaluate: 'Evaluate' };
@@ -67,7 +67,7 @@ function blueprint() {
   const ty = {}; align.items.forEach((i) => { ty[i.type] = ty[i.type] || { n: 0, p: 0 }; ty[i.type].n++; ty[i.type].p += i.points; });
   out.push('## Item types\n');
   out.push(table(['Type', 'Items', 'Points'], Object.keys(ty).map((k) => [TYPE_NAME[k] || k, ty[k].n, ty[k].p])));
-  out.push('Every single-answer item has at least five options. There are no true/false items and no free-text answers. Click-to-place alternatives exist for every drag interaction.\n');
+  out.push('Every single-answer item has at least five options. Statements that used to be select-all are asked one at a time as Yes or No; there are no free-text answers.\n');
 
   out.push('## Items by chapter\n');
   items.chapters.forEach((c) => {
@@ -82,7 +82,7 @@ function blueprint() {
     });
     out.push(table(['Item', 'Type', 'Topic', 'Pts', 'Level', 'Objectives', 'Est. time', 'Gating'], rows));
   });
-  out.push('## Scoring\n\n- Every item may be tried three times. Correct on the 1st try earns 100% of the item\'s points, the 2nd try 85%, the 3rd try 75%, and 0 after three misses. Points are kept to two decimal places (for example 85% of a 3-point item is 2.55).\n- Hint 1 is released after the first miss and hint 2 after the second. Hints never name the answer. After the third miss the item locks and the explanation is shown.\n- Items with several parts (labels, sorting, ordering, select-all) are all-or-nothing per attempt: every part must be right for the attempt to count. There is no partial credit.\n- Grading happens only on the server. The page never receives an answer key.\n');
+  out.push('## Scoring\n\n- A question with several decisions (label, match, sort, and the select-all questions, now Yes/No per statement) is asked **one part at a time**, with feedback after each part. The parts share the question\'s points equally, so 5 of 6 parts right on the first try earns 5/6 of the points.\n- Tries per question or part: up to three, but never more than the number of choices minus one. Yes/No and two choices give 1 try, three choices give 2.\n- Credit: 100% on the 1st try, 85% on the 2nd, 75% on the 3rd, 0 after the last try. Points are added up exactly and shown to two decimal places.\n- A miss with a try left shows a hint. Hints never name the answer. After the last try the right answer is shown, and the explanation comes when the whole question is finished.\n- In static mode grading happens in the page against the sealed key in `content/sealed-bank.json`.\n');
   return out.join('\n');
 }
 

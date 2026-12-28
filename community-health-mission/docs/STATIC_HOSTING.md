@@ -7,8 +7,8 @@ same assessment as a single page that runs entirely in the student's browser. Th
 `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/community-health-mission/dist/static/index.html`
 
 ## What students do
-Open the link, type the class code you give them, a roster ID and name, and pick their block. Everything else is unchanged (23
-units, 3 attempts, hints, 100/85/75/0 credit, 90 minute limit). On the results page they screenshot the top section (name, score,
+Open the link, type the class code you give them, a roster ID and name, and pick their block. The 23 questions
+are asked one short part at a time with feedback after each (see below). The 90 minute limit is unchanged. On the results page they screenshot the top section (name, score,
 Receipt ID, time) and turn in the screenshot. Nothing reaches you automatically.
 
 ## What changed from the Apps Script version
@@ -19,6 +19,16 @@ Receipt ID, time) and turn in the screenshot. Nothing reaches you automatically.
 | Resume after refresh | any device | same browser only (saved in localStorage) |
 | Teacher panel, preview, CSV | yes | no |
 | Answer key | private server code | encrypted inside the page, opened by the class code |
+
+## One question at a time (since Dec 28, 2026)
+This page asks every question as a run of single parts: one matching row, one Yes/No, one field or one plan choice on screen, a Check button, feedback at
+once, then the next part. 23 questions, 100 points and the location totals are the same as before.
+- **Tries per part:** 3, but never more than the number of wrong choices. So Yes/No and two choices = 1, three choices = 2, four or more = 3, typed numbers = 3.
+- **Points:** the parts of a question share its points equally. Try 1 = 100%, try 2 = 85%, try 3 = 75%, missed = 0. One miss no longer costs the whole question.
+- **Feedback:** a hint after a miss with tries left; the right answer (and a short reason) when a part is finished; the explanation when the question is finished.
+- **Time ran out:** finished parts keep their points.
+- **Files:** wording in `content/src/steps.js`, the split in `tools/steps.js`, hints and reasons in `private/step-notes.json` (private, next to `keys.json`),
+  screen in `web/js/45-steps.js`. The Apps Script, local-server and demo builds still ask whole questions.
 
 ## Honest limits
 - **The class code is the key.** The page holds the answers only as an AES-GCM blob (PBKDF2-SHA256, 150k iterations). View-source
@@ -31,9 +41,9 @@ Receipt ID, time) and turn in the screenshot. Nothing reaches you automatically.
 ## Keeping the class code private
 The code lives in `private/static-codes.json` (git-ignored): `{ "classCodes": ["MISSION-XXXXX"] }`, or set
 `CHM_STATIC_CODES="CODE1,CODE2"`. Keep a copy in the private Drive folder with `keys.json`. Rebuild with `node tools/build.js`
-(needs `private/keys.json`) and commit `dist/static/index.html`. Changing the code changes the encrypted blob, so old links keep
+(needs `private/keys.json` and `private/step-notes.json`) and commit `dist/static/index.html`. Changing the code changes the encrypted blob, so old links keep
 working but the old code stops opening it.
 
 ## Test
-`npm run test:static` drives a real Chrome through the page from a local file: wrong code refused, answer all 23 units, refresh
+`npm test` includes `tests/steps.test.js` (parts, tries, points) and `tests/page.test.js` (the real page in jsdom; set `JSDOM_PATH`). `npm run test:static` drives a real Chrome through the page from a local file: wrong code refused, answer all 23 units, refresh
 mid-way, submit, results, no answer text in the page source, teacher panel unreachable.

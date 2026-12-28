@@ -1,10 +1,10 @@
 # GRADING.md — exactly how scores are calculated
 
-Everything below is implemented in `js/engine/scoring.js` and `js/engine/grade.js` and covered by the unit tests in `tests/unit/scoring.test.js` (`npm test`). The end-to-end test (`npm run test:e2e`) also recomputes the final percent *independently* from the content files and checks that it matches what the app shows.
+Everything below is implemented in `js/engine/scoring.js`, `js/engine/parts.js` and `js/engine/grade.js` and covered by the unit tests in `tests/unit/` (`npm test`). The end-to-end test (`npm run test:e2e`) also recomputes the final percent *independently* from the content files and checks that it matches what the app shows.
 
 ## 1. Attempts and credit
 
-Every question allows **2 attempts** (`maxAttempts` in `config.js`). Credit depends on the attempt on which the student gets it right (`attemptCredit` in `config.js`):
+A question, or one part of a question, allows up to **2 attempts** (`maxAttempts` in `config.js`). When there are only two choices (Yes/No, or two boxes) there is **1 attempt**, because a second try would give the answer away. Credit depends on the attempt on which the student gets it right (`attemptCredit` in `config.js`):
 
 | Solved on | Share of the points |
 |---|---|
@@ -22,29 +22,28 @@ After a **wrong** attempt the student sees a *hint* (a misconception-specific hi
 
 A *sub-part* is: one answer for a single-choice question; one **correct** option for a select-all question; one **card or row** for a sorting, matching, ordering or tagging question.
 
-## 3. Partial credit (multi-part questions)
+## 3. Questions with parts (sort, match, tag, select-all)
 
-On each attempt the question produces a **fraction** between 0 and 1:
+Students answer these **one part at a time** and get feedback right after each part. Every card, row or option is its own short question: a sort asks where one card goes, a match asks for the answer to one row, and a select-all asks Yes or No about one option at a time. (A few long select-alls leave out one or two obviously wrong options.)
 
-| Question type | Fraction on that attempt |
-|---|---|
-| Single choice | 1 if right, 0 if wrong |
-| Select all that apply | **(right picks − wrong picks) ÷ number of right options**, never below 0 |
-| Sort / match / order / tag | **(cards in the right place) ÷ (all cards)** |
+* The parts share the question's points **equally**. A 2-point question with 4 parts is worth 0.5 a part. The question's points and the test total did not change.
+* Each part earns its share × the credit for the attempt it was solved on (100% or 50%). A missed part earns 0 and shows its answer.
+* **The question's score is the sum of its parts.** Nothing is rounded before the parts are added.
+* A finished part is locked. Students can look back at it but not change it. A refresh opens the same part with the same attempts used.
+* If time runs out in the middle of a question, the finished parts still count.
+* "Right on the first try" counts (station page, Items and Reteach tabs) mean **every** part was right on its first attempt. The Sheet's "attempts" for such a question is the most used on any one part.
+* On the review page: all parts right = *Correct*; some = *Partly correct (5 of 6 parts)*; none = *Not correct*.
 
-Credit for that attempt = `points × fraction × attemptCredit[attempt − 1]`.
-
-**The question's score is the best credit across its attempts.** After a wrong attempt, correct sub-parts stay locked in place (and show a check mark) and wrong ones go back to be fixed, so on the next attempt the student only fixes what is wrong. Wrong options in select-all questions are crossed out and cannot be re-picked.
-
-Worked examples (a 4-card sort worth 2 points):
+Worked examples:
 
 | What happens | Score |
 |---|---|
-| All 4 right on attempt 1 | 2 × 1 × 1.00 = **2.00** |
-| 3 of 4 right on attempt 1, then all right on attempt 2 | max(2 × 0.75 × 1.00 = 1.50, 2 × 1 × 0.50 = 1.00) = **1.50** (the better first try is kept) |
-| 2 of 4 on attempt 1, then all right on attempt 2 | max(2 × 0.50 × 1.00 = 1.00, 2 × 1 × 0.50 = 1.00) = **1.00** |
-| 3 of 4 right on both attempts, never finished | max(1.50, 2 × 0.75 × 0.50 = 0.75) = **1.50** |
-| Select-all with 4 right options: picks 3 right + 1 wrong on attempt 1 | fraction (3 − 1) ÷ 4 = 0.5 → 2 × 0.5 = **1.00** (then fixes it on attempt 2 → still **1.00**, because the first try already earned that much) |
+| 4-card sort with 4 boxes, 2 points: all right on attempt 1 | 4 × 0.5 = **2.00** |
+| Same sort: 3 cards right on attempt 1, one on attempt 2 | 3 × 0.5 + 0.25 = **1.75** |
+| Same sort: 3 cards right on attempt 1, one missed | **1.50** |
+| Select-all with 6 parts, 2 points: 5 right | 5/6 × 2 = **1.67** |
+
+To show a question all at once the old way, add `split: false` to it in the content file. It is then graded as a whole: each attempt gives a fraction (select-all: right picks − wrong picks, over the number of right options; sort/match/tag: cards in the right place, over all cards), and the best attempt counts.
 
 ## 3b. Unscored checkpoints
 

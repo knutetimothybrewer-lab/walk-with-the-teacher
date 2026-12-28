@@ -21,6 +21,7 @@ function itemText(item) {
     (b.rows || []).forEach((r) => out.push(r.join(' ')));
     (b.msgs || []).forEach((m) => out.push(m.t));
   });
+  (item.facts || []).forEach((t) => out.push(t));      // the number questions of an item that is asked in parts
   (item.parts || []).forEach((p) => { if (p.prompt) out.push(p.prompt); (p.fields || []).forEach((f) => out.push(f.label)); });
   return out.join('\n');
 }
@@ -179,7 +180,7 @@ const MODES = {
       return [
         { t: 'Money the sportsbook kept', b: 'Kept = wagered − paid back.', plug: `${w} − ${p}` },
         { t: 'Turn it into a percent of the money wagered', b: 'Hold = kept ÷ wagered × 100.', plug: `(your answer to step 1) ÷ ${w} × 100` },
-        { t: 'Part B: totals versus individuals', b: 'The hold looks at **all** the money together. Many individual bettors can finish ahead while the total still favors the sportsbook.' }
+        { t: 'Totals versus individuals', b: 'The hold looks at **all** the money together. Many individual bettors can finish ahead while the total still favors the sportsbook.' }
       ];
     }
   },
@@ -332,7 +333,7 @@ export function walkCalc(mode, opts) {
 
 // ============================================================================================ nudges (concept hints, then a worked example on different numbers)
 const NUDGES = {
-  'c1-ledger': ['The money the sportsbook keeps = total wagered − total paid back.', 'Hold = money kept ÷ total wagered × 100.', 'For part B, compare the TOTAL money with the individual winners. The total can favor the house even when many people finish ahead.'],
+  'c1-ledger': ['The money the sportsbook keeps = total wagered − total paid back.', 'Hold = money kept ÷ total wagered × 100.', 'For the question about the winners, compare the TOTAL money with the individual winners. The total can favor the house even when many people finish ahead.'],
   'c1-market': ['A price in cents is also a rough chance: 40¢ means about 40%. The chance of NO is what is left over.', 'Profit if you win = $1.00 − the price. The fee takes a percent of that profit.', 'Expected profit = (chance of winning × profit after fee) − (chance of losing × price).'],
   'c2-basics': ['Probability compares the marbles you want with **all** the marbles. Find the total first.', 'Odds compare the marbles you want with the marbles you **don’t** want. Which marbles are “not red”?', 'Probability can be a fraction, decimal or percent. Odds use a colon, like 2 : 5.'],
   'c2-lab': ['Experimental probability = heads ÷ flips × 100.', 'Count the heads in your first 20 flips in your lab log.', 'Compare the PERCENT of heads with the COUNT gap between heads and tails as the flips grow. They behave differently.'],
@@ -345,10 +346,10 @@ const NUDGES = {
   'c4-implied': ['The odds tell you how much you risk to win $100, or how much you win on $100.', 'Use the Odds walk-through below to see which numbers to plug in.', 'The break-even rate is the share of bets you must win just to get your money back.'],
   'c4-parlay': ['Every leg has to win. “And” means multiply.', 'Use each chance as a decimal. For payouts, a leg at −250 pays back 1 + 100 ÷ 250, and a leg at +150 pays back 1 + 150 ÷ 100.', 'The payout multipliers multiply too. Expected result = chance all win × total returned − the $100 stake.'],
   'c4-parlay-table': ['Multiply the chance of all legs winning by the payout multiplier.', 'Then subtract 1, the dollar you staked.', 'Compare the last column from 1 leg to 8 legs. Is the expected result getting better or worse?'],
-  'c4-eval': ['Count how many outcomes there are in total when every bet is a 50/50.', 'Add up the number of ways to win her number of bets or more. Pascal’s triangle gives those counts.', 'Chance = ways ÷ total outcomes. For part B, one hot start is a small sample, and break-even at −110 is about 52.4%.'],
+  'c4-eval': ['Count how many outcomes there are in total when every bet is a 50/50.', 'Add up the number of ways to win her number of bets or more. Pascal’s triangle gives those counts.', 'Chance = ways ÷ total outcomes. To judge her claim: one hot start is a small sample, and break-even at −110 is about 52.4%.'],
   'c4-lottery': ['To compare two “1 in …” numbers, divide the bigger one by the smaller one.', 'Chance of at least one jackpot ≈ tickets ÷ the “1 in” number.', 'Multiply that decimal by 100 to make it a percent.'],
   'c5-riskfree': ['Read exactly what Kai receives: the bonus bet, and what a win pays in cash.', 'Expected value = chance of winning × cash won. Losing pays $0.', 'Compare your result with the amount in the headline.'],
-  'c5-survivor': ['Percent = part ÷ total × 100. Which number is the part, and which is the total?', 'For part B, ask who chooses what gets posted, and what the poster gains.', 'Compare the feed with the all-customer report: which is the fairer sample?']
+  'c5-survivor': ['Percent = part ÷ total × 100. Which number is the part, and which is the total?', 'To judge the feed, ask who chooses what gets posted, and what the poster gains.', 'Compare the feed with the all-customer report: which is the fairer sample?']
 };
 // Worked examples: the same steps on DIFFERENT invented numbers, so a student can copy the method and plug in their own.
 const EXAMPLES = {
@@ -381,7 +382,7 @@ export function nudgeBox(id) {
     n++;
     btn.textContent = n >= total ? 'No more nudges' : n === total - 1 && ex ? `Show a worked example (${n} of ${total} used)` : `Another nudge (${n} of ${total} used)`; btn.disabled = n >= total;
   });
-  return h('div', { class: 'helper nudge' }, h('div', { class: 'nd-row' }, btn, h('span', { class: 'muted small' }, 'Nudges never use your question’s numbers and never use up an attempt.')), shown);
+  return h('div', { class: 'helper nudge' }, h('div', { class: 'nd-row' }, btn, h('span', { class: 'muted small' }, 'Nudges never use your question’s numbers and never use up a try.')), shown);
 }
 
 // ============================================================================================ bonus bet explainer

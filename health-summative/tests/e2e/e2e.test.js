@@ -5,8 +5,10 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { serve } from '../../tools/serve.js';
 import { mockBackend } from './mockBackend.js';
+import cfg from '../../config.js';
 import * as D from './driver.js';
 import content from '../../content/index.js';
+import { inParts, partCount, rightChoice, plain } from '../partKey.js';
 
 const PORT = 8101;
 const BASE = `http://localhost:${PORT}/`;
@@ -24,7 +26,7 @@ after(async () => { await browser.close(); server.close(); backend.close(); });
 /** New page; optionally point config.js at the mock backend and add overrides. */
 async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion = 'reduce', withBackend = false, overrides = null, extra = null, touch = false, staticMode = false, gate = false } = {}) {
   const ctx = await browser.newContext({ viewport, reducedMotion, hasTouch: touch, isMobile: touch });
-  if (!gate) await ctx.addInitScript((c) => localStorage.setItem('wwt:mh-1.0:gate', c), GATE_CODE);
+  if (!gate) await ctx.addInitScript((c) => localStorage.setItem('wwt:mh-1.1:gate', c), GATE_CODE);
   const page = await ctx.newPage();
   const errors = [];
   const goto = page.goto.bind(page); page.goto = async (...a) => { const r = await goto(...a); await page.waitForSelector('#app h1, #tg-code'); return r; };   // the app starts once the questions are opened
@@ -39,7 +41,7 @@ async function newPage({ viewport = { width: 1366, height: 768 }, reducedMotion 
       // Tests use the sample codes TRAIL1..TRAIL4 (local list) unless a test exercises static mode.
       if (!staticMode) src = src.replace('staticMode: true', 'staticMode: false').replace('classCodes: []', "classCodes: ['TRAIL1', 'TRAIL2', 'TRAIL3', 'TRAIL4']");
       if (overrides) src = src.replace('studentOverrides: {', `studentOverrides: ${JSON.stringify(overrides)}, _unused: {`);
-      if (extra) src = src.replace("assessmentVersion: 'mh-1.0'", `assessmentVersion: 'mh-1.0', ...${JSON.stringify(extra)}`);
+      if (extra) src = src.replace("assessmentVersion: 'mh-1.1'", `assessmentVersion: 'mh-1.1', ...${JSON.stringify(extra)}`);
       await route.fulfill({ contentType: 'text/javascript', body: src });
     });
   }
@@ -140,7 +142,7 @@ test('a refresh in the middle of retries keeps the attempt count', async () => {
     await page.waitForSelector('.feedback.try');
     await page.reload(); await page.click('#btn-resume');
     await page.waitForSelector('article.item');
-    assert.match(await page.locator('.chip.attempt').innerText(), /Try 2 of 3/);
+    assert.match(await page.locator('.chip.attempt').innerText(), new RegExp(`Try 2 of ${cfg.maxAttempts}`));
   }
   await ctx.close();
 });
@@ -233,7 +235,7 @@ test('help button works on every kind of screen and is offline-safe', async () =
   await ctx.close();
 });
 
-test('keyboard only: complete the welcome form, answer an mc, a multi and a sort without a mouse', async () => {
+test('keyboard only: complete the welcome form, answer three questions (parts included) without a mouse', async () => {
   const { page, ctx } = await newPage();
   await page.goto(BASE);
   await page.keyboard.press('Tab'); // skip link
@@ -257,17 +259,18 @@ test('keyboard only: complete the welcome form, answer an mc, a multi and a sort
       const rightIdx = it.options.findIndex(o => o.ok);
       const btn = page.locator(`button.opt[data-opt="${rightIdx}"]`);
       await btn.focus(); await page.keyboard.press('Space');
-    } else if (it.type === 'multi') {
-      for (const [i, o] of it.options.entries()) if (o.ok) { await page.locator(`button.opt[data-opt="${i}"]`).focus(); await page.keyboard.press('Space'); }
-    } else if (it.mode === 'tag') {
-      for (const t of it.tokens) { await page.locator(`.tag-row[data-tok="${t.id}"] button[data-slot="${t.slot}"]`).focus(); await page.keyboard.press('Enter'); }
     } else {
-      for (const t of it.tokens) {
-        await page.locator(`button.tok[data-tok="${t.id}"]`).focus(); await page.keyboard.press('Enter');
-        await page.locator(`button.slot-btn[data-slot="${t.slot}"]`).focus(); await page.keyboard.press('Enter');
+      assert.ok(inParts(it));
+      for (let k = 0; k < partCount(it); k++) {
+        if (k) await page.keyboard.press('Enter');   // focus is already on "Next part"
+        await page.locator('.part-count', { hasText: `Part ${k + 1} of` }).waitFor();
+        const right = rightChoice(it, await page.locator('.part-text').innerText());
+        const opts = await page.locator('.part-body .opt').evaluateAll(els => els.map(e => e.querySelector('.otext').firstChild.textContent));
+        await page.locator('.part-body .opt').nth(opts.findIndex(t => plain(t) === right)).focus(); await page.keyboard.press('Space');
+        if (k < partCount(it) - 1) { await page.locator('.item-foot button.btn-primary', { hasText: 'Check' }).focus(); await page.keyboard.press('Enter'); }
       }
     }
-    await page.locator('.item-foot button.btn-primary', { hasText: 'Check answer' }).focus();
+    await page.locator('.item-foot button.btn-primary', { hasText: 'Check' }).focus();
     await page.keyboard.press('Enter');
     await page.waitForSelector('.feedback.good');
     await page.locator('.item-foot button.btn-primary', { hasText: /Next|Finish/ }).focus();

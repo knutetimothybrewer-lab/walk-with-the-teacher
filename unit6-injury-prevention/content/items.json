@@ -363,8 +363,9 @@
             {
               "id": "M1-03",
               "type": "assign",
+              "split": true,
               "topic": "Crash model analogy",
-              "prompt": "Match each part of the model to what it stands for in a real car crash. One choice is not used.",
+              "prompt": "What does this part of the model stand for in a real car crash?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -429,7 +430,7 @@
           "stimulus": [
             {
               "t": "p",
-              "text": "These are things people say about seat belts. Match each belief to the fact that answers it."
+              "text": "These are things people say about seat belts. Each one has a fact that answers it."
             }
           ],
           "gate": [
@@ -444,8 +445,9 @@
             {
               "id": "M1-04",
               "type": "assign",
+              "split": true,
               "topic": "Seat belt myths",
-              "prompt": "Match each belief to the fact that answers it. Two facts are not used.",
+              "prompt": "Which fact answers this belief?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -552,8 +554,9 @@
             {
               "id": "M2-01",
               "type": "assign",
+              "split": true,
               "topic": "Cardiac arrest versus heart attack",
-              "prompt": "Sort each description under the problem it best describes.",
+              "prompt": "Which problem does this describe best?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -945,8 +948,9 @@
             {
               "id": "M3-04",
               "type": "assign",
+              "split": true,
               "topic": "Safety sign levels",
-              "prompt": "Match each hazard to the sign it needs. Two signs are not used.",
+              "prompt": "Which sign does this hazard need?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -1021,8 +1025,9 @@
             {
               "id": "M3-05",
               "type": "multi",
+              "split": true,
               "topic": "Rules for workers under 18",
-              "prompt": "Select every job that breaks the law for the worker described.",
+              "prompt": "Does this job break the law for the worker described?",
               "points": 5,
               "cog": "apply",
               "obj": [
@@ -1168,8 +1173,9 @@
             {
               "id": "M4-01",
               "type": "assign",
+              "split": true,
               "topic": "Reading an escape plan",
-              "prompt": "Match each numbered spot on the plan to what it is. One choice is not used.",
+              "prompt": "What is at this numbered spot on the plan?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -1306,8 +1312,9 @@
             {
               "id": "M4-05",
               "type": "assign",
+              "split": true,
               "topic": "First moves at home",
-              "prompt": "Match each emergency to the best first move. Two moves are not used.",
+              "prompt": "What is the best first move in this emergency?",
               "points": 5,
               "cog": "apply",
               "obj": [
@@ -1381,8 +1388,9 @@
             {
               "id": "M4-04",
               "type": "assign",
+              "split": true,
               "topic": "Treat yourself or get help",
-              "prompt": "Sort each injury into the group where it belongs.",
+              "prompt": "Can you treat this injury yourself, or should you get help?",
               "points": 5,
               "cog": "analyze",
               "obj": [
@@ -1495,8 +1503,9 @@
             {
               "id": "M5-01",
               "type": "assign",
+              "split": true,
               "topic": "Types of distraction",
-              "prompt": "Match each type of distraction to the example that shows it. Two examples are not distractions.",
+              "prompt": "Which example shows this type of distraction?",
               "points": 5,
               "cog": "understand",
               "obj": [
@@ -1729,8 +1738,9 @@
             {
               "id": "M5-04",
               "type": "multi",
+              "split": true,
               "topic": "Safe phone habits",
-              "prompt": "Select every habit that belongs in Jordan’s plan to stay safe and in charge of the phone.",
+              "prompt": "Does this habit belong in Jordan’s plan to stay safe and in charge of the phone?",
               "points": 5,
               "cog": "evaluate",
               "obj": [
@@ -1760,10 +1770,6 @@
                   "text": "Tell friends when replies will come so there is no pressure to answer right away."
                 },
                 {
-                  "id": "o7e5c8",
-                  "text": "Type short replies with one hand and steer the bike with the other."
-                },
-                {
                   "id": "o3940a",
                   "text": "Keep the phone in hand so messages can be read quickly at crossings."
                 }
@@ -1774,6 +1780,6 @@
       ]
     }
   ],
-  "structureHash": "fbd591808472d7126e9754d3ec239144b23093e687d6012c32080dfbc1a8eef1",
+  "structureHash": "8f014e5c1a17d0f62753d67bac62e7fb7335218c7239fd4f1cb987920a4c838b",
   "points": 100
 }

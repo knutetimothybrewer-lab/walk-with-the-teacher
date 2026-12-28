@@ -54,7 +54,10 @@
       var s = { id: id, preview: !!preview, classCode: cls ? cls.code : 'PREVIEW', section: cls ? cls.section : '', rosterId: ident.rosterId, name: ident.name, period: ident.period,
         version: pub.version, status: 'active', token: env.randomId(24), createdAt: t, lastSaved: t, units: {}, ledger: [], activity: {}, position: { module: 0, unit: 0 },
         requests: [], rowsWritten: 0, revealMode: cls ? cls.revealMode : 'final', final: null, resets: 0 };
-      unitList.forEach(function (u) { s.units[u.id] = { attempts: 0, status: 'open', earned: 0, last: null, hint: null, correctOn: null }; });
+      unitList.forEach(function (u) {
+        s.units[u.id] = { attempts: 0, status: 'open', earned: 0, last: null, hint: null, correctOn: null };
+        if (u.steps) { var st = s.units[u.id].steps = {}; u.steps.forEach(function (x) { st[x.id] = { attempts: 0, status: 'open', credit: 0, last: null, ans: null, tried: [] }; }); }
+      });
       return s;
     }
     function loadSession(id, tokenIn, p) {
@@ -80,11 +83,56 @@
       unitList.forEach(function (u) {
         var x = s.units[u.id];
         us[u.id] = { attempts: x.attempts, status: x.status, last: x.last, hint: x.hint, parts: x.parts || null, next: x.status === 'open' ? { attempt: x.attempts + 1, maxCredit: maxCreditNext(x, u) } : null,
-          earned: x.status === 'open' ? null : G.round2(x.earned), correctOn: x.correctOn };
+          earned: x.status === 'open' && !x.steps ? null : G.round2(x.earned), correctOn: x.correctOn };
+        if (x.steps) publicSteps(us[u.id], x, u);
       });
       var dl = deadlineOf(s);
       return { sessionId: s.id, status: s.status, units: us, position: s.position, activity: s.activity, final: s.final ? finalPublic(s) : null, preview: !!s.preview, lastSaved: iso(s.lastSaved), createdAt: iso(s.createdAt),
         timeLimitMin: dl ? TIME_LIMIT_MS / 60000 : 0, deadline: dl ? iso(dl) : null };
+    }
+
+    // One question at a time: units that carry `steps` (static build, tools/steps.js) are answered part by part. Answers and reasons leave the
+    // engine only for parts that are finished.
+    function publicSteps(o, x, u) {
+      var pu = priv.units[u.id], right = 0, done = 0;
+      o.steps = {}; o.next = null;
+      u.steps.forEach(function (st) {
+        var y = x.steps[st.id], k = pu.stepKeys[st.id], fin = y.status !== 'open', tries = G.stepTries(st);
+        if (fin) done++; if (y.status === 'right') right++;
+        o.steps[st.id] = { attempts: y.attempts, tries: tries, status: y.status, last: y.last, tried: y.tried, credit: y.credit, ans: fin ? y.ans : null, why: fin ? k.why || null : null, hint: !fin && y.attempts ? k.hint || null : null,
+          nextCredit: fin ? 0 : G.creditFor(y.attempts + 1) };
+      });
+      o.partsRight = right; o.partsDone = done; o.partsTotal = u.steps.length; o.explain = x.status !== 'open' ? pu.explain || null : null;
+    }
+    function currentStep(x, u) { return u.steps.filter(function (st) { return x.steps[st.id].status === 'open'; })[0] || null; }
+    function processStep(s, u, stepId, value, requestId, expectedAttempt) {
+      var su = s.units[u.id], pu = priv.units[u.id], st = u.steps.filter(function (x) { return x.id === stepId; })[0];
+      if (!st) return fail('BAD_UNIT', 'Unknown question part.');
+      var y = su.steps[stepId], cur = currentStep(su, u), t = now();
+      if (y.status !== 'open') return fail('LOCKED', 'This part is already finished.', { state: publicState(s) });
+      if (!cur || cur.id !== stepId) return fail('ORDER', 'Finish the part you are on first.', { state: publicState(s) });
+      if (expectedAttempt != null && expectedAttempt !== y.attempts + 1) return fail('STALE', 'This part changed in another tab. Your screen was refreshed; nothing was used.', { state: publicState(s) });
+      var other = st.after ? su.steps[st.after].ans : null;
+      var bad = G.validateStep(st, value, other); if (bad) return fail('INVALID', bad);
+      if (st.type === 'choice' && y.tried.indexOf(value) >= 0) return fail('INVALID', 'You already tried that one. Pick a different answer.');
+      var key = pu.stepKeys[stepId], ok = G.gradeStep(st, key, value, other);
+      y.attempts++; y.last = value; su.attempts++;
+      if (ok) { y.status = 'right'; y.credit = G.creditFor(y.attempts); y.ans = st.type === 'num' ? key.v : value; }
+      else { if (st.type === 'choice') y.tried.push(value); if (y.attempts >= G.stepTries(st)) { y.status = 'lost'; y.ans = G.stepAnswer(st, key, other); } }
+      keepLast(su, st, y.status === 'lost' ? y.ans : value);   // a missed part shows the right answer in the student's plan
+      su.earned = u.points * u.steps.reduce(function (a, x) { return a + su.steps[x.id].credit; }, 0) / u.steps.length;   // full precision: rounded only for display
+      if (!currentStep(su, u)) {
+        var all = u.steps.map(function (x) { return su.steps[x.id]; }), right = all.filter(function (x) { return x.status === 'right'; }).length;
+        su.status = right === all.length ? 'correct' : right ? 'partial' : 'exhausted';
+        su.correctOn = right === all.length ? Math.max.apply(null, all.map(function (x) { return x.attempts; })) : null;
+      }
+      s.ledger.push({ u: u.id, n: y.attempts, c: ok ? 1 : 0, e: G.round2(u.points * y.credit / u.steps.length), t: t, r: requestId, p: JSON.stringify({ part: stepId, answer: value }).slice(0, 1500) });
+      return { ok: true, unitId: u.id, stepId: stepId, attempt: y.attempts, correct: ok, stepDone: y.status !== 'open', unitDone: su.status !== 'open', requestId: requestId };
+    }
+    // The last choices in the shape the action-plan page reads (field -> value, or field -> { control: value }).
+    function keepLast(su, st, v) {
+      su.last = su.last || {};
+      if (st.mode === 'val') su.last[st.f] = v; else if (st.mode === 'key') { su.last[st.f] = su.last[st.f] || {}; su.last[st.f][st.k] = v; }
     }
 
     function classOpen(cls) {
@@ -143,13 +191,14 @@
     }
 
     // Core attempt processing (shared by real, preview and scenario flows). Returns the response object.
-    function processSubmit(s, preview, unitId, response, requestId, expectedAttempt) {
+    function processSubmit(s, preview, unitId, response, requestId, expectedAttempt, stepId) {
       var u = unitById[unitId];
       if (!u) return fail('BAD_UNIT', 'Unknown question.');
       var su = s.units[unitId];
       if (s.status === 'finalized') return fail('FINALIZED', 'This assessment was already submitted.');
       if (!preview && timeUp(s, GRACE_MS)) return fail('TIME_UP', 'The time limit has ended. Your answers so far are being submitted.', { state: publicState(s) });
       if (su.status !== 'open') return fail('LOCKED', 'This question is already finished.', { state: publicState(s) });
+      if (u.steps) return processStep(s, u, stepId, response, requestId, expectedAttempt);
       if (expectedAttempt != null && expectedAttempt !== su.attempts + 1) return fail('STALE', 'This question changed in another tab. Your screen was refreshed; nothing was used.', { state: publicState(s) });
       var bad = G.validateUnit(pub, u, response);
       if (bad) return fail('INVALID', bad);
@@ -180,7 +229,7 @@
         var s = L.s, rep = replayOf(s, p.requestId);
         if (!rep && autoFinalizeIfDue(s, L.preview)) return fail('TIME_UP', 'The time limit has ended. Your answers so far were submitted.', { state: publicState(s) });
         if (rep) { var r = JSON.parse(JSON.stringify(rep)); r.replayed = true; r.state = publicState(s); r.savedAt = iso(s.lastSaved); return r; }
-        var res = processSubmit(s, L.preview, p.unitId, p.response, p.requestId, p.expectedAttempt);
+        var res = processSubmit(s, L.preview, p.unitId, p.response, p.requestId, p.expectedAttempt, p.stepId);
         if (!res.ok) return res;
         remember(s, p.requestId, res);
         persist(s, L.preview);
@@ -235,6 +284,7 @@
     // ------------------------------------------------------------------ results
     function computeResults(s) {
       var mods = pub.modules.map(function (m) { return { id: m.id, title: m.title, earned: 0, possible: 0, completed: 0, correct: 0, units: m.units.length, firstTry: 0, retries: 0 }; });
+      var partsRight = 0, partsTotal = 0, partial = 0;
       var earned = 0, completed = 0, correct = 0, firstTry = 0, attempts = 0, exhausted = 0;
       unitList.forEach(function (u) {
         var x = s.units[u.id], m = mods[u.module - 1];
@@ -242,13 +292,14 @@
         if (x.status !== 'open') { completed++; m.completed++; }
         if (x.status === 'correct') { correct++; m.correct++; if (x.correctOn === 1) { firstTry++; m.firstTry++; } }
         if (x.status === 'exhausted') exhausted++;
-        if (x.attempts > 1) m.retries += x.attempts - 1;
+        if (u.steps) { if (x.status === 'partial') partial++; u.steps.forEach(function (st) { var y = x.steps[st.id]; partsTotal++; if (y.status === 'right') partsRight++; if (y.attempts > 1) m.retries += y.attempts - 1; }); }
+        else if (x.attempts > 1) m.retries += x.attempts - 1;
       });
       mods.forEach(function (m) { m.earned = G.round2(m.earned); m.pct = m.possible ? m.earned / m.possible * 100 : 0; });
       var pct = totalPoints ? earned / totalPoints * 100 : 0;
       var ranked = mods.slice().sort(function (a, b) { return b.pct - a.pct; });
       return { earned: G.round2(earned), possible: totalPoints, pct: pct, pctDisplay: (Math.round(pct * 10) / 10).toFixed(1), completed: completed, correct: correct, units: unitList.length,
-        firstTryCorrect: firstTry, firstTryAccuracy: unitList.length ? firstTry / unitList.length : 0, attempts: attempts, exhausted: exhausted, modules: mods,
+        firstTryCorrect: firstTry, firstTryAccuracy: unitList.length ? firstTry / unitList.length : 0, attempts: attempts, exhausted: exhausted, partial: partial, partsRight: partsRight, partsTotal: partsTotal, modules: mods,
         strengths: ranked.filter(function (m) { return m.pct >= 85; }).slice(0, 3).map(function (m) { return m.title; }),
         review: ranked.slice().reverse().filter(function (m) { return m.pct < 85; }).slice(0, 3).map(function (m) { return m.title; }) };
     }
@@ -300,7 +351,8 @@
     function reviewUnit(s, u) {
       var pu = priv.units[u.id], x = s.units[u.id];
       return { id: u.id, title: u.title, module: u.module, points: u.points, status: x.status, attempts: x.attempts, earned: G.round2(x.earned), correctOn: x.correctOn,
-        answer: u.fields.map(function (f) { return { label: f.label || u.title, text: G.formatKey(pub, f, pu.keys[f.id]) }; }), explanation: pu.explain };
+        answer: u.steps ? u.steps.map(function (st) { var y = x.steps[st.id], k = pu.stepKeys[st.id]; return { label: st.quote || st.ask, ask: st.quote ? st.ask : '', text: G.stepText(st, y.ans != null ? y.ans : G.stepAnswer(st, k, st.after ? x.steps[st.after].ans : null)), part: true, status: y.status }; })
+          : u.fields.map(function (f) { return { label: f.label || u.title, text: G.formatKey(pub, f, pu.keys[f.id]) }; }), explanation: pu.explain };
     }
     function getReview(p) {
       var L = loadSession(p.sessionId, p.token, p); if (L.err) return L.err;
@@ -344,6 +396,7 @@
     // Fill a preview session so outcomes can be inspected: mode = first | second | third | exhaust
     function previewScenario(p) {
       var e = requireTeacher(p); if (e) return e;
+      if (pub.stepped) return fail('BAD_INPUT', 'Preview scenarios are not available in the one-part-at-a-time build.');
       if (!isPreviewId(p.sessionId)) return fail('FORBIDDEN', 'Preview sessions only.');
       var want = { first: 1, second: 2, third: 3, exhaust: 4 }[p.mode];
       if (!want) return fail('BAD_INPUT', 'Unknown scenario.');

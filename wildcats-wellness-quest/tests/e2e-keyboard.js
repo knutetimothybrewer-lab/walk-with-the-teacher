@@ -14,27 +14,21 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     throw new Error('could not Tab to ' + sel);
   }
   const act = async sel => { await tabTo(sel); await K('Enter'); };
-  async function kbPart(itemId, vid, p) {
-    const name = `${itemId}|${vid}|${p.id}`, esc = s => s.replace(/"/g, '\\"');
-    if (p.type === 'num') { await tabTo(`input[data-fk="n-${esc(name)}"]`); await page.keyboard.type(String(p.val)); keys += String(p.val).length; }
-    else if (p.type === 'select') { const idx = await page.evaluate(([n, v]) => [...document.querySelector(`select[data-fk="s-${n}"]`).options].findIndex(o => o.value === v), [name, p.val]); await tabTo(`select[data-fk="s-${esc(name)}"]`); for (let i = 0; i < idx; i++) await K('ArrowDown'); }
-    else if (p.type === 'multi') { const order = await page.evaluate(([n, vals]) => [...document.querySelectorAll(`input[name="${n}"]`)].map(e => e.value).filter(v => vals.includes(v)), [name, p.val]); for (const v of order) { await tabTo(`input[name="${esc(name)}"][value="${v}"]`); await K('Space'); } }
-    else { const idx = await page.evaluate(([n, v]) => [...document.querySelectorAll(`input[name="${n}"]`)].findIndex(e => e.value === v), [name, p.val]); await tabTo(`input[name="${esc(name)}"]`); for (let i = 0; i < idx; i++) await K('ArrowDown'); if (idx === 0) await K('Space'); }
-  }
+  // answers the step on screen: Tab to the choices, arrows to the right one, Enter checks it, Enter again goes on (focus is already on the button)
   async function kbItems() {
-    const ids = await page.evaluate(() => [...document.querySelectorAll('section.item[data-item]')].map(s => s.dataset.item).filter(id => WWQ.Policy.mode((WWQ.ITEM_BY_ID[id] || WWQ.CHECK_BY_ID[id]), WWQ.Store.peek(WWQ.App.state, id) || WWQ.Policy.newRec()) === 'draft'));
-    for (const id of ids) { const plan = await page.evaluate(id => { const it = (WWQ.ITEM_BY_ID[id] || WWQ.CHECK_BY_ID[id]), rec = WWQ.Store.peek(WWQ.App.state, id) || WWQ.Policy.newRec(), v = WWQ.Policy.currentVariant(it, rec), r = __T.extreme(v, 1); return { vid: v.id, parts: v.parts.map(p => ({ id: p.id, type: p.type, val: r[p.id] })) }; }, id); for (const p of plan.parts) await kbPart(id, plan.vid, p); }
-    if (ids.length) await act('#btn-submit');
+    for (;;) {
+      const c = await page.evaluate(() => { const c = __T.now('best'); if (c && !c.done && !c.num) c.idx = [...document.querySelectorAll('.partpane input')].findIndex(e => e.value === c.value); return c; }); if (!c) return;
+      if (!c.done) { if (c.num) { await tabTo('.partpane input.txt'); await page.keyboard.type(String(c.value)); keys += String(c.value).length; } else { await tabTo('.partpane input'); if (c.idx === 0) await K('Space'); for (let i = 0; i < c.idx; i++) await K('ArrowDown'); } await K('Enter'); await page.waitForSelector('#btn-next'); continue; }
+      const was = await page.evaluate(() => WWQ.App.state.progress.view + WWQ.App.state.progress.pos.s); if (!(await matches('#btn-next'))) throw new Error('focus is not on the Next button'); await K('Enter');
+      if (was !== await page.evaluate(() => WWQ.App.state.progress.view + WWQ.App.state.progress.pos.s)) return;
+    }
   }
   const nextStage = async () => { await act('.stagenav .btn:last-child'); await page.waitForTimeout(20); };
 
   console.log('== Welcome, setup, tutorial (keyboard)');
   await tabTo('#alias'); await page.keyboard.type('kb-user'); await act('#btn-start'); await page.waitForSelector('text=How credit works'); await act('.page .row .btn.primary');
   await page.waitForSelector('text=Practice question');
-  for (let g = 0; g < 4 && !(await page.evaluate(() => WWQ.App.state.practice.tut.finalized)); g++) {
-    const plan = await page.evaluate(() => { const v = WWQ.Policy.currentVariant(WWQ.PRACTICE.tut, WWQ.App.state.practice.tut), r = __T.extreme(v, 1); return { vid: v.id, parts: v.parts.map(p => ({ id: p.id, type: p.type, val: r[p.id] })) }; });
-    for (const p of plan.parts) await kbPart('pr.tut', plan.vid, p); await act('#btn-submit');
-  }
+  await kbItems();
   ok(await page.evaluate(() => WWQ.App.state.progress.activities.tutorial === true), 'tutorial completed by keyboard');
   await page.evaluate(() => WWQ.App.go({ view: 'map' })); // direct jump allowed; subsequent missions are entered via keyboard pips
 
@@ -43,13 +37,8 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await tabTo(`.strip li:nth-child(${m + 1}) .pip`); await K('Enter'); await page.waitForSelector('#stage-title');
     const stages = await page.evaluate(m => WWQ.MISSION[m].stages.map(s => ({ id: s.id, kind: s.kind })), m);
     for (let si = 0; si < stages.length; si++) {
-      const st = stages[si]; await page.waitForFunction(id => WWQ.App.state.progress.pos.s === id, st.id);
-      if (st.kind === 'sort') {
-        const DN = { bp: 'Blood pressure', hr: 'Resting heart rate', sug: 'Blood sugar', chol: 'Cholesterol', sleep: 'Sleep' };
-        const cards = await page.evaluate(() => WWQ.ITEMS.filter(i => i.st === '1.1').map(i => ({ text: WWQ.Policy.variantAt(i, 0).ctx, key: WWQ.Policy.variantAt(i, 0).key })));
-        for (const c of cards) { const t = c.text.slice(0, 30).replace(/"/g, '\\"'); await page.evaluate(t => { const el = [...document.querySelectorAll('.tray .sortcard')].find(x => x.textContent.startsWith(t)); el && el.setAttribute('data-kbt', '1'); }, c.text.slice(0, 30)); await tabTo('.sortcard[data-kbt="1"]'); await K('Enter'); await page.evaluate(() => document.querySelectorAll('[data-kbt]').forEach(e => e.removeAttribute('data-kbt'))); await tabTo(`.bin[aria-label="${DN[c.key]} number"] .place button`); await K('Enter'); }
-        await act('#btn-submit');
-      } else if (st.kind === 'overlap') { for (let i = 0; i < 3; i++) { await tabTo('.card button.btn.sm[aria-pressed="false"]'); await K('Enter'); } await act('button.btn.primary.big:not([disabled])'); }
+      const st = stages[si]; if (await page.evaluate(id => WWQ.App.state.progress.pos.s !== id || WWQ.App.state.progress.view !== 'stage', st.id)) await nextStage(); await page.waitForFunction(id => WWQ.App.state.progress.pos.s === id, st.id);
+      if (st.kind === 'overlap') { for (let i = 0; i < 3; i++) { await tabTo('.card button.btn.sm[aria-pressed="false"]'); await K('Enter'); } await act('button.btn.primary.big:not([disabled])'); }
       else if (st.kind === 'play') {
         for (const d of await page.evaluate(() => WWQ.DECISIONS.map(d => d.id))) { const idx = await page.evaluate(d => [...document.querySelectorAll(`input[name="${d}"]`)].findIndex(e => document.querySelector(`input[name="${d}"][value="A"]`) === e), d); await tabTo(`input[name="${d}"]`); for (let i = 0; i < idx; i++) await K('ArrowDown'); if (idx === 0) await K('Space'); }
         await act('.actionbar .btn.primary.big:not([disabled])');
@@ -63,12 +52,11 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
         for (const [id, n] of [['plan-cue', 2], ['plan-obs', 1], ['plan-back', 1]]) { await tabTo('#' + id); for (let i = 0; i < n; i++) await K('ArrowDown'); }
         for (const d of [0, 2, 4]) { await tabTo(`input[data-fk="plan-day-${d}"]`); await K('Space'); }
         await act('#btn-plan');
-      } else if (st.kind === 'form' || st.kind === 'cmp') {
+      } else if (st.kind === 'form' || st.kind === 'cmp' || st.kind === 'sort') {
         // media tabs by keyboard (arrow keys) on the first post of a post stage
         if (m === 4 && st.id !== '4.6') { await tabTo('[role=tab][aria-selected="true"]'); await K('ArrowRight'); await K('ArrowRight'); }
         await kbItems();
       }
-      if (si < stages.length - 1) await nextStage();
     }
     ok(await page.evaluate(m => WWQ.Policy.missionStatus(WWQ.App.state, m).complete, m), 'mission ' + m + ' completed with keyboard only');
   }

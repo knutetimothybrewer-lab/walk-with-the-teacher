@@ -92,3 +92,23 @@ body[data-ch="5"] .dcard { background: #fff; }
 .mk-bad:not(legend) { box-shadow: inset 4px 0 0 var(--bad); }
 .maprow .mk-badge, .numf .mk-badge { justify-self: start; width: max-content; margin-left: 0; }
 .maprow.mk-ok, .maprow.mk-bad, .numf.mk-ok, .numf.mk-bad { padding-left: .6rem; }
+
+/* ---------- a question asked in parts, one at a time (js/run.js) ---------- */
+.run-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .8rem; margin-bottom: .5rem; }
+.run-dots { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.run-dot { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: transparent; color: var(--ink2); font-size: .8rem; font-weight: 800; cursor: pointer; }
+.run-dot:disabled { cursor: default; }
+.run-dot.right { color: var(--good); border-color: var(--good); background: var(--good-bg); }
+.run-dot.missed { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+.run-dot.now { color: var(--ink); border-color: var(--accent); }
+.run-dot.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+.run fieldset.part { padding: .5rem .9rem .8rem; margin-bottom: .6rem; }
+.run fieldset.part legend { scroll-margin-top: calc(var(--bar-h) + 50px); }
+.run .opts { gap: .4rem; }
+.run .opt { padding: .45rem .7rem; }
+.run .opt .mk-badge { margin-left: auto; align-self: center; }
+.run-lead { margin: .2rem 0 .5rem; }
+.run-card { margin: .2rem 0 .7rem; padding: .6rem .8rem; border-left: 4px solid var(--accent); border-radius: var(--radius-sm); background: var(--panel2); font-weight: 700; }
+.run-placed { margin: .2rem 0 .7rem; } .run-placed ol { margin: .2rem 0 0; padding-left: 1.4rem; }
+.run .checkbar { margin-bottom: .5rem; }
+.run .explain > p { margin: 0 0 .4rem; }

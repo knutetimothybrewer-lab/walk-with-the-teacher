@@ -10,7 +10,7 @@ const write = (p, s) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirnam
 const jsonSafe = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(new RegExp('\\u2028', 'g'), '\\u2028').replace(new RegExp('\\u2029', 'g'), '\\u2029');
 
 const css = ['tokens', 'app', 'visuals'].map(n => read('web/css/' + n + '.css')).join('\n');
-const FRONT = ['00-util', '10-transport', '30-map', '40-fields', '50-explorers-a', '51-explorers-b', '60-app', '62-timer', '65-final', '70-teacher'].map(n => read('web/js/' + n + '.js')).join('\n');
+const FRONT = ['00-util', '10-transport', '30-map', '40-fields', '45-steps', '50-explorers-a', '51-explorers-b', '60-app', '62-timer', '65-final', '70-teacher'].map(n => read('web/js/' + n + '.js')).join('\n');
 const grading = read('server/grading.js');
 const core = read('server/core.js');
 const memory = read('server/stores/memory.js');
@@ -64,8 +64,9 @@ async function main() {
   if (priv && !conf0.classCodes.length) staticMsg = 'dist/static skipped (no class code: see content/src/static.js)';
   else if (priv) {
     const conf = conf0, gate = require('../server/static-gate'), gateSrc = read('server/static-gate.js');
-    const blobs = []; for (const code of conf.classCodes) blobs.push(await gate.seal(priv, code));
-    const S = { blobs, name: conf.className, section: conf.section, version: pub.version, teacher: conf.teacherReset || null };
+    const one = require('./steps').apply(pub, priv);   // one question at a time: only this build (content/src/steps.js)
+    const blobs = []; for (const code of conf.classCodes) blobs.push(await gate.seal(one.priv, code));
+    const S = { blobs, name: conf.className, section: conf.section, version: one.pub.version, teacher: conf.teacherReset || null };
     const wire = ['<script>', grading, sha, core, memory, gateSrc, 'var CHM_STATIC = ' + jsonSafe(S) + ';', `(function(){
 var S=CHM_STATIC,env={sha256:CHM_sha256,randomId:function(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return "abcdefghijklmnopqrstuvwxyz0123456789"[b%36]}).join("")}};
 var ls;try{ls=window.localStorage;ls.getItem("chm.t")}catch(e){var m={};ls={getItem:function(k){return m[k]==null?null:m[k]},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}
@@ -74,7 +75,7 @@ window.CHM_STATIC_HANDLE=CHM_gate.createGate({blobs:S.blobs,ls:ls,afterRun:per.s
 // Static page: the teacher code only resets an attempt. Every other teacher or preview action stays closed.
 window.CHM_STATIC_HANDLE=(function(h0){var OPEN={teacherLogin:1,teacherReset:1};return function(a,p){if(/^(teacher|preview)/.test(a)&&!OPEN[a])return Promise.resolve({ok:false,code:"STATIC_ONLY",message:"The teacher panel is not available on this page. The teacher code only resets an attempt (Settings, Teacher reset)."});return h0(a,p)}})(window.CHM_STATIC_HANDLE);
 })();`, '</script>'].join('\n');
-    write('dist/static/index.html', page({ transport: 'static', blocks: conf.blocks }, pub, wire, 'CHM.staticHandle = window.CHM_STATIC_HANDLE;\n'));
+    write('dist/static/index.html', page({ transport: 'static', blocks: conf.blocks }, one.pub, wire, 'CHM.staticHandle = window.CHM_STATIC_HANDLE;\n'));
     staticMsg = 'dist/static (' + Math.round(read('dist/static/index.html').length / 1024) + ' KB, ' + blobs.length + ' class code(s))';
   }
   console.log('built: ' + staticMsg + ' | dist/web, dist/demo, dist/apps-script (Code.gs ' + (code ? Math.round(code.length / 1024) + ' KB' : 'skipped') + ')');

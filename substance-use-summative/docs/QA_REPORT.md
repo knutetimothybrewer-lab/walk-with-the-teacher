@@ -14,6 +14,14 @@ Run in this environment (Node 22, Chromium via Playwright, viewport 1366 x 768 u
 | Content length bias: correct option is the longest in 12 of 35 shuffled multiple-choice items (chance is 1 in 4 to 1 in 3) | acceptable |
 | Per-version size: 58 scored questions, 100 points, estimated 54 min of item time | as designed |
 
+## Dec 28, 2026: one question at a time (content version 1.1.0)
+
+| Check | Result |
+|---|---|
+| `tests/parts.test.js`: every sorting, matching and select-all question is split and keeps every right choice; each part accepts only its authored answer; all right = full points, all wrong = 0, mixed = the exact share; 40 versions total exactly 100; tries rule; reload keeps the part, tries and points; public files hold no answers or codes; the sealed file opens only with the class code | 10 of 10 pass |
+| `tests/page.test.js` (the real page in jsdom): class code, wrong then right, a lost Yes/No part, reload halfway, all missions, results card | 1 of 1 pass |
+| Playwright suites (`tests/e2e/`) | updated for the new cards, **not run yet** |
+
 ## Not verified here (please check on your hardware)
 * A real Google Apps Script deployment and Sheet (the backend ran in a Node mock of the Apps Script runtime; the logic and the HTTP contract are tested, but Google's permissions and quotas are not).
 * Real school Chromebooks: touch drag, performance of the animated backgrounds on low-end devices (Settings > Reduce motion removes them), and the school network allowing `script.google.com`.

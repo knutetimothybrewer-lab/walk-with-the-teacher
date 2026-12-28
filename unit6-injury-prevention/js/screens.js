@@ -72,6 +72,7 @@ export function readyScreen(root, app, view) {
   const mins = s.allowedMinutes || 90;
   const reduce = prefs.get('motion') === 'reduced';
   const cb = h('input', { type: 'checkbox', checked: reduce, onchange: (e) => { const v = e.target.checked ? 'reduced' : 'full'; prefs.set('motion', v); document.documentElement.dataset.motion = v === 'reduced' ? 'reduced' : ''; } });
+  const inParts = !!app.content && app.content.chapters.some((c) => c.units.some((u) => u.items.some((i) => i.split)));
   const err = h('div', { role: 'alert' });
   const begin = h('button.btn.big', { type: 'button', id: 'begin-btn', onclick: async () => { begin.disabled = true; begin.textContent = 'Starting…'; const m = await app.onBegin(); if (m) { begin.disabled = false; begin.textContent = 'Begin Assessment'; mount(err, h('div.banner.bad', h('div', m))); } } }, 'Begin Assessment');
   mount(root, h('div.center-screen', h('div.big-card', { style: { width: 'min(820px,100%)' } },
@@ -81,13 +82,13 @@ export function readyScreen(root, app, view) {
     h('p', 'You are signed in as ', h('strong', s.firstName + ' ' + s.lastName), ' in ', h('strong', s.block), '.'),
     h('div.ready-grid',
       h('div.fact', h('b', mins + ' min'), h('span', 'Starts when you press Begin and keeps running if you leave, refresh, or lose Wi-Fi.')),
-      h('div.fact', h('b', '3 tries'), h('span', 'Per question: full credit on try 1, 85% on try 2, 75% on try 3. After three misses the question locks and shows an explanation.')),
+      h('div.fact', h('b', inParts ? 'Up to 3 tries' : '3 tries'), h('span', 'Full credit on try 1, 85% on try 2, 75% on try 3. ' + (inParts ? 'With only two choices you get 1 try, and with three choices you get 2. After your last try you see the answer.' : 'After three misses the question locks and shows an explanation.'))),
       h('div.fact', h('b', total ? total + ' questions' : '5 missions'), h('span', 'Five missions. You can move between pages freely and finish in any order.'))),
     h('ul',
       app.isStatic ? h('li', 'Your answers save in this browser as you go. Use the same computer and browser until you finish.') : h('li', 'Your answers save as you go. Look for “Saved” at the top.'),
-      h('li', 'All questions are choices, sorting, ordering, or a number. There is nothing to type.'),
-      h('li', 'Hints appear after a miss. They help you think; they do not give the answer.'),
-      h('li', 'Submit at the end from the Review page. If time runs out, your work is submitted automatically and anything unanswered scores 0.')),
+      inParts ? h('li', 'Longer questions come in parts. You answer one part at a time and see right away if it is right. Every part you get right earns points.') : h('li', 'All questions are choices, sorting, ordering, or a number. There is nothing to type.'),
+      h('li', 'If you miss and still have a try left, you get a hint. It helps you think; it does not give the answer.'),
+      h('li', 'Submit at the end from the Review page. If time runs out, your work is submitted automatically and anything you have not answered scores 0.')),
     h('div.options-row', h('label', cb, 'Reduce motion and animation')),
     err,
     h('div.row', { style: { marginTop: '20px' } }, begin, h('button.btn.ghost', { type: 'button', onclick: () => app.signOut() }, 'Sign out')))));
@@ -95,6 +96,12 @@ export function readyScreen(root, app, view) {
 }
 
 /* ------------------------------------------------------------------------------------------ completion */
+function resultWords(r) {
+  const p = r.parts;
+  if (p) return r.status === 'correct' ? 'Correct' : r.status === 'partial' ? 'Partly correct (' + p.right + ' of ' + p.total + ' parts)' : r.status === 'unfinished' ? 'Not finished (' + p.right + ' of ' + p.total + ' parts right)' : r.status === 'locked' ? 'Not correct' : 'Not answered';
+  return r.status === 'correct' ? 'Correct' : r.status === 'locked' ? 'Not correct after 3 tries' : 'Not answered';
+}
+
 export function doneScreen(root, app, completion, content) {
   const auto = completion.submissionType && completion.submissionType.indexOf('Expired') >= 0;
   const missionsById = Object.fromEntries((content ? content.chapters : []).map((c) => [c.id, c]));
@@ -121,7 +128,7 @@ export function doneScreen(root, app, completion, content) {
     st ? h('p.small.muted', st.firstName + ' ' + st.lastName + ' · ' + st.block + ' · submitted ' + fmt(completion.submittedAt)) : null,
     h('table.results-table', h('thead', h('tr', ['#', 'Mission', 'Topic', 'Tries', 'Result', 'Points'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', completion.items.map((r) => h('tr', h('td.num', String(r.n)), h('td', missionsById[r.chapter] ? 'Mission ' + missionsById[r.chapter].n : r.chapter), h('td', (itemsById[r.id] || {}).topic || r.id), h('td.num', String(r.attempts)),
-        h('td', r.status === 'correct' ? 'Correct' : r.status === 'locked' ? 'Not correct after 3 tries' : 'Not answered'), h('td.num', r.earned + ' / ' + r.points)))))) : null;
+        h('td', resultWords(r)), h('td.num', r.earned + ' / ' + r.points)))))) : null;
   const shot = app.isStatic && st ? h('div.shot-card',
     h('div.shot-name', st.firstName + ' ' + st.lastName),
     h('div.shot-meta', 'Unit 6 · Mission Safe · ' + st.block + ' · ' + fmt(completion.submittedAt)),
@@ -131,7 +138,7 @@ export function doneScreen(root, app, completion, content) {
     shot,
     h('div.kicker.small.muted', auto ? 'Time expired' : 'Submitted'),
     h('h1', auto ? 'Time is up. Your work was submitted.' : 'Your assessment is submitted.'),
-    h('p', auto ? 'The 90-minute limit ended, so everything you finished was saved and submitted automatically. Questions you did not finish score 0.' : 'Your answers are locked. Thank you for your careful work.'),
+    h('p', auto ? 'The 90-minute limit ended, so everything you answered was saved and submitted automatically. Anything you did not answer scores 0.' : 'Your answers are locked. Thank you for your careful work.'),
     completion.answered != null ? h('p.muted', completion.answered + ' of ' + completion.total + ' questions finished.') : null,
     scoreBlock || h('div.banner', h('div', 'Your teacher will share your results.')),
     report,

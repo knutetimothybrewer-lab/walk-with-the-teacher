@@ -6,7 +6,8 @@
 An immersive, self-grading digital summative. Students move through eight "missions" (brain science, nicotine and vaping, alcohol, other substances, overdose response, social pressure, evidence evaluation, and a final synthesis case). Each mission looks and behaves differently, and the work is mostly interpreting evidence and making decisions rather than recalling facts.
 
 * **100 points per student**, about **52 minutes** on the short form that ships by default (see `teacher-private/BLUEPRINT.md` for the item-by-item time estimate). Dec 17, 2026: realigned with the rebuilt Unit 4 lessons (Days 1–5): new questions on loss of control (beh4), the age-crime curve (b-age), why companies target teens (n-value), tolerance and BAC (a-tol), alcohol marketing (a-mkt), cannabis claims (cs-claims) and uneven fentanyl mixing (o-batch); vaping data updated to 2025. Mission 6 is now “See Through the Influence” (Day 6 rebuild): algorithms, follow the money, FTC disclosure, decoding a post, lateral reading and the 5 questions replace the refusal builders and Simulation D (archived in the private `authoring/archive/`). The short form leaves out 12 questions listed in `authoring/short.js` and re-weights the rest to 100 points; nothing is deleted. `node tools/build.js --full` rebuilds every question (about 63 minutes; since the Dec 2026 additions it no longer totals 100 points, so use it only for practice).
-* **Three attempts per question**: 100% / 85% / 75% / 0, with no answer reveal until a question locks.
+* **One question at a time** (Dec 28, 2026): sorting, matching and select-all questions are asked as a run of single questions ("Part 2 of 6") with feedback after each one. Each part earns its own share of the points.
+* **Up to three tries**: 100% / 85% / 75% / 0. A part with 2 choices has 1 try, a part with 3 choices has 2. See `docs/SCORING.md`.
 * **Five simulations**: reaction time, an alcohol BAC model, an overdose response scene, a branching social-pressure conversation, and an Evidence Lab.
 * **Static website** (HTML, CSS, vanilla JavaScript; no framework, no build step needed to run it, no external requests, no trackers). Works on Chromebooks (Chrome) and tablets.
 * **Results go to your Google Sheet** through a Google Apps Script web app (summary tab, question-level tab, analytics tab) and a teacher dashboard.
@@ -31,6 +32,7 @@ The practice code DEMO2026 is turned off on the published page (`demoCodeHash: '
 | Set the results backend URL, class-code hashes, school/teacher name | `js/config.js` |
 | Add/remove class codes (with a backend) | the **Config** tab of your Google Sheet |
 | Change a question | `authoring/m*.js`, then `npm run build` |
+| Change how a question is split into parts | `authoring/parts.js`, then `npm run build` |
 
 ## Folder map
 

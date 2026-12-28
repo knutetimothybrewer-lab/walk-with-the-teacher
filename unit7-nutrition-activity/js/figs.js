@@ -3,6 +3,7 @@
 import { h } from './util.js';
 import { LABEL_ROWS, MICRO_ROWS, DV, pctDV, scaled } from './labeldata.js';
 import { chartEl, CHARTS } from './charts.js';
+import { ACTIVITY_BLOCKS, WEEK, evalPlan } from './plan.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const S = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; };
@@ -208,15 +209,31 @@ export function plateFig() {
   return { el: svg, update };
 }
 
+// ============================================================================ one week of activity
+const LEVEL = { light: 'light', mod: 'moderate', vig: 'vigorous' };
+/** days: { Mon: [block key...], ... }. update(adds): the same shape, one entry per finished part; added blocks are marked "new". */
+export function weekFig(days) {
+  const body = h('tbody');
+  const el = h('table.data.weekplan', h('caption', 'The plan so far'), h('thead', h('tr', h('th', 'Day'), h('th', 'Activities'), h('th', 'Moderate or vigorous minutes'))), body);
+  function update(adds = []) {
+    const all = WEEK.map((d) => [d, days[d] || [], adds.flatMap((a) => (a && a[d]) || [])]), mins = evalPlan(all.map(([, a, b]) => [...a, ...b])).perDay;
+    const line = (k, fresh) => { const [name, min, level] = ACTIVITY_BLOCKS[k]; return h('div' + (fresh ? '.new' : ''), `${name} (${min} min, ${LEVEL[level]})`, fresh ? h('b', ' new') : ''); };
+    body.replaceChildren(...all.map(([d, a, b], i) => h('tr', h('th', { scope: 'row' }, d), h('td', a.map((k) => line(k)), b.map((k) => line(k, true))), h('td', String(mins[i])))));
+  }
+  update();
+  return { el, update };
+}
+
 // ============================================================================ food-system network
 const NODES = { subs: [70, 40, 'Farm subsidies & insurance incentives'], crops: [230, 40, 'Large supply of corn & soy'], ingr: [390, 40, 'Cheap ingredients for processed foods'], price: [550, 40, 'Lower prices for many processed foods'],
   mkt: [70, 150, 'Heavy marketing of processed foods'], demand: [230, 150, 'Higher consumption of advertised foods'], plant: [390, 150, 'Few large processing plants'], disrupt: [550, 150, 'One closure disrupts supply'],
   store: [150, 250, 'Few full-service grocery stores nearby'], fresh: [390, 250, 'Less fresh produce available near home'] };
-export const NET_EDGES = { e1: ['subs', 'crops'], e2: ['crops', 'ingr'], e3: ['ingr', 'price'], e4: ['mkt', 'demand'], e5: ['plant', 'disrupt'], e6: ['store', 'fresh'], e7: ['demand', 'subs'], e8: ['price', 'store'], e9: ['disrupt', 'mkt'] };
+// Which two boxes each arrow in the question joins (the same order as the arrow choices in the question).
+export const NET_EDGES = { e1: ['price', 'store'], e2: ['subs', 'crops'], e3: ['store', 'fresh'], e4: ['demand', 'subs'], e5: ['crops', 'ingr'], e6: ['mkt', 'demand'], e7: ['ingr', 'price'], e8: ['disrupt', 'mkt'], e9: ['plant', 'disrupt'] };
 export function netFig() {
-  const svg = S('svg', { viewBox: '0 0 640 300', class: 'net', role: 'img', 'aria-label': 'Food-system factors: subsidies, crop supply, ingredient cost, prices, marketing, consumption, processing plants, supply disruption, grocery access and fresh produce. Arrows appear for the links you select.' });
-  const defs = S('defs', {}, svg), mk = S('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
-  S('path', { d: 'M0 0 L10 5 L0 10 Z', fill: '#5ee09a' }, mk);
+  const svg = S('svg', { viewBox: '0 0 640 300', class: 'net', role: 'img', 'aria-label': 'Food-system factors: subsidies, crop supply, ingredient cost, prices, marketing, consumption, processing plants, supply disruption, grocery access and fresh produce. An arrow shows the link the question asks about.' });
+  const defs = S('defs', {}, svg);
+  for (const [id, fill] of [['arr', '#5ee09a'], ['arrAsk', '#ffb020']]) S('path', { d: 'M0 0 L10 5 L0 10 Z', fill }, S('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs));
   const edges = S('g', {}, svg);
   Object.entries(NODES).forEach(([k, [x, y, label]]) => {
     const g = S('g', { class: 'node' }, svg);
@@ -225,14 +242,15 @@ export function netFig() {
     words.forEach((w) => { if ((ln + ' ' + w).trim().length > 21) { lines.push(ln); ln = w; } else ln = (ln + ' ' + w).trim(); }); lines.push(ln);
     lines.slice(0, 3).forEach((l, i) => { const t = S('text', { x, y: y - 6 + i * 13 - (lines.length - 2) * 5, 'text-anchor': 'middle', style: 'font:600 10.5px system-ui;fill:var(--ink)' }, g); t.textContent = l; });
   });
-  function update(selected = []) {
+  /** selected: arrows drawn in green. asking: the arrow the question is about right now, drawn dashed. */
+  function update(selected = [], asking = null) {
     edges.replaceChildren();
-    for (const id of selected) {
+    for (const id of [...selected.filter((x) => x !== asking), ...(asking ? [asking] : [])]) {
       const e = NET_EDGES[id]; if (!e) continue;
       const [a, b] = [NODES[e[0]], NODES[e[1]]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
       const sx = a[0] + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) * 66 : 0), sy = a[1] + (Math.abs(dx) > Math.abs(dy) ? 0 : Math.sign(dy) * 24);
       const ex = b[0] - (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) * 70 : 0), ey = b[1] - (Math.abs(dx) > Math.abs(dy) ? 0 : Math.sign(dy) * 28);
-      S('path', { d: `M${sx} ${sy} L${ex} ${ey}`, stroke: '#5ee09a', 'stroke-width': 3, fill: 'none', 'marker-end': 'url(#arr)', class: 'edge' }, edges);
+      S('path', { d: `M${sx} ${sy} L${ex} ${ey}`, stroke: id === asking ? '#ffb020' : '#5ee09a', 'stroke-width': id === asking ? 4 : 3, 'stroke-dasharray': id === asking ? '9 5' : 'none', fill: 'none', 'marker-end': id === asking ? 'url(#arrAsk)' : 'url(#arr)', class: 'edge' }, edges);
     }
   }
   return { el: svg, update, L: null };
