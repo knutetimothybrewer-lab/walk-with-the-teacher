@@ -227,8 +227,9 @@
             {
               "id": "C1-01",
               "type": "assign",
+              "split": true,
               "topic": "Label structures of the female reproductive system",
-              "prompt": "Match each label to the numbered marker on the diagram. Some labels are not used.",
+              "prompt": "Which structure is at this marker?",
               "points": 2,
               "cog": "remember",
               "obj": [
@@ -314,8 +315,9 @@
             {
               "id": "C1-02",
               "type": "assign",
+              "split": true,
               "topic": "Label structures of the male reproductive system",
-              "prompt": "Match each label to the numbered marker on the diagram. Some labels are not used.",
+              "prompt": "Which structure is at this marker?",
               "points": 2,
               "cog": "remember",
               "obj": [
@@ -392,7 +394,7 @@
           "stimulus": [
             {
               "t": "p",
-              "text": "Each box describes what one structure does. Move a structure name into the box that describes its job. One name is not used."
+              "text": "Read what one structure does, then choose the structure that does that job. One name in the list is not used."
             }
           ],
           "gate": null,
@@ -401,8 +403,9 @@
             {
               "id": "C1-03",
               "type": "assign",
+              "split": true,
               "topic": "Match reproductive organs to their functions",
-              "prompt": "Place each structure in the box that describes its function.",
+              "prompt": "Which structure does this job?",
               "points": 2,
               "cog": "understand",
               "obj": [
@@ -593,8 +596,9 @@
             {
               "id": "C1-05",
               "type": "assign",
+              "split": true,
               "topic": "Sort puberty statements: evidence, myth, or value",
-              "prompt": "Sort each statement into the group that fits it best.",
+              "prompt": "Which group fits this statement best?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -673,8 +677,9 @@
             {
               "id": "C1-06",
               "type": "multi",
+              "split": true,
               "topic": "Apply what is typical about the timing of puberty",
-              "prompt": "Which statements about the four friends are accurate? Select all that apply.",
+              "prompt": "Is this statement about the four friends accurate?",
               "points": 2,
               "cog": "apply",
               "obj": [
@@ -706,10 +711,6 @@
                 {
                   "id": "o5c513",
                   "text": "If Sam is worried, a parent or guardian, school nurse, or doctor can explain what is typical and check for any concern."
-                },
-                {
-                  "id": "ocf51b",
-                  "text": "Body changes should move at about the same speed for most people, so a slower pace is usually a sign of a problem."
                 }
               ]
             }
@@ -760,8 +761,9 @@
             {
               "id": "C2-01",
               "type": "assign",
+              "split": true,
               "topic": "Tag each message in a dating thread: healthy, unhealthy, or controlling",
-              "prompt": "Tag each message that has a menu. Messages without a menu are there to give you the context.",
+              "prompt": "What kind of message is this?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -953,8 +955,9 @@
             {
               "id": "C2-03",
               "type": "assign",
+              "split": true,
               "topic": "Tag family messages by their effect on trust and communication",
-              "prompt": "Tag every message by the effect it is likely to have on the conversation.",
+              "prompt": "What effect is this message likely to have on the conversation?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -1219,7 +1222,7 @@
           "stimulus": [
             {
               "t": "p",
-              "text": "Place each term in the box that defines it. One term is not used."
+              "text": "Read each definition, then choose the term it defines. One term in the list is not used."
             }
           ],
           "gate": null,
@@ -1228,8 +1231,9 @@
             {
               "id": "C2-07",
               "type": "assign",
+              "split": true,
               "topic": "Match key terms to their definitions",
-              "prompt": "Place each term in the box that defines it.",
+              "prompt": "Which term fits this definition?",
               "points": 2,
               "cog": "understand",
               "obj": [
@@ -1312,8 +1316,9 @@
             {
               "id": "C2-08",
               "type": "assign",
+              "split": true,
               "topic": "Decide which situations count as consent",
-              "prompt": "Sort each situation into the group that fits.",
+              "prompt": "Does this situation count as consent?",
               "points": 2,
               "cog": "apply",
               "obj": [
@@ -1401,8 +1406,9 @@
             {
               "id": "C3-01",
               "type": "assign",
+              "split": true,
               "topic": "Sort common STIs by cause: bacteria or virus",
-              "prompt": "Sort each infection by the type of germ that causes it.",
+              "prompt": "What type of germ causes this infection?",
               "points": 2,
               "cog": "understand",
               "obj": [
@@ -1476,8 +1482,9 @@
             {
               "id": "C3-02",
               "type": "multi",
+              "split": true,
               "topic": "Evaluate statements about STI treatment, cures, and HPV",
-              "prompt": "Which statements about STI treatment are accurate? Select all that apply.",
+              "prompt": "Is this statement about STI treatment accurate?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -1487,10 +1494,6 @@
               "secs": 110,
               "unlockAfter": null,
               "options": [
-                {
-                  "id": "o2544d",
-                  "text": "Over-the-counter medicine from a drugstore can cure most STIs, as long as the package says it treats infections."
-                },
                 {
                   "id": "o8d234",
                   "text": "Many HPV infections clear up on their own, and the HPV vaccine helps prevent infection with the types that cause most HPV cancers."
@@ -1591,8 +1594,9 @@
             {
               "id": "C3-04",
               "type": "assign",
+              "split": true,
               "topic": "Sort HIV transmission routes from everyday contact",
-              "prompt": "Sort each situation: can it spread HIV, or does it not spread HIV?",
+              "prompt": "Can this spread HIV?",
               "points": 3,
               "cog": "apply",
               "obj": [
@@ -1680,8 +1684,9 @@
             {
               "id": "C3-05",
               "type": "assign",
+              "split": true,
               "topic": "Compare abstinence, condoms, and other methods: eliminate vs. reduce",
-              "prompt": "Sort each method by how well it protects.",
+              "prompt": "How well does this method protect?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -1761,8 +1766,9 @@
             {
               "id": "C3-06",
               "type": "assign",
+              "split": true,
               "topic": "Sort contraception methods: barrier, hormonal, sterilization",
-              "prompt": "Sort each method into the group that describes how it works.",
+              "prompt": "Which group describes how this method works?",
               "points": 2,
               "cog": "understand",
               "obj": [
@@ -1917,8 +1923,9 @@
             {
               "id": "C3-08",
               "type": "multi",
+              "split": true,
               "topic": "Evaluate claims about HIV prevention and treatment (U=U)",
-              "prompt": "Which statements about HIV prevention are accurate? Select all that apply.",
+              "prompt": "Is this statement about HIV prevention accurate?",
               "points": 2,
               "cog": "evaluate",
               "obj": [
@@ -1939,10 +1946,6 @@
                 {
                   "id": "oecdb6",
                   "text": "Not sharing needles or syringes prevents HIV from spreading by that route."
-                },
-                {
-                  "id": "oc29f4",
-                  "text": "Staying away from people living with HIV is necessary to prevent HIV from spreading, even through everyday contact."
                 },
                 {
                   "id": "o310d5",
@@ -2036,8 +2039,9 @@
             {
               "id": "C4-02",
               "type": "multi",
+              "split": true,
               "topic": "STOP step T: choose reasonable options",
-              "prompt": "Step T is to Think of options. Select all the options that are reasonable for Jordan to consider: realistic, honest, and protective of Jordan's health.",
+              "prompt": "Step T is to Think of options. Is this option reasonable for Jordan to consider: realistic, honest, and protective of Jordan's health?",
               "points": 2,
               "cog": "apply",
               "obj": [
@@ -2047,10 +2051,6 @@
               "unlockAfter": "C4-01",
               "stage": "T",
               "options": [
-                {
-                  "id": "o3b37d",
-                  "text": "Agree now and hope nothing bad happens, since worrying about it ahead of time would only spoil the mood."
-                },
                 {
                   "id": "o99d36",
                   "text": "Tell Taylor that Jordan wants to wait for now, and explain why in Jordan's own words."
@@ -2080,8 +2080,9 @@
             {
               "id": "C4-03",
               "type": "assign",
+              "split": true,
               "topic": "STOP step O: map consequences to options",
-              "prompt": "Step O is to Observe the possible consequences. Match each consequence to the option it describes best. Every consequence belongs to exactly one option.",
+              "prompt": "Step O is to Observe the possible consequences. Which option does this consequence describe best?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -2280,8 +2281,9 @@
             {
               "id": "C4-06",
               "type": "assign",
+              "split": true,
               "topic": "Evaluate refusal statements: strong, weak, or aggressive",
-              "prompt": "Sort each reply by how well it works as a refusal.",
+              "prompt": "How well does this reply work as a refusal?",
               "points": 3,
               "cog": "evaluate",
               "obj": [
@@ -2356,8 +2358,9 @@
             {
               "id": "C4-07",
               "type": "multi",
+              "split": true,
               "topic": "Identify accurate advantages of abstinence as HIV and pregnancy prevention",
-              "prompt": "Which statements correctly describe advantages of abstinence from sexual activity? Select all that apply.",
+              "prompt": "Does this statement correctly describe an advantage of abstinence from sexual activity?",
               "points": 3,
               "cog": "apply",
               "obj": [
@@ -2390,10 +2393,6 @@
                 {
                   "id": "o56875",
                   "text": "It completely removes the chance of pregnancy from sexual activity."
-                },
-                {
-                  "id": "ocac91",
-                  "text": "A person who chooses it no longer needs accurate information about STIs."
                 }
               ]
             }
@@ -2426,8 +2425,9 @@
             {
               "id": "C5-01",
               "type": "assign",
+              "split": true,
               "topic": "Classify fictional sources: credible, needs checking, or not credible",
-              "prompt": "Sort each source by how far you can trust it for health information.",
+              "prompt": "How far can you trust this source for health information?",
               "points": 3,
               "cog": "evaluate",
               "obj": [
@@ -2558,8 +2558,9 @@
             {
               "id": "C5-02",
               "type": "multi",
+              "split": true,
               "topic": "Pick the features that make a source more trustworthy",
-              "prompt": "Which features make the County Health Department page more trustworthy than the social media post? Select all that apply.",
+              "prompt": "Does this feature make the County Health Department page more trustworthy than the social media post?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -2572,10 +2573,6 @@
                 {
                   "id": "o3307d",
                   "text": "It sounds very confident and speaks directly to its readers."
-                },
-                {
-                  "id": "ofa12e",
-                  "text": "It uses a short, catchy slogan that is easy to remember."
                 },
                 {
                   "id": "oc55d2",
@@ -2609,7 +2606,7 @@
             {
               "t": "note",
               "tone": "fiction",
-              "text": "Fictional situations. Place each resource in the box where it fits best. Two resources are not used."
+              "text": "Fictional situations. Choose the resource that fits each one best. Two resources in the list are not used."
             },
             {
               "t": "note",
@@ -2623,8 +2620,9 @@
             {
               "id": "C5-03",
               "type": "assign",
+              "split": true,
               "topic": "Match situations to the most helpful resource",
-              "prompt": "Place each resource in the box where it would help most.",
+              "prompt": "Which resource would help most in this situation?",
               "points": 3,
               "cog": "apply",
               "obj": [
@@ -2986,8 +2984,9 @@
             {
               "id": "C6-01",
               "type": "assign",
+              "split": true,
               "topic": "Sort claims from a viral post: accurate, misleading, or inaccurate",
-              "prompt": "Document E1 lists six claims. Sort each claim by how accurate it is.",
+              "prompt": "How accurate is this claim from document E1?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -3048,8 +3047,9 @@
             {
               "id": "C6-02",
               "type": "multi",
+              "split": true,
               "topic": "Identify pressure and controlling messages in the case thread",
-              "prompt": "In document E2, which messages show pressure or controlling behavior? Select all that apply.",
+              "prompt": "In document E2, does this message show pressure or controlling behavior?",
               "points": 3,
               "cog": "analyze",
               "obj": [
@@ -3083,10 +3083,6 @@
                 {
                   "id": "ob34da",
                   "text": "Imani: \"I'm not ready. Please stop asking.\""
-                },
-                {
-                  "id": "o90c9a",
-                  "text": "Kai: \"I had a great time at the game with you today.\""
                 }
               ]
             },
@@ -3173,8 +3169,9 @@
             {
               "id": "C6-05",
               "type": "multi",
+              "split": true,
               "topic": "Choose resources that fit the case",
-              "prompt": "Which resources fit Imani's situation? Select all that apply.",
+              "prompt": "Does this resource fit Imani's situation?",
               "points": 3,
               "cog": "apply",
               "obj": [
@@ -3188,10 +3185,6 @@
                 {
                   "id": "o8ec83",
                   "text": "The Teen Health Clinic info sheet (E3), because it was reviewed by clinic nurses and physicians and is up to date."
-                },
-                {
-                  "id": "o300f8",
-                  "text": "Kai, because Kai knows the situation best and can explain what is and is not true about all of this."
                 },
                 {
                   "id": "oba0e6",
@@ -3262,6 +3255,6 @@
       ]
     }
   ],
-  "structureHash": "73c2f679c22d86b010d1a46270cd90dd6e12d2965cd078f312dbb847311ea72e",
+  "structureHash": "ecde2bb1dd4bd5409ec136ce74b0e4428ac6ccb5282709c02231bef98e321acb",
   "points": 100
 }

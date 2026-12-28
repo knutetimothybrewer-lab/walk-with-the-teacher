@@ -22,7 +22,7 @@ export function renderDone(root) {
   const kids = [];
   kids.push(h('div', { class: 'hero enter' }, h('div', { class: 'kicker' }, S.preview ? 'Teacher preview' : 'Assessment locked'),
     h('h1', { id: 'done-title', tabindex: '-1' }, expired ? 'Time expired' : 'Submitted'),
-    h('p', null, expired ? 'Your finished answers were submitted automatically and the assessment is now locked. Any unanswered questions earn 0 points.' : 'Your answers are submitted and the assessment is locked. Thank you for your careful work.')));
+    h('p', null, expired ? 'Your finished answers were submitted automatically and the assessment is now locked. Anything you did not finish earns 0 points.' : 'Your answers are submitted and the assessment is locked. Thank you for your careful work.')));
   if (CONFIG.static && !S.preview) {
     const when = f.submittedAt ? new Date(f.submittedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
     kids.push(h('div', { class: 'notice warn shot-banner enter', role: 'note' }, h('strong', null, 'Take a screenshot now. '), 'Capture this page with your name and score showing, then turn the screenshot in to your teacher. (Chromebook: Ctrl + Show windows. Windows: Windows + Shift + S. Mac: Cmd + Shift + 4.)'));

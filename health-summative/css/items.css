@@ -128,6 +128,39 @@
 .tagbtn:disabled:not(.right):not(.wrong):not(.reveal) { opacity: .55; }
 .tagbtn .mark { text-decoration: none; display: inline-flex; }
 
+/* ---------- questions in parts (one part on screen at a time) ---------- */
+.split .prompt { font-size: 1.15rem; margin-bottom: .5em; }
+.split .tag-key { margin-bottom: 10px; }
+.split .item-foot { margin-top: 14px; }
+.split .scenario-people { padding-top: 6px; }
+.split .scenario-people .person-svg { width: 78px; height: 91px; }
+.part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 8px; }
+.part-count { font-weight: 800; color: var(--teal-d); }
+.part-dots { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.part-dot { width: 34px; height: 34px; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); background: #fff; color: var(--ink-soft); font-weight: 800; font-size: .85rem; }
+.part-dot.ok { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.part-dot.no { background: var(--try-bg); border-color: var(--try); color: var(--try); }
+.part-dot.cur { box-shadow: 0 0 0 3px var(--gold); }
+.part-body { outline: none; }
+.part-text { background: #f3f5fc; border-left: 5px solid var(--lav-d); border-radius: 12px; padding: 10px 16px; margin: 0 0 10px; font-weight: 600; font-size: 1.05rem; }
+.part-ask { font-family: var(--font-head); font-size: 1.12rem; font-weight: 600; margin: 0 0 10px; line-height: 1.3; }
+.part-placed { background: var(--good-bg); border-radius: 12px; padding: 8px 14px 8px 34px; margin: 0 0 10px; }
+.part-body .opts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.odesc { display: block; color: var(--ink-soft); font-size: .84rem; }
+.opt.wrong .odesc { text-decoration: none; }
+.split .feedback { margin-top: 12px; padding: 10px 16px; }
+.part-list { padding-left: 1.4em; display: grid; gap: 8px; margin: 0 0 12px; }
+.part-list .pl-text { display: block; }
+.part-list .pl-ans { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-soft); }
+.part-list .pl-ans strong { color: var(--info); }
+.pl-mark { font-weight: 800; font-size: .88rem; color: var(--try); }
+.right > .pl-ans .pl-mark { color: var(--good); }
+/* A question with a picture: picture beside the parts on a Chromebook, above them on a small screen. */
+@media (min-width: 1080px) {
+  #app:has(> .split-2) { max-width: 1160px; }
+  .split-2 .split-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+}
+
 /* ---------- chat ---------- */
 .chat { background: linear-gradient(180deg, #fff, #f6f4ff); }
 .chat-head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; flex-wrap: wrap; }

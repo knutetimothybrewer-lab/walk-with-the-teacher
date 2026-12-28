@@ -28,13 +28,14 @@
   // Submit any answer that is complete but not yet submitted (it counts as the next attempt), then finalize.
   function submitDrafts(deadlineWall) {
     var open = [];
-    CHM.content.modules.forEach(function (m) { m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status === 'open' && CHM.drafts[u.id]) open.push(u); }); });
+    CHM.content.modules.forEach(function (m) { m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status === 'open' && (u.steps ? CHM.stepDraft[u.id] : CHM.drafts[u.id])) open.push(u); }); });
     return open.reduce(function (p, u) {
       return p.then(function () {
         if (Date.now() > deadlineWall) return;
         var resp = CHM.drafts[u.id], s = CHM.state.units[u.id];
-        if (CHM_grading.validateUnit(CHM.content, u, resp)) return;
-        return CHM.api('submitUnit', { requestId: CHM.uid(), unitId: u.id, response: resp, expectedAttempt: s.next && s.next.attempt }, { retries: 1 }).then(function (r) {
+        var d = u.steps && CHM.stepDraft[u.id];   // one part at a time: an answer that was picked but not checked yet counts
+        if (!u.steps && CHM_grading.validateUnit(CHM.content, u, resp)) return;
+        return CHM.api('submitUnit', { requestId: CHM.uid(), unitId: u.id, stepId: d ? d.s : undefined, response: d ? d.v : resp, expectedAttempt: d ? undefined : s.next && s.next.attempt }, { retries: 1 }).then(function (r) {
           if (r && r.state) CHM.state = Object.assign(r.state, { activity: CHM.state.activity });
         }, function () { /* the server will still finalize with what it has */ });
       });

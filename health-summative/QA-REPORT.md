@@ -2,6 +2,8 @@
 
 Run on 2026-10-06 in Chromium (Playwright 1.56) on Linux. Everything below can be re-run with the commands shown.
 
+> **Update, December 28, 2026:** questions with several parts are now answered one part at a time (GRADING.md section 3). `npm test` passes 41 / 41, including the real page in jsdom. The browser scenarios below were updated for this but have **not** been run again since; the results in this report are from October 6.
+
 ## 1. Automated tests
 
 | Check | Command | Result |

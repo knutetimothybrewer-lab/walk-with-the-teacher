@@ -59,29 +59,28 @@ await ok('three-attempt rules in the UI: messages, no answer reveal, lock on thi
   await ctx.close();
 });
 
-await ok('part marks: after a wrong attempt every sorted card shows whether it was right, also after a refresh', async () => {
+await ok('one part at a time: feedback per part, no reveal while tries are left, the answer when they are gone, refresh keeps the place', async () => {
   const { ctx, p } = await fresh(); await login(p); await toFirstMission(p);
   let qid = null;
   for (let i = 0; i < 20 && !qid; i++) {
-    const ids = await p.locator('article.item').evaluateAll((e) => e.map((x) => x.dataset.qid));
-    qid = ids.find((id) => authored[id] && authored[id].type === 'sort' && authored[id].items.length > 2) || null;
+    const ids = await p.locator('article.item:not([hidden])').evaluateAll((e) => e.map((x) => x.dataset.qid));
+    qid = ids.find((id) => authored[id] && authored[id].type === 'sort' && authored[id].bins.length === 3) || null;
     if (qid) break;
     for (const id of ids) await solve(p, id);
     await p.locator('.navrow .btn.primary').click({ timeout: 8000 }); await p.waitForTimeout(300);
   }
-  assert.ok(qid, 'found a sort item'); const q = authored[qid];
-  const item = () => p.locator(`article.item[data-qid="${qid}"]`);
-  const bins = q.bins.map((x) => x[0]);
-  for (const [k] of q.items) { const to = k === q.items[0][0] ? bins.find((x) => x !== q.ans[k]) : q.ans[k]; await item().locator(`.tile[data-k="${k}"]`).click(); await item().locator(`[data-bin="${to}"]`).first().click(); }
-  await item().locator('button:has-text("Check answer")').click(); await item().locator('.fb.wrong').waitFor();
-  const counts = async () => [await item().locator('.tile .mk-badge.ok').count(), await item().locator('.tile .mk-badge.bad').count()];
-  assert.deepEqual(await counts(), [q.items.length - 1, 1]);
-  assert.equal(await item().locator(`.tile[data-k="${q.items[0][0]}"] .mk-badge.bad`).count(), 1, 'the misplaced card is the one crossed');
-  assert.match(await item().locator('.fb').innerText(), new RegExp((q.items.length - 1) + ' of ' + q.items.length + ' parts right'));
-  await p.reload(); await p.waitForSelector(`article.item[data-qid="${qid}"] .mk-badge`);
-  assert.deepEqual(await counts(), [q.items.length - 1, 1], 'marks survive a refresh');
-  await item().locator(`.tile[data-k="${q.items[0][0]}"]`).click(); await item().locator(`[data-bin="${q.ans[q.items[0][0]]}"]`).first().click();
-  assert.equal(await item().locator(`.tile[data-k="${q.items[0][0]}"] .mk-badge`).count(), 0, 'a moved card loses its mark');
+  assert.ok(qid, 'found a sort question'); const q = authored[qid], n = q.items.length;
+  const item = p.locator(`article.item[data-qid="${qid}"]`), btn = item.locator('.partbtn'), box = item.locator('.partbox');
+  const pick = (k) => item.locator(`.opt[data-k="${k}"]`).click();
+  const k = await box.getAttribute('data-part'), wrong = q.bins.map((x) => x[0]).filter((x) => x !== q.ans[k]);
+  assert.equal(await item.locator('.qtype').innerText().then((t) => t.toLowerCase()), `part 1 of ${n}`);
+  await pick(wrong[0]); await btn.click(); assert.match(await item.locator('.fb').innerText(), /Not yet\./); assert.ok(!/The answer is/.test(await item.locator('.fb').innerText())); assert.equal(await btn.isDisabled(), true);
+  await p.reload(); await item.locator('.fb.wrong').waitFor();
+  assert.match(await item.locator('.hintline').innerText(), /1 try left/); assert.equal(await box.getAttribute('data-part'), k, 'same part after a refresh');
+  await pick(wrong[1]); await btn.click(); assert.match(await item.locator('.fb').innerText(), /The answer is/); assert.equal(await item.locator('.pdot.bad').count(), 1);
+  await btn.click(); assert.equal((await item.locator('.qtype').innerText()).toLowerCase(), `part 2 of ${n}`);
+  for (let i = 1; i < n; i++) { await pick(q.ans[await box.getAttribute('data-part')]); await btn.dblclick(); assert.match(await item.locator('.fb').innerText(), /Right\./, 'a double-click does not skip the feedback'); await p.waitForTimeout(600); if (i < n - 1) await btn.click(); }
+  assert.match(await item.locator('.partsum').innerText(), new RegExp(`Partly correct \\(${n - 1} of ${n} parts\\)`));
   await p.screenshot({ path: process.env.MARKS_SHOT || '/dev/null' }).catch(() => {});
   assert.equal(p.errs.length, 0, p.errs.join('; '));
   await ctx.close();

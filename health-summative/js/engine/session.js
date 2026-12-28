@@ -1,7 +1,8 @@
 /* session.js — one student's progress. Autosaved to localStorage on every change. */
 import { storage } from './storage.js';
 import { hashStr } from './rng.js';
-import { itemOutcome, totals } from './scoring.js';
+import { itemOutcome, partsOutcome, totals } from './scoring.js';
+import { triesFor } from './parts.js';
 
 export const studentKey = (s) =>
   `${s.first} ${s.last}`.trim().toLowerCase().replace(/\s+/g, ' ') + '|' + String(s.period).toLowerCase() + '|' + String(s.code).toLowerCase();
@@ -64,10 +65,37 @@ export class Session {
     return st;
   }
 
+  /**
+   * Record one try on part `k` of a question in parts. Saved at once, so a reload never gives a try back.
+   * Ignored (returns the state unchanged) unless `k` is the next open part and `pick` is a choice not tried yet.
+   */
+  recordPart(rec, k, pick) {
+    const st = this.itemState(rec.id);
+    st.parts ||= []; st.at ??= 0;
+    const part = rec.parts[k];
+    if (this.status === 'final' || st.done || !part || !part.options[pick] || st.parts.filter(p => p.done).length !== k) return st;
+    const ps = (st.parts[k] ||= { picks: [], ok: false, done: false });
+    if (ps.picks.includes(pick)) return st;
+    this.touch();
+    ps.picks.push(pick);
+    ps.ok = part.options[pick].ok;
+    ps.done = ps.ok || ps.picks.length >= triesFor(part, this.cfg);
+    if (!ps.ok && !st.firstWrong) st.firstWrong = `${part.text || part.ask} -> ${part.options[pick].t}`.slice(0, 140);
+    const out = partsOutcome(rec.points, st.parts, rec.parts.length, this.cfg);
+    st.earned = out.earned; st.solved = out.solved; st.done = out.done;
+    st.at = k;
+    this.save();
+    return st;
+  }
+
+  /** Move on to the next part (kept, so a reload opens the same part). */
+  toPart(rec, k) { const st = this.itemState(rec.id); st.at = k; this.touch(); this.save(); }
+
   skip(rec) {
     this.touch();
     const st = this.itemState(rec.id);
     st.skipped = true; st.done = true; st.solved = true; st.earned = rec.points; st.attempts = [];
+    delete st.parts; delete st.at;
     this.save();
     return st;
   }

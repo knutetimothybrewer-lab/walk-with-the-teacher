@@ -37,7 +37,7 @@ if (fs.existsSync(bankPath)) {
   Object.keys(bank.items).forEach((id) => {
     const b = bank.items[id];
     if (b.explanation && b.explanation.length > 40) needles.push({ what: id + ' explanation', text: b.explanation.slice(0, 60) });
-    (b.hints || []).forEach((h, i) => { if (h.length > 40) needles.push({ what: id + ' hint ' + (i + 1), text: h.slice(0, 60) }); });
+    (b.hints || []).concat(...Object.values(b.partHints || {})).forEach((h, i) => { if (h.length > 40) needles.push({ what: id + ' hint ' + (i + 1), text: h.slice(0, 60) }); });
   });
 }
 const akPath = path.join(root, 'private/ANSWER_KEY.md');
@@ -66,4 +66,4 @@ if (fs.existsSync(pubPath)) {
 }
 
 if (problems.length) { console.error('SECRETS CHECK FAILED:\n - ' + problems.join('\n - ')); process.exit(1); }
-console.log('Secrets check passed: ' + committable.length + ' committable files scanned against ' + needles.length + ' private text needles. ' + (fs.existsSync(akPath) ? '' : '(no private bank present; only structural checks ran)'));
+console.log('Secrets check passed: ' + committable.length + ' committable files scanned against ' + needles.length + ' private text needles. ' + (needles.length ? '' : '(no private bank present; only structural checks ran)'));

@@ -1,6 +1,8 @@
 # Testing: what was tested, how to run it, and what was NOT tested
 
-Results below are from the final build (2026-10-09). Nothing here claims more than was run.
+**Dec 28, 2026 (one question at a time):** `npm test` was run and passed: engine, `tests/split.test.js` (splitting, tries, credit, reload, sealed bank, no private text in public files), `tests/split-page.test.js` (the real page in jsdom), Apps Script mock, contrast and bank. The browser suites (`tests/e2e`) were **not** run after this change; `static.mjs` was updated for the new flow. Layout at 1366x768, screen readers and real Chromebooks were not checked by these tests.
+
+Results below are from the first build (2026-10-09). Nothing here claims more than was run.
 
 ## Automated tests that were run (all passing)
 
@@ -51,4 +53,4 @@ npm run test:e2e                    # browser end-to-end (needs Chromium; set CH
 npm run test:a11y                   # axe scan
 node tests/e2e/perf.mjs 4           # performance under throttling
 ```
-A public clone without the vault can still run `tests/engine.test.js` and `tests/contrast.test.js`.
+A public clone without the vault can still run `tests/engine.test.js`, the first half of `tests/split.test.js` and `tests/contrast.test.js`. `tests/split-page.test.js` needs the private files and jsdom (`JSDOM_PATH=/path/to/node_modules/jsdom`) and is skipped without them.

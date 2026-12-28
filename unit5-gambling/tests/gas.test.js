@@ -118,7 +118,7 @@ test('the deadline is enforced by the server clock: late answers rejected, the w
   const b = joinAs(env, { studentId: 'S400005', firstName: 'Online', lastName: 'Kid', block: 'Block 8/9', code: CODES['Block 8/9'] });
   assert.ok(answer(env, a, 'c1-test', 'ok').correct); assert.ok(answer(env, b, 'c1-test', 'ok').correct);
   env.clk.t += 89 * MIN + 59000;
-  assert.ok(answer(env, b, 'c1-vocab', 'ok').ok, 'an answer at 89:59 is accepted');
+  assert.ok(answer(env, b, 'c1-lootbox', 'ok').ok, 'an answer at 89:59 is accepted');
   env.clk.t += 2000;                                             // 90:01
   const late = answer(env, b, 'c1-ledger', 'ok');
   assert.equal(late.code, 'TIME_UP'); assert.equal(late.state.final.typeLabel, 'Time Expired — Auto-Submitted');
@@ -137,7 +137,7 @@ test('the deadline is enforced by the server clock: late answers rejected, the w
   // a student who comes back later just sees the finished state; nothing more can be recorded
   const back = env.post('login', { firstName: 'Offline', lastName: 'Kid', studentId: 'S400004', block: 'Block 8/9', code: CODES['Block 8/9'] });
   assert.equal(back.state.status, 'final');
-  assert.equal(answer(env, { sid: back.sessionId, token: back.token, studentId: 'S400004' }, 'c1-vocab', 'ok').code, 'FINALIZED');
+  assert.equal(answer(env, { sid: back.sessionId, token: back.token, studentId: 'S400004' }, 'c1-lootbox', 'ok').code, 'FINALIZED');
 });
 
 test('refresh/resume through the sheet and a cold cache: same record, same deadline, same attempts', opts, () => {

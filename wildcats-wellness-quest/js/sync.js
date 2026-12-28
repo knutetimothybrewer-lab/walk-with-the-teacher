@@ -40,7 +40,7 @@
     return post(body, 20000);
   };
 
-  /* Compact payload from the final report (no free-text, no raw responses). */
+  /* Compact payload from the final report (no free-text, no raw responses). Per item, n is the most tries used on any one part. */
   Y.payload = function (state, rep) {
     var s = rep.session, started = state.timing && state.timing.startedAt, ended = s.submittedAt;
     var mins = started && ended ? Math.max(0, Math.round((Date.parse(ended) - Date.parse(started)) / 60000)) : null;
@@ -52,7 +52,7 @@
         firstAttempt: rep.firstAttemptEvidence.points, completion: rep.completion.percent, attemptsUsed: rep.attemptUsage.attemptsUsed, attemptsAllowed: rep.attemptUsage.attemptsAllowed, minutes: mins },
       missions: rep.missions.map(function (m) { return { id: m.id, earned: m.earned, max: m.max }; }),
       topics: rep.topics.map(function (t) { return { group: t.group, earned: t.earned, max: t.max }; }),
-      items: rep.items.map(function (i) { return { id: i.id, m: i.mission, topic: i.group, pts: i.pts, best: i.best, first: i.firstAttempt ? i.firstAttempt.points : 0, n: i.attempts.length, limit: i.attemptLimit }; })
+      items: rep.items.map(function (i) { return { id: i.id, m: i.mission, topic: i.group, pts: i.pts, best: i.best, first: i.firstPoints, n: i.parts.reduce(function (m, p) { return Math.max(m, p.tries.length); }, 0), limit: i.attemptLimit }; })
     };
   };
 

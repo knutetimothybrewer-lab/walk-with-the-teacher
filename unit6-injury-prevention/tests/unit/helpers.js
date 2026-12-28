@@ -77,4 +77,19 @@ function wrongResponse(bi) {
   }
 }
 
-module.exports = { setup, correctResponse, wrongResponse, T0, ROOT, W6, Mem, demoBuild };
+/* ---------- questions asked in parts (bank entry has `split`) ---------- */
+function partAnswer(bi, ref) {
+  if (bi.type === 'multi') return bi.key.correct.includes(ref) ? 'yes' : 'no';
+  if (bi.type === 'order') return bi.key.order[bi.split.indexOf(ref)];
+  return bi.key.map[ref];
+}
+function partChoices(bi, ref) {
+  if (bi.type === 'multi') return ['yes', 'no'];
+  if (bi.type === 'order') return bi.struct.stepIds.filter((s) => !bi.key.order.slice(0, bi.split.indexOf(ref)).includes(s));
+  return bi.struct.fill === 'targets' ? bi.struct.cardIds : bi.struct.targetIds;
+}
+const partWrongs = (bi, ref) => partChoices(bi, ref).filter((c) => c !== partAnswer(bi, ref));
+/** The responses that answer a whole item right on the first try: one for an ordinary question, one per part for a split one. */
+const rightResponses = (bi) => (bi.split ? bi.split.map((ref) => ({ part: ref, choice: partAnswer(bi, ref) })) : [correctResponse(bi)]);
+
+module.exports = { partAnswer, partChoices, partWrongs, rightResponses, setup, correctResponse, wrongResponse, T0, ROOT, W6, Mem, demoBuild };

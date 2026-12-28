@@ -2,6 +2,8 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { splitQuestion } from '../../tools/split.js';
+import { triesFor } from '../../js/parts.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const authored = {};
 export async function loadAuthored() {
@@ -66,6 +68,20 @@ async function solvePlan(page, item) {
     await sel.selectOption(b);
   }
 }
+/** A question asked in parts: answer the part on screen, move on, until it is finished. `lose` = how many parts to get wrong on every try. */
+export async function solveParts(page, qid, { lose = 0 } = {}) {
+  const item = page.locator(`article.item[data-qid="${qid}"]`), box = item.locator('.partbox'), btn = item.locator('.partbtn');
+  const key = splitQuestion(authored[qid], (await import(`${root}/authoring/parts.js`)).default[qid]).parts;
+  await item.scrollIntoViewIfNeeded();
+  for (let i = 0; i < key.length; i++) {
+    const k = await box.getAttribute('data-part'), p = key.find((x) => x.k === k), bad = p.opts.map((o) => o[0]).filter((x) => x !== p.ans);
+    for (const choice of i < lose ? bad.slice(0, triesFor(p)) : [p.ans]) { await item.locator(`.opt[data-k="${choice}"]`).click(); await btn.click(); }
+    await item.locator('.fb.right, .fb.out').waitFor();
+    if (i < key.length - 1) await btn.click();
+  }
+  await item.locator('.partsum .stim').waitFor();
+}
+export const isSplit = async (page, qid) => (await page.locator(`article.item[data-qid="${qid}"] .partbox`).count()) > 0;
 export async function check(page, q) {
   const item = page.locator(`article.item[data-qid="${q.id}"]`);
   await item.locator('button.btn.primary', { hasText: 'Check answer' }).click();

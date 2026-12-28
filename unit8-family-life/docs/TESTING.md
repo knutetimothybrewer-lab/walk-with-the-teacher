@@ -14,14 +14,16 @@ Every number below comes from a run I made in the build environment on 9 October
 | Performance, 4x CPU throttle and slow 3G | `node tests/perf/run.js` | see below; the numbers are from this machine, not a Chromebook |
 | Secrets gate | `node tools/check-secrets.js` | run before every commit; passed on the final run (74 committable files scanned against 120 private text needles) |
 
-`npm test` runs `node --test tests/unit/*.test.js tests/gas/*.test.js`. If you add or remove tests, count them yourself with that command; this file was last updated at 92.
+`npm test` runs `node --test tests/unit/*.test.js tests/gas/*.test.js`. If you add or remove tests, count them yourself with that command; this file was last updated at 108.
 
-### Unit tests (75) and Apps Script simulator tests (17)
+### Unit tests (91) and Apps Script simulator tests (17)
 
 | File | Tests | What it covers |
 |---|---|---|
 | `tests/unit/scoring.test.js` | 16 | SHA-256 checked against Node's crypto, canonical JSON; credit 100/85/75/0 per try, lock after three misses, every question type graded correctly and wrongly, partial answers rejected, no key ever returned before it is earned, hints released after miss 1 and 2, percent and per-chapter points |
 | `tests/unit/session.test.js` | 35 | Sign-in (wrong code, wrong block, bad inputs, case and spacing), duplicate IDs resume, last-name check, block lock, Begin starts the clock, server-enforced deadline, late answers rejected, the 5-minute sweep, accommodations, closed assessment (including a student who signed in before it closed), student token expiry, teacher login and throttle, reset and History, preview isolation, roster, analytics, CSV, Test Connection, internal errors never leak a stack trace, unknown actions and prototype tricks rejected |
+| `tests/unit/split.test.js` | 15 | Questions asked one part at a time: exactly full points when all right, 0 when all wrong, exact share when mixed; tries by number of choices; parts in order; a finished part cannot be answered again; a reload keeps the part, tries and points; the sealed bank opens with the class code and nothing else (the last four need the private files) |
+| `tests/unit/page.test.js` | 1 | The real page in jsdom: sign-in, a miss and a fix, a lost Yes/No part, a reload partway, every question, the results card. Needs the private files and jsdom and skips without them. It checks behavior, not looks |
 | `tests/unit/timer.test.js` | 8 | Client clock estimate from the server clock, clock jumps, thresholds for amber, red and banner, aria-live moments |
 | `tests/unit/contrast.test.js` | 9 | WCAG AA contrast (4.5:1 text, 3:1 large and UI) for every colour pair in all six chapter palettes, computed from the real `css/tokens.css` |
 | `tests/unit/content.test.js` | 7 | Public content guards: no answer-bearing field names in `items.json`; the figure descriptions, alt text and SVG source never contain a label of a labeling question; no XML comments in SVGs; at least five options on every single-answer question; no text from the private bank in public docs or data files |

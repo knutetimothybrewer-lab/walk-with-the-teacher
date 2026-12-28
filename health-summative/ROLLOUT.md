@@ -44,7 +44,7 @@ Pick a mix: one faster reader, one who reads slowly, one who is anxious about te
 | Where did they pause, reread, or look confused? (station and question) | |
 | Questions that felt **unfair, unclear, or had two good answers** (write the question id) | |
 | Any **technical** issue on the Chromebook (slow, sound, layout, stuck button, Wi-Fi) | |
-| Did drag/click placing work? Did they discover the tap-then-tap way? | |
+| Questions with parts: did they notice "Part 2 of 6" and move on easily? | |
 | Anything that felt **uncomfortable** (which scenario)? Did they use Skip or Help? | |
 | Did the final screen make sense? Did the completion code display? | |
 | Their one suggestion | |
@@ -52,7 +52,7 @@ Pick a mix: one faster reader, one who reads slowly, one who is anxious about te
 **Using the pilot data**
 * **Timing:** compare real minutes to `TIMING.md`. If students are much faster or slower, edit `WPS` or the base seconds in `js/engine/timing.js`, or add/remove questions, then run `npm run timing`. To remove a question without editing content, add its id (shown in `CONTENT-MAP.md`) to `disabledItems` in `config.js`.
 * **Bad questions:** open the Sheet's **Reteach** and **Items** tabs. Anything under 40% correct on the first attempt is flagged. Read the "most common wrong answer": if it is a *reasonable* answer, fix the question or its hint in `content/`.
-* **Hints:** if students keep needing the third attempt on a question, make the hint for the commonest wrong option more specific (`['option text', 'your better hint']` in the content file).
+* **Hints:** if students keep missing the second attempt on a question, make the hint for the commonest wrong option more specific (`['option text', 'your better hint']` in the content file).
 * **Discomfort:** if any scenario bothered a student, discuss with your counselor and adjust or remove it.
 
 **Wipe the pilot results before the real run:** in the Sheet choose **Wildcat Trail → Wipe ALL results**. (This clears Summary, Detail, Archive, Items and Reteach and keeps class codes.) Then replace `PILOT` with your real codes.

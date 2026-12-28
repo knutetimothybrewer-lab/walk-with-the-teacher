@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canon, answerHash } from '../js/canon.js';
 import { partHashes } from '../js/partmarks.js';
+import { partHash } from '../js/parts.js';
+import { needsSplit, splitQuestion, publicParts, partsForKey } from './split.js';
 import { obf } from '../js/obf.js';
 import { sha256 } from '../js/sha256.js';
 import { solve } from './solve.js';
@@ -16,6 +18,7 @@ import { DOMAIN_NAME } from '../js/scoring.js';
 import { CONCEPTS, LVL_NAME } from '../authoring/lib.js';
 import { blueprint } from './blueprint.js';
 import { applyShort } from '../authoring/apply-short.js';
+import PARTS from '../authoring/parts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
@@ -96,6 +99,9 @@ for (const mi of missions) for (const st of stagesIn(mi.stages)) for (const q of
   q.sec = estSec(q); seen.add(q.id); validate(q); q.mission = mi.id; q.stageKey = stageKeyOf(st); all.push(q);
 }
 
+for (const q of all) if (needsSplit(q)) try { splitQuestion(q, PARTS[q.id]); } catch (e) { err(e.message); }
+for (const id of Object.keys(PARTS)) if (!all.some((q) => q.id === id && needsSplit(q))) err(`parts.js: ${id} is not a question with several decisions in this build`);
+
 // pool fairness: all alternatives must be equal in points; branch groups must total the same points
 const itemPts = (stage) => { let p = 0; for (const q of qsOf(stage)) p += q.pts; return p; };
 const itemSec = (stage) => { let p = stage.kind === 'scene' ? SCENE_SEC[stage.scene] || 90 : 0; for (const q of qsOf(stage)) p += q.sec; return p; };
@@ -145,6 +151,7 @@ function pubQ(q, strip) {
   const o = {};
   for (const k of PUBLIC_Q) if (q[k] !== undefined) o[k] = q[k];
   if (!strip) { o.h = hashesFor(q); o.x = obf(q.explain, SALT + q.id); const ph = partHashes(SALT, q); if (ph) o.ph = ph; }
+  if (!strip && needsSplit(q)) Object.assign(o, publicParts(q, PARTS[q.id], (id, k, ans) => partHash(SALT, id, k, ans)));   // the server scores whole questions, so no parts there
   return o;
 }
 function pubStage(s, strip) {
@@ -250,7 +257,7 @@ for (const q of all) qb += `| ${q.id} | ${q.slot || q.id} | ${q.mission} | ${DOM
 for (const mi of missions) {
   qb += `\n## ${mi.kicker}: ${mi.title}\n`;
   for (const q of allQs(mi)) {
-    qb += `\n### ${q.id}  •  ${DOMAIN_NAME[q.domain]}  •  ${q.type}  •  ${q.pts} pt${q.pts > 1 ? 's' : ''}${poolOf[q.id] ? '  •  pool: ' + poolOf[q.id] : ''}\n\n${q.prompt}\n\n**Answer:** ${answerText(q)}\n\n**Why:** ${q.explain}\n`;
+    qb += `\n### ${q.id}  •  ${DOMAIN_NAME[q.domain]}  •  ${q.type}  •  ${q.pts} pt${q.pts > 1 ? 's' : ''}${poolOf[q.id] ? '  •  pool: ' + poolOf[q.id] : ''}\n\n${q.prompt}\n\n**Answer:** ${answerText(q)}\n\n${needsSplit(q) ? partsForKey(q, PARTS[q.id]) + '\n' : ''}**Why:** ${q.explain}\n`;
   }
 }
 fs.writeFileSync(path.join(root, 'teacher-private', 'ANSWER_KEY.md'), qb);

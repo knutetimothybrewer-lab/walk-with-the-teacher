@@ -1,8 +1,14 @@
 # Unit 7: Nutrition & Physical Activity. Digital Summative
 
-An interactive, self-grading, about 45-minute summative for 10th-grade health. Students move through seven missions (Fuel Lab, Label Detective, Movement Lab, Marketing Manipulation, Goal Builder, Food System, Health Decision Challenge). 100 points, three attempts per question (100% / 85% / 75% / 0), a 90-minute limit, and a results card (name, block, date, score) that the student screenshots. Nothing is sent anywhere.
+An interactive, self-grading, about 45-minute summative for 10th-grade health. Students move through seven missions (Fuel Lab, Label Detective, Movement Lab, Marketing Manipulation, Goal Builder, Food System, Health Decision Challenge). 100 points, up to three tries per question (100% / 85% / 75% / 0), a 90-minute limit, and a results card (name, block, date, score) that the student screenshots. Nothing is sent anywhere.
 
 Student link: `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit7-nutrition-activity/` (add `#CLASS-CODE` so students do not have to type the code).
+
+## One question at a time (Dec 28, 2026)
+
+Sorting, matching, select-all, build-an-answer and red-flag questions are asked as a run of single questions ("Part 2 of 6") with feedback after each one. The weekly plan builder is now four single questions about one weekly plan. Each question's points are shared equally among its parts, so a student keeps credit for every part they get right; the totals did not change. A Yes/No part has 1 try, a part with 3 choices has 2, a part with 4 or more has 3. `authoring/parts.js` (private) holds the wording of the parts, `tools/split.js` the rules. An unfinished attempt from before this change starts over; a submitted one still shows its results card.
+
+If the Google Sheet is ever reconnected, the page goes back to asking each question all at once, because the Apps Script scores whole questions.
 
 ## How the questions are protected (Dec 2026)
 
@@ -24,7 +30,7 @@ tools/build.js             builds and seals the questions; tools/serve.js runs a
 docs/                      blueprint, sources, discrepancies, security, QA report, troubleshooting
 ```
 
-Private (in `health-tickets-private/unit7-nutrition-activity-private/`, git-ignored here): `authoring/` (every question with its answer, hints and explanation), `teacher-private/ANSWER_KEY.md`, `google-apps-script/KeyData.gs` and `static-codes.json`.
+Private (in `health-tickets-private/unit7-nutrition-activity-private/`, git-ignored here): `authoring/` (every question with its answer, hints and explanation, and `parts.js`, the one-at-a-time wording), `teacher-private/ANSWER_KEY.md`, `google-apps-script/KeyData.gs` and `static-codes.json`.
 
 ## Change a question
 

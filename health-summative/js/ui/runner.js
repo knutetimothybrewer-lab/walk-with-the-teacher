@@ -1,20 +1,15 @@
 /* runner.js — renders one question (or explorer card) and runs the
    check / hint / retry / reveal loop, including the chat-scene skin.        */
-import { h, rich, plain, announce, sparkle, shake, listenButton } from './dom.js';
+import { h, rich, plain, sparkle, shake, listenButton } from './dom.js';
 import { grade, isComplete } from '../engine/grade.js';
 import * as mc from '../items/mc.js';
 import * as multi from '../items/multi.js';
 import * as place from '../items/place.js';
-import * as yrbs from '../visuals/yrbs.js';
-import * as brain from '../visuals/brain.js';
-import * as gauges from '../visuals/gauges.js';
-import * as stressDays from '../visuals/stressDays.js';
-import * as thirdVar from '../visuals/thirdVar.js';
-import * as poster from '../visuals/poster.js';
 import { person, scenarioPerson } from '../visuals/person.js';
+import { mountVisual, passageEl, blockRecs, backButton, skipButton, fillFeedback } from './shell.js';
+import { renderParts, partsReview } from './partRunner.js';
 
 const COMP = { mc, multi, place };
-const VIS = { yrbs, brain, gauges, stressDays, thirdVar, poster };
 
 const pct = (x) => Math.round(x * 100);
 
@@ -29,30 +24,7 @@ export function instructionFor(item) {
   return 'Choose one label for each statement.';
 }
 
-function mountVisual(host, item, ctx) {
-  if (!item.visual) return null;
-  const v = typeof item.visual === 'string' ? { name: item.visual } : item.visual;
-  const mod = VIS[v.name];
-  if (!mod) return null;
-  const box = h('div', { class: `visual v-${v.name}` });
-  host.append(box);
-  return mod.mount(box, { ...ctx, visual: v });
-}
-
-function passageEl(app, item) {
-  if (!item.passage) return null;
-  const p = app.plan.passages[item.passage];
-  if (!p) return null;
-  return h('aside', { class: 'passage', 'aria-label': `Reading: ${p.title}` },
-    h('div', { class: 'passage-head' }, h('p', { class: 'passage-title' }, p.title), listenButton(() => `${p.title}. ${p.text}`, 'Listen')),
-    ...p.text.split('\n\n').map(t => h('p', {}, rich(t))),
-    p.cite ? h('p', { class: 'cite' }, p.cite) : null);
-}
-
 /* ---------------- chat helpers ---------------- */
-function blockRecs(app, rec) {
-  return rec.blockId ? app.plan.all.filter(r => r.blockId === rec.blockId).sort((a, b) => a.step - b.step) : [rec];
-}
 export function trustFor(app, rec) {
   let t = 40;
   blockRecs(app, rec).forEach(r => {
@@ -75,14 +47,9 @@ function trustMeter(initial) {
 export const moodForTrust = (t, moods) => (t >= 70 ? moods[2] : t >= 40 ? moods[1] : moods[0]);
 const bubble = (who, text, cls = '') => h('div', { class: `bubble ${who} ${cls}` }, rich(text));
 
-export function backButton(app) {
-  const b = h('button', { type: 'button', class: 'btn-quiet back-btn' }, '← Back');
-  b.addEventListener('click', () => app.back());
-  return b;
-}
-
 /* ---------------- main ---------------- */
 export function renderItem(app, rec, host) {
+  if (rec.parts) return renderParts(app, rec, host);   // several decisions: one part at a time
   const { session, cfg, plan } = app;
   const item = rec.item;
   const state = session.itemState(rec.id);
@@ -152,9 +119,7 @@ export function renderItem(app, rec, host) {
 
   const check = h('button', { type: 'button', class: 'btn-primary', disabled: true }, 'Check answer');
   const next = h('button', { type: 'button', class: 'btn-primary', hidden: true }, rec.step === rec.stationLast ? 'Finish station →' : 'Next →');
-  const skip = item.sensitive || rec.sensitiveScene
-    ? h('button', { type: 'button', class: 'btn-quiet', title: 'You can skip any scenario. It will not lower your score.' }, rec.sensitiveScene ? 'Skip this scene' : 'Skip this question')
-    : null;
+  const skip = skipButton(app, rec);
   const back = backButton(app);
   foot.append(h('span', { class: 'foot-left' }, back, skip), h('span', { class: 'foot-right' }, check, next));
 
@@ -166,12 +131,7 @@ export function renderItem(app, rec, host) {
     attemptChip.textContent = rec.points === 0 ? `Try ${n} of ${attemptsMax} · practice, not scored` : `Try ${n} of ${attemptsMax} · ${credit(n) === 100 ? 'full credit' : credit(n) + '% credit'}`;
   }
 
-  function feedback(kind, title, body, extra) {
-    fb.className = `feedback ${kind}`;
-    fb.replaceChildren(h('p', { class: 'fb-title' }, h('span', { 'aria-hidden': 'true', class: 'fb-ic' }, kind === 'good' ? '✓' : kind === 'try' ? '↺' : 'ℹ'), ' ', title),
-      ...[body ? h('p', { class: 'fb-body' }, rich(body)) : null, extra || null].filter(Boolean));
-    announce(`${title}. ${plain(body || '')}`);
-  }
+  const feedback = (...args) => fillFeedback(fb, ...args);
 
   function explainBlock(final) {
     const lines = [];
@@ -248,11 +208,6 @@ export function renderItem(app, rec, host) {
   }
   check.addEventListener('click', onCheck);
   next.addEventListener('click', () => app.next());
-  if (skip) skip.addEventListener('click', () => {
-    blockRecs(app, rec).filter(r => r.blockIndex >= rec.blockIndex && !session.itemState(r.id).done).forEach(r => session.skip(r));
-    app.afterAnswer(rec);
-    app.skipPast(rec);
-  });
 
   /* restore after refresh */
   if (state.skipped) {
@@ -295,8 +250,9 @@ export function renderExplore(app, rec, host) {
 export function renderReviewCard(app, rec) {
   const item = rec.item;
   const st = app.session.items[rec.id] || { attempts: [], earned: 0 };
+  if (rec.parts) return partsReview(app, rec);
   const box = h('article', { class: 'card review-card' });
-  const status = st.skipped ? 'Skipped' : st.solved ? (st.attempts.length === 1 ? 'Got it on the first try' : `Got it on try ${st.attempts.length}`) : 'Reviewed';
+  const status = st.skipped ? 'Skipped' : st.solved ? (st.attempts.length === 1 ? 'Correct on the first try' : `Correct on try ${st.attempts.length}`) : 'Not correct';
   box.append(h('div', { class: 'item-head' }, h('span', { class: 'chip' }, `Question ${rec.num}`), h('span', { class: 'chip soft' }, status)));
   box.append(passageEl(app, item) || '');
   if (item.chat && item.friendSays) box.append(h('p', { class: 'bubble friend' }, rich(item.friendSays)));

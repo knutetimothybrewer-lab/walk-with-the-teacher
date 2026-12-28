@@ -1,12 +1,18 @@
 # Life Decisions: The Health & Relationships Investigation
 
-Unit 8 (Family Life & Sexuality) summative assessment for Grade 10 Health. An auto-graded, interactive, about-an-hour investigation in six chapters (40 questions, 100 points, 90-minute server-enforced limit, three attempts per question scoring 100/85/75/0). A static front end (GitHub Pages) talks to a Google Apps Script web app bound to your grade Sheet. Students never receive an answer key.
+Unit 8 (Family Life & Sexuality) summative assessment for Grade 10 Health. An auto-graded, interactive, about-an-hour investigation in six chapters (42 questions worth 100 points when all are switched on, 90-minute limit, up to three tries scoring 100/85/75/0). A static front end (GitHub Pages) talks to a Google Apps Script web app bound to your grade Sheet. Students never receive an answer key.
 
 > **Status: provisional.** The Unit 8 slides were not available when this was built, no health fact could be checked against an outside source, and the Google back end has never run on Google (only in a strict simulator). Read `docs/TEACHER_REVIEW.md` before using it with students.
 
 ## Try it now (no setup)
 
 Open `index.html` through any static server (for example `node tools/dev-server.js`, which serves the practice set). With `API_URL` empty in `js/config.js` the page runs **demo mode**: a labeled nine-question practice set and its own pretend server. Nothing is recorded. Demo codes and the demo teacher password are shown on the sign-in screen.
+
+## One part at a time (Dec 28 2026)
+
+Labeling, matching, sorting and select-all questions are asked **one part at a time**, with feedback after each part. Yes/No and two-choice parts give 1 try, three choices give 2, four or more give 3. Credit per part is 100/85/75/0 and the parts share the question's points equally, so 5 of 6 parts right on the first try earns 5/6 of the points. The page students use now runs in static mode: it grades in the browser against `content/sealed-bank.json`, which opens only with the class code, and nine questions are switched off (the short form).
+
+To change a question without `authoring/` (the encrypted vault copy is older than the live test): edit the text in `content/items.json` and the key, hints and explanation in `private/itembank.json`, then run `node tools/sync-bank.js && node tools/build-static.js`. `"split": true` in `content/items.json` is what makes a question run one part at a time.
 
 ## Put it in front of students
 

@@ -218,6 +218,18 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
 .mk-bad.mrow,.mk-bad.oi,.mk-bad.ctl{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
 .oi .mkb{margin-left:0}
 
+/* one question at a time (web/js/45-steps.js) */
+.mhead.slim{padding-top:8px;padding-bottom:8px;align-items:center}.mhead.slim h1{margin:0}
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.pnum{color:var(--mod-a);white-space:nowrap}
+.dots{list-style:none;display:flex;gap:4px;flex-wrap:wrap;margin:0;padding:0}.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink2);font:700 .78rem var(--font);cursor:pointer;padding:0}
+.dot:disabled{cursor:default}.dot.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}.dot.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}.dot.cur{border-color:var(--mod-a);box-shadow:0 0 0 2px var(--mod-a);color:var(--ink)}
+.lead2{margin:6px 0;color:var(--ink2)}.quote{margin:8px 0;padding:10px 14px;border-left:5px solid var(--mod-a);background:var(--mod-b);color:#16212e;border-radius:0 var(--r-s) var(--r-s) 0;font-size:1.05rem;font-weight:600}
+.askline{font-size:1.08rem;font-weight:700;margin:10px 0 6px;outline:none}.stepopts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stepopts .opt{padding:10px 12px}.stepopts .opt .mkb{margin-left:auto;white-space:nowrap}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}.opt.wrong,.opt.off{cursor:default}.opt.wrong{border-color:var(--bad)}.opt.wrong .opt-t{text-decoration:line-through}.opt.off{color:var(--ink2)}
+.steprow{align-items:center;margin-top:8px}.stepq .btn.primary{min-width:120px}.fbox.info{background:var(--info-bg);color:var(--info);border-color:var(--info);margin-top:6px}
+.step.part{border-color:var(--warn)}.step.part>span:first-child{background:var(--warn-bg);color:var(--warn)}.chip.part{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.ans.pt{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+
 
 </style>
 </head>
@@ -361,6 +373,24 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     return out;
   }
 
+  // ---- single parts (static build, tools/steps.js) ----
+  // Tries: the normal maximum, but never more than the number of wrong choices, and at least one. A second pick (after) has one choice fewer.
+  function stepTries(st) { return st.type === 'num' ? MAX_ATTEMPTS : Math.max(1, Math.min(st.tries || MAX_ATTEMPTS, st.options.length - (st.after ? 2 : 1))); }
+  function numOf(v) { return typeof v === 'number' ? v : (isStr(v) && v.trim() !== '' ? Number(v.replace(/,/g, '')) : NaN); }
+  function validateStep(st, v, other) {
+    if (st.type === 'num') { var n = numOf(v); return !isFinite(n) ? 'Type a number first.' : Math.abs(n) > 1e9 ? 'That number is out of range.' : null; }
+    if (!isStr(v) || !v) return 'Pick an answer first.';
+    if (ids(st.options).indexOf(v) < 0) return 'That choice is not valid.';
+    if (other && v === other) return 'You already funded that one. Pick a different project.';
+    return null;
+  }
+  function gradeStep(st, key, v, other) {
+    if (st.type === 'num') return Math.abs(numOf(v) - key.v) <= key.tol + 1e-9;
+    return key.ok.indexOf(v) >= 0 && v !== other;
+  }
+  function stepAnswer(st, key, other) { return st.type === 'num' ? key.v : key.ok.filter(function (x) { return x !== other; })[0]; }
+  function stepText(st, v) { return st.type === 'num' ? v + (st.unit ? ' ' + st.unit : '') : optText(st.options, v); }
+
   function creditFor(attempt) { return CREDIT[attempt - 1] || 0; }
   function round2(x) { return Math.round(x * 100) / 100; }
 
@@ -433,7 +463,8 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
   }
 
   var api = { MAX_ATTEMPTS: MAX_ATTEMPTS, TIME_LIMIT_MIN: TIME_LIMIT_MIN, CREDIT: CREDIT, validateUnit: validateUnit, validateField: validateField, gradeUnit: gradeUnit, gradeField: gradeField, gradeParts: gradeParts,
-    creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong };
+    creditFor: creditFor, round2: round2, formatKey: formatKey, makeCorrect: makeCorrect, makeWrong: makeWrong,
+    stepTries: stepTries, validateStep: validateStep, gradeStep: gradeStep, stepAnswer: stepAnswer, stepText: stepText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CHM_grading = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -515,7 +546,10 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
       var s = { id: id, preview: !!preview, classCode: cls ? cls.code : 'PREVIEW', section: cls ? cls.section : '', rosterId: ident.rosterId, name: ident.name, period: ident.period,
         version: pub.version, status: 'active', token: env.randomId(24), createdAt: t, lastSaved: t, units: {}, ledger: [], activity: {}, position: { module: 0, unit: 0 },
         requests: [], rowsWritten: 0, revealMode: cls ? cls.revealMode : 'final', final: null, resets: 0 };
-      unitList.forEach(function (u) { s.units[u.id] = { attempts: 0, status: 'open', earned: 0, last: null, hint: null, correctOn: null }; });
+      unitList.forEach(function (u) {
+        s.units[u.id] = { attempts: 0, status: 'open', earned: 0, last: null, hint: null, correctOn: null };
+        if (u.steps) { var st = s.units[u.id].steps = {}; u.steps.forEach(function (x) { st[x.id] = { attempts: 0, status: 'open', credit: 0, last: null, ans: null, tried: [] }; }); }
+      });
       return s;
     }
     function loadSession(id, tokenIn, p) {
@@ -541,11 +575,56 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
       unitList.forEach(function (u) {
         var x = s.units[u.id];
         us[u.id] = { attempts: x.attempts, status: x.status, last: x.last, hint: x.hint, parts: x.parts || null, next: x.status === 'open' ? { attempt: x.attempts + 1, maxCredit: maxCreditNext(x, u) } : null,
-          earned: x.status === 'open' ? null : G.round2(x.earned), correctOn: x.correctOn };
+          earned: x.status === 'open' && !x.steps ? null : G.round2(x.earned), correctOn: x.correctOn };
+        if (x.steps) publicSteps(us[u.id], x, u);
       });
       var dl = deadlineOf(s);
       return { sessionId: s.id, status: s.status, units: us, position: s.position, activity: s.activity, final: s.final ? finalPublic(s) : null, preview: !!s.preview, lastSaved: iso(s.lastSaved), createdAt: iso(s.createdAt),
         timeLimitMin: dl ? TIME_LIMIT_MS / 60000 : 0, deadline: dl ? iso(dl) : null };
+    }
+
+    // One question at a time: units that carry `steps` (static build, tools/steps.js) are answered part by part. Answers and reasons leave the
+    // engine only for parts that are finished.
+    function publicSteps(o, x, u) {
+      var pu = priv.units[u.id], right = 0, done = 0;
+      o.steps = {}; o.next = null;
+      u.steps.forEach(function (st) {
+        var y = x.steps[st.id], k = pu.stepKeys[st.id], fin = y.status !== 'open', tries = G.stepTries(st);
+        if (fin) done++; if (y.status === 'right') right++;
+        o.steps[st.id] = { attempts: y.attempts, tries: tries, status: y.status, last: y.last, tried: y.tried, credit: y.credit, ans: fin ? y.ans : null, why: fin ? k.why || null : null, hint: !fin && y.attempts ? k.hint || null : null,
+          nextCredit: fin ? 0 : G.creditFor(y.attempts + 1) };
+      });
+      o.partsRight = right; o.partsDone = done; o.partsTotal = u.steps.length; o.explain = x.status !== 'open' ? pu.explain || null : null;
+    }
+    function currentStep(x, u) { return u.steps.filter(function (st) { return x.steps[st.id].status === 'open'; })[0] || null; }
+    function processStep(s, u, stepId, value, requestId, expectedAttempt) {
+      var su = s.units[u.id], pu = priv.units[u.id], st = u.steps.filter(function (x) { return x.id === stepId; })[0];
+      if (!st) return fail('BAD_UNIT', 'Unknown question part.');
+      var y = su.steps[stepId], cur = currentStep(su, u), t = now();
+      if (y.status !== 'open') return fail('LOCKED', 'This part is already finished.', { state: publicState(s) });
+      if (!cur || cur.id !== stepId) return fail('ORDER', 'Finish the part you are on first.', { state: publicState(s) });
+      if (expectedAttempt != null && expectedAttempt !== y.attempts + 1) return fail('STALE', 'This part changed in another tab. Your screen was refreshed; nothing was used.', { state: publicState(s) });
+      var other = st.after ? su.steps[st.after].ans : null;
+      var bad = G.validateStep(st, value, other); if (bad) return fail('INVALID', bad);
+      if (st.type === 'choice' && y.tried.indexOf(value) >= 0) return fail('INVALID', 'You already tried that one. Pick a different answer.');
+      var key = pu.stepKeys[stepId], ok = G.gradeStep(st, key, value, other);
+      y.attempts++; y.last = value; su.attempts++;
+      if (ok) { y.status = 'right'; y.credit = G.creditFor(y.attempts); y.ans = st.type === 'num' ? key.v : value; }
+      else { if (st.type === 'choice') y.tried.push(value); if (y.attempts >= G.stepTries(st)) { y.status = 'lost'; y.ans = G.stepAnswer(st, key, other); } }
+      keepLast(su, st, y.status === 'lost' ? y.ans : value);   // a missed part shows the right answer in the student's plan
+      su.earned = u.points * u.steps.reduce(function (a, x) { return a + su.steps[x.id].credit; }, 0) / u.steps.length;   // full precision: rounded only for display
+      if (!currentStep(su, u)) {
+        var all = u.steps.map(function (x) { return su.steps[x.id]; }), right = all.filter(function (x) { return x.status === 'right'; }).length;
+        su.status = right === all.length ? 'correct' : right ? 'partial' : 'exhausted';
+        su.correctOn = right === all.length ? Math.max.apply(null, all.map(function (x) { return x.attempts; })) : null;
+      }
+      s.ledger.push({ u: u.id, n: y.attempts, c: ok ? 1 : 0, e: G.round2(u.points * y.credit / u.steps.length), t: t, r: requestId, p: JSON.stringify({ part: stepId, answer: value }).slice(0, 1500) });
+      return { ok: true, unitId: u.id, stepId: stepId, attempt: y.attempts, correct: ok, stepDone: y.status !== 'open', unitDone: su.status !== 'open', requestId: requestId };
+    }
+    // The last choices in the shape the action-plan page reads (field -> value, or field -> { control: value }).
+    function keepLast(su, st, v) {
+      su.last = su.last || {};
+      if (st.mode === 'val') su.last[st.f] = v; else if (st.mode === 'key') { su.last[st.f] = su.last[st.f] || {}; su.last[st.f][st.k] = v; }
     }
 
     function classOpen(cls) {
@@ -604,13 +683,14 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     }
 
     // Core attempt processing (shared by real, preview and scenario flows). Returns the response object.
-    function processSubmit(s, preview, unitId, response, requestId, expectedAttempt) {
+    function processSubmit(s, preview, unitId, response, requestId, expectedAttempt, stepId) {
       var u = unitById[unitId];
       if (!u) return fail('BAD_UNIT', 'Unknown question.');
       var su = s.units[unitId];
       if (s.status === 'finalized') return fail('FINALIZED', 'This assessment was already submitted.');
       if (!preview && timeUp(s, GRACE_MS)) return fail('TIME_UP', 'The time limit has ended. Your answers so far are being submitted.', { state: publicState(s) });
       if (su.status !== 'open') return fail('LOCKED', 'This question is already finished.', { state: publicState(s) });
+      if (u.steps) return processStep(s, u, stepId, response, requestId, expectedAttempt);
       if (expectedAttempt != null && expectedAttempt !== su.attempts + 1) return fail('STALE', 'This question changed in another tab. Your screen was refreshed; nothing was used.', { state: publicState(s) });
       var bad = G.validateUnit(pub, u, response);
       if (bad) return fail('INVALID', bad);
@@ -641,7 +721,7 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
         var s = L.s, rep = replayOf(s, p.requestId);
         if (!rep && autoFinalizeIfDue(s, L.preview)) return fail('TIME_UP', 'The time limit has ended. Your answers so far were submitted.', { state: publicState(s) });
         if (rep) { var r = JSON.parse(JSON.stringify(rep)); r.replayed = true; r.state = publicState(s); r.savedAt = iso(s.lastSaved); return r; }
-        var res = processSubmit(s, L.preview, p.unitId, p.response, p.requestId, p.expectedAttempt);
+        var res = processSubmit(s, L.preview, p.unitId, p.response, p.requestId, p.expectedAttempt, p.stepId);
         if (!res.ok) return res;
         remember(s, p.requestId, res);
         persist(s, L.preview);
@@ -696,6 +776,7 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     // ------------------------------------------------------------------ results
     function computeResults(s) {
       var mods = pub.modules.map(function (m) { return { id: m.id, title: m.title, earned: 0, possible: 0, completed: 0, correct: 0, units: m.units.length, firstTry: 0, retries: 0 }; });
+      var partsRight = 0, partsTotal = 0, partial = 0;
       var earned = 0, completed = 0, correct = 0, firstTry = 0, attempts = 0, exhausted = 0;
       unitList.forEach(function (u) {
         var x = s.units[u.id], m = mods[u.module - 1];
@@ -703,13 +784,14 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
         if (x.status !== 'open') { completed++; m.completed++; }
         if (x.status === 'correct') { correct++; m.correct++; if (x.correctOn === 1) { firstTry++; m.firstTry++; } }
         if (x.status === 'exhausted') exhausted++;
-        if (x.attempts > 1) m.retries += x.attempts - 1;
+        if (u.steps) { if (x.status === 'partial') partial++; u.steps.forEach(function (st) { var y = x.steps[st.id]; partsTotal++; if (y.status === 'right') partsRight++; if (y.attempts > 1) m.retries += y.attempts - 1; }); }
+        else if (x.attempts > 1) m.retries += x.attempts - 1;
       });
       mods.forEach(function (m) { m.earned = G.round2(m.earned); m.pct = m.possible ? m.earned / m.possible * 100 : 0; });
       var pct = totalPoints ? earned / totalPoints * 100 : 0;
       var ranked = mods.slice().sort(function (a, b) { return b.pct - a.pct; });
       return { earned: G.round2(earned), possible: totalPoints, pct: pct, pctDisplay: (Math.round(pct * 10) / 10).toFixed(1), completed: completed, correct: correct, units: unitList.length,
-        firstTryCorrect: firstTry, firstTryAccuracy: unitList.length ? firstTry / unitList.length : 0, attempts: attempts, exhausted: exhausted, modules: mods,
+        firstTryCorrect: firstTry, firstTryAccuracy: unitList.length ? firstTry / unitList.length : 0, attempts: attempts, exhausted: exhausted, partial: partial, partsRight: partsRight, partsTotal: partsTotal, modules: mods,
         strengths: ranked.filter(function (m) { return m.pct >= 85; }).slice(0, 3).map(function (m) { return m.title; }),
         review: ranked.slice().reverse().filter(function (m) { return m.pct < 85; }).slice(0, 3).map(function (m) { return m.title; }) };
     }
@@ -761,7 +843,8 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     function reviewUnit(s, u) {
       var pu = priv.units[u.id], x = s.units[u.id];
       return { id: u.id, title: u.title, module: u.module, points: u.points, status: x.status, attempts: x.attempts, earned: G.round2(x.earned), correctOn: x.correctOn,
-        answer: u.fields.map(function (f) { return { label: f.label || u.title, text: G.formatKey(pub, f, pu.keys[f.id]) }; }), explanation: pu.explain };
+        answer: u.steps ? u.steps.map(function (st) { var y = x.steps[st.id], k = pu.stepKeys[st.id]; return { label: st.quote || st.ask, ask: st.quote ? st.ask : '', text: G.stepText(st, y.ans != null ? y.ans : G.stepAnswer(st, k, st.after ? x.steps[st.after].ans : null)), part: true, status: y.status }; })
+          : u.fields.map(function (f) { return { label: f.label || u.title, text: G.formatKey(pub, f, pu.keys[f.id]) }; }), explanation: pu.explain };
     }
     function getReview(p) {
       var L = loadSession(p.sessionId, p.token, p); if (L.err) return L.err;
@@ -805,6 +888,7 @@ dl.plan{display:grid;grid-template-columns:150px 1fr;gap:4px 12px}dl.plan dt{fon
     // Fill a preview session so outcomes can be inspected: mode = first | second | third | exhaust
     function previewScenario(p) {
       var e = requireTeacher(p); if (e) return e;
+      if (pub.stepped) return fail('BAD_INPUT', 'Preview scenarios are not available in the one-part-at-a-time build.');
       if (!isPreviewId(p.sessionId)) return fail('FORBIDDEN', 'Preview sessions only.');
       var want = { first: 1, second: 2, third: 3, exhaust: 4 }[p.mode];
       if (!want) return fail('BAD_INPUT', 'Unknown scenario.');
@@ -1427,6 +1511,118 @@ CHM.emit = function (name, arg) { (CHM.listeners && CHM.listeners[name] || []).f
 CHM.on = function (name, fn) { CHM.listeners = CHM.listeners || {}; (CHM.listeners[name] = CHM.listeners[name] || []).push(fn); return function () { CHM.listeners[name] = CHM.listeners[name].filter(function (x) { return x !== fn; }); }; };
 
 'use strict';
+// One question at a time (GitHub Pages build). A question whose content has `steps` is asked part by part: one short question, one Check button,
+// feedback right away, then the next part. Grading, tries and points are decided in server/core.js; this file only draws the state it returns.
+(function () {
+  var looking = {};   // unit id -> finished part the student opened again
+  CHM.stepDraft = {}; // unit id -> { s: part id, v: choice picked but not checked yet } (used when time runs out)
+
+  function cur(u, st) { return u.steps.filter(function (x) { return st.steps[x.id].status === 'open'; })[0] || null; }
+  CHM.stepWord = function (s) {
+    var p = s.partsRight + ' of ' + s.partsTotal + ' parts';
+    return s.status === 'correct' ? '✓ Correct (' + p + ')' : s.status === 'partial' ? '◐ Partly correct (' + p + ')' : s.status === 'exhausted' ? '✕ Not correct (' + p + ')' : s.partsDone ? '◐ In progress (' + s.partsDone + ' of ' + s.partsTotal + ' parts done)' : '○ Not started';
+  };
+  CHM.stepClass = function (s) { return s.status === 'correct' ? 'ok' : s.status === 'partial' ? 'part' : s.status === 'exhausted' ? 'bad' : s.partsDone || s.attempts ? 'prog' : ''; };
+
+  // Where the big button goes after a finished question: next question here, next place with open questions, or the final review.
+  function nextStop(m, ui) {
+    if (ui < m.units.length - 1) return { t: 'Next question →', go: function () { CHM.go('module', { id: m.id, unit: ui + 1 }); } };
+    if (CHM.allDone()) return { t: 'Final review →', go: function () { CHM.go('review'); } };
+    var ms = CHM.content.modules, order = ms.slice(m.id).concat(ms.slice(0, m.id)), n = order.filter(function (x) { var p = CHM.modProgress(x); return p.done < p.total; })[0];
+    return n.id === m.id ? { t: 'Next open question →', go: function () { CHM.go('module', { id: m.id }); } } : { t: 'Next place: ' + n.title + ' →', go: function () { CHM.go('module', { id: n.id }); } };
+  }
+
+  // The plan pictures and boards on the left read CHM.shared and CHM.drafts; rebuild both from the saved answers.
+  CHM.stepRestore = function () {
+    CHM.content.modules.forEach(function (m) { m.units.forEach(function (u) {
+      var st = CHM.state.units[u.id]; if (!u.steps || !st.last) return;
+      CHM.drafts[u.id] = st.last;
+      u.steps.forEach(function (x) { if (x.scenario && st.last[x.f] && st.last[x.f][x.k]) (CHM.shared[x.scenario] || (CHM.shared[x.scenario] = {}))[x.k] = st.last[x.f][x.k]; });
+    }); });
+  };
+
+  CHM.stepCard = function (u, m, ui, res) {
+    var st = CHM.state.units[u.id], now = cur(u, st), id = res ? res.stepId : looking[u.id] || (now ? now.id : u.steps[u.steps.length - 1].id);
+    var s = u.steps.filter(function (x) { return x.id === id; })[0], y = st.steps[id], i = u.steps.indexOf(s), fin = y.status !== 'open', n = u.steps.length, each = u.points / n;
+    var other = s.after ? st.steps[s.after].ans : null, val = null, name = 'st-' + u.id + '-' + i;
+    var d = CHM.stepDraft[u.id]; if (!fin && d && d.s === id && y.tried.indexOf(d.v) < 0) val = d.v;
+    var err = h('p.error', { role: 'alert' }), card = h('article.qcard.stepq', { 'aria-labelledby': 'q-' + u.id });
+    function swap(r) { var c = CHM.stepCard(u, m, ui, r); card.parentNode.replaceChild(c, card); return c; }
+    function pick(v) { val = v; err.textContent = ''; CHM.stepDraft[u.id] = { s: id, v: v }; if (s.scenario) { var sh = CHM.shared[s.scenario] || (CHM.shared[s.scenario] = {}); sh[s.k] = v; CHM.emit('plan', s.scenario); } }
+
+    card.appendChild(h('header.qh', h('div', h('span.small', 'Question ' + (ui + 1) + ' of ' + m.units.length + ' · ' + u.points + ' points'), h('h2', { id: 'q-' + u.id }, u.title)),
+      h('span.chip ' + CHM.stepClass(st), CHM.stepWord(st))));
+    if (n > 1) card.appendChild(h('div.pbar', h('strong.pnum', 'Part ' + (i + 1) + ' of ' + n), h('ol.dots', u.steps.map(function (x, k) {
+      var z = st.steps[x.id], done = z.status !== 'open', lab = 'Part ' + (k + 1) + ': ' + (z.status === 'right' ? 'right' : z.status === 'lost' ? 'not right' : now && x.id === now.id ? 'the part you are on' : 'not open yet');
+      return h('li', h('button.dot' + (z.status === 'right' ? '.ok' : z.status === 'lost' ? '.bad' : '') + (x.id === id ? '.cur' : ''), { type: 'button', 'aria-label': lab, title: lab, 'aria-current': x.id === id ? 'step' : null, disabled: !done && !(now && x.id === now.id),
+        onclick: function () { looking[u.id] = done ? x.id : null; swap().querySelector('.askline').focus(); } }, z.status === 'right' ? '✓' : z.status === 'lost' ? '✕' : String(k + 1)));
+    }))));
+    if (u.lead) card.appendChild(h('p.lead2', u.lead));
+    if (s.quote) card.appendChild(h('blockquote.quote', s.quote));
+
+    var form = h('form.stepform', { novalidate: true, onsubmit: function (e) { e.preventDefault(); if (!fin) check(); } }), ask = h('div.askline', { id: name + '-q', tabindex: -1 }, s.ask);
+    form.appendChild(ask);
+    if (s.budget) form.appendChild(h('p.small', other ? 'Already funded: ' + CHM.optText(s.options, other) + '. You have $' + (s.budget - s.options.filter(function (o) { return o.id === other; })[0].cost) + 'k left.' : 'Budget: $1 million = $' + s.budget + 'k.'));
+    if (s.type === 'num') {
+      var inp = h('input.num', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-labelledby': name + '-q', value: fin ? String(y.last) : val != null ? val : '', oninput: function () { pick(inp.value); } });
+      inp.disabled = fin; form.appendChild(h('div.numrow', inp, h('span.unit', s.unit || ''), y.last != null ? h('span.small', (fin ? 'Your answer: ' : 'Last try: ') + y.last) : null));
+    } else {
+      form.appendChild(h('div.stepopts' + (s.options.length <= 2 ? '.two' : ''), { role: 'radiogroup', 'aria-labelledby': name + '-q' }, s.options.map(function (o) {
+        var tried = y.tried.indexOf(o.id) >= 0, off = fin || tried || o.id === other, isAns = fin && o.id === y.ans;
+        var r = h('input', { type: 'radio', name: name, value: o.id, checked: fin ? y.last === o.id : val === o.id, onchange: function () { pick(o.id); } }); r.disabled = off;
+        return h('label.opt' + (isAns ? '.right' : tried ? '.wrong' : '') + (off && !isAns && !tried ? '.off' : ''), r, h('span.opt-t', o.t), o.cost ? h('span.cost', '$' + o.cost + 'k') : null,
+          isAns ? h('span.mkb.ok', y.status === 'right' ? '✓ Right' : '✓ Answer') : tried ? h('span.mkb.bad', '✕ Not this one') : null);
+      })));
+    }
+
+    var fb = h('div.feedback', { 'aria-live': 'polite' }), say = '';
+    if (fin) {
+      var a = s.type === 'num' ? y.ans + (s.unit ? ' ' + s.unit : '') : CHM.optText(s.options, y.ans);
+      say = y.status === 'right' ? 'Right.' : 'The answer is: ' + a + '.';
+      fb.appendChild(h('div.fbox.' + (y.status === 'right' ? 'ok' : 'bad'), h('strong', (y.status === 'right' ? '✓ ' : '✕ Not this time. ') + say), y.why ? ' ' + y.why : '',
+        h('div.small', y.status === 'right' ? '+' + CHM.pts(each * y.credit) + ' of ' + CHM.pts(each) + ' points' + (y.attempts > 1 ? ' (try ' + y.attempts + ')' : '') : '0 of ' + CHM.pts(each) + ' points for this part. The next part is a fresh start.')));
+      if (y.why) say += ' ' + y.why;
+      if (st.explain && !now) fb.appendChild(h('div.fbox.info', h('strong', CHM.pts(st.earned) + ' of ' + u.points + ' points. '), st.explain));
+    } else if (y.attempts) {
+      say = 'Not yet. ' + (y.hint || '');
+      fb.appendChild(h('div.fbox.warn', h('strong', 'Not yet. '), y.hint || 'Look again and pick a different answer.'));
+    }
+
+    var main;
+    if (fin) {
+      var to = now ? { t: looking[u.id] && !res ? 'Back to part ' + (u.steps.indexOf(now) + 1) + ' →' : 'Next part →', go: function () { looking[u.id] = null; swap().querySelector('.askline').focus(); } } : nextStop(m, ui);
+      main = h('button.btn.primary', { type: 'button', onclick: to.go }, to.t);
+    } else {
+      main = h('button.btn.primary', { type: 'submit' }, 'Check');
+    }
+    var left = y.tries - y.attempts;
+    form.appendChild(err); form.appendChild(fb);
+    form.appendChild(h('div.row.steprow', main, fin ? null : h('span.small', left === 1 ? (y.tries === 1 ? 'One try on this part.' : 'Last try.') : left + ' tries left.', ' Worth up to ' + CHM.pts(each * y.nextCredit) + ' points.')));
+    card.appendChild(form);
+    card.appendChild(h('div.qnav', ui > 0 ? h('button.btn.sm.ghost', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: ui - 1 }); } }, '← Previous question') : h('span'),
+      now && ui < m.units.length - 1 ? h('button.btn.sm.ghost', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: ui + 1 }); } }, 'Skip for now →') : null));
+
+    function check() {
+      err.textContent = '';
+      var bad = CHM_grading.validateStep(s, val, other); if (bad) { err.textContent = bad; return; }
+      main.disabled = true;
+      CHM.api('submitUnit', { requestId: CHM.uid(), unitId: u.id, stepId: id, response: val, expectedAttempt: y.attempts + 1 }, { retries: 3 }).then(function (r) {
+        if (r.state) CHM.state = Object.assign(r.state, { activity: CHM.state.activity });
+        if (!r.ok) { if (r.state) { CHM.go('module', { id: m.id, unit: ui }); } else { main.disabled = false; err.textContent = r.message; } return; }
+        delete CHM.stepDraft[u.id]; looking[u.id] = null;
+        CHM.stepRestore(); if (s.scenario) CHM.emit('plan', s.scenario); CHM.emit('draft', { unit: u.id, values: CHM.drafts[u.id] });
+        var c = swap(r); CHM.moduleHead(m, ui);
+        CHM.announce(c._say); var b = r.stepDone ? c.querySelector('.steprow .btn') : c.querySelector('.stepopts input:not([disabled]), input.num'); if (b) b.focus({ preventScroll: true });
+        c.querySelector('.steprow').scrollIntoView({ block: 'nearest' });
+      }, function () { main.disabled = false; err.textContent = 'That did not go through. Nothing was used. Press Check again.'; });
+    }
+    card._say = say;
+    if (s.spot) CHM.emit('spot', s.spot);
+    return card;
+  };
+})();
+
+'use strict';
 CHM.explorers = {};
 
 CHM.tabs = function (defs, initial, onChange) {
@@ -1469,7 +1665,7 @@ CHM.explorers.neighborhood = function (data, ctx) {
       return h('label.segopt', h('input', { type: 'radio', name: 'route', value: r[0], checked: r[0] === 'none', onchange: function () { route = r[0]; drawMap(); CHM.announce(r[1] + ' routes shown'); } }), h('span', r[1]));
     }));
   function seenList() { return h('p.small', 'Evidence cards you have opened: ', seen.length ? seen.map(function (id) { return CHM.optText(data.spots.map(function (s) { return { id: s.id, t: s.t }; }), id); }).join(', ') : 'none yet.'); }
-  return CHM.tabs([
+  var tabs = CHM.tabs([
     { id: 'compare', label: 'County profiles', render: function () {
       return h('div', h('p.small', 'Brief comparison of three communities in the case files. Only Riverbend is scored; the others show how conditions differ from place to place.'),
         h('div.cards3', data.profiles.map(function (p) { return h('article.pcard' + (p.id === 'riverbend' ? '.hl' : ''), h('span.badge', p.tag), h('h4', p.name), h('p.sub', p.summary), h('ul', p.facts.map(function (f) { return h('li', f); }))); })),
@@ -1481,9 +1677,13 @@ CHM.explorers.neighborhood = function (data, ctx) {
         h('tbody', data.budgetOptions.map(function (o) { return h('tr', h('td', o.t), h('td.n', '$' + o.cost + 'k'), h('td', o.note)); })));
       var live = h('p.callout', { 'aria-live': 'polite' }, 'Your current selection appears here once you start Question 5.');
       CHM.onBudget = function () { var b = CHM.bus.budget; if (live.isConnected) live.textContent = b && b.selected.length ? 'Your current selection: ' + b.selected.map(function (id) { return CHM.optText(data.budgetOptions, id); }).join(' + ') + ' = $' + b.total + 'k' : 'Nothing selected yet.'; };
-      return h('div', tb, live);
+      return h('div', tb, CHM.content.stepped ? null : live);
     } }
   ], ctx.saved && ctx.saved.tab, function (t) { ctx.save({ tab: t }); });
+  // The part being asked about a place lights up that place on the map.
+  function light(id) { active = id; var s = data.spots.filter(function (x) { return x.id === id; })[0]; CHM.clear(info).appendChild(h('div', h('h4', s.t), h('p', s.info))); if (tabs.current() !== 'map') tabs.select('map'); else drawMap(); }
+  var off = CHM.on('spot', function (id) { if (!tabs.isConnected) { off(); return; } light(id); });
+  return tabs;
 };
 
 // ---------------------------------------------------------------------------------------------- M2
@@ -1526,7 +1726,7 @@ CHM.explorers.ops = function (data, ctx) {
         });
         bars.appendChild(h('p.small', 'Bars use the same scale for every food (one block = one person). ✚ = ill, plain = well.'));
       }
-      CHM.clear(host); host.appendChild(h('p.small', 'For each food, compare the share ill among those who ate it with the share ill among those who did not. Work out the percentages yourself for Question 2.'));
+      CHM.clear(host); host.appendChild(h('p.small', 'For each food, compare the share ill among those who ate it with the share ill among those who did not. Work out the percentages yourself' + (CHM.content.stepped ? '.' : ' for Question 2.')));
       host.appendChild(h('label.chk', h('input', { type: 'checkbox', checked: showBars, onchange: function (e) { showBars = e.target.checked; drawTable(); } }), ' Show picture view'));
       host.appendChild(tb); host.appendChild(bars);
     }
@@ -1899,7 +2099,8 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
       h('p.small', STATIC ? 'Privacy: type your name so your teacher can match your screenshot. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.' : 'Privacy: use only the roster ID and name your teacher asked for. Do not type health information about yourself or anyone else. Every scenario in this assessment is fictional.'));
     var intro = h('section.hero', h('div.hero-art', CHM.guideSvg(84)), h('h1', 'Community Health Mission'),
       h('p.lead', 'Join the youth advisory team. Investigate a fictional county, make evidence-based decisions, and present a plan to the community.'),
-      h('ul.facts', h('li', 'You have 90 minutes from the moment you start. A countdown shows at the top, and your answers are submitted automatically when it reaches zero.'), h('li', 'Every graded question gives you 3 submitted attempts.'), h('li', 'Exploring is free; only pressing Submit uses an attempt.')),
+      h('ul.facts', h('li', 'You have 90 minutes from the moment you start. A countdown shows at the top, and your answers are submitted automatically when it reaches zero.'), STEPPED() ? h('li', 'Questions come in short parts, one at a time. Press Check and you find out right away.') : h('li', 'Every graded question gives you 3 submitted attempts.'),
+        STEPPED() ? h('li', 'Every part you get right earns points. Exploring is free.') : h('li', 'Exploring is free; only pressing Submit uses an attempt.')),
       h('p.small', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('teacher'); } }, 'Teacher sign-in')));
     mount(h('div.login', intro, form), 'Sign in', { noNav: true });
   }
@@ -1911,6 +2112,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     if (r.version !== CHM.content.version) { CHM.session = null; return renderLogin('This page has a different assessment version than your class. Ask your teacher.'); }
     // restore drafts cached locally if newer than server
     Object.keys(CHM.state.activity).forEach(function (k) { if (/^d\d$/.test(k)) Object.assign(drafts, CHM.state.activity[k]); });
+    if (CHM.content.stepped) CHM.stepRestore();
     CHM.timerStart(r.serverTime);
     resendOutbox().then(function () {
       var done = CHM.state.activity.t || CHM.session.preview;
@@ -1936,12 +2138,15 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
       return h('label.opt', h('input', { type: 'radio', name: 'prac', value: o.id, onchange: function () { picked = o.id; fb.textContent = picked === T.practice.correct ? '✓ ' + T.practice.feedback : 'Not quite. Try again; practice questions never use real attempts.'; fb.className = 'fb ' + (picked === T.practice.correct ? 'ok' : 'warn'); } }), h('span.opt-t', o.t));
     }), fb);
     var view = h('section.card.tut', h('h2', 'Entry briefing (ungraded, about ' + T.minutes + ' minutes)'), h('ol.tsteps', T.steps.map(function (s) { return h('li', s); })),
-      h('div.cards3', h('div.keycard', h('strong', 'Keyboard'), h('p', 'Tab moves between controls. Arrow keys change tabs and options. Space/Enter selects.')), h('div.keycard', h('strong', 'Credit'), h('p', 'Attempt 1 = 100% · Attempt 2 = 85% · Attempt 3 = 75% · Never correct = 0%.')), h('div.keycard', h('strong', 'Nothing is a trap'), h('p', 'After three attempts a question locks, and you move on. You can always finish.'))),
+      T.cards ? h('div.cards3', T.cards.map(function (c) { return h('div.keycard', h('strong', c[0]), h('p', c[1])); })) : h('div.cards3', h('div.keycard', h('strong', 'Keyboard'), h('p', 'Tab moves between controls. Arrow keys change tabs and options. Space/Enter selects.')), h('div.keycard', h('strong', 'Credit'), h('p', 'Attempt 1 = 100% · Attempt 2 = 85% · Attempt 3 = 75% · Never correct = 0%.')), h('div.keycard', h('strong', 'Nothing is a trap'), h('p', 'After three attempts a question locks, and you move on. You can always finish.'))),
       prac, h('div.row', h('button.btn.primary', { type: 'button', onclick: function () { CHM.markDirty('t', 1); checkpointNow(); CHM.go('map'); } }, 'Begin the mission'), h('span.small', 'You can reopen this briefing from the map.')));
     mount(view, 'Entry briefing');
   }
 
   // ------------------------------------------------------------------------------------ progress helpers
+  var STEPPED = function () { return !!CHM.content.stepped; };
+  // Which investigation tab helps with a question (opened for the student in the one-part-at-a-time build).
+  var TAB = { 'M1-U3': 'map', 'M1-U5': 'budget', 'M4-U1': 'charts', 'M4-U2': 'table', 'M4-U3': 'table', 'M5-U2': 'feed', 'M5-U5': 'cards' };
   CHM.modProgress = function (m) {
     var done = 0, correct = 0; m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status !== 'open') done++; if (s.status === 'correct') correct++; });
     return { done: done, total: m.units.length, correct: correct };
@@ -1965,7 +2170,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var view = h('div.hub',
       h('div.hub-map', h('h1.sr-h', 'County map'), cm.svg, h('p.small', 'Click a glowing place, or use the mission list. You may visit places in any order; the numbers suggest a route.')),
       h('aside.hub-side', h('h2', 'Your mission'), h('p', 'Investigate the county, then present an evidence-based plan. ' + doneCount + ' of ' + nUnits + ' questions finished.'), list,
-        h('p.small', 'Suggested pacing is about 35–45 minutes in all. You have a 90-minute limit, shown in the top bar; your answers are submitted automatically when it ends.'),
+        h('p.small', 'Suggested pacing is ' + (CHM.content.paceText || 'about 35–45 minutes') + ' in all. You have a 90-minute limit, shown in the top bar; your answers are submitted automatically when it ends.'),
         fin, h('p.small', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('tutorial'); } }, 'Reopen the briefing'))));
     mount(view, 'County map');
     CHM.hubMap = cm;
@@ -1993,7 +2198,15 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     document.documentElement.style.setProperty('--mod-a', m.colors.a); document.documentElement.style.setProperty('--mod-b', m.colors.b);
     var u = m.units[ui];
     var save = function (obj) { var k = 'x' + m.id; CHM.markDirty(k, Object.assign({}, CHM.state.activity[k] || {}, obj)); };
-    var ex = CHM.explorers[m.explorer.kind](m.explorer.data, { moduleId: m.id, saved: CHM.state.activity['x' + m.id], save: save, currentUnit: u.id });
+    var savedX = CHM.state.activity['x' + m.id]; if (STEPPED() && TAB[u.id]) savedX = Object.assign({}, savedX, { tab: TAB[u.id] });
+    var ex = CHM.explorers[m.explorer.kind](m.explorer.data, { moduleId: m.id, saved: savedX, save: save, currentUnit: u.id });
+    if (u.steps) {
+      var fresh = m.units.every(function (x) { return !CHM.state.units[x.id].attempts; });
+      var hd = h('section.mhead.slim', { style: { '--mod-a': m.colors.a, '--mod-b': m.colors.b } }, h('div.mh-guide', CHM.guideSvg(fresh ? 54 : 34)), h('div.mh-t', h('h1', m.id + '. ' + m.title), h('div#mprog.small'), fresh ? h('p.mission', m.mission) : null));
+      mount(h('div.module', hd, h('div.mgrid', h('section.explore', { 'aria-label': 'Investigation tools' }, h('h2.sec', 'Investigate'), ex), h('section.qcol', { 'aria-label': 'Question' }, h('nav#mstep.stepper', { 'aria-label': 'Questions in this location' }), h('div#qslot')))), m.title);
+      document.getElementById('qslot').appendChild(CHM.stepCard(u, m, ui));
+      CHM.moduleHead(m, ui); CHM.emit('unit', u.id); checkpointSoon(); return;
+    }
     var stepper = h('nav.stepper', { 'aria-label': 'Questions in this location' }, m.units.map(function (x, i) {
       var s = CHM.state.units[x.id], cls = s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : s.attempts ? 'prog' : '';
       var label = 'Question ' + (i + 1) + ': ' + (s.status === 'correct' ? 'completed, correct' : s.status === 'exhausted' ? 'completed, not correct' : s.attempts ? 'in progress, attempt ' + (s.attempts + 1) + ' of 3' : 'not started');
@@ -2005,6 +2218,17 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     CHM.emit('unit', u.id);
     checkpointSoon();
   }
+
+  // Question buttons and the progress line for a location; redrawn after every checked part without touching the investigation panel.
+  CHM.moduleHead = function (m, ui) {
+    var nav = CHM.clear(document.getElementById('mstep')), p = CHM.modProgress(m), got = m.units.reduce(function (a, x) { return a + (CHM.state.units[x.id].earned || 0); }, 0);
+    m.units.forEach(function (x, i) {
+      var s = CHM.state.units[x.id];
+      nav.appendChild(h('button.step ' + CHM.stepClass(s) + (i === ui ? ' cur' : ''), { type: 'button', 'aria-label': 'Question ' + (i + 1) + ': ' + CHM.stepWord(s), 'aria-current': i === ui ? 'step' : null, onclick: function () { CHM.go('module', { id: m.id, unit: i }); } },
+        h('span', { 'aria-hidden': 'true' }, s.status === 'correct' ? '✓' : s.status === 'exhausted' ? '✕' : s.status === 'partial' ? '◐' : String(i + 1)), h('span.sl', s.partsDone ? (s.status === 'open' ? s.partsDone + '/' + s.partsTotal + ' done' : s.partsRight + '/' + s.partsTotal + ' right') : 'Open')));
+    });
+    document.getElementById('mprog').textContent = m.place + ' · ' + CHM.pts(got) + ' of ' + m.points + ' points so far · ' + p.done + '/' + p.total + ' questions finished · ' + pacingText(m) + ' (guide only)';
+  };
 
   // ------------------------------------------------------------------------------------ question card
   function requirement(u) {
@@ -2133,13 +2357,14 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
   // Submit any answer that is complete but not yet submitted (it counts as the next attempt), then finalize.
   function submitDrafts(deadlineWall) {
     var open = [];
-    CHM.content.modules.forEach(function (m) { m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status === 'open' && CHM.drafts[u.id]) open.push(u); }); });
+    CHM.content.modules.forEach(function (m) { m.units.forEach(function (u) { var s = CHM.state.units[u.id]; if (s.status === 'open' && (u.steps ? CHM.stepDraft[u.id] : CHM.drafts[u.id])) open.push(u); }); });
     return open.reduce(function (p, u) {
       return p.then(function () {
         if (Date.now() > deadlineWall) return;
         var resp = CHM.drafts[u.id], s = CHM.state.units[u.id];
-        if (CHM_grading.validateUnit(CHM.content, u, resp)) return;
-        return CHM.api('submitUnit', { requestId: CHM.uid(), unitId: u.id, response: resp, expectedAttempt: s.next && s.next.attempt }, { retries: 1 }).then(function (r) {
+        var d = u.steps && CHM.stepDraft[u.id];   // one part at a time: an answer that was picked but not checked yet counts
+        if (!u.steps && CHM_grading.validateUnit(CHM.content, u, resp)) return;
+        return CHM.api('submitUnit', { requestId: CHM.uid(), unitId: u.id, stepId: d ? d.s : undefined, response: d ? d.v : resp, expectedAttempt: d ? undefined : s.next && s.next.attempt }, { retries: 1 }).then(function (r) {
           if (r && r.state) CHM.state = Object.assign(r.state, { activity: CHM.state.activity });
         }, function () { /* the server will still finalize with what it has */ });
       });
@@ -2192,15 +2417,15 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var confirm = false, btn, err = h('p.error', { role: 'alert' }), sub;
     var rows = mods.map(function (m) {
       return h('section.rv', h('h3', m.id + '. ' + m.title), h('ul.rvl', m.units.map(function (u, i) {
-        var s = CHM.state.units[u.id], t = s.status === 'correct' ? '✓ Completed · correct (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? '✕ Completed · not correct (3 attempts used)' : s.attempts ? '◐ In progress · ' + s.attempts + ' attempt(s) used' : '○ Not started';
-        return h('li', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: i }); } }, u.title), h('span.rvs ' + (s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : ''), t));
+        var s = CHM.state.units[u.id], t = u.steps ? CHM.stepWord(s) : s.status === 'correct' ? '✓ Completed · correct (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? '✕ Completed · not correct (3 attempts used)' : s.attempts ? '◐ In progress · ' + s.attempts + ' attempt(s) used' : '○ Not started';
+        return h('li', h('button.linkbtn', { type: 'button', onclick: function () { CHM.go('module', { id: m.id, unit: i }); } }, u.title), h('span.rvs ' + (u.steps ? CHM.stepClass(s) : s.status === 'correct' ? 'ok' : s.status === 'exhausted' ? 'bad' : ''), t));
       })));
     });
     function update() { btn.disabled = !(confirm && (all || preview)); }
     btn = h('button.btn.primary', { type: 'button', disabled: true, onclick: function () { submitFinal(btn, err); } }, preview ? 'Submit (preview: simulated)' : 'Submit final answers');
     var box = h('label.chk', h('input', { type: 'checkbox', onchange: function (e) { confirm = e.target.checked; update(); } }), ' I am ready to submit. I understand my answers will be locked' + (CHM.config.transport === 'static' ? '. Then I will take a screenshot of my results to turn in.' : ' and sent to my teacher\'s gradebook.'));
-    var view = h('div.review', h('h1', 'Final review'), h('p', all ? 'Every question is finished. Check the list, then submit.' : 'Some questions are not finished. Finish each question (or use its three attempts) before submitting.'),
-      h('p.small', 'Completed means finished (correct, or all three attempts used). Correct is shown separately. Explanations appear after you submit' + (CHM.session.cls && CHM.session.cls.revealMode === 'onLock' ? ' and when each question locks.' : '.')), rows,
+    var view = h('div.review', h('h1', 'Final review'), h('p', all ? 'Every question is finished. Check the list, then submit.' : CHM.content.stepped ? 'Some questions are not finished. Finish every part before submitting.' : 'Some questions are not finished. Finish each question (or use its three attempts) before submitting.'),
+      CHM.content.stepped ? h('p.small', 'Partly correct questions still earn points for every part you got right. The full answer list appears after you submit.') : h('p.small', 'Completed means finished (correct, or all three attempts used). Correct is shown separately. Explanations appear after you submit' + (CHM.session.cls && CHM.session.cls.revealMode === 'onLock' ? ' and when each question locks.' : '.')), rows,
       h('div.card.submitbox', box, err, h('div.row', btn, h('button.btn.ghost', { type: 'button', onclick: function () { CHM.go('map'); } }, 'Back to map'))));
     mount(view, 'Final review');
   };
@@ -2231,7 +2456,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
       preview ? h('div.previewlabel', 'Teacher Preview — No Student Grade Recorded') : null,
       h('h1', 'Mission report'), h('p', f.student.name + (STATIC ? '' : ' · Roster ID ' + f.student.rosterId) + (f.student.period ? ' · Period ' + f.student.period : '') + (f.student.section ? ' · ' + f.student.section : '')),
       h('div.scorebox', h('div.big', r.pctDisplay + '%'), h('div', h('strong', CHM.pts(r.earned) + ' of ' + r.possible + ' points'), h('div.small', 'Earned grade = points earned ÷ total points × 100')),
-        h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.correct), ' answered correctly'), h('span', h('strong', r.firstTryCorrect), ' correct on the first attempt'), h('span', h('strong', r.attempts), ' attempts submitted in all'))),
+        h('div.stats', h('span', h('strong', r.completed + ' of ' + r.units), ' questions completed'), h('span', h('strong', r.partsTotal ? r.partsRight + ' of ' + r.partsTotal : r.correct), r.partsTotal ? ' parts right' : ' answered correctly'), h('span', h('strong', r.partsTotal ? r.correct : r.firstTryCorrect), r.partsTotal ? ' questions fully correct' : ' correct on the first attempt'), h('span', h('strong', r.partsTotal ? r.firstTryCorrect : r.attempts), r.partsTotal ? ' perfect on the first try' : ' attempts submitted in all'))),
       f.timedOut ? h('p.fbox.warn', { role: 'status' }, h('strong', 'Time limit reached. '), 'Your time ran out, so the answers you had submitted were locked and sent automatically. Anything unfinished counts as 0.') : null,
       h('div.statusrow', chip('ok', STATIC ? '✓ Progress saved on this device' : '✓ Progress saved'), chip('ok', (STATIC ? '✓ Finalized · ' : '✓ Finalized on server · ') + stamp(f.finalizedAt)), gbChip, retry),
       STATIC ? h('p.fbox.ok.noprint', { role: 'note' }, h('strong', 'Turn this in: '), 'take a screenshot that shows your name, your score and the Receipt ID below, then submit the screenshot. Your teacher does not receive anything automatically.') : null,
@@ -2242,7 +2467,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     })));
     var feed = h('section.card', h('h2', 'Strengths and areas to review'), h('div.cols2', h('div', h('h3', 'Strengths'), r.strengths.length ? h('ul', r.strengths.map(function (x) { return h('li', x); })) : h('p', 'No location reached 85% yet. Review the explanations below.')), h('div', h('h3', 'Areas to review'), r.review.length ? h('ul', r.review.map(function (x) { return h('li', x); })) : h('p', 'Nice work. Nothing below 85%.'))));
     var attempts = h('details.card', h('summary', h('strong', 'Attempts summary by question')), h('table.dt', h('caption', 'Each question: completion, correctness, attempts and credit'), h('thead', h('tr', ['Question', 'Completed', 'Correct', 'Attempts', 'Credit'].map(function (x) { return h('th', { scope: 'col' }, x); }))),
-      h('tbody', CHM.content.modules.reduce(function (a, m) { return a.concat(m.units.map(function (u) { var s = CHM.state.units[u.id]; return h('tr', h('th', { scope: 'row' }, u.id + ' ' + u.title), h('td', s.status !== 'open' ? 'Yes' : 'No'), h('td', s.status === 'correct' ? 'Yes (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? 'No' : '—'), h('td.n', s.attempts), h('td.n', CHM.pts(s.earned || 0) + ' / ' + u.points)); })); }, []))));
+      h('tbody', CHM.content.modules.reduce(function (a, m) { return a.concat(m.units.map(function (u) { var s = CHM.state.units[u.id]; return h('tr', h('th', { scope: 'row' }, u.id + ' ' + u.title), h('td', s.status !== 'open' ? 'Yes' : 'No'), h('td', u.steps ? s.partsRight + ' of ' + s.partsTotal + ' parts' : s.status === 'correct' ? 'Yes (attempt ' + s.correctOn + ')' : s.status === 'exhausted' ? 'No' : '—'), h('td.n', s.attempts), h('td.n', CHM.pts(s.earned || 0) + ' / ' + u.points)); })); }, []))));
     var reviewHost = h('section.card', h('h2', 'Answers and explanations'), h('p.small', 'Loading…'));
     CHM.api('getReview', {}, { retries: 3 }).then(function (res) {
       CHM.clear(reviewHost); reviewHost.appendChild(h('h2', 'Answers and explanations'));
@@ -2250,8 +2475,8 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
       CHM.content.modules.forEach(function (m) {
         reviewHost.appendChild(h('h3', m.id + '. ' + m.title));
         res.units.filter(function (u) { return u.module === m.id; }).forEach(function (u) {
-          reviewHost.appendChild(h('details.rvd', h('summary', u.title + ' — ' + (u.status === 'correct' ? '✓ correct (attempt ' + u.correctOn + ')' : u.status === 'exhausted' ? '✕ not correct' : 'not finished') + ' · ' + CHM.pts(u.earned) + '/' + u.points),
-            u.answer.map(function (a) { return h('div.ans', h('strong', 'Correct answer' + (a.label && a.label !== u.title ? ' (' + a.label + ')' : '') + ':'), h('pre.answer', a.text)); }), h('p', h('strong', 'Why: '), u.explanation)));
+          reviewHost.appendChild(h('details.rvd', h('summary', u.title + ' — ' + (CHM.state.units[u.id].steps ? CHM.stepWord(CHM.state.units[u.id]) : u.status === 'correct' ? '✓ correct (attempt ' + u.correctOn + ')' : u.status === 'exhausted' ? '✕ not correct' : 'not finished') + ' · ' + CHM.pts(u.earned) + '/' + u.points),
+            u.answer.map(function (a) { if (a.part) return h('div.ans.pt', h('span.mkb.' + (a.status === 'right' ? 'ok' : 'bad'), a.status === 'right' ? '✓' : a.status === 'lost' ? '✕' : '–'), h('div', a.ask ? h('div.small', a.ask) : null, a.label, h('div', h('strong', a.text)))); return h('div.ans', h('strong', 'Correct answer' + (a.label && a.label !== u.title ? ' (' + a.label + ')' : '') + ':'), h('pre.answer', a.text)); }), h('p', h('strong', 'Why: '), u.explanation)));
         });
       });
     });
@@ -2281,7 +2506,7 @@ CHM.explorers.plain = function (data) { return h('div.callout', data.note || '')
     var rows = [['Problem', d.problem], ['Evidence', ev ? CHM.optText(d.evidence, ev) : 'Not completed'], ['Audience', o(d.advocacyControls, 'aud', adv && adv.aud)], ['Solution', o(d.advocacyControls, 'sol', adv && adv.sol)],
       ['Message', o(d.advocacyControls, 'msg', adv && adv.msg)], ['Action', 'Present the proposal and ask the decision-makers for a vote at their next meeting.'], ['Evaluation', o(d.advocacyControls, 'eval', adv && adv.eval)], ['Personal protection', o(d.advocacyControls, 'pers', adv && adv.pers)]];
     var cr = [['Fact and source', 'fact'], ['Healthier alternative', 'alt'], ['Visual', 'vis'], ['Call to action', 'cta'], ['Tone', 'tone']];
-    return h('section.card.planprod', h('h2', 'Your Community Health Action Plan'), h('p.small', 'Built from your last submitted choices. A choice shown here may not be the best one; compare with the explanations below.'),
+    return h('section.card.planprod', h('h2', 'Your Community Health Action Plan'), h('p.small', CHM.content.stepped ? 'Built from your answers. Where you missed a part, the right answer is filled in.' : 'Built from your last submitted choices. A choice shown here may not be the best one; compare with the explanations below.'),
       h('dl.plan', rows.map(function (r) { return [h('dt', r[0]), h('dd', r[1])]; })), h('h3', 'Counter-message to the SparkUp post'), h('dl.plan', cr.map(function (r) { return [h('dt', r[0]), h('dd', o(d.counterControls, r[1], cm && cm[r[1]]))]; })),
       h('button.btn.sm.noprint', { type: 'button', onclick: function () { CHM.download('my-action-plan.txt', rows.map(function (r) { return r[0] + ': ' + r[1]; }).concat(['', 'Counter-message:']).concat(cr.map(function (r) { return r[0] + ': ' + o(d.counterControls, r[1], cm && cm[r[1]]); })).join('\r\n')); } }, '⬇ Download my plan'));
   };

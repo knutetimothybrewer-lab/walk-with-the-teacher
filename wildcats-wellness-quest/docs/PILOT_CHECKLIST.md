@@ -19,7 +19,7 @@ Record in the form. Observe silently; note, do not rescue, unless a student is s
 | Start time / end time / total minutes | |
 | Reading ability (below / at / above grade level, teacher judgment) | |
 
-| Mission | Start | End | Minutes | Retries used | Hints read? | Confused by instructions? (quote) | Perceived challenge (1 easy - 5 hard) | Notes |
+| Mission | Start | End | Minutes | Extra tries used | Hints read? | Confused by instructions? (quote) | Perceived challenge (1 easy - 5 hard) | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 0 Welcome + practice | | | | | | | | |
 | 1 Whole-Health Hub | | | | | | | | |
@@ -37,10 +37,10 @@ Record in the form. Observe silently; note, do not rescue, unless a student is s
 | Reading load | Skimming options, giving up on long passages, rereading the same stem | |
 | Perceived challenge | "Too easy" or "tricky wording" comments; unfair-feeling items | |
 | Readability | Text size, contrast, dense screens on the Chromebook display | |
-| Navigation | Finding Submit, Next, the map, My work; confusion about locks | |
-| Input controls | Click-to-place or drag in the sort board; dropdowns; typing negative numbers; touch screens | |
+| Navigation | Finding Check, Next part, the map, My work; confusion about locks | |
+| Input controls | Picking an answer and pressing Check (or Enter); typing negative numbers; touch screens | |
 | Accessibility | Keyboard use, text-size and animation settings, anyone using a screen reader or magnifier | |
-| Retry flow | Do students understand hints, the "reconsider" step and the similar-new-question idea? | |
+| Parts and tries | Do students read the hint after "Not yet"? Do they notice that some parts have only one try? Do they look back at finished parts? | |
 | Export and report | Can students download the JSON and find it; do they understand the results page? | |
 | Technical | Lag, animation stutter, crashes, storage errors, console errors | |
 
@@ -49,9 +49,9 @@ After the session ask: What was confusing? Which part felt too long? Which quest
 ## Revision priorities (use your data)
 1. **Blocking issues**: anything that prevents finishing, saving, submitting or exporting. Fix before class use.
 2. **Instructions students misread**: reword on the screen where they stalled, or add a one-line cue.
-3. **Time over 40 minutes**: shorten the longest items first (Mission 6 questions, Mission 2 reading cases, Mission 5 STOP options). Options to reduce time without losing coverage: shorten distractors, trim reference text, enable extended time (`extendedTime: true`) and plan a longer period. Do **not** add timers or reduce attempts to save time.
-4. **Items that feel unfair or ambiguous**: check the answer key (docs/ANSWER_KEY.md). If a defensible alternative is being marked wrong, add it to the key with partial credit (then run `node tests/run-all.js`).
-5. **Too easy / too hard**: use perceived challenge and actual first-attempt results (the exported JSON shows first-attempt evidence per item) to adjust distractor quality. Keep the 25/55/20 demand mix (`docs/COVERAGE_MATRIX.md`) and point totals.
+3. **Time over 40 minutes**: shorten the longest items first (Mission 6 questions, Mission 2 reading cases, Mission 5 STOP options). Options to reduce time without losing coverage: shorten distractors, trim reference text, enable extended time (`extendedTime: true`) and plan a longer period. Do **not** add timers or reduce tries to save time.
+4. **Items that feel unfair or ambiguous**: check the answer key (docs/ANSWER_KEY.md). If a defensible alternative is being marked wrong, add it to the key as an accepted answer (then run `node tests/run-all.js`).
+5. **Too easy / too hard**: use perceived challenge and actual first-try results (the exported JSON shows every try on every part) to adjust distractor quality. Keep the 25/55/20 demand mix (`docs/COVERAGE_MATRIX.md`) and point totals.
 6. **Layout and readability** on your actual Chromebooks.
 7. **Reading load for students who read below grade level**: consider a read-aloud accommodation for your class, consistent with student support plans.
 

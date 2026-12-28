@@ -6,14 +6,14 @@
  *   node tools/bank-from-sheet.js [private/itembank-rows.json]
  *
  * The input is the tab's values as a JSON array of rows (header row first):
- *   id | chapter | type | points | order | unlockAfter | json (struct, key, hints, explanation, feedback)
+ *   id | chapter | type | points | order | unlockAfter | json (struct, key, hints, explanation, feedback, and split for a question asked in parts)
  * The result is checked against content/items.json (structure hash), so a stale or partial copy is refused.
  * Both files live in private/, which git ignores.
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const W8 = require('../server/core.js');
+const { structureHash: hashStructure } = require('./lib/structure.js');
 
 const ROOT = path.join(__dirname, '..');
 const inFile = path.resolve(process.argv[2] || path.join(ROOT, 'private/itembank-rows.json'));
@@ -27,11 +27,11 @@ rows.slice(1).forEach((r) => {
   const id = String(r[0]);
   bank.items[id] = { id, chapter: r[1], type: r[2], points: Number(r[3]), order: Number(r[4]), unlockAfter: r[5] ? String(r[5]) : null,
     struct: j.struct, key: j.key, hints: j.hints, explanation: j.explanation, feedback: j.feedback || null };
+  if (j.split) bank.items[id].split = j.split;
+  if (j.partHints) bank.items[id].partHints = j.partHints;
 });
 
-const structure = {};
-Object.keys(bank.items).forEach((id) => { const b = bank.items[id]; structure[id] = { t: b.type, p: b.points, s: b.struct, u: b.unlockAfter || null }; });
-const structureHash = W8.sha256Hex(W8.canon(structure));
+const structureHash = hashStructure(bank.items);
 const ids = Object.keys(bank.items);
 const points = ids.reduce((a, id) => a + bank.items[id].points, 0);
 bank.meta = { contentSet: pub.meta.contentSet, structureHash, itemCount: ids.length, points, version: pub.meta.version };

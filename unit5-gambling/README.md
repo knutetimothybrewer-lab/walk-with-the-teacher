@@ -6,8 +6,8 @@ A digital summative assessment for the Gambling unit. Students investigate six �
 |---|---|
 | Chapters | 1 Understanding Gambling · 2 Probability, Odds and House Edge · 3 Psychology and Brain Science · 4 Sports Betting and Parlays · 5 Advertising and Marketing · 6 Problem Gambling and Healthy Decisions |
 | Simulations | A Probability Lab · B House Edge · C Sports Analytics Desk · D Neuroscience Lab · E Ad Investigation Lab · F Story Studio and Decision Lab |
-| Questions | 32 scored questions (51 separately checked responses), 100 points |
-| Attempts | 3 per question. Credit 100% / 85% / 75% / 0%. Hints after a miss, explanation after the question locks |
+| Questions | 23 scored questions in the short form, asked as 80 single questions one at a time, 100 points (32 questions in the full bank) |
+| Tries | Feedback right after every part. 3 tries (2 when there are three choices, 1 for Yes/No). Credit 100% / 85% / 75% / 0%. Hint after a miss, explanation when the question is finished |
 | Timer | Starts when the student presses **Begin Assessment**. Kept by the server. At 0:00 finished work is submitted automatically, even if the student’s computer is off |
 | Teacher Mode | Type `TEACHER-SIGN-IN` in the class-code box, then your private password. Full preview with answers, class monitor, analytics, resets, code management, exports |
 | Sheets | Five primary tabs: **Master Dashboard**, **Block 1/2**, **Block 3/4**, **Block 6/7**, **Block 8/9** (plus protected support tabs) |
@@ -23,10 +23,14 @@ at the end each student sees a results card with their **name, block, date, scor
 
 - **Student link:** post `https://knutetimothybrewer-lab.github.io/walk-with-the-teacher/unit5-gambling/#CLASSCODE`.
   With the code in the link, students only type their first and last name and pick their block (no Student ID).
+- **One small question at a time.** A question with several decisions (matching, select-all, several numbers, a number plus a choice) is asked
+  as a run of short parts: "Part 2 of 6", one choice or one number, Check answer, feedback, Next part. Finished parts lock and can be looked back at.
+  Its points are shared equally by its parts, so 5 of 6 parts right on the first try earns 5/6 of the points. Question points and the 100 total did not change.
+  This is the engine option `split: true` in `js/static-api.js`. The Apps Script build does not use it and still asks a whole question at once with 3 attempts.
 - Progress is saved in the student's browser, so a refresh or a closed tab resumes. Students should finish on the same computer.
 - Teacher Mode and the Sheet are not used in static mode. To go back to Apps Script, set `static: false`.
 - Rebuild after changing the bank or the code: `node tools/build-static.js` (reads `private/KeyData.gs`; `--new-code` makes a new code).
-  Test: `node tests/e2e/static.mjs`.
+  Test: `npm test` (`tests/split-page.test.js` plays the real page in jsdom) and `node tests/e2e/static.mjs` (real browser).
 - This is a speed bump, not a vault: a student with the class code and the browser console could dig the bank out.
 
 ---
@@ -126,7 +130,7 @@ A Chromebook (or any recent Chrome, Edge, Firefox or Safari), the link, their St
 | `dist/apps-script/Code.gs` | Generated backend for Google Apps Script | yes (no answers) |
 | `private/KeyData.gs`, `private/ANSWER_KEY.md` | **The question bank and answer key** | **no, git-ignored** |
 | `authoring/` | Source of the question bank | **no, git-ignored** |
-| `vault/authoring.vault` | The question bank, encrypted (AES-256-GCM, scrypt) so it can be kept in git safely | yes (encrypted) |
+| `vault/authoring.vault` | An encrypted copy of the question bank (AES-256-GCM, scrypt). It can be older than the private source folder: it changes only when `node tools/vault.js lock` runs with the passphrase | yes (encrypted) |
 | `tools/` | Build, vault, dev server, timing model | yes |
 | `tests/` | Automated tests (engine, Apps Script mock, contrast, browser end-to-end) | yes |
 | `docs/` | Blueprint, curriculum alignment, architecture, security, testing, sources, discrepancies | yes |

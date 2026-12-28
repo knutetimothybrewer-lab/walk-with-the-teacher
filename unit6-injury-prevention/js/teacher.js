@@ -151,7 +151,7 @@ export function teacherDashboard(root, app, token) {
     async function detail(r) {
       const d = await T('tStudent', { studentId: r.studentId });
       if (!d.ok) return;
-      const rows2 = d.items.map((i) => h('tr', h('td', i.id), h('td', i.chapter), h('td.num', String(i.a)), h('td', i.ok ? 'correct' : i.l ? 'locked' : i.a ? 'in progress' : '—'), h('td.num', i.ok || i.l ? Math.round(i.c * 100) + '%' : '—'), h('td.num', i.earned + '/' + i.points)));
+      const rows2 = d.items.map((i) => h('tr', h('td', i.id), h('td', i.chapter), h('td.num', String(i.a)), h('td', i.ok ? 'correct' : i.l && i.c ? 'partly correct' : i.l ? 'locked' : i.a ? 'in progress' : '—'), h('td.num', i.ok || i.l ? Math.round(i.c * 100) + '%' : '—'), h('td.num', i.earned + '/' + i.points)));
       const close = modal([h('h2', d.row.firstName + ' ' + d.row.lastName + ' · ' + d.row.studentId),
         h('p', d.row.block + ' · ' + d.row.statusLabel + ' · ' + d.result.points + '/' + d.result.possible + ' points (' + pct(d.result.percent) + ') · ' + d.result.answered + '/' + d.result.total + ' items finished'),
         d.history.length ? h('p.small.muted', d.history.length + ' earlier record(s) in History from resets.') : null,

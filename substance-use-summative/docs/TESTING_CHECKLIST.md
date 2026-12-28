@@ -12,6 +12,7 @@ Automated (run before every release): `npm test` (unit and Apps Script tests), `
 
 ## SCORING
 - [ ] First-attempt correct = 100%, second = 85%, third = 75%, three misses = 0 (`behaviors.mjs`).
+- [ ] Questions in parts: one part on screen, feedback after each, Yes/No = 1 try, 3 choices = 2 tries, points shared equally (`parts.test.js`, `page.test.js`).
 - [ ] Attempts persist after refresh and after closing the tab (`behaviors.mjs`).
 - [ ] Total is 100 for every version; domain totals add up (`unit.test.js`).
 
@@ -25,6 +26,6 @@ Automated (run before every release): `npm test` (unit and Apps Script tests), `
 ## UX (on a real Chromebook, in Chrome)
 - [ ] 1366 x 768: no horizontal scroll (`behaviors.mjs` checks four sizes).
 - [ ] Animations run smoothly; Settings > Reduce motion makes them still.
-- [ ] Keyboard only: Tab reaches every control; Enter/Space select; sorting works with "tap an item, then tap a category" and sequencing with the arrow buttons.
+- [ ] Keyboard only: Tab reaches every control; Enter/Space select; after Check, Enter moves to the next part.
 - [ ] Text is readable; Larger text and the dyslexia-friendly font work.
-- [ ] Touch: tap targets are at least 44 px; drag works with a finger.
+- [ ] Touch: tap targets are at least 44 px.

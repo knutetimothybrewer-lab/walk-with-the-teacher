@@ -5,6 +5,7 @@ import { call, onStatus, serverNow } from './api.js';
 import { S, payload, nav } from './state.js';
 import { renderBlocks } from './blocks.js';
 import { renderItem } from './items.js';
+import { renderRun } from './run.js';
 import { createTimer } from './timer.js';
 import { chapterArt } from './art.js';
 import { calculatorPanel, referencePanel } from './tools.js';
@@ -48,7 +49,7 @@ export function renderAssessment(root) {
   const next = h('button', { class: 'btn btn-primary btn-lg', type: 'button' }, 'Continue');
   const foot = h('footer', { class: 'foot' }, back, status, next);
   const tools = h('div', { class: 'tools' });
-  timer = createTimer({ deadlineMs: Date.parse(st.deadline), preview: S.preview, onExpire: handleTimeUp, onBanner: (on, min) => { clear(banner); if (on) banner.append(h('div', { class: 'final-banner', role: 'status' }, `${min} minute${min === 1 ? '' : 's'} left. Finish the question you are on; unfinished work earns 0.`)); } });
+  timer = createTimer({ deadlineMs: Date.parse(st.deadline), preview: S.preview, onExpire: handleTimeUp, onBanner: (on, min) => { clear(banner); if (on) banner.append(h('div', { class: 'final-banner', role: 'status' }, `${min} minute${min === 1 ? '' : 's'} left. Finish the question you are on; anything not finished earns 0.`)); } });
   const bar = h('header', { class: 'bar' }, h('div', { class: 'brand' }, h('small', null, 'Unit 5'), 'Behind the Odds'), rail, h('div', { class: 'right' }, pts, save, tools, timer.el));
   ui = { root, rail, pts, save, banner, stage, back, status, next, foot, tools, bar };
   mount(root, bar, banner, S.preview ? h('div', { id: 'pvbar' }) : null, stage, foot);
@@ -152,12 +153,14 @@ function renderSimStep(view, step) {
     .catch((e) => { holder.textContent = 'The lab could not load. ' + (e && e.message ? e.message : ''); });
 }
 function renderItemStep(view, step) {
-  renderItem(view, step.item, {
+  (step.item.run ? renderRun : renderItem)(view, step.item, {
     onChange: () => { updateHeader(); updateFooter(); },
     onDone: () => { announce('You can continue.'); setTimeout(() => ui && ui.next.focus({ preventScroll: true }), 400); },
     onTimeUp: () => handleTimeUp(),
     onGone: () => handleGone(),
     openLab,
+    next: goNext,
+    nextLabel: () => { const c = chapterOf(S.pos.ch), n = c.steps[S.pos.step + 1]; return n ? (n.kind === 'item' ? 'Next question' : 'Continue') : lastLabel(); },
     extra: S.preview ? (it) => { let node = null; const holder = h('div'); import('./teacher/preview.js').then((m) => { node = m.keyPanel(it.id); if (node) holder.append(node); }); return holder; } : null
   });
 }
@@ -170,15 +173,16 @@ function canContinue() {
   if (step.kind === 'sim') return simReady(step);
   return true;
 }
+const lastLabel = () => (S.pos.ch === 6 ? 'Finish and review' : 'Finish this case file');
 function updateFooter() {
   if (!ui) return;
   const c = chapterOf(S.pos.ch); if (!c) return;
   const step = c.steps[S.pos.step], last = S.pos.step === c.steps.length - 1;
   ui.back.disabled = S.pos.ch === 1 && S.pos.step === 0;
-  ui.next.textContent = last ? (S.pos.ch === 6 ? 'Finish and review' : 'Finish this case file') : 'Continue';
+  ui.next.textContent = last ? lastLabel() : 'Continue';
   const ok = canContinue(); ui.next.disabled = !ok;
   let msg = '';
-  if (!ok && step.kind === 'item') msg = 'Check your answer to continue. A question finishes when it is correct or its attempts are used.';
+  if (!ok && step.kind === 'item') msg = step.item.run ? 'Finish every part of this question to continue.' : 'Check your answer to continue. A question finishes when it is correct or its attempts are used.';
   if (!ok && step.kind === 'sim') { const need = step.need || {}; msg = 'To continue: ' + Object.keys(need).map((k) => `${Math.min(S.sims[k] || 0, need[k]).toLocaleString('en-US')} / ${need[k].toLocaleString('en-US')} ${simUnit(k)}`).join('; '); }
   ui.status.textContent = msg;
 }
@@ -226,7 +230,7 @@ function showReview() {
   submit.addEventListener('click', () => confirmSubmit(unresolved.length));
   ui.stage.append(h('section', { class: 'enter page narrow', style: 'padding:0' }, h('div', { class: 'step-head' }, h('div', { class: 'kicker' }, 'Final step'), h('h1', { id: 'step-title', tabindex: '-1' }, 'Review and submit')),
     h('div', { class: 'b-tablewrap' }, h('table', { class: 'b-table' }, h('thead', null, h('tr', null, h('th', null, 'Case file'), h('th', null, 'Finished'), h('th', null, 'Points'))), h('tbody', null, rows))),
-    unresolved.length ? h('div', { class: 'notice warn' }, `${unresolved.length} question${unresolved.length === 1 ? ' is' : 's are'} not finished. You can go back and finish ${unresolved.length === 1 ? 'it' : 'them'} while time remains; unfinished questions earn 0 points.`) : h('div', { class: 'notice good' }, 'Every question is finished. Your answers are already saved; submitting locks the assessment.'),
+    unresolved.length ? h('div', { class: 'notice warn' }, `${unresolved.length} question${unresolved.length === 1 ? ' is' : 's are'} not finished. You can go back and finish ${unresolved.length === 1 ? 'it' : 'them'} while time remains; anything not finished earns 0 points.`) : h('div', { class: 'notice good' }, 'Every question is finished. Your answers are already saved; submitting locks the assessment.'),
     h('p', { style: 'margin-top:1rem' }, submit)));
   ui.next.disabled = true; ui.next.textContent = 'Continue'; ui.status.textContent = ''; ui.back.disabled = false;
   $('#step-title', ui.stage).focus({ preventScroll: true });
@@ -234,7 +238,7 @@ function showReview() {
 function confirmSubmit(openCount) {
   const go = h('button', { class: 'btn btn-primary', type: 'button' }, 'Yes, submit now');
   const d = h('div', { class: 'scrim' }, h('div', { class: 'modal', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'cs-t' }, h('h2', { id: 'cs-t' }, 'Submit your assessment?'),
-    h('p', null, openCount ? `${openCount} question${openCount === 1 ? ' is' : 's are'} unfinished and will earn 0. ` : '', 'After you submit, nothing can be changed.'), h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', onclick: () => d.remove() }, 'Keep working'))));
+    h('p', null, openCount ? `${openCount} question${openCount === 1 ? ' is' : 's are'} unfinished. Anything not finished earns 0. ` : '', 'After you submit, nothing can be changed.'), h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', onclick: () => d.remove() }, 'Keep working'))));
   document.body.append(d); go.focus();
   go.addEventListener('click', async () => {
     go.disabled = true; go.textContent = 'Submitting…';

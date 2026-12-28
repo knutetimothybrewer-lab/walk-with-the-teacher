@@ -38,7 +38,7 @@ const S = (page, js, arg) => page.evaluate(js, arg);
   console.log('== Click through without answering');
   await page.click('button.nodebtn >> nth=6'); await page.waitForSelector('#stage-title'); // Mission 7 straight away
   ok((await page.title()).includes('Mission 7'), 'can open Mission 7 directly');
-  await page.click('#tm-mission'); await page.waitForSelector('.result');
+  await page.click('#tm-mission'); await page.waitForSelector('.rundone');
   ok(await S(page, () => WWQ.Policy.missionStatus(WWQ.App.state, 7).complete), 'Fill this mission completes it');
   await page.click('#tm-all'); await page.waitForSelector('#btn-final');
   ok(await S(page, () => WWQ.Store.canSubmit(WWQ.App.state).ok), 'Fill everything makes the assessment submittable');

@@ -19,6 +19,9 @@ IDs in brackets are bank items; "pool" means a student sees one of several equiv
 | **Synthesis** | "The gathering": triage `f1`, influences vs irrelevant details `f2`, pill `f3`, transportation `f4`, claim `f5`, emergency `f6`, consequence mapping `f7`, protective factors `f8` |
 
 ## B. Interaction map (what students do, and the thinking required)
+
+Since Dec 28, 2026 every sort, match and multi-select below is asked one part at a time (see `SCORING.md`).
+
 | Mission | Environment | Interactions (type) | Thinking |
 |---|---|---|---|
 | 0 System check | Network field, calm teal | Practice sort (drag/tap), scoring explainer, settings | Learn the controls without grading pressure |

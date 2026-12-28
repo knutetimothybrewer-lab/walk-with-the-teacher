@@ -2,6 +2,7 @@
 import { h, rich, $, clear, announce, openDialog, plain } from './dom.js';
 import { settings } from './settings.js';
 import { renderReviewCard } from './runner.js';
+import { firstTryRight } from '../engine/scoring.js';
 import { queueLength } from '../engine/sync.js';
 import { estimateSeconds, INTRO_SECONDS } from '../engine/timing.js';
 
@@ -60,9 +61,9 @@ function welcome(app, existing) {
     form,
     h('details', { class: 'how' }, h('summary', {}, 'How scoring works'),
       h('ul', {},
-        h('li', {}, `You get ${cfg.maxAttempts} tries on every question. Credit goes down with each try (${levels}).`),
-        h('li', {}, 'After a wrong try you get a hint, not the answer. After the last try we show you the answer and why.'),
-        h('li', {}, 'For sorting and matching, cards you get right stay put so you only fix what is wrong.'),
+        h('li', {}, `You get up to ${cfg.maxAttempts} tries. Credit goes down with each try (${levels}). When there are only two choices, like Yes or No, you get 1 try.`),
+        h('li', {}, 'After a wrong try you get a hint, not the answer. After your last try we show you the answer.'),
+        h('li', {}, 'Some questions have parts. You answer one part at a time and find out right away if you got it. Each part is an equal share of the question\'s points, so every part you get right counts.'),
         h('li', {}, 'Your progress saves automatically. If the page refreshes, you pick up where you left off.'),
         h('li', {}, cfg.timeLimitMinutes ? `You have ${cfg.timeLimitMinutes} minutes from when you start. The clock is at the top of the screen, and your work is turned in automatically at zero.` : 'There is no time limit.'))),
     h('p', { class: 'privacy' }, h('strong', {}, 'Privacy: '), 'we save only your name, period, and your answers to these questions for your teacher. No ads, no trackers, and we never ask about your own feelings or experiences.'),
@@ -134,7 +135,7 @@ function stationEnd(app, st) {
   const rows = st.steps.filter(r => !r.explore && r.points > 0);
   const earned = rows.reduce((t, r) => t + (s.items[r.id] ? s.items[r.id].earned : 0), 0);
   const possible = rows.reduce((t, r) => t + r.points, 0);
-  const first = rows.filter(r => { const x = s.items[r.id]; return x && !x.skipped && x.attempts[0] && x.attempts[0].fraction >= 1; }).length;
+  const first = rows.filter(r => firstTryRight(s.items[r.id])).length;
   const last = st.index === app.plan.stations.length - 1;
   const val = h('span', { class: 'bigpts' }, '0');
   const node = h('section', { class: 'card station-end' },

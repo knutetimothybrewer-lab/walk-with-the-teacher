@@ -8,12 +8,12 @@ export function mount(host, ctx) {
   let locked = false;
   const btns = new Map();
 
-  const group = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Answer choices' });
+  const group = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': ctx.labelledby ? null : 'Answer choices', 'aria-labelledby': ctx.labelledby || null });
   view.optionOrder.forEach((oi, n) => {
     const o = item.options[oi];
     const b = h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', tabindex: n === 0 ? '0' : '-1', 'data-opt': String(oi) },
-      h('span', { class: 'letter', 'aria-hidden': 'true' }, LETTERS[n]),
-      h('span', { class: 'otext' }, rich(o.t)));
+      ctx.letters === false ? null : h('span', { class: 'letter', 'aria-hidden': 'true' }, LETTERS[n]),
+      h('span', { class: 'otext' }, rich(o.t), o.desc ? h('small', { class: 'odesc' }, o.desc) : null));
     b.addEventListener('click', () => choose(oi));
     b.addEventListener('keydown', (e) => {
       if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;

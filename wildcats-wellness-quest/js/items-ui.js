@@ -1,212 +1,214 @@
-/* Item rendering and the submit / retry / keep flow shared by every graded task.
- * One Submit per stage. Blank or incomplete parts never consume an attempt. Hints never reveal the key while attempts remain.
+/* The part runner: every graded question, checkpoint and practice question is answered here, one part at a time.
+ *
+ * One part is on screen: a short question, its choices, one Check button. Feedback shows right beside the button, then the same button
+ * moves on. Finished parts and questions are locked and can be looked back at. Which parts a question has, and how it is scored, comes
+ * from js/policy.js; nothing about a later part (or its answer) is put on the page before the student gets there.
  */
 (function (root) {
   'use strict';
   var W = root.WWQ, U = W.U, h = U.h, P = W.Policy, St = W.Store, A = W.Art, UI = W.UI, V = W.Vis;
-  var IU = W.ItemsUI = { reconsider: {} };
+  var IU = W.ItemsUI = { look: null };   // look = { id, part }: a finished part or question the student is looking back at
   var GROUPS = { S: 'State the decision', T: 'Think of options', O: 'Observe consequences', P: 'Pick a responsible choice' };
 
-  function pctTxt(x) { return Math.round(x * 100) + '%'; }
   function pts(x) { return U.fmt2(x); }
-  IU.limit = function (item) { return P.limitFor(item); };
-
-  /* ---------- draft helpers ---------- */
-  IU.draftOf = function (rec, partId) { return rec.draft ? rec.draft[partId] : undefined; };
-  IU.parseNum = function (s) { var t = String(s).replace(/−/g, '-').replace(/\s+/g, ''); return /^-?\d+$/.test(t) ? Number(t) : null; };
-  IU.responseOf = function (item, rec) {
-    var v = P.currentVariant(item, rec), out = {};
-    v.parts.forEach(function (p) {
-      var x = rec.draft[p.id];
-      if (p.type === 'num') { if (x !== undefined && x !== '' && x !== null) out[p.id] = x; }
-      else if (x !== undefined && x !== null && !(Array.isArray(x) && !x.length)) out[p.id] = x;
-    });
-    return out;
-  };
-  IU.status = function (item, rec) {
-    // 'untouched' | 'incomplete' | 'ready'
-    if (P.mode(item, rec) !== 'draft') return 'none';
-    var v = P.variantAt(item, rec.attempts.length), r = IU.responseOf(item, rec), keys = Object.keys(r);
-    if (!keys.length) return 'untouched';
-    return P.scoreResponse(v, r).valid ? 'ready' : 'incomplete';
-  };
-
-  /* ---------- submission (stage-level) ---------- */
-  IU.submitAll = function (items, env) {
-    if (env.busy || env.readOnly) return null;
-    env.busy = true;
-    var summary = { submitted: 0, incomplete: [], untouched: 0, results: [] };
-    try {
-      items.forEach(function (it) {
-        var rec = St.ensureItem(env.state, it.id), st = IU.status(it, rec);
-        if (st === 'untouched') { summary.untouched++; return; }
-        if (st === 'incomplete') { summary.incomplete.push(it.id); return; }
-        if (st !== 'ready') return;
-        var r = P.submit(it, rec, IU.responseOf(it, rec));
-        if (r.ok) { summary.submitted++; summary.results.push({ id: it.id, attempt: r.attempt, finalized: r.finalized }); }
-      });
-      if (summary.submitted) { env.save(true); }
-    } finally { env.busy = false; }
-    return summary;
-  };
-
-  /* ---------- option rendering ---------- */
-  function orderOpts(part, variant, env) {
-    var opts = part.opts.slice();
-    if (part.fixed || part.type === 'num') return opts;
-    var keep = opts.filter(function (o) { return o.id === 'keep'; }), rest = opts.filter(function (o) { return o.id !== 'keep'; });
-    return keep.concat(U.shuffle(rest, env.state.session.id + '|' + variant.id + '|' + part.id));
+  function pctTxt(x) { return Math.round(x * 100) + '%'; }
+  function askOf(st) { return (st.part.asks || [])[st.pick] || st.part.label; }
+  function textOf(part, v) {
+    if (part.type === 'num') return U.fmtSigned(Number(v));
+    var o = part.opts.filter(function (x) { return x.id === v; })[0]; return o ? o.t : '';
   }
-  function checkSvg() { return A.iconEl('check'); }
+  function stop(t) { return /[.!?”]$/.test(t) ? t : t + '.'; }
 
-  function partEl(item, rec, variant, part, env, mode) {
-    var fs = h('fieldset.part'), locked = mode !== 'draft' || env.readOnly, last = rec.attempts[rec.attempts.length - 1];
-    var legendKids = [part.group ? part.label.replace(/^[STOP] \u00b7 /, '') : part.label];
-    var resp = locked ? (last ? last.response : {}) : rec.draft;
-    var credit = null;
-    if (locked && last) { var pr = last.parts.filter(function (x) { return x.id === part.id; })[0]; credit = pr ? pr.credit : null; }
-    if (locked && credit !== null) {
-      var kind = credit >= 1 - 1e-9 ? 'full' : credit > 0 ? 'part' : 'none', txt = kind === 'full' ? '✓ Full credit' : kind === 'part' ? '◐ Partial credit' : '✗ Not yet';
-      legendKids.push(' ', h('span.partmark.' + kind, txt));
-    }
-    fs.appendChild(h('legend', legendKids));
-    var name = item.id + '|' + variant.id + '|' + part.id, finalNow = mode === 'final';
-    var bestIds = {};
-    if (finalNow && part.type !== 'num') {
-      var mx = 0; part.opts.forEach(function (o) { mx = Math.max(mx, P.optionCredit(part, o.id, last ? last.response : {})); });
-      part.opts.forEach(function (o) { var c = P.optionCredit(part, o.id, last ? last.response : {}); if (mx > 0 && c >= mx - 1e-9) bestIds[o.id] = 'best'; else if (c > 0) bestIds[o.id] = 'some'; });
-    }
-    if (part.type === 'num') {
-      var val = resp[part.id]; var inp = h('input.txt', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': part.label, 'data-fk': 'n-' + name, value: val === undefined || val === null ? '' : String(val), disabled: locked || null,
-        oninput: function (e) { var t = e.target.value.trim(); if (t === '') delete rec.draft[part.id]; else { var n = IU.parseNum(t); if (n !== null) rec.draft[part.id] = n; else rec.draft[part.id] = t; } env.save(); env.refresh(); } });
-      fs.appendChild(h('div.numrow', inp, h('span.hint-line', locked ? '' : 'Type a whole number. Use − or - for negatives.')));
-      if (finalNow) fs.appendChild(h('p.hint-line', h('b', 'Correct value: '), U.fmtSigned(part.key)));
-      return fs;
-    }
-    if (part.type === 'select') {
-      var sel = h('select.sel', { 'aria-label': part.label, 'data-fk': 's-' + name, disabled: locked || null, onchange: function (e) { var v = e.target.value; if (v) rec.draft[part.id] = v; else delete rec.draft[part.id]; env.save(); env.rerender(); } }, h('option', { value: '' }, 'Choose…'));
-      orderOpts(part, variant, env).forEach(function (o) { sel.appendChild(h('option', { value: o.id, selected: resp[part.id] === o.id || null }, o.t)); });
-      fs.appendChild(sel);
-      if (finalNow) { var bs = part.opts.filter(function (o) { return bestIds[o.id] === 'best'; }); fs.appendChild(h('p.hint-line', h('b', 'Best-supported: '), bs.map(function (o) { return o.t; }).join(' / '))); }
-      return fs;
-    }
-    var multi = part.type === 'multi', cur = multi ? (resp[part.id] || []) : resp[part.id];
-    var allShort = part.opts.every(function (o) { return o.t.length <= 28; }) && part.opts.length <= 7;
-    var list = h('div.opts' + (allShort ? '.chips' : ''), { role: multi ? 'group' : 'radiogroup', 'aria-label': part.label });
-    orderOpts(part, variant, env).forEach(function (o) {
-      var checked = multi ? cur.indexOf(o.id) >= 0 : cur === o.id;
-      var disabledNow = locked || (multi && !checked && cur.length >= part.pick);
-      var input = h('input', { type: multi ? 'checkbox' : 'radio', name: name, value: o.id, checked: checked, disabled: disabledNow || null, 'data-fk': 'o-' + name + '-' + o.id,
-        onchange: function (e) {
-          if (multi) { var arr = (rec.draft[part.id] || []).slice(); var i = arr.indexOf(o.id); if (e.target.checked && i < 0) arr.push(o.id); else if (!e.target.checked && i >= 0) arr.splice(i, 1); rec.draft[part.id] = arr; }
-          else rec.draft[part.id] = o.id;
-          env.save(); env.rerender();
-        } });
-      var cls = 'opt' + (locked ? '.locked' : '') + (locked && checked ? '.picked' : '') + (disabledNow && !locked ? '.disabled' : '') + (finalNow && bestIds[o.id] === 'best' ? '.best' : '');
-      var lab = h('label.' + cls.replace(/^opt/, 'opt').split('.').filter(Boolean).join('.'), input, h('span.mark', checkSvg()), h('span.txt', o.t));
-      if (finalNow && bestIds[o.id] === 'best') lab.appendChild(h('span.chip.ok.tag', A.iconEl('check'), 'Best-supported'));
-      else if (finalNow && bestIds[o.id] === 'some') lab.appendChild(h('span.chip.warn.tag', 'Partly supported'));
-      if (locked && checked && !(finalNow && bestIds[o.id])) lab.appendChild(h('span.chip.brand.tag', 'Your answer'));
-      else if (locked && checked) lab.appendChild(h('span.chip.brand.tag', 'Your answer'));
-      list.appendChild(lab);
-    });
-    fs.appendChild(list);
-    if (multi && !locked) fs.appendChild(h('p.hint-line', 'Picked ' + cur.length + ' of ' + part.pick));
-    return fs;
+  function orderOpts(item, rec, i, env) {
+    var part = P.steps(item)[i].part, open = P.optsOf(item, rec, i); if (part.fixed) return open;
+    // shuffled before used choices are taken out, so the rest keep their places
+    var keep = part.opts.filter(function (o) { return o.id === 'keep'; }), rest = part.opts.filter(function (o) { return o.id !== 'keep'; });
+    return keep.concat(U.shuffle(rest, env.state.session.id + '|' + P.variant(item).id + '|' + part.id)).filter(function (o) { return open.indexOf(o) >= 0; });
   }
 
-  /* ---------- review panel: hint + reconsider + keep/retry ---------- */
-  IU.reviewPanel = function (item, rec, env, opts) {
-    opts = opts || {};
-    var last = rec.attempts[rec.attempts.length - 1], left = P.attemptsLeft(item, rec), nextCap = P.capFor(rec.attempts.length + 1), box = h('div');
-    var hints = P.hintsFor(item, rec), hb = h('div.hintbox', h('b', 'Hint (no answers revealed): '), hints.general);
-    var ul = h('ul'); hints.parts.forEach(function (p) { if (p.hint) ul.appendChild(h('li', h('b', p.label.replace(/^Part \d · /, '') + ': '), p.hint)); });
-    if (ul.children.length) hb.appendChild(ul);
-    box.appendChild(hb);
-    if (!env.readOnly) {
-      var rid = 'rc-' + item.id.replace(/\./g, '-'), checked = !!IU.reconsider[item.id];
-      var cb = h('input', { type: 'checkbox', id: rid, checked: checked, 'data-fk': rid, onchange: function (e) { IU.reconsider[item.id] = e.target.checked; env.rerender(); } });
-      var maxNext = pts(item.pts * nextCap);
-      if (item.unscored) box.appendChild(h('div.stack-sm', { style: { marginTop: '12px' } },
-        h('label', { 'for': rid, style: { display: 'flex', gap: '8px', alignItems: 'flex-start', fontWeight: '600' } }, cb, h('span', 'I re-read the situation and the hint above and I am ready to try again.')),
-        h('div.row', UI.btn('Try a similar question', { cls: 'primary', disabled: !checked, fk: 'retry-' + item.id, onclick: function () { if (P.startRetry(item, rec)) { IU.reconsider[item.id] = false; env.save(true); env.rerender(); UI.announce('Another try started with a similar question.'); } } }),
-          UI.btn('Move on and see the explanation', { onclick: function () { P.keep(item, rec); env.save(true); env.rerender(); UI.announce('Moving on.'); } })),
-        h('p.hint-line', left + ' more ' + (left === 1 ? 'try' : 'tries') + ' available. This checkpoint is not scored, so a retry costs nothing; it is just a chance to think it through again.')));
-      else box.appendChild(h('div.stack-sm', { style: { marginTop: '12px' } },
-        h('label', { 'for': rid, style: { display: 'flex', gap: '8px', alignItems: 'flex-start', fontWeight: '600' } }, cb, h('span', 'I re-read the evidence and the hint above and I am ready to reconsider.')),
-        h('div.row', UI.btn('Retry with a similar question (up to ' + pctTxt(nextCap) + ' · max ' + maxNext + ' pts)', { cls: 'primary', disabled: !checked, fk: 'retry-' + item.id, onclick: function () { if (P.startRetry(item, rec)) { IU.reconsider[item.id] = false; env.save(true); env.rerender(); UI.announce('Attempt ' + (rec.attempts.length + 1) + ' started with a similar question.'); } } }),
-          UI.btn('Keep my score (' + pts(rec.best) + ' of ' + item.pts + ' pts) and move on', { onclick: function () { P.keep(item, rec); env.save(true); env.rerender(); UI.announce('Score kept for this item.'); } })),
-        h('p.hint-line', left + ' attempt' + (left === 1 ? '' : 's') + ' left. A retry uses a similar but different question. Your best score is always kept, so a weaker retry cannot lower it.')));
+  /* ---------- the picture / case text above (or beside) the question ---------- */
+  function context(item, rec, env) {
+    var variant = P.variant(item), box = h('div.item-ctx'), n = P.steps(item).length, upto = rec.finalized ? n - 1 : rec.at;
+    if (variant.ctx) box.appendChild(U.rich(variant.ctx));
+    if (variant.vis) {
+      var settled = P.answersBefore(item, rec, P.partState(item, rec, upto).done || rec.finalized ? upto + 1 : upto);
+      var vv = V.render(variant.vis, { variant: variant, rerender: env.rerender, upto: upto,
+        answer: function (pid) { return settled[pid]; },
+        said: function (pid) { var k = P.steps(item).map(function (s) { return s.id; }).indexOf(pid), t = rec.parts[k] || []; return k >= 0 && P.partState(item, rec, k).done ? t[t.length - 1] : undefined; } });
+      if (vv) box.appendChild(vv);
     }
     return box;
-  };
-
-  function resultBox(item, rec, mode) {
-    var a = rec.attempts[rec.attempts.length - 1]; if (!a) return null;
-    var kind = a.raw >= 1 - 1e-9 ? 'full' : a.raw > 0 ? 'partial' : 'none';
-    var head = a.raw >= 1 - 1e-9 ? 'Full credit for this attempt' : a.raw > 0 ? 'Partial credit for this attempt' : 'No credit yet for this attempt';
-    if (item.unscored) return h('div.result.' + kind, { role: 'status' },
-      h('div.big', a.raw >= 1 - 1e-9 ? 'That fits the evidence' : a.raw > 0 ? 'Part of that fits the evidence' : 'Not quite yet'),
-      h('p', 'Try ' + a.n + ': ' + Math.round(a.raw * 100) + '% of the parts fit. This checkpoint is ', h('b', 'not scored'), '. It only helps you practice.'));
-    return h('div.result.' + kind, { role: 'status' },
-      h('div.big', head),
-      h('p', 'Attempt ' + a.n + ': ' + Math.round(a.raw * 100) + '% correct × ' + pts(item.pts) + ' pts × ' + pctTxt(a.cap) + ' attempt cap = ', h('b', pts(a.awarded) + ' pts'), '. Best so far: ', h('b', pts(rec.best) + ' of ' + item.pts + ' pts'), '.'));
   }
-  function attemptsTable(item, rec) {
-    var t = h('table.attempts', h('caption.sr-only', 'Attempt history'), h('thead', h('tr', h('th', 'Attempt'), h('th', 'Question version'), h('th', 'Correct'), h('th', 'Cap'), h('th', 'Points'))));
-    var tb = h('tbody'); rec.attempts.forEach(function (a) { tb.appendChild(h('tr', h('td', String(a.n)), h('td', a.variantId.split('.').pop().toUpperCase()), h('td', Math.round(a.raw * 100) + '%'), h('td', pctTxt(a.cap)), h('td', pts(a.awarded)))); });
-    t.appendChild(tb); return t;
-  }
-  var REASON = { full: 'Full credit on the first try.', 'full-on-retry': 'Full credit on a retry (a further retry could not earn more).', 'no-gain': 'No retry could earn more than your best score, so this item is finished.', exhausted: 'All attempts used. Your best score is kept and you can keep going.', kept: 'You chose to keep your score.' };
 
-  /* ---------- the item card ---------- */
-  IU.renderItem = function (item, env, opts) {
-    opts = opts || {};
-    var rec = St.ensureItem(env.state, item.id), mode = P.mode(item, rec), variant = P.currentVariant(item, rec), limit = P.limitFor(item), n = rec.attempts.length;
-    var card = h('section.item' + (opts.compact ? '.compact' : ''), { 'aria-labelledby': 'h-' + item.id.replace(/\./g, '-'), 'data-item': item.id });
-    var meta = item.unscored ? h('div.item-meta', UI.chip('Checkpoint · not scored', 'gold'), UI.chip('up to ' + limit + ' tries', 'info')) : h('div.item-meta', UI.chip(item.pts + ' pt' + (item.pts === 1 ? '' : 's'), 'brand'), UI.chip('up to ' + limit + ' attempts', 'info'));
-    if (mode === 'final') meta.appendChild(item.unscored ? UI.chip('Submitted', 'ok', 'check') : UI.chip('Submitted · ' + pts(rec.best) + ' / ' + item.pts, rec.best >= item.pts - 1e-9 ? 'ok' : 'gold', 'check'));
-    else if (mode === 'review') meta.appendChild(UI.chip('Submitted · not final', 'warn'));
-    card.appendChild(h('div.item-head', h('h2#h-' + item.id.replace(/\./g, '-'), opts.title || item.topic), meta));
-    var ctx = h('div.item-ctx'); if (variant.ctx) ctx.appendChild(U.rich(variant.ctx));
-    var vctx = { variant: variant, item: item, rec: rec, state: env.state, mode: mode, readOnly: env.readOnly, rerender: env.rerender, draftOf: function (pid) { var r = mode === 'draft' ? rec.draft : (rec.attempts[rec.attempts.length - 1] || {}).response || {}; return r[pid]; } };
-    if (variant.vis) { var vv = V.render(variant.vis, vctx); if (vv) ctx.appendChild(vv); }
-    card.appendChild(ctx);
-    var lastGroup = null;
-    variant.parts.forEach(function (p) {
-      if (p.group && p.group !== lastGroup) { card.appendChild(h('div.groupHead', h('span.letter', p.group), GROUPS[p.group] || p.group)); lastGroup = p.group; }
-      card.appendChild(partEl(item, rec, variant, p, env, mode));
+  /* ---------- small row of marks, one per part ---------- */
+  function dots(item, rec, shown, env) {
+    var ol = h('ol.dots', { 'aria-label': 'Parts of this question' });
+    P.steps(item).forEach(function (st, i) {
+      var s = P.partState(item, rec, i), word = s.right ? 'right' : s.done ? 'not right' : i === shown ? 'you are here' : 'not open yet', can = s.done && i !== shown;
+      ol.appendChild(h('li', h('button.dot' + (s.right ? '.ok' : s.done ? '.bad' : '') + (i === shown ? '.cur' : ''), { type: 'button', disabled: !can, 'aria-current': i === shown ? 'step' : null, 'aria-label': 'Part ' + (i + 1) + ': ' + word + (can ? ', look back' : ''), 'data-fk': 'dot-' + item.id + i,
+        onclick: function () { IU.look = i === rec.at ? null : { id: item.id, part: i }; env.rerender(); focusAsk(item.id); } }, s.right ? '✓' : s.done ? '✗' : String(i + 1))));
     });
-    if (mode === 'draft') {
-      if (item.unscored) card.appendChild(h('p.policyline', 'Try ' + (n + 1) + ' of ' + limit + ' · not scored, so this adds no points and cannot lower your grade' + (n + 1 < limit ? '' : ' · this is your last try')));
-      else card.appendChild(h('p.policyline', 'Attempt ' + (n + 1) + ' of ' + limit + ' · up to ' + pctTxt(P.capFor(n + 1)) + ' credit (max ' + pts(item.pts * P.capFor(n + 1)) + ' pts)' + (n + 1 < limit ? ' · next attempt would be capped at ' + pctTxt(P.capFor(n + 2)) : ' · this is your last attempt')));
-      if (n > 0) card.appendChild(h('div.callout.info', { style: { marginTop: '12px' } }, A.iconEl('info'), h('div', 'This is a ', h('b', 'similar new question'), ' with the same goal.' + (item.unscored ? '' : ' Your best score so far (' + pts(rec.best) + ') is kept.'))));
-    } else {
-      var rb = resultBox(item, rec, mode); if (rb) card.appendChild(rb);
-      if (mode === 'review') card.appendChild(IU.reviewPanel(item, rec, env));
-      if (mode === 'final') {
-        var ex = h('div.explain', h('h3', 'Why this works'), U.rich(item.why), h('p.small', h('b', 'Status: '), item.unscored ? (rec.finalizedReason === 'full' || rec.finalizedReason === 'full-on-retry' ? 'Everything fit the evidence.' : 'You moved on after trying. The explanation above shows what fits best.') : (REASON[rec.finalizedReason] || 'Finalized.')), item.unscored ? null : attemptsTable(item, rec));
-        var av = rec.attempts[rec.attempts.length - 1]; var lv = P.variantAt(item, av.n - 1);
-        if (lv.branches && lv.branches[av.response.p]) ex.appendChild(h('p', h('b', 'Your path: '), lv.branches[av.response.p]));
-        card.appendChild(ex);
-      }
-    }
-    return card;
-  };
+    return ol;
+  }
 
-  /* ---------- stage-level action bar ---------- */
-  IU.actionBar = function (items, env, extra) {
-    var counts = { ready: 0, incomplete: 0, untouched: 0, review: 0, final: 0 };
-    items.forEach(function (it) { var rec = St.ensureItem(env.state, it.id), m = P.mode(it, rec); if (m === 'final') counts.final++; else if (m === 'review') counts.review++; else counts[IU.status(it, rec)]++; });
-    var many = items.length > 1;
-    var msg;
-    if (counts.final === items.length) msg = 'All answers in this step are submitted and finished.';
-    else if (counts.review && !counts.ready) msg = 'Review the hint, then retry or keep your score for each item above.';
-    else if (counts.ready) msg = 'Submit records this attempt for ' + counts.ready + (many ? ' answers' : ' answer') + '. ' + (counts.untouched ? counts.untouched + ' untouched ' + (counts.untouched === 1 ? 'item' : 'items') + ' will not use an attempt. ' : '') + 'You can then keep your score or retry with a similar question.';
-    else if (counts.incomplete) msg = 'Finish every part of an item before you submit it. Unfinished items do not use an attempt.';
-    else msg = 'Answer, then press Submit. Blank answers never use an attempt.';
-    var btn = UI.btn(counts.ready > 1 ? 'Submit ' + counts.ready + ' answers' : many ? 'Submit answers' : 'Submit answer', { cls: 'primary big', id: 'btn-submit', fk: 'submit', disabled: !counts.ready || env.readOnly,
-      onclick: function () { var s = IU.submitAll(items, env); if (!s) return; env.afterSubmit(s); } });
-    return h('div.actionbar', { role: 'region', 'aria-label': 'Submit' }, h('div.info', { id: 'action-info', 'aria-live': 'polite' }, msg), h('div.row', extra || null, btn));
+  /* ---------- earlier answers this part builds on ---------- */
+  function given(item, rec, i) {
+    var steps = P.steps(item), part = steps[i].part, ans = P.answersBefore(item, rec, i), out = [];
+    [].concat(part.given || part.dep || []).forEach(function (pid) {
+      var k = steps.map(function (s) { return s.part.id; }).indexOf(pid);
+      if (k >= 0 && k < i) [].concat(ans[pid]).forEach(function (a) { out.push(h('p.given', h('b', 'From part ' + (k + 1) + ': '), textOf(steps[k].part, a))); });
+    });
+    (part.type === 'multi' ? ans[part.id] || [] : []).forEach(function (a) { out.push(h('p.given', h('b', 'Already picked: '), textOf(part, a))); });
+    return out;
+  }
+
+  /* ---------- feedback for the last try on a part ---------- */
+  function feedback(item, rec, i) {
+    var s = P.partState(item, rec, i), part = P.steps(item)[i].part; if (!s.tries.length) return null;
+    if (s.right) return { cls: 'full', head: 'Right.', text: s.credit < 1 && !item.unscored ? 'Try ' + s.tries.length + ' earns ' + pctTxt(s.credit) + ' of this part.' : '' };
+    if (!s.done) return { cls: 'partial', head: 'Not yet.', text: (s.near ? 'You are close. ' : '') + (part.hint || item.hint || '') + ' ' + s.left + (s.left === 1 ? ' try' : ' tries') + ' left.' };
+    var several = part.type !== 'num' && P.optsOf(item, rec, i).filter(function (o) { return P.partState(item, { parts: rec.parts.slice(0, i).concat([[o.id]]), at: i }, i).right; }).length > 1;
+    return { cls: 'none', head: 'Not this time.', text: (several ? 'One right answer is: ' : 'The answer is: ') + stop(textOf(part, P.answerOf(item, rec, i))) };
+  }
+
+  /* ---------- one part ---------- */
+  /* Ids are left out for the practice after submission, where several questions share the page. */
+  function partPane(item, rec, i, env, o) {
+    var ID = function (n) { return o.saves === false ? null : n; }, at = '[data-item="' + item.id + '"] ';
+    var steps = P.steps(item), st = steps[i], part = st.part, s = P.partState(item, rec, i), live = i === rec.at && !s.done && !rec.finalized, name = item.id + '|' + st.id;
+    var fb = feedback(item, rec, i), chosen = live && rec.draft !== null ? rec.draft : s.tries[s.tries.length - 1];
+    var form = h('form.partpane', { novalidate: true, 'data-part': st.id, onsubmit: function (e) { e.preventDefault(); if (live) submit(); } });
+    if (steps.length > 1) form.appendChild(h('div.partbar', h('b', 'Part ' + (i + 1) + ' of ' + steps.length), dots(item, rec, i, env)));
+    var fs = h('fieldset.part');
+    fs.appendChild(h('legend', part.group ? h('span.groupHead', h('span.letter', part.group), GROUPS[part.group] || part.group) : null, h('span.run-ask', { id: ID('run-ask'), tabindex: '-1' }, askOf(st))));
+    given(item, rec, i).forEach(function (n) { fs.appendChild(n); });
+    var go = h('button.btn.primary.big.run-check', { type: 'submit', id: ID('btn-check'), 'data-fk': 'check-' + item.id, disabled: !live || P.usable(item, rec, rec.draft) === null }, h('span', 'Check'));
+    function draft(v) { rec.draft = v; go.disabled = P.usable(item, rec, v) === null; env.save(); }
+    if (part.type === 'num') {
+      fs.appendChild(h('div.numrow', h('input.txt', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': askOf(st), 'data-fk': 'run-in-' + item.id, value: chosen === undefined ? '' : String(chosen).replace('-', '−'), disabled: !live, oninput: function (e) { draft(IU.parseNum(e.target.value)); } }),
+        h('span.hint-line', live ? 'Type a whole number. Use − or - for negatives.' : '')));
+      if (live && s.tries.length) fs.appendChild(h('p.hint-line', 'Already tried: ' + s.tries.map(function (t) { return U.fmtSigned(t); }).join(', ')));
+    } else {
+      var opts = orderOpts(item, rec, i, env), short = opts.length <= 7 && opts.every(function (x) { return x.t.length <= 28; }), list = h('div.opts' + (short ? '.chips' : ''), { role: 'radiogroup', 'aria-label': askOf(st) });
+      opts.forEach(function (x) {
+        var tried = s.tries.indexOf(x.id) >= 0, isRight = s.done && x.id === P.answerOf(item, rec, i), wrong = tried && !(s.right && isRight);
+        list.appendChild(h('label.opt' + (live ? '' : '.locked') + (wrong ? '.tried' : '') + (isRight ? '.best' : ''),
+          h('input', { type: 'radio', name: name, value: x.id, checked: chosen === x.id, disabled: !live, 'data-fk': 'run-' + item.id + '-' + x.id, onchange: function () { draft(x.id); } }),
+          h('span.mark', A.iconEl('check')), h('span.txt', x.t),
+          isRight ? h('span.chip.ok.tag', s.right ? 'Your answer ✓' : 'Right answer') : wrong ? h('span.chip.bad.tag', '✗ Tried') : null));
+      });
+      fs.appendChild(list);
+    }
+    form.appendChild(fs);
+
+    function submit() {
+      var r = P.check(item, rec, rec.draft); if (!r.ok) return;
+      if (o.saves !== false) env.save(true);
+      env.rerender();
+      var f = feedback(item, rec, i);
+      UI.announce(f.head + ' ' + f.text);
+      focusOn(at + (r.done ? '.run-next' : 'input:checked') + ', ' + at + 'input.txt:not([disabled])'); intoView(at + '.runact');
+    }
+    var act = h('div.runact', { id: ID('run-act') });
+    if (live) act.appendChild(go);
+    else if (i === rec.at && o.onNext) act.appendChild(h('button.btn.primary.big.run-next', { type: 'button', id: ID('btn-next'), 'data-fk': 'next-' + item.id, 'aria-describedby': ID('run-fb'), onclick: o.onNext, onkeydown: function (e) { if (e.key === 'Enter' && e.repeat) e.preventDefault(); } }, h('span', i < steps.length - 1 ? 'Next part' : o.nextLabel), A.iconEl('right')));
+    else if (o.onBack) act.appendChild(UI.btn(o.backLabel, { cls: 'primary', id: ID('btn-back'), onclick: o.onBack }));
+    if (fb) act.appendChild(h('div.runfb.' + fb.cls, { id: ID('run-fb'), role: 'group', 'aria-label': 'Feedback' }, h('b', fb.head + ' '), fb.text));
+    else act.appendChild(h('p.hint-line', triesLine(item, s)));
+    form.appendChild(act);
+    if (s.tries.length && live) form.appendChild(h('p.hint-line', triesLine(item, s)));
+    return form;
+  }
+  function triesLine(item, s) {
+    var n = s.tries.length + 1;
+    return (s.max === 1 ? 'One try.' : 'Try ' + n + ' of ' + s.max + '.') + (item.unscored ? ' Not scored.' : n > 1 ? ' A right answer now earns ' + pctTxt(P.capFor(n)) + ' of this part.' : '');
+  }
+  IU.parseNum = function (s) { var t = String(s).replace(/−/g, '-').replace(/\s+/g, ''); return /^[-+]?\d+$/.test(t) ? Number(t) : null; };
+
+  function focusOn(sel) { var n = document.querySelector(sel); if (n) try { n.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  function intoView(sel) { var n = document.querySelector(sel); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: UI.motionOn() ? 'smooth' : 'auto' }); }
+  function focusAsk(id) { var at = id ? '[data-item="' + id + '"] ' : ''; focusOn(at + '.run-ask, ' + at + '.run-review' + (id ? '' : ', .rundone')); }
+
+  /* ---------- cards ---------- */
+  function head(item, rec, title, env) {
+    var t = P.tally(item, rec), meta = h('div.item-meta'), id = 'h-' + item.id.replace(/\./g, '-');
+    if (item.unscored) meta.appendChild(UI.chip('Checkpoint · not scored', 'gold'));
+    if (rec.finalized) meta.appendChild(UI.chip(cap(P.resultText(t)) + (item.unscored ? '' : ' · ' + pts(rec.best) + ' / ' + item.pts + ' pts'), t.right === t.n ? 'ok' : 'gold', t.right === t.n ? 'check' : null));
+    else if (!item.unscored) meta.appendChild(UI.chip(item.pts + ' pt' + (item.pts === 1 ? '' : 's'), 'brand'));
+    return h('div.item-head', h('h2#' + id, title), meta);
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function explain(item) { return h('div.explain', h('h3', 'Why this works'), U.rich(item.why)); }
+
+  /* The question the student is working on (one part showing). */
+  function liveCard(item, rec, env, o) {
+    var n = P.steps(item).length, look = IU.look && IU.look.id === item.id && IU.look.part < rec.at ? IU.look.part : null, i = look === null ? rec.at : look;
+    var vis = P.variant(item).vis, card = h('section.item.runcard' + (vis ? '.two' : '') + (vis && /week/.test(vis.type) ? '.wide' : ''), { 'aria-labelledby': 'h-' + item.id.replace(/\./g, '-'), 'data-item': item.id });
+    card.appendChild(head(item, rec, o.title, env));
+    var pane = partPane(item, rec, i, env, {
+      saves: o.saves, nextLabel: o.nextLabel,
+      onNext: function () {
+        P.next(item, rec); IU.look = null; if (o.saves !== false) env.save(true);
+        if (P.moved(item, rec) && o.onDone && o.onDone()) return;
+        env.rerender(); if (o.saves === false) { focusAsk(P.moved(item, rec) ? '' : item.id); return; } focusAsk(); showCard();
+      },
+      backLabel: 'Back to part ' + (rec.at + 1), onBack: function () { IU.look = null; env.rerender(); focusAsk(item.id); }
+    });
+    card.appendChild(h('div.rungrid', context(item, rec, env), h('div.runside', pane)));
+    if (rec.finalized && i === n - 1) card.appendChild(explain(item));
+    return card;
+  }
+  /* A finished question: every part with the student's answer and the right one. */
+  function reviewCard(item, rec, env, o) {
+    var card = h('section.item.compact', { 'aria-labelledby': 'h-' + item.id.replace(/\./g, '-'), 'data-item': item.id }), list = h('ol.revparts');
+    card.appendChild(head(item, rec, o.title, env)); card.appendChild(context(item, rec, env));
+    P.steps(item).forEach(function (st, i) {
+      var s = P.partState(item, rec, i), last = s.tries[s.tries.length - 1];
+      list.appendChild(h('li.' + (s.right ? 'ok' : 'bad'), h('b', h('span.sr-only', s.right ? 'Right: ' : 'Not right: '), askOf(st)),
+        h('p', 'Your answer: ', last === undefined ? 'none' : textOf(st.part, last), s.right ? ' ✓' : last === undefined ? '' : ' ✗', h('span.muted', s.tries.length > 1 ? ' (' + s.tries.length + ' tries)' : '')),
+        s.right ? null : h('p', h('b', 'Right answer: '), textOf(st.part, P.answerOf(item, rec, i)))));
+    });
+    card.appendChild(list); card.appendChild(explain(item));
+    return card;
+  }
+  function showCard() {
+    var c = document.querySelector('.runtrack, .runcard'); if (!c || !c.getBoundingClientRect) return;
+    var hud = document.querySelector('.hud'), top = c.getBoundingClientRect().top - (hud ? hud.offsetHeight : 0) - 12;
+    if (top < 0 || top > 160) root.scrollTo({ top: Math.max(0, root.scrollY + top), behavior: UI.motionOn() ? 'smooth' : 'auto' });
+  }
+
+  /* ---------- a run of questions ----------
+   * o.noun ('Question'), o.title (used when there is only one), o.next { label, go } for the button after the last part, o.saves false = practice after submission */
+  IU.run = function (items, env, o) {
+    o = o || {};
+    var recs = items.map(function (it) { return St.ensureItem(env.state, it.id); }), noun = o.noun || 'Question', many = items.length > 1, wrap = h('div.run');
+    var openIdx = -1; if (!env.readOnly) recs.some(function (r, k) { if (!P.moved(items[k], r)) { openIdx = k; return true; } return false; });
+    var title = function (k) { return many ? noun + ' ' + (k + 1) + ' of ' + items.length : o.title || items[k].topic; };
+    var look = IU.look && IU.look.part === null ? items.map(function (x) { return x.id; }).indexOf(IU.look.id) : -1;
+    if (openIdx < 0) {
+      wrap.appendChild(h('p.rundone', { tabindex: '-1' }, A.iconEl('check'), env.readOnly ? 'Submitted. Your answers are below.' : many ? 'You finished every question in this step. Your answers are below.' : 'You finished this question. Your answers are below.'));
+      items.forEach(function (it, k) { wrap.appendChild(reviewCard(it, recs[k], env, { title: title(k) })); });
+      return wrap;
+    }
+    var shown = look >= 0 && look !== openIdx && P.moved(items[look], recs[look]) ? look : openIdx;
+    if (many) {
+      var tr = h('ol.runtrack', { 'aria-label': noun + 's in this step' });
+      items.forEach(function (it, k) {
+        var t = P.tally(it, recs[k]), done = recs[k].finalized, can = k !== shown && (k === openIdx || P.moved(it, recs[k]));
+        tr.appendChild(h('li', h('button.qdot' + (done ? (t.right === t.n ? '.ok' : t.right ? '.part' : '.bad') : '') + (k === shown ? '.cur' : ''), { type: 'button', disabled: !can, 'aria-current': k === shown ? 'step' : null, 'aria-label': title(k) + (done ? ', ' + P.resultText(t) : k === openIdx ? ', open' : ', not open yet'), 'data-fk': 'q-' + it.id,
+          onclick: function () { IU.look = k === openIdx ? null : { id: it.id, part: null }; env.rerender(); focusAsk(); } }, noun.charAt(0) + (k + 1), done ? h('span', { 'aria-hidden': 'true' }, t.right === t.n ? ' ✓' : t.right ? ' ◐' : ' ✗') : null)));
+      });
+      wrap.appendChild(tr);
+    }
+    if (shown !== openIdx) {
+      var rc = reviewCard(items[shown], recs[shown], env, { title: title(shown) });
+      rc.appendChild(h('div.runact', UI.btn('Back to ' + noun.toLowerCase() + ' ' + (openIdx + 1), { cls: 'primary', id: 'btn-back', onclick: function () { IU.look = null; env.rerender(); focusAsk(); } })));
+      rc.querySelector('h2').className = 'run-review'; rc.querySelector('h2').setAttribute('tabindex', '-1');
+      wrap.appendChild(rc); return wrap;
+    }
+    var last = recs.every(function (r, k) { return k === openIdx || P.moved(items[k], r); });
+    wrap.appendChild(liveCard(items[openIdx], recs[openIdx], env, { title: title(openIdx), saves: o.saves, nextLabel: !last ? 'Next ' + noun.toLowerCase() : o.next ? o.next.label : 'Finish this step',
+      onDone: function () { if (!last || !o.next) return false; o.next.go(); return true; } }));
+    return wrap;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -10,6 +10,7 @@
  * Also enforces the item-writing rules from the build brief (see lint()).
  */
 const W6 = require('../../server/core.js');
+const { splitRefs, structureHash: hashStructure } = require('./structure.js');
 const sha = (s) => W6.sha256Hex(s);
 
 const COG = ['remember', 'understand', 'apply', 'analyze', 'evaluate'];
@@ -106,9 +107,7 @@ function build(src, opts) {
   });
 
   /* structure hash: changes only when ids/types/points change, not when wording is edited */
-  const structure = {};
-  Object.keys(bank.items).forEach((id) => { const b = bank.items[id]; structure[id] = { t: b.type, p: b.points, s: b.struct, u: b.unlockAfter || null, g: b.gate || null }; });
-  const structureHash = sha(W6.canon(structure));
+  const structureHash = hashStructure(bank.items);
   const totalPoints = flat.reduce((a, f) => a + f.it.points, 0);
   pub.structureHash = structureHash;
   pub.points = totalPoints;
@@ -144,6 +143,7 @@ function buildItem(it, ch, u, order, src, E, Wn) {
   };
   if (it.scene) { pubItem.scene = it.scene; pubItem.sceneTitle = it.sceneTitle || null; }
   if (it.stage) pubItem.stage = it.stage;
+  if (it.split) pubItem.split = true; // asked one part at a time (js/parts.js)
   const bankItem = {
     id, chapter: ch.id, type: it.type, points: it.points, order, unlockAfter: it.unlockAfter || null, gate: (u.gate && u.gate.length) ? u.gate.slice() : null,
     struct: {}, key: {}, hints: it.hints || [], explanation: it.explanation || '', feedback: null
@@ -230,6 +230,7 @@ function buildItem(it, ch, u, order, src, E, Wn) {
     bankItem.struct = { range: pubItem.numeric.range };
     bankItem.key = { value: it.answer, tolerance: it.tolerance || 0 };
   }
+  if (it.split) { try { bankItem.split = splitRefs(pubItem); } catch (e) { E(id, e.message); } }
   return { pubItem, bankItem };
 }
 

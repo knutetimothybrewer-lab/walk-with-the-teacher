@@ -42,8 +42,22 @@ async function goToUnit(page, title) {
 
 function itemsOf(pubContent) { const out = {}; pubContent.chapters.forEach((c) => c.units.forEach((u) => u.items.forEach((i) => { out[i.id] = i; }))); return out; }
 
+/** A question asked one part at a time. correct: answers every part that is left. Otherwise: one wrong answer on the part on screen. */
+async function answerParts(page, pub, bank, correct) {
+  const root = '#item-' + pub.id, btn = page.locator(root + ' .actions .btn');
+  for (let guard = 0; guard < 20; guard++) {
+    if (await btn.getAttribute('data-act') === 'next') { await page.waitForTimeout(300); await btn.click(); } // the page ignores a click in the first 0.25 s
+    const i = Number(await page.locator(root).getAttribute('data-part')) - 1, ref = bank.split[i], last = i === bank.split.length - 1;
+    const right = pub.type === 'multi' ? (bank.key.correct.includes(ref) ? 'yes' : 'no') : pub.type === 'order' ? bank.key.order[i] : bank.key.map[ref];
+    const values = await page.$$eval(root + ' .part-opts .opt:not(.mk-bad) input', (x) => x.map((e) => e.value));
+    await page.locator(root + ' input[value="' + (correct ? right : values.find((v) => v !== right)) + '"]').check({ force: true });
+    await check(page, pub.id);
+    if (!correct || last) return;
+  }
+}
 /** Answer one item through the UI. correct=false produces a valid but WRONG answer. */
 async function answer(page, pub, keyEntry, correct, opts) {
+  if (pub.split) return answerParts(page, pub, keyEntry, correct);
   const root = '#item-' + pub.id;
   const key = keyEntry.key;
   // The page keeps the last answer after a wrong attempt and will not check the same answer twice, so each wrong answer differs.
@@ -125,6 +139,6 @@ async function check(page, id) {
   // the click handler runs synchronously, so data-busy is already true; wait until the server has answered
   await page.waitForFunction((sel) => document.querySelector(sel).dataset.busy === 'false', item, { timeout: 25000 });
 }
-const feedback = (page, id) => page.locator('#item-' + id + ' .feedback').innerText();
+const feedback = async (page, id) => (await page.locator('#item-' + id + ' .feedback').allInnerTexts()).join('\n').trim();
 
 module.exports = { getJson, Ctl, CODES, signIn, open, beginAssessment, startChapter, goToUnit, itemsOf, answer, check, feedback, assert };

@@ -12,23 +12,23 @@
 
     // Changing this changes the browser-storage keys, which starts a fresh local record on every device.
     // Only change it between class sets, and only as a deliberate teacher decision (see docs/TEACHER_SETUP.md).
-    assessmentVersion: 'wwq-2.0', // 2.0 (Dec 2026): Missions 1 and 4 realigned to the rebuilt Unit 1 days; new key so old records are never re-scored against new content
+    assessmentVersion: 'wwq-3.0', // 3.0 (Dec 2026): one part at a time with feedback after each; new key so older records are never mixed with the new scoring
 
     // Which test form students get. 'auto' (default): a device that already holds a full-form record keeps the full form, so nobody's saved
     // work is touched, and every fresh start gets the shorter form (about 45 min). 'long' = everyone gets the full form (about 56 min).
     // 'short' = everyone gets the short form, even on a device with an old full-form record (that record is kept but not shown).
     roster: 'auto',
 
-    // Scored-attempt policy. "Attempts" includes the first submission.
+    // Tries per PART (a part is one decision; most questions have several). The first answer counts as try 1.
     // short  = matching / classification / metric meaning / short concept items
     // complex = data interpretation, multi-step calculation, scenario application, evidence evaluation, structured reasoning
-    // Short items ship with 2 authored equivalent variants, so their limit cannot exceed 2 unless a 3rd variant exists.
+    // A part never gets more tries than it has wrong choices: Yes/No = 1 try, three choices = 2 tries.
     attemptLimits: { short: 2, complex: 3 },
-    // Maximum share of an item's points available on attempt 1, 2, 3 (teacher-selected grading policy).
+    // Share of a part's points for a right answer on try 1, 2, 3 (teacher-selected grading policy). The parts of an item share its points equally.
     caps: [1, 0.9, 0.75],
 
     // Hard time limit in minutes, counted from the moment the student presses Begin (the clock keeps running across refreshes).
-    // At zero, any answer that is selected but not yet submitted is submitted, the assessment is locked and sent, and anything
+    // At zero, any answer that is selected but not yet checked is checked, the assessment is locked and sent, and anything
     // unanswered earns 0. Set to 0 for no limit. The pacing guide below is guidance only and is never speed-scored.
     timeLimitMinutes: 90,
     timeGuidance: { targetMinutes: 60, rangeMinutes: [55, 65], extendedMultiplier: 1.5, extendedTime: false },

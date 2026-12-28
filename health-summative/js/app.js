@@ -12,6 +12,7 @@ import { checkClassCode, queueFinal, startRetryLoop, serverReset } from './engin
 import { completionCode } from './engine/code.js';
 import { plain } from './ui/dom.js';
 import { initSky, setSky } from './ui/sky.js';
+import { firstTryRight, triesUsed, round4 } from './engine/scoring.js';
 import { isTeacherCode } from './engine/teacher.js';
 
 const cfg = config;
@@ -197,8 +198,8 @@ export const app = {
       const st = s.items[r.id] || { attempts: [], earned: 0 };
       return {
         id: r.id, station: r.station, topic: r.topic, label: plain(r.item.prompt).slice(0, 90),
-        points: r.points, earned: st.earned, attempts: st.attempts.length,
-        first: st.skipped ? '' : (st.attempts[0] && st.attempts[0].fraction >= 1 ? 1 : 0),
+        points: r.points, earned: round4(st.earned), attempts: triesUsed(st),
+        first: st.skipped ? '' : (firstTryRight(st) ? 1 : 0),
         skipped: !!st.skipped, firstWrong: st.skipped ? '' : (st.firstWrong || ''),
       };
     });

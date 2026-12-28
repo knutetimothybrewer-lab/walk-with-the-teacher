@@ -3,7 +3,8 @@ import { CONFIG } from './config.js';
 import '../../test-gate/gate.js';
 import { sha256, h, fmtDur, uid, sleep } from './util.js';
 import { makeStore, storageWorks } from './storage.js';
-import { Session, newState, gradeLocal, buildSubmission, partsOf, stageKey } from './engine.js';
+import { Session, newState, resumable, gradeLocal, buildSubmission, partsOf, stageKey } from './engine.js';
+import { dropParts, partHash } from './parts.js';
 import { canon } from './canon.js';
 import { buildItem, renderStim } from './items.js';
 import { SCENES } from './sims.js';
@@ -17,11 +18,12 @@ import { DOMAIN_NAME } from './scoring.js';
 // The questions are published only as an encrypted file; the class code opens it (see test-gate/gate.js).
 // A student who already started keeps going without retyping: the code from their saved attempt is tried too.
 const content = JSON.parse(await window.TestGate.open({ url: 'content/sealed.json', key: CONFIG.storagePrefix + '.gate', title: CONFIG.appName, candidates: [savedCode()] }));
+if (hasBackend()) dropParts(content);
 function savedCode() { const s = makeStore(CONFIG.storagePrefix).loadSession(); return s && s.student ? s.student.code : ''; }
 const $main = document.getElementById('main'), $top = document.getElementById('topbar'), $trail = document.getElementById('trail');
 const store = makeStore(CONFIG.storagePrefix);
 let session = null, current = null, resultsView = null, submitTimer = null;
-const BUILD = 'build 2026-10-08c (start-over fix)';
+const BUILD = 'build 2026-12-28 (one question at a time)';
 
 // ---------------------------------------------------------------------------------- settings
 let settings = {};
@@ -218,18 +220,13 @@ function go() {
   return renderStage();
 }
 
-// ---- Mission 0: entry / system check (unscored practice)
+// ---- Mission 0: entry / system check (unscored practice). It works like the real questions: one part at a time.
 function practiceStub() {
-  const store0 = { rec: null };
-  const stubSession = {
-    state: { seed: 'practice' }, rec: () => store0.rec,
-    beginAttempt(q, resp) { const rec = store0.rec || (store0.rec = { attempts: [], status: 'open' }); const a = { n: rec.attempts.length + 1, resp, c: canon(q.type, resp), t: Date.now(), correct: null }; rec.attempts.push(a); return { rec, a }; },
-    finishAttempt(q, pend, ok) { pend.a.correct = ok; if (ok) pend.rec.status = 'correct'; else if (pend.a.n >= 3) pend.rec.status = 'locked'; return pend.rec.status; },
-    cancelAttempt() {}, explanation: () => 'Apples and bananas are fruits. Carrots and broccoli are vegetables. (This practice question does not count.)'
-  };
-  const q = { id: 'practice', type: 'sort', pts: 0, prompt: 'Practice: drag each item to a category, or tap an item and then tap a category. Then press Check answer.', bins: [['f', 'Fruit'], ['v', 'Vegetable']], items: [['a', 'Apple'], ['b', 'Carrot'], ['c', 'Banana'], ['d', 'Broccoli']], steps: undefined };
-  const ans = { a: 'f', b: 'v', c: 'f', d: 'v' };
-  return buildItem(q, { session: stubSession, seed: 'practice', grade: async (qq, resp) => canon('sort', resp) === canon('sort', ans) });
+  const salt = 'practice', bins = [['f', 'Fruit'], ['v', 'Vegetable'], ['g', 'Grain']];
+  const q = { id: 'practice', type: 'sort', pts: 0, parts: [['a', 'Apple', 'f'], ['b', 'Carrot', 'v'], ['c', 'Brown rice', 'g']].map(([k, t, ans]) => ({ k, t, ask: 'Practice: which food group is this?', opts: bins, h: partHash(salt, 'practice', k, ans) })) };
+  // A real session object that is never saved.
+  const stub = Object.assign(Object.create(Session.prototype), { state: { answers: {} }, content: { salt }, save() {}, explanation: () => 'That is how it works. This practice question does not count.' });
+  return buildItem(q, { session: stub, seed: 'practice' });
 }
 function screenOrient() {
   $top.hidden = false; updateTrail();
@@ -238,9 +235,9 @@ function screenOrient() {
   const screen = h('section.screen', h('div.kicker', 'Mission 0 • System check'), h('h1', 'Welcome, ', session.state.student.name.split(' ')[0] + '.'),
     h('p.lead', 'This is an assessment, but it is built like an investigation. You will move through eight missions. Some are readings, some are models you can play with, and some are decisions.'),
     h('div.steps3',
-      h('div.panel', h('h3', '1. Answer, then check'), h('p', 'Choose or build your answer, then press Check answer. Changing your answer before you check does not use an attempt.')),
-      h('div.panel', h('h3', '2. Three attempts'), h('div.credit-table', h('div', h('b', '100%'), 'Attempt 1'), h('div', h('b', '85%'), 'Attempt 2'), h('div', h('b', '75%'), 'Attempt 3'), h('div', h('b', '0'), 'Not solved')), h('p.small.muted', { style: { marginTop: '.5rem' } }, 'After a wrong answer you will not be told the answer. After the third wrong attempt the question locks and you will see a short explanation.')),
-      h('div.panel', h('h3', '3. Your progress is saved'), h('p', 'If the page refreshes or closes, reopen this link and sign in again. You will return to where you were, and used attempts stay used.'))),
+      h('div.panel', h('h3', '1. Answer, then check'), h('p', 'You get one short question at a time. Pick an answer, press Check answer, and you find out right away. Changing your answer before you check does not use a try.')),
+      h('div.panel', h('h3', '2. Up to three tries'), h('div.credit-table', h('div', h('b', '100%'), 'Try 1'), h('div', h('b', '85%'), 'Try 2'), h('div', h('b', '75%'), 'Try 3'), h('div', h('b', '0'), 'Not solved')), h('p.small.muted', { style: { marginTop: '.5rem' } }, 'Some questions come in parts. Each part counts on its own, so you keep credit for every part you get right. A part with 2 choices gives you 1 try, and a part with 3 choices gives you 2. When you run out of tries, you see the answer and move on.')),
+      h('div.panel', h('h3', '3. Your progress is saved'), h('p', 'If the page refreshes or closes, reopen this link and sign in again. You will return to where you were, and used tries stay used.'))),
     h('div.panel', h('h3', 'Try it: practice question'), pi.el),
     h('div.panel', h('div.row.spread', h('div', h('strong', 'Need larger text, a different font, or less motion?'), h('div.small.muted', 'Open Settings (the gear in the top bar) at any time.')), h('button.btn', { type: 'button', onclick: openSettings }, 'Open settings'))),
     h('div.navrow', h('span.status', 'About 50 minutes. Take your time with the simulations.'), cont));
@@ -267,6 +264,9 @@ function renderStage() {
   const items = {}, parts = partsOf(stage), isScene = stage.kind === 'scene';
   const ictx = { session, seed: s.seed, grade, onChange: (q, status) => afterChange(q, status) };
   const list = h('div.itemlist');
+  // Questions asked in parts end with their own button; it does the same as the page's Continue button.
+  ictx.next = () => (session.stageDone(stage) ? { label: si === stages.length - 1 ? (mi === content.missions.length - 1 ? 'Finish and review' : 'Complete mission') : 'Next question', go: () => nextBtn.onclick() }
+    : { label: 'Next question', go: () => { const nx = parts.find((p) => !session.isDone(p.id)); if (nx) items[nx.id].focus(); } });
   parts.forEach((q) => { const it = buildItem(q, ictx); items[q.id] = it; list.append(it.el); });
   const sim = isScene ? (s.sims[stage.id] = s.sims[stage.id] || {}) : null;
   const hostEl = h('div.simhost');
@@ -274,17 +274,21 @@ function renderStage() {
   const status = h('span.status');
   function applyGates() {
     parts.forEach((q) => { const ok = session.partAvailable(q, stage.id); items[q.id].setGated(!ok, q.after === '@sim' ? 'Complete the activity on the left to unlock this question.' : 'Answer the question above first.'); });
+    // One question at a time: the finished ones stay, and the next one appears only when the one before it is done.
+    const open = parts.find((q) => !session.isDone(q.id));
+    parts.forEach((q) => { items[q.id].el.hidden = q !== open && !session.isDone(q.id); });
     const done = session.stageDone(stage), last = si === stages.length - 1;
-    nextBtn.disabled = !done; status.textContent = done ? 'Step complete.' : `Complete ${parts.length > 1 ? 'every question' : 'this question'} to continue.`;
+    nextBtn.disabled = !done; status.textContent = done ? 'Step complete.' : parts.length > 1 ? `Question ${parts.indexOf(open) + 1} of ${parts.length} in this step.` : 'Finish this question to continue.';
     nextBtn.replaceChildren(last ? (mi === content.missions.length - 1 ? 'Finish and review' : 'Complete mission') : 'Continue', icon('arrow', 20));
     updateTrail();
   }
   function afterChange(q, st) {
     session.save();
-    if (current && current.scene && current.scene.onPartDone && (st === 'correct' || st === 'locked')) current.scene.onPartDone(q.id, st);
+    if (current && current.scene && current.scene.onPartDone && session.isDone(q.id)) current.scene.onPartDone(q.id, st);
     applyGates();
+    if (q.parts) return;   // stay on the feedback; the card's own button moves on
     if (session.stageDone(stage)) setTimeout(() => { nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); nextBtn.focus({ preventScroll: true }); }, 350);
-    else { const nx = parts.find((p) => !session.isDone(p.id) && session.partAvailable(p, stage.id)); if (nx && (st === 'correct' || st === 'locked')) setTimeout(() => items[nx.id].el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 300); }
+    else { const nx = parts.find((p) => !session.isDone(p.id) && session.partAvailable(p, stage.id)); if (nx && session.isDone(q.id)) setTimeout(() => items[nx.id].el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 300); }
   }
   nextBtn.onclick = () => {
     if (!session.stageDone(stage)) return;
@@ -369,7 +373,7 @@ async function boot() {
   window.addEventListener('pagehide', () => session && session.save());
   document.addEventListener('visibilitychange', () => session && session.save());
   const saved = store.loadSession();
-  if (saved && saved.contentVersion === content.version) {
+  if (resumable(saved, content)) {
     session = new Session(saved, content, store); session.settlePending();
     if (saved.completedAt && hasBackend() && CONFIG.backendKind === 'apps-script') {
       const r = await send('status', { sid: saved.sid, code: saved.student.code, name: saved.student.name });

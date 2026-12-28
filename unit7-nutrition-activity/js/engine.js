@@ -1,8 +1,9 @@
 // Plan building (pools, branches, shuffling), session state, grading and submission payloads.
 import { canon, answerHash, isComplete } from './canon.js';
-import { MAX_ATTEMPTS, earnedFor, totals } from './scoring.js';
+import { MAX_ATTEMPTS, partCounts, totals } from './scoring.js';
 import { rng, seedFrom, shuffled, uid, sha256 } from './util.js';
 import { deobf } from './obf.js';
+import { arrangeParts, triesFor } from './parts.js';
 import { NAMES } from './names.js';
 
 export const stageKey = (s) => (s.kind === 'q' ? s.q.id : s.id);
@@ -63,6 +64,7 @@ export function presentation(q, seed) {
     if (q.type === 'seq' && st.every((s, i) => s[0] === q.steps[i][0])) st = st.slice(1).concat(st.slice(0, 1));
     p.steps = st;
   }
+  if (q.parts) p.parts = arrangeParts(q, seed);
   return p;
 }
 
@@ -76,6 +78,14 @@ export function newState({ student, demo, content, seed }) {
     pos: { m: -1, s: -1 }, stageIds: plan.ids, answers: {}, sims: {}, choices: {},
     submit: { status: 'none' }, completedAt: null, tamper: false, log: []
   };
+}
+
+/** A part locks after its last try; the question is finished when every part is. status: 'correct' (all parts right), 'partial', 'locked' (none). */
+function settlePart(rec, pr) {
+  const last = pr.attempts.at(-1);
+  if (last.correct) pr.status = 'correct'; else if (last.n >= pr.max) pr.status = 'locked';
+  const c = partCounts(rec);
+  if (c.done === rec.n) rec.status = c.right === rec.n ? 'correct' : c.right ? 'partial' : 'locked';
 }
 
 export class Session {
@@ -96,7 +106,7 @@ export class Session {
   tickActive() { const now = Date.now(); const d = now - this._t; this._t = now; if (d > 0 && d < 60000 && !document.hidden) this.state.activeMs += d; }
   rec(qid) { return this.state.answers[qid]; }
   status(qid) { const r = this.rec(qid); return r ? r.status : 'open'; }
-  isDone(qid) { const s = this.status(qid); return s === 'correct' || s === 'locked'; }
+  isDone(qid) { const s = this.status(qid); return s === 'correct' || s === 'partial' || s === 'locked'; }
   attemptsUsed(qid) { const r = this.rec(qid); return r ? r.attempts.length : 0; }
   stageDone(stage) {
     if (stage.kind === 'choice') return !!(this.state.choices && this.state.choices[stage.id]);
@@ -124,11 +134,30 @@ export class Session {
     this.save();
     return rec.status;
   }
+  /** One try at one part. Same order as beginAttempt: saved first, graded second. Returns null when the part is already finished. */
+  beginPart(q, part, resp) {
+    const rec = this.state.answers[q.id] || (this.state.answers[q.id] = { attempts: [], status: 'open', n: q.parts.length, at: 0, parts: {} });
+    const pr = rec.parts[part.k] || (rec.parts[part.k] = { attempts: [], max: triesFor(part), status: 'open' });
+    if (pr.status !== 'open') return null;
+    const a = { n: pr.attempts.length + 1, resp, t: Date.now(), correct: null };
+    pr.attempts.push(a);
+    this.save();
+    return { rec, pr, a };
+  }
+  finishPart(q, { rec, pr, a }, correct) {
+    a.correct = !!correct;
+    settlePart(rec, pr);
+    this.save();
+    return pr.status;
+  }
+  /** Remember which part is on screen, so a refresh comes back to it. */
+  setPart(q, i) { this.rec(q.id).at = i; this.save(); }
   cancelAttempt(q, pend) { pend.rec.attempts = pend.rec.attempts.filter((x) => x !== pend.a); this.save(); }
   /** Attempts left unresolved by a closed tab count as incorrect. */
   settlePending() {
     let changed = false;
     for (const rec of Object.values(this.state.answers)) {
+      for (const pr of Object.values(rec.parts || {})) for (const a of pr.attempts) if (a.correct === null) { a.correct = false; settlePart(rec, pr); changed = true; }
       for (const a of rec.attempts) if (a.correct === null) { a.correct = false; changed = true; }
       if (rec.status === 'open' && rec.attempts.length >= MAX_ATTEMPTS && !rec.attempts.some((x) => x.correct)) { rec.status = 'locked'; changed = true; }
     }
@@ -139,6 +168,14 @@ export class Session {
   /** Answered or locked parts / all parts, for the progress bar. */
   progress() { const done = this.parts.filter((q) => this.isDone(q.id)).length; return { done, total: this.parts.length, frac: this.parts.length ? done / this.parts.length : 0 }; }
   explanation(q) { return q.x ? subst(deobf(q.x, this.content.salt + q.id), this.plan.names) : (this.serverExplain && subst(this.serverExplain[q.id], this.plan.names)) || ''; }
+}
+
+/** Can this saved attempt be reopened with today's content? Unfinished work from another version starts over (its answers may not
+ *  fit the questions any more). A submitted attempt still opens, so a student can always get back to the results card. */
+export function resumable(saved, content) {
+  if (!saved || !saved.answers) return false;
+  if (saved.contentVersion === content.version) return true;
+  return !!saved.completedAt && buildPlan(content, saved.seed, saved.choices).ids.join() === (saved.stageIds || []).join();
 }
 
 // ---- local grading -------------------------------------------------------------------------------------

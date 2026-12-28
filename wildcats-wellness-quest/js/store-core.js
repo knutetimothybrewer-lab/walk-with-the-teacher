@@ -6,7 +6,7 @@
   'use strict';
   var W = root.WWQ, U = W.U, P = W.Policy;
   var St = W.Store = { storage: null, storageOK: false, lastError: '' };
-  var SCHEMA = 1;
+  var SCHEMA = 2;   // 2 (Dec 2026): one-part-at-a-time records; older records are refused, never converted
 
   function ver() { return W.CONFIG.assessmentVersion; }
   St.keys = function () { var v = 'wwq:' + ver(); return { active: v + ':active', submitted: v + ':submitted', history: v + ':history', cool: v + ':cool' }; };
@@ -56,8 +56,8 @@
   St.peek = function (state, id) { return (id.indexOf('ck.') === 0 ? (state.checks || {})[id] : state.items[id]) || null; };
 
   St.hasProgress = function (state) {
-    if (Object.keys(state.items).some(function (k) { return state.items[k].attempts.length; })) return true;
-    if (Object.keys(state.checks || {}).some(function (k) { return state.checks[k].attempts.length; })) return true;
+    if (Object.keys(state.items).some(function (k) { return P.hasTries(state.items[k]); })) return true;
+    if (Object.keys(state.checks || {}).some(function (k) { return P.hasTries(state.checks[k]); })) return true;
     if (Object.keys((state.sim2 || {}).picks || {}).length) return true;
     if (Object.keys(state.progress.activities).length) return true;
     return !!Object.keys(state.sim.picks || {}).length;
@@ -103,35 +103,12 @@
     ['view'].forEach(function (k) { out.progress.view = ['stage', 'map', 'review'].indexOf(pr.view) >= 0 ? pr.view : 'stage'; });
     var acts = U.isObj(pr.activities) ? pr.activities : {};
     W.ACTIVITIES.forEach(function (a) { if (acts[a.id] === true) out.progress.activities[a.id] = true; });
-    // items and checkpoints: recompute every attempt from the key
+    // items and checkpoints: replay every try against the key, so stored points are never trusted
     function rebuild(id, it, src, store) {
-      var rec = P.newRec(); if (!U.isObj(src) || !Array.isArray(src.attempts)) { problems.push('bad record ' + id); return; }
-      var limit = P.limitFor(it), unscored = !!it.unscored;
-      if (src.attempts.length > limit) { problems.push(id + ': more attempts than allowed'); src = { attempts: src.attempts.slice(0, limit), finalized: src.finalized, finalizedReason: src.finalizedReason, retryReady: src.retryReady }; }
-      var bad = false;
-      src.attempts.forEach(function (a, idx) {
-        if (bad) return;
-        var variant = P.variantAt(it, idx);
-        if (!U.isObj(a) || a.n !== idx + 1 || a.variantId !== variant.id || !U.isObj(a.response)) { bad = true; problems.push(id + ': attempt ' + (idx + 1) + ' inconsistent'); return; }
-        var res = P.scoreResponse(variant, a.response);
-        if (!res.valid) { bad = true; problems.push(id + ': attempt ' + (idx + 1) + ' response invalid'); return; }
-        var cap = P.capFor(idx + 1), aw = res.raw * it.pts * cap;
-        if (Math.abs(aw - (a.awarded || 0)) > 1e-6) problems.push(id + ': attempt ' + (idx + 1) + ' score recomputed');
-        rec.attempts.push({ n: idx + 1, variantId: variant.id, response: U.clone(a.response), raw: res.raw, rawPoints: res.raw * it.pts, cap: cap, awarded: aw, parts: res.parts.map(function (p) { return { id: p.id, credit: p.credit }; }), hintShown: res.raw < 1 - 1e-9, at: str(a.at, 40) });
-        rec.best = Math.max(rec.best, aw);
-      });
-      if (bad) { out.__bad = true; return; }
-      var n = rec.attempts.length;
-      if (n) {
-        var last = rec.attempts[n - 1];
-        var noGain = !unscored && rec.best >= it.pts * P.capFor(n + 1) - 1e-9;
-        var shouldFinal = n >= limit || last.raw >= 1 - 1e-9 || noGain;
-        if (shouldFinal || src.finalized === true) {
-          rec.finalized = true; rec.finalizedAt = str(src.finalizedAt, 40) || last.at;
-          rec.finalizedReason = n >= limit ? 'exhausted' : last.raw >= 1 - 1e-9 ? (n === 1 ? 'full' : 'full-on-retry') : noGain ? 'no-gain' : 'kept';
-        } else rec.retryReady = src.retryReady === true;
-      } else if (out.session.timedOut && src.finalized === true) { rec.finalized = true; rec.finalizedReason = 'timeout'; rec.finalizedAt = str(src.finalizedAt, 40); }
-      if (!rec.finalized && U.isObj(src.draft)) rec.draft = St.cleanDraft(it, rec, src.draft);
+      var rec = St.rebuild(it, src);
+      if (!rec) { problems.push(id + ': saved tries do not fit the question'); out.__bad = true; return; }
+      if (Math.abs(rec.best - (src.best || 0)) > 1e-6) problems.push(id + ': score recomputed');
+      if (!rec.finalized && out.session.timedOut && src.finalized === true) P.finalize(rec, 'timeout', str(src.finalizedAt, 40));
       store[id] = rec;
     }
     var items = U.isObj(raw.items) ? raw.items : {};
@@ -153,9 +130,7 @@
     out.sim2.finished = sim2.finished === true && Object.keys(out.sim2.picks).length === (W.DECISIONS2 || []).length;
     out.sim.compare = U.isObj(sim.compare) && W.DECISIONS.some(function (d) { return d.id === sim.compare.id; }) && ['A', 'B', 'C'].indexOf(sim.compare.to) >= 0 ? { id: sim.compare.id, to: sim.compare.to } : null;
     // practice (never scored)
-    if (U.isObj(raw.practice) && U.isObj(raw.practice.tut) && Array.isArray(raw.practice.tut.attempts)) {
-      var ps = St.rebuildPractice(raw.practice.tut); if (ps) out.practice.tut = ps;
-    }
+    if (U.isObj(raw.practice)) out.practice.tut = St.rebuild(W.PRACTICE.tut, raw.practice.tut) || out.practice.tut;
     var rf = U.isObj(raw.reflections) ? raw.reflections : {};
     out.reflections = { m3: str(rf.m3, 1200), m7: str(rf.m7, 1200), share: rf.share === true, plan: W.PLAN ? W.PLAN.clean(rf.plan) : null };
     var se = U.isObj(raw.settings) ? raw.settings : {};
@@ -173,33 +148,11 @@
     }
     return { ok: true, state: out, problems: problems };
   };
-  St.cleanDraft = function (item, rec, draft) {
-    var v = P.variantAt(item, rec.attempts.length), out = {};
-    v.parts.forEach(function (p) {
-      var x = draft[p.id]; if (x === undefined || x === null) return;
-      var ids = p.opts.map(function (o) { return o.id; });
-      if (p.type === 'num') { if (x === '' || isFinite(Number(x))) out[p.id] = x === '' ? '' : Number(x); }
-      else if (p.type === 'multi') { if (Array.isArray(x)) out[p.id] = x.filter(function (i, k) { return ids.indexOf(i) >= 0 && x.indexOf(i) === k; }).slice(0, p.pick); }
-      else if (typeof x === 'string' && ids.indexOf(x) >= 0) out[p.id] = x;
-    });
-    return out;
-  };
-  St.rebuildPractice = function (src) {
-    var it = W.PRACTICE.tut, rec = P.newRec(), lim = it.practiceLimit || 3, bad = false;
-    src.attempts.slice(0, lim).forEach(function (a, idx) {
-      if (bad) return; var variant = P.variantAt(it, idx);
-      if (!U.isObj(a) || !U.isObj(a.response) || a.variantId !== variant.id) { bad = true; return; }
-      var res = P.scoreResponse(variant, a.response); if (!res.valid) { bad = true; return; }
-      rec.attempts.push({ n: idx + 1, variantId: variant.id, response: U.clone(a.response), raw: res.raw, rawPoints: res.raw * it.pts, cap: P.capFor(idx + 1), awarded: res.raw * it.pts * P.capFor(idx + 1), parts: res.parts.map(function (p) { return { id: p.id, credit: p.credit }; }), hintShown: res.raw < 1 });
-      rec.best = Math.max(rec.best, res.raw * it.pts * P.capFor(idx + 1));
-    });
-    if (bad) return null;
-    if (rec.attempts.length) { var last = rec.attempts[rec.attempts.length - 1]; if (rec.attempts.length >= lim || last.raw >= 1 - 1e-9 || src.finalized === true) { rec.finalized = true; rec.finalizedReason = 'practice'; } else rec.retryReady = src.retryReady === true; }
+  St.rebuild = function (item, src) {
+    var rec = U.isObj(src) ? P.replay(item, src) : null;
+    if (rec && P.usable(item, rec, src.draft) !== null) rec.draft = src.draft;
     return rec;
   };
-
-  /* ---------- practice: same engine, different limit, never scored ---------- */
-  St.practiceLimit = function () { return W.PRACTICE.tut.practiceLimit || 3; };
 
   /* ---------- final submission ---------- */
   St.canSubmit = function (state) {
@@ -210,7 +163,7 @@
     return { ok: !open.length && !openChecks.length && !acts.length, openItems: open.map(function (i) { return i.id; }), openChecks: openChecks.map(function (i) { return i.id; }), openActivities: acts.map(function (a) { return a.id; }) };
   };
   /* opts.force (time limit reached): lock the session even though work is unfinished. Unfinished items keep whatever they
-     have already earned (0 if never submitted) and are marked 'timeout'. */
+     have already earned from the parts that were checked (0 if none) and are marked 'timeout'. */
   St.submitFinal = function (state, opts) {
     var K = St.keys(), existing = rd(K.submitted), force = !!(opts && opts.force);
     if (state.session.status === 'SUBMITTED' || (existing && existing.state && existing.state.session && existing.state.session.id === state.session.id)) return { ok: true, already: true, state: state };
@@ -251,15 +204,12 @@
       return fail('A submitted assessment is already locked on this device. A teacher reset is needed before another record can be loaded. Your current work was not changed.');
     }
     if (cur && cur.session.id === inc.session.id) {
-      // monotonic merge: attempt counts can never go down
+      // monotonic merge: the number of tries used can never go down
       var merged = JSON.parse(JSON.stringify(cur)), changed = 0;
-      Object.keys(inc.items).forEach(function (id) {
-        var a = inc.items[id], b = merged.items[id];
-        if (!b || a.attempts.length > b.attempts.length || (a.attempts.length === b.attempts.length && a.finalized && !b.finalized)) { merged.items[id] = a; changed++; }
-      });
-      Object.keys(inc.checks || {}).forEach(function (id) {
-        var a = inc.checks[id], b = merged.checks && merged.checks[id]; merged.checks = merged.checks || {};
-        if (!b || a.attempts.length > b.attempts.length || (a.attempts.length === b.attempts.length && a.finalized && !b.finalized)) { merged.checks[id] = a; changed++; }
+      var ahead = function (a, b) { var ua = P.triesUsed(a), ub = b ? P.triesUsed(b) : -1; return ua > ub || (ua === ub && a.at > b.at); };
+      ['items', 'checks'].forEach(function (k) {
+        merged[k] = merged[k] || {};
+        Object.keys(inc[k] || {}).forEach(function (id) { if (ahead(inc[k][id], merged[k][id])) { merged[k][id] = inc[k][id]; changed++; } });
       });
       Object.keys((inc.sim2 || {}).picks || {}).forEach(function (k) { merged.sim2 = merged.sim2 || { picks: {}, finished: false }; if (!merged.sim2.picks[k]) { merged.sim2.picks[k] = inc.sim2.picks[k]; changed++; } });
       if (inc.reflections && inc.reflections.plan && !(merged.reflections && merged.reflections.plan)) { merged.reflections = merged.reflections || {}; merged.reflections.plan = inc.reflections.plan; changed++; }
@@ -273,7 +223,7 @@
         return { ok: true, state: inc, readOnly: true, message: 'This session was already submitted. The final report is now locked and read-only on this device.' };
       }
       var rs = St.sanitize(merged, { allowSubmitted: false });
-      if (rs.ok) { rs.state.meta.imports.push({ at: U.nowISO(), kind: 'merge' }); return { ok: true, state: rs.state, message: changed ? 'Your backup was merged without lowering any attempt counts (' + changed + ' updates).' : 'This backup had nothing newer than your current work, so nothing changed.', merged: true }; }
+      if (rs.ok) { rs.state.meta.imports.push({ at: U.nowISO(), kind: 'merge' }); return { ok: true, state: rs.state, message: changed ? 'Your backup was merged without giving back any tries (' + changed + ' updates).' : 'This backup had nothing newer than your current work, so nothing changed.', merged: true }; }
       return fail('Merging produced inconsistent data, so nothing was changed.', rs.problems);
     }
     if (cur && St.hasProgress(cur)) return fail('This record belongs to a different session than the work on this device. It cannot replace work already in progress. A teacher reset is required to start a different assessment. Your current work was not changed.');

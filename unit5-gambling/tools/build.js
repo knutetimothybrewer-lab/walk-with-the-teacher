@@ -67,13 +67,13 @@ function buildDocs() {
     let typ = 0, slow = 0, pts = 0; const rows = [];
     c.steps.forEach((s) => {
       if (s.kind === 'item') {
-        const it = inst(s.id), mt = T.itemMinutes(it, 'typical'), ms = T.itemMinutes(it, 'slow'), sw = it.parts.reduce((a, p) => a + (p.w != null ? p.w : 1), 0), lv = { U: 0, P: 0, N: 0, E: 0 };
-        it.parts.forEach((p) => { const v = it.pts * (p.w != null ? p.w : 1) / sw; lv[p.lvl] += v; tot[p.lvl] += v; });
-        typ += mt; slow += ms; pts += it.pts; nItems++; nParts += it.parts.length;
-        rows.push(`| ${s.id} | ${it.title} | ${describeParts(it)} | ${it.pts} | ${Object.keys(lv).filter((k) => lv[k]).map((k) => k + ' ' + (Math.round(lv[k] * 10) / 10)).join(', ')} | ${mt} / ${ms} | ${(it.lo || []).join(', ')} | ${it.sim ? SIMS[it.sim].split('.')[0] : ''} |`);
+        const it = inst(s.id), mt = T.itemMinutes(it, 'typical'), ms = T.itemMinutes(it, 'slow'), qs = G.runOf(it, 'blueprint') || it.parts, lv = { U: 0, P: 0, N: 0, E: 0 };
+        qs.forEach((q) => { const v = it.pts / qs.length; lv[q.lvl] += v; tot[q.lvl] += v; });
+        typ += mt; slow += ms; pts += it.pts; nItems++; nParts += qs.length;
+        rows.push(`| ${s.id} | ${it.title} | ${describeParts(it)} | ${qs.length} | ${it.pts} | ${Object.keys(lv).filter((k) => lv[k]).map((k) => k + ' ' + (Math.round(lv[k] * 10) / 10)).join(', ')} | ${mt} / ${ms} | ${(it.lo || []).join(', ')} | ${it.sim ? SIMS[it.sim].split('.')[0] : ''} |`);
       } else {
         const mt = T.stepMinutes(s, 'typical'), ms = T.stepMinutes(s, 'slow'); typ += mt; slow += ms;
-        rows.push(`| ${s.id} | *${s.kind === 'sim' ? 'Simulation: ' + SIMS[s.sim] : s.kind === 'brief' ? 'Briefing' : 'Chapter opening'}* | ${s.kind === 'sim' ? 'interactive exploration (feeds the graded items)' : 'reading'} | 0 | | ${mt} / ${ms} | | ${s.sim ? SIMS[s.sim].split('.')[0] : ''} |`);
+        rows.push(`| ${s.id} | *${s.kind === 'sim' ? 'Simulation: ' + SIMS[s.sim] : s.kind === 'brief' ? 'Briefing' : 'Chapter opening'}* | ${s.kind === 'sim' ? 'interactive exploration (feeds the graded items)' : 'reading'} | | 0 | | ${mt} / ${ms} | | ${s.sim ? SIMS[s.sim].split('.')[0] : ''} |`);
       }
     });
     chap.push({ c, typ, slow, pts, rows }); allTyp += typ; allSlow += slow;
@@ -89,15 +89,15 @@ function buildDocs() {
 | Item | Value |
 |---|---|
 | Scored items (graded activities) | **${nItems}** |
-| Individually checked responses (parts) | **${nParts}** |
+| Single questions asked, one at a time (parts) | **${nParts}** |
 | Total points | **${Math.round(chap.reduce((a, x) => a + x.pts, 0))}** |
 | Estimated working time, typical student | **${Math.round(allTyp)} min** |
 | Estimated working time, slower reader | **${Math.round(allSlow)} min** |
 | Hard limit (enforced by the server) | **90 min** from the moment the student presses Begin |
-| Attempts per item | 3, with credit 100% / 85% / 75% / 0% |
+| Tries per question | 3 (2 with three choices, 1 for Yes/No), with credit 100% / 85% / 75% / 0% |
 
 ### Honest note on timing and item count
-The time figures are computed by \`tools/timing.js\` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has ${nItems} items (${nParts} checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
+The time figures do not add the seconds a student spends reading the feedback after each part. They are computed by \`tools/timing.js\` from the actual words, tables and response fields in each item (reading speed and per-response time constants are listed in that file). They are **estimates, not measurements**. A first draft of this bank measured about 115 minutes with the same model, so the items were deliberately shortened until the typical estimate came to about one hour and the slower-reader estimate stayed below the 90-minute limit. That trade-off is why the bank has ${nItems} items (${nParts} checked responses) rather than 40+. Pilot with one real class, then adjust. Adding items raises the time.
 
 ### Cognitive-level distribution (share of the 100 points)
 
@@ -108,15 +108,18 @@ The time figures are computed by \`tools/timing.js\` from the actual words, tabl
 | Analyze | 35 | ${pct('N')} |
 | Evaluate | 20 | ${pct('E')} |
 
-Each part of each item is tagged with a level. An item's points are split among its parts by weight (\`w\`), and the table is the weighted sum. A test (\`tests/bank.test.js\`) fails if any level drifts more than 3 points from its target.
+Each question is tagged with a level. An item's points are shared equally by its questions, and the table is the sum. A test (\`authoring/bank.test.js\`) fails if any level drifts more than 6 points from its target (8 for the full bank).
 
-### Scoring rule (identical for every item)
-Pressing **Check answer** is one attempt. An attempt earns accuracy *f* (the weighted fraction of the item's parts that are right; always 0 or 1 for a single-answer item). Credit for that attempt is the attempt multiplier (1.00, 0.85, 0.75 for attempts 1-3) times *f*. The item's credit is the **best** attempt credit. An item locks when it is fully correct, when attempt 3 is used, or when no later attempt could raise the credit already earned. Blank or malformed answers never use an attempt. Unanswered items earn 0.
+### Scoring rule
+An item with several decisions (matching, select-all, several numbers, a number plus a choice) is asked as a run of single questions, one on screen at a time, with feedback after each. A question earns 100% on the first try, 85% on the second and 75% on the third. Tries = the number of choices minus 1, at most 3 and at least 1, so Yes/No has one try. The questions of an item share its points equally, and nothing is rounded until the total. An item with one decision has three tries and the same credit.
+
+### Apps Script build only (not used in static mode)
+The Apps Script build still asks a whole item at once. Pressing **Check answer** is one attempt. An attempt earns accuracy *f* (the weighted fraction of the item's parts that are right; always 0 or 1 for a single-answer item). Credit for that attempt is the attempt multiplier (1.00, 0.85, 0.75 for attempts 1-3) times *f*. The item's credit is the **best** attempt credit. An item locks when it is fully correct, when attempt 3 is used, or when no later attempt could raise the credit already earned. Blank or malformed answers never use an attempt. Unanswered items earn 0.
 
 ## Chapters
 `;
   chap.forEach((x) => {
-    md += `\n### Chapter ${x.c.id}: ${x.c.title}\n*${x.c.subtitle}*\n\nVisual identity: \`${x.c.theme}\` | points: **${x.pts}** | target ${x.c.minutes} min | estimate (typical / slower reader): **${x.typ.toFixed(1)} / ${x.slow.toFixed(1)} min**\n\n| Step | Title | Type | Pts | Levels | Min (typ / slow) | Objectives | Sim |\n|---|---|---|---:|---|---|---|---|\n${x.rows.join('\n')}\n`;
+    md += `\n### Chapter ${x.c.id}: ${x.c.title}\n*${x.c.subtitle}*\n\nVisual identity: \`${x.c.theme}\` | points: **${x.pts}** | target ${x.c.minutes} min | estimate (typical / slower reader): **${x.typ.toFixed(1)} / ${x.slow.toFixed(1)} min**\n\n| Step | Title | Type | Questions asked | Pts | Levels | Min (typ / slow) | Objectives | Sim |\n|---|---|---|---:|---:|---|---|---|---|\n${x.rows.join('\n')}\n`;
   });
   md += `\n## Simulations\n\n| Sim | Where | What is graded from it |\n|---|---|---|\n| A. Probability Laboratory | Chapter 2 | the student's own seeded coin sequence (heads in 20 flips, percent heads, how percent and count gap behave as flips grow) |\n| B. House Edge Investigation | Chapter 2 | the student's own seeded High/Low dice run (balance after 200 rounds versus the expected balance) |\n| C. Sports Analytics Desk | Chapter 4 | parlay probability and expected value from the fictional slate; the effect of adding legs |\n| D. Neuroscience Lab | Chapter 3 | reward pathway, variable reward, near-miss data, loss chasing, teen-brain timeline |\n| E. Ad Investigation Lab | Chapter 5 | technique, audience and missing information in six fictional ads; the social feed |\n| F. Story Studio and Decision Lab | Chapter 6 | warning signs in four vignettes, the 5-step decision model, refusal skills, help resources |\n`;
   write('docs/BLUEPRINT.md', md);

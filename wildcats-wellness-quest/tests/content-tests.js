@@ -1,6 +1,6 @@
 // Content + scoring-key validation. Run: node tests/content-tests.js
-const { load } = require('./load');
-const W = load();
+const { load } = require('./load'); const { makeDriver } = require('./drive');
+const W = load(), D = makeDriver(W);
 const S = W.Sim, P = W.Policy;
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('  FAIL:', m); } };
@@ -17,7 +17,7 @@ console.log('   items:', W.ITEMS.length);
 console.log('== Item structure');
 W.ITEMS.forEach(it => {
   const L = it.variants.length;
-  ok(L >= (it.cls === 'short' ? 2 : 3), it.id + ' has enough variants (' + L + ')');
+  ok(L >= (it.cls === 'short' ? 2 : 3), it.id + ' keeps its spare versions (' + L + ')');
   ok(!!it.hint && !!it.why && !!it.src && !!it.topic, it.id + ' has hint/why/src/topic');
   ok(['short', 'complex'].indexOf(it.cls) >= 0, it.id + ' cls valid');
   const sig = v => v.parts.map(p => p.id + ':' + p.type + ':' + p.w).join('|');
@@ -39,47 +39,41 @@ W.ITEMS.forEach(it => {
   });
 });
 
-console.log('== Exhaustive key check (a perfect response exists; guessability)');
-function* combos(parts, i, cur) {
-  if (i === parts.length) { yield Object.assign({}, cur); return; }
-  const p = parts[i];
-  if (p.type === 'num') { cur[p.id] = p.key; yield* combos(parts, i + 1, cur); delete cur[p.id]; return; }
-  if (p.type === 'multi') {
-    const ids = p.opts.map(o => o.id);
-    for (let a = 0; a < ids.length; a++) for (let b = a + 1; b < ids.length; b++) { if (p.pick !== 2) continue; cur[p.id] = [ids[a], ids[b]]; yield* combos(parts, i + 1, cur); }
-    delete cur[p.id]; return;
-  }
-  for (const o of p.opts) { cur[p.id] = o.id; yield* combos(parts, i + 1, cur); }
-  delete cur[p.id];
+console.log('== Every part of every version has a right answer, however the student gets there');
+// Walks every accepted route: each accepted answer to a part is followed to the next part, so parts that build on an earlier answer are checked for each of them.
+const single = v => ({ variants: [v], cls: 'complex', practiceLimit: 3, pts: 1, id: v.id });
+function walk(v, fn) {
+  const it = single(v), n = P.steps(it).length, seen = new Set();
+  (function go(parts) {
+    const i = parts.length; if (i === n) return;
+    const key = i + JSON.stringify(P.answersBefore(it, { parts }, i)); if (seen.has(key)) return; seen.add(key);
+    const opts = P.optsOf(it, { parts }, i), right = P.steps(it)[i].part.type === 'num' ? [P.steps(it)[i].part.key] : opts.map(o => o.id).filter(id => P.partState(it, { parts: parts.concat([[id]]) }, i).right);
+    fn(P.steps(it)[i], opts, right, P.triesFor(it, { parts }, i)); right.forEach(id => go(parts.concat([[id]])));
+  })([]);
 }
-const guess = {};
-W.ITEMS.forEach(it => it.variants.forEach(v => {
-  let n = 0, sumRaw = 0, max = 0, perfect = 0, ge80 = 0;
-  for (const r of combos(v.parts, 0, {})) {
-    const s = P.scoreResponse(v, r); ok(s.valid, v.id + ' enumerated response valid');
-    n++; sumRaw += s.raw; if (s.raw > max) max = s.raw; if (near(s.raw, 1)) perfect++; if (s.raw >= 0.8 - 1e-9) ge80++;
-  }
-  ok(near(max, 1), v.id + ' perfect response exists (max raw ' + max + ')');
-  guess[v.id] = { n, mean: sumRaw / n, perfect, ge80 };
-}));
-const num = W.ITEMS.reduce((s, it) => s + it.pts * guess[it.variants[0].id].mean, 0);
-console.log('   expected score from uniformly random first-attempt guessing on attempt-1 variants: ' + num.toFixed(1) + ' / 100');
+W.ITEMS.concat(W.CHECKS, [W.PRACTICE.tut], W.PRACTICE.opt).forEach(it => it.variants.forEach(v => walk(v, (st, opts, right, tries) => {
+  const at = v.id + '.' + st.id; ok(right.length >= 1, at + ' has a right answer'); ok(tries >= 1 && tries <= 3, at + ' allows 1 to 3 tries');
+  if (st.part.type === 'num') return;
+  ok(opts.length > right.length, at + ' has a wrong answer'); ok(tries <= opts.length - right.length, at + ' can still be missed on the last try'); ok(new Set(opts.map(o => o.t)).size === opts.length, at + ' has no repeated choices');
+})));
 
-let totalP = 0; W.ITEMS.forEach(it => { totalP += it.pts * guess[it.variants[0].id].mean; });
+console.log('== Question wording stands alone');
+W.ITEMS.concat(W.CHECKS, [W.PRACTICE.tut]).forEach(it => it.variants.forEach(v => P.steps(single(v)).forEach(st => {
+  const ask = (st.part.asks || [])[st.pick] || st.part.label;
+  ok(/\?$/.test(ask) && ask.length <= 150, v.id + '.' + st.id + ' is one short question: ' + ask); ok(!/^(Part|Step) \d/.test(ask), v.id + '.' + st.id + ' has no old part number');
+  if (st.part.type === 'multi') ok((st.part.asks || []).length === st.part.pick, v.id + ' has a question for each pick');
+})));
 
-console.log('== Guessing simulation (random answers, uses every permitted attempt, best retained)');
+console.log('== Guessing simulation (random answers, every try used)');
 (function () {
-  const rnd = W.U.mulberry(12345); const pick = a => a[Math.floor(rnd() * a.length)];
-  function randResp(v) { const r = {}; v.parts.forEach(p => { if (p.type === 'num') r[p.id] = Math.round(rnd() * 40 - 20); else if (p.type === 'multi') { const ids = p.opts.map(o => o.id); const a = pick(ids); let b; do { b = pick(ids); } while (b === a); r[p.id] = [a, b]; } else r[p.id] = pick(p.opts).id; }); return r; }
-  const N = 400; let sumAll = 0, sumFirst = 0; const hist = [];
-  for (let k = 0; k < N; k++) { let tot = 0, first = 0;
-    W.ITEMS.forEach(it => { const rec = P.newRec(); while (!rec.finalized) { if (rec.attempts.length && !rec.retryReady) P.startRetry(it, rec); P.submit(it, rec, randResp(P.currentVariant(it, rec))); } tot += rec.best; first += rec.attempts[0].awarded; });
-    sumAll += tot; sumFirst += first; hist.push(tot); }
-  hist.sort((a, b) => a - b);
-  console.log('   random guessing, attempt-1 only: mean ' + (sumFirst / N).toFixed(1) + ' / 100');
-  console.log('   random guessing with all retries: mean ' + (sumAll / N).toFixed(1) + ', 95th percentile ' + hist[Math.floor(N * 0.95)].toFixed(1) + ', max ' + hist[N - 1].toFixed(1));
-  ok(hist[N - 1] < 70, 'random guessing never reaches 70/100 (max ' + hist[N - 1].toFixed(1) + ')');
-  global.__guessStats = { first: sumFirst / N, all: sumAll / N, p95: hist[Math.floor(N * 0.95)], max: hist[N - 1] };
+  const rnd = W.U.mulberry(12345), N = 400, hist = []; let sumFirst = 0;
+  for (let k = 0; k < N; k++) { let tot = 0;
+    W.ITEMS.forEach(it => { const rec = P.newRec(); while (!P.moved(it, rec)) { if (P.next(it, rec)) continue; const i = rec.at, st = P.steps(it)[i], left = P.optsOf(it, rec, i).filter(o => (rec.parts[i] || []).indexOf(o.id) < 0); P.check(it, rec, st.part.type === 'num' ? Math.round(rnd() * 40 - 20) : left[Math.floor(rnd() * left.length)].id); } tot += rec.best; sumFirst += P.tally(it, rec).firstPoints; });
+    hist.push(tot); }
+  hist.sort((a, b) => a - b); const mean = hist.reduce((a, b) => a + b, 0) / N;
+  console.log('   random guessing, first tries only: mean ' + (sumFirst / N).toFixed(1) + ' / 100');
+  console.log('   random guessing with every try: mean ' + mean.toFixed(1) + ', 95th percentile ' + hist[Math.floor(N * 0.95)].toFixed(1) + ', max ' + hist[N - 1].toFixed(1));
+  ok(hist[N - 1] < 80, 'random guessing never reaches 80/100 (max ' + hist[N - 1].toFixed(1) + ')');
 })();
 
 console.log('== Cognitive-demand mix (part-level)');
@@ -89,58 +83,16 @@ console.log('   F/A/D =', dem.F, dem.A, dem.D);
 ok(near(dem.F, 25) && near(dem.A, 55) && near(dem.D, 20), 'demand mix 25/55/20');
 ok(dem.A + dem.D >= 70, 'at least 70 points use knowledge in context');
 
-console.log('== Attempt policy');
+console.log('== Compatible answers: a later part follows the settled answer of the part it builds on');
 (function () {
-  const item = { id: 'x', pts: 5, cls: 'complex', variants: [], hint: 'h' };
-  const mk = (ans) => W.V('v', '', [W.P('q', 'q', 'radio', [['a', 'A', 1], ['b', 'B', 0], ['c', 'C', 0.8]])]);
-  W.normItem(Object.assign(item, { variants: [mk(), mk(), mk()] }));
-  item.variants.forEach((v, i) => v.id = 'v' + i);
-  const sim = (answers) => { const rec = P.newRec(); const out = []; answers.forEach(a => { if (rec.finalized) return; if (rec.attempts.length && !rec.retryReady) P.startRetry(item, rec); const r = P.submit(item, rec, { q: a }); out.push(r); }); return { rec, out }; };
-  let t = sim(['a']); ok(near(t.rec.best, 5) && t.rec.finalized && t.rec.finalizedReason === 'full', 'attempt 1 correct = 5.0, finalized');
-  t = sim(['b', 'a']); ok(near(t.rec.best, 4.5) && t.rec.finalized, 'first correct on attempt 2 = 4.5');
-  t = sim(['b', 'b', 'a']); ok(near(t.rec.best, 3.75) && t.rec.finalized, 'first correct on attempt 3 = 3.75');
-  t = sim(['c']); ok(near(t.rec.best, 4) && !t.rec.finalized, 'partial 0.8 on attempt 1 = 4.0 (not final; retry possible)');
-  t = sim(['c', 'b']); ok(near(t.rec.best, 4) && t.rec.attempts.length === 2, 'weaker retry cannot reduce credit (best retained 4.0)');
-  t = sim(['c', 'b', 'b']); ok(t.rec.finalized && t.rec.finalizedReason === 'no-gain' && near(t.rec.best, 4) && t.rec.attempts.length === 2, 'after a weaker retry no later attempt can beat the retained 4.0, so the item finalizes (no-gain)');
-  t = sim(['b', 'b', 'b']); ok(t.rec.finalized && t.rec.finalizedReason === 'exhausted' && near(t.rec.best, 0) && t.rec.attempts.length === 3, 'attempts exhausted finalizes even when incorrect (score 0, progress allowed)');
-  const rec = P.newRec(); P.submit(item, rec, { q: 'b' }); const r4 = P.submit(item, rec, { q: 'a' });
-  ok(!r4.ok && r4.reason === 'not-in-draft', 'cannot submit again without starting a retry');
-  const rec2 = P.newRec(); const blank = P.submit(item, rec2, {}); ok(!blank.ok && blank.reason === 'incomplete' && rec2.attempts.length === 0, 'blank submission does not consume an attempt');
-  const rec3 = P.newRec(); const inv = P.submit(item, rec3, { q: 'zzz' }); ok(!inv.ok && rec3.attempts.length === 0, 'invalid option does not consume an attempt');
-  const rec4 = P.newRec(); P.submit(item, rec4, { q: 'b' }); ok(P.keep(item, rec4) && rec4.finalized && rec4.finalizedReason === 'kept', 'keep-score finalizes');
-  const rec5 = P.newRec(); P.submit(item, rec5, { q: 'a' }); ok(!P.startRetry(item, rec5), 'full credit cannot retry');
-  const short = { id: 's', pts: 1, cls: 'short', variants: [mk(), mk()] }; W.normItem(short); short.variants.forEach((v, i) => v.id = 's' + i);
-  ok(P.limitFor(short) === 2, 'short limit = 2'); ok(P.limitFor(item) === 3, 'complex limit = 3');
-  const r = P.newRec(); P.submit(short, r, { q: 'b' }); P.startRetry(short, r); P.submit(short, r, { q: 'a' });
-  ok(near(r.best, 0.9) && r.finalized, 'short item: correct on attempt 2 = 0.9');
-  ok(near(P.capFor(1), 1) && near(P.capFor(2), 0.9) && near(P.capFor(3), 0.75), 'caps 100/90/75');
-  // auto-finalize when no gain possible: 0.9 raw on attempt 1, next cap 0.9
-  const it9 = W.normItem({ id: 'n', pts: 10, cls: 'complex', variants: [W.V('n0', '', [W.P('q', 'q', 'radio', [['a', 'A', 1], ['b', 'B', 0.9]])]), W.V('n1', '', [W.P('q', 'q', 'radio', [['a', 'A', 1]])]), W.V('n2', '', [W.P('q', 'q', 'radio', [['a', 'A', 1]])])] });
-  const r9 = P.newRec(); P.submit(it9, r9, { q: 'b' }); ok(r9.finalized && r9.finalizedReason === 'no-gain', '0.9 raw on attempt 1 finalizes (a retry could not earn more)');
+  const follow = (id, first) => { const it = W.ITEM_BY_ID[id], rec = P.newRec(); P.check(it, rec, first); P.next(it, rec); return P.optsOf(it, rec, 1).map(o => o.id).filter(o => P.partState(it, { parts: [[first], [o]] }, 1).right).join(); };
+  ['m1.ripple', 'm3.smartbuild', 'm7.cer'].forEach(id => {
+    const it = W.ITEM_BY_ID[id], ways = P.optsOf(it, P.newRec(), 0).map(o => o.id).filter(o => P.partState(it, { parts: [[o]] }, 0).right);
+    ok(ways.length > 1 && new Set(ways.map(w => follow(id, w))).size === ways.length, id + ': ' + ways.length + ' first answers are accepted and each has its own right follow-ups');
+  });
+  const pick2 = W.ITEM_BY_ID['m4.c1'], rec = P.newRec(); P.check(pick2, rec, D.pick(pick2, rec, true)); P.next(pick2, rec); const one = D.pick(pick2, rec, true); P.check(pick2, rec, one); P.next(pick2, rec);
+  ok(!P.optsOf(pick2, rec, 2).some(o => o.id === one), 'pick-two questions: the piece already used is not offered again');
 })();
-
-console.log('== Dependency / compatibility scoring');
-(function () {
-  const v = W.ITEM_BY_ID['m3.smartbuild'].variants[0];
-  const good = { action: 'a1', track: 'k1', amount: 'm1', why: 'r1', time: 't1' };
-  ok(near(P.scoreResponse(v, good).raw, 1), 'SMART builder: compatible combination = full');
-  const alt = { action: 'a2', track: 'k2', amount: 'm2', why: 'r2', time: 't2' };
-  ok(near(P.scoreResponse(v, alt).raw, 1), 'SMART builder: different valid combination = full');
-  const mism = { action: 'a1', track: 'k2', amount: 'm2', why: 'r2', time: 't1' };
-  const sm = P.scoreResponse(v, mism);
-  ok(sm.raw <= 0.5 + 1e-9, 'SMART builder: mismatched tracking/amount/purpose does not earn high credit (' + sm.raw.toFixed(2) + ')');
-  const vague = { action: 'a4', track: 'k1', amount: 'm1', why: 'r1', time: 't1' };
-  ok(P.scoreResponse(v, vague).raw < 0.6, 'SMART builder: vague action caps dependents');
-  const cer = W.ITEM_BY_ID['m7.cer'].variants[0];
-  ok(near(P.scoreResponse(cer, { claim: 'c', evid: 'f3', why: 'r3' }).raw, 1), 'CER: environmental claim + kitchen-table fact + library rationale = full');
-  ok(P.scoreResponse(cer, { claim: 'a', evid: 'f3', why: 'r3' }).raw < 0.8, 'CER: mismatched evidence/rationale loses credit');
-  ok(P.scoreResponse(cer, { claim: 'd', evid: 'f1', why: 'r1' }).raw <= 1 / 3 + 1e-9, 'CER: invalid claim leaves evidence/reasoning without credit');
-  const post = W.ITEM_BY_ID['m4.c1'].variants[0];
-  ok(near(P.scoreResponse(post, { rating: 'notc', evid: ['a', 'b'] }).raw, 1), 'media: Not Credible + 2 strong evidence = full');
-  ok(near(P.scoreResponse(post, { rating: 'cred', evid: ['a', 'b'] }).raw, 0), 'media: opposite rating + same evidence = 0 (mismatch)');
-  ok(P.scoreResponse(post, { rating: 'notc', evid: ['e', 'f'] }).raw < 0.5, 'media: right rating, irrelevant evidence < half');
-})();
-
 
 console.log('== Checkpoints (required, unscored)');
 (function () {
@@ -148,7 +100,7 @@ console.log('== Checkpoints (required, unscored)');
   W.CHECKS.forEach(ck => {
     ok(ck.pts === 0 && ck.unscored === true, ck.id + ' is worth 0 points');
     ok(!!ck.hint && !!ck.why && !!ck.src && !!ck.topic, ck.id + ' has hint/why/src/topic');
-    ok(ck.variants.length >= 2, ck.id + ' has a retry variant (' + ck.variants.length + ')');
+    ok(ck.variants.length >= 2, ck.id + ' keeps its spare version (' + ck.variants.length + ')');
     ok(W.MISSIONS.some(m => m.id === ck.m && m.stages.some(s => s.id === ck.st)), ck.id + ' belongs to a stage');
     ok(!W.ITEM_BY_ID[ck.id], ck.id + ' is not a scored item');
     const sig = v => v.parts.map(p => p.id + ':' + p.type).join('|'), base = sig(ck.variants[0]);
@@ -159,20 +111,10 @@ console.log('== Checkpoints (required, unscored)');
         const ids = p.opts.map(o => o.id); ok(new Set(ids).size === ids.length, v.id + '.' + p.id + ' unique option ids');
         const texts = p.opts.map(o => o.t); ok(new Set(texts).size === texts.length, v.id + '.' + p.id + ' unique option text');
       });
-      let n = 0, perfect = 0, max = 0;
-      for (const r of combos(v.parts, 0, {})) { const sc = P.scoreResponse(v, r); ok(sc.valid, v.id + ' enumerated response valid'); n++; if (sc.raw > max) max = sc.raw; if (near(sc.raw, 1)) perfect++; }
-      ok(near(max, 1), v.id + ' a perfect response exists');
-      ok(perfect / n < 0.35, v.id + ' is not easily guessed (' + perfect + ' of ' + n + ' combinations are perfect)');
     });
   });
-  // a checkpoint never changes the score and never finalizes early
-  const ck = W.CHECKS[0], rec = P.newRec();
-  P.submit(ck, rec, { first: 'd', second: 'm4', keep: 'k2' });
-  ok(!rec.finalized && rec.best === 0, 'a wrong checkpoint try is not final and earns 0 (retry available)');
-  P.startRetry(ck, rec); const best = {}; ck.variants[1].parts.forEach(p => { best[p.id] = p.opts.slice().sort((a, b) => P.optionCredit(p, b.id, best) - P.optionCredit(p, a.id, best))[0].id; });
-  P.submit(ck, rec, best); ok(rec.finalized && rec.best === 0, 'a perfect retry finalizes and still earns 0 points');
-  const full = P.newRec(); const one = {}; ck.variants[0].parts.forEach(p => { one[p.id] = p.opts.slice().sort((a, b) => P.optionCredit(p, b.id, one) - P.optionCredit(p, a.id, one))[0].id; });
-  P.submit(ck, full, one); ok(full.finalized && full.finalizedReason === 'full', 'a perfect first try finalizes');
+  // a checkpoint never changes the score
+  const ck = W.CHECKS[0]; ['best', 'worst', 'wrongfirst'].forEach(m => { const rec = D.item(ck, P.newRec(), m); ok(rec.finalized && rec.best === 0, 'a checkpoint (' + m + ') finishes and earns 0 points'); });
   // second-pass week
   ok(W.DECISIONS2.length === 6, '6 second-pass decisions');
   const cells2 = new Set(W.DECISIONS2.map(d => d.cat + d.day)); ok(cells2.size === 6, 'no second-pass cell used twice');

@@ -1,8 +1,8 @@
 {
-  "when": "2026-10-09T01:13:31.495Z",
-  "node": "v22.22.0",
-  "total": 32,
-  "killed": 30,
+  "when": "2026-12-28T13:30:25.711Z",
+  "node": "v22.24.0",
+  "total": 36,
+  "killed": 34,
   "survived": [
     {
       "id": "order-length",
@@ -70,6 +70,26 @@
     {
       "id": "dup-reqid-off",
       "what": "a retried request counts as a new attempt",
+      "status": "killed"
+    },
+    {
+      "id": "part-tries",
+      "what": "a Yes/No part gets three tries",
+      "status": "killed"
+    },
+    {
+      "id": "part-share",
+      "what": "parts earn no partial credit",
+      "status": "killed"
+    },
+    {
+      "id": "part-order-off",
+      "what": "a later part can be answered before the current one",
+      "status": "killed"
+    },
+    {
+      "id": "part-relock-off",
+      "what": "a finished part is not reported as finished",
       "status": "killed"
     },
     {

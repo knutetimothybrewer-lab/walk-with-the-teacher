@@ -48,11 +48,11 @@
     return box;
   };
 
-  /* ---------- SMART builder: live sentence from the current selections ---------- */
+  /* ---------- SMART builder: the goal so far, from the finished parts ---------- */
   V.builder = function (vis, ctx) {
-    var v = ctx.variant, pick = function (pid) { var sel = ctx.draftOf(pid); if (!sel) return null; var p = v.parts.filter(function (x) { return x.id === pid; })[0]; var o = p.opts.filter(function (x) { return x.id === sel; })[0]; return o ? o.t : null; };
+    var v = ctx.variant, pick = function (pid) { var sel = ctx.answer(pid); if (!sel) return null; var p = v.parts.filter(function (x) { return x.id === pid; })[0]; var o = p.opts.filter(function (x) { return x.id === sel; })[0]; return o ? o.t : null; };
     var blank = function (t, lab) { return t ? h('span.blank', t) : h('span.empty', '[' + lab + ']'); };
-    var s = h('div.buildsent', { 'aria-live': 'polite' }, h('b', 'Your goal so far: '), 'I will ', blank(pick('action'), 'specific action'), ', tracking it by ', blank(pick('track'), 'tracking method'), ', ', blank(pick('amount'), 'feasible amount'), ', ', blank(pick('why') && pick('why').toLowerCase(), 'purpose'), ', ', blank(pick('time') && pick('time').toLowerCase(), 'timeframe'), '.');
+    var s = h('div.buildsent', h('b', 'Your goal so far: '), 'I will ', blank(pick('action'), 'specific action'), ', tracking it by ', blank(pick('track'), 'tracking method'), ', ', blank(pick('amount'), 'feasible amount'), ', ', blank(pick('why') && pick('why').toLowerCase(), 'purpose'), ', ', blank(pick('time') && pick('time').toLowerCase(), 'timeframe'), '.');
     return s;
   };
 
@@ -79,22 +79,20 @@
     var flow = h('div.stopflow', [['S', 'State the decision'], ['T', 'Think of options'], ['O', 'Observe consequences'], ['P', 'Pick a responsible choice']].map(function (x) { return h('div', h('b', x[0]), x[1]); }));
     var optab = h('div.optab', h('div', h('b', 'Option A'), vis.optA), h('div', h('b', 'Option B'), vis.optB));
     var out = h('div', flow, h('p.hint-line', 'In step O you will compare these two options.'), optab);
-    var rec = ctx.rec;
-    if (rec.attempts.length && ctx.mode !== 'draft') {
-      var last = rec.attempts[rec.attempts.length - 1], v = W.Policy.variantAt(ctx.item, last.n - 1), pid = last.response.p;
-      if (v.branches && v.branches[pid]) {
-        var po = v.parts.filter(function (x) { return x.id === 'p'; })[0].opts.filter(function (o) { return o.id === pid; })[0];
-        out.appendChild(h('div.branch.rise', { 'aria-live': 'polite' }, h('div.path', A.iconEl('compass'), 'What happens next if you pick: “' + po.t + '”'), h('p', v.branches[pid]), h('p.hint-line', 'This shows one plausible path. It is not a grade.')));
-      }
+    var v = ctx.variant, pid = ctx.said('p');   // only after the Pick part is finished
+    if (pid && v.branches && v.branches[pid]) {
+      var po = v.parts.filter(function (x) { return x.id === 'p'; })[0].opts.filter(function (o) { return o.id === pid; })[0];
+      out.appendChild(h('div.branch.rise', h('div.path', A.iconEl('compass'), 'What happens next if you pick: “' + po.t + '”'), h('p', v.branches[pid]), h('p.hint-line', 'This shows one plausible path. It is not a grade.')));
     }
     return out;
   };
 
-  V.calc = function (vis) {
+  /* Each list appears with its own part: a later list would give away an earlier answer. */
+  V.calc = function (vis, ctx) {
     var li = function (a) { return h('ul', a.map(function (x) { return h('li', h('span', x.n || x.d), h('b', M(x.v))); })); };
     return h('div.calc', h('div', h('h3', 'Part 1 · ' + vis.domName + ' on ' + vis.domDay), li(vis.cells)),
-      h('div', h('h3', 'Part 2 · ' + vis.totalDay + ' domain subtotals'), li(vis.subs)),
-      h('div', h('h3', 'Part 3 · Daily totals through ' + vis.throughDay), li(vis.totals)));
+      ctx.upto < 1 ? null : h('div', h('h3', 'Part 2 · ' + vis.totalDay + ' domain subtotals'), li(vis.subs)),
+      ctx.upto < 2 ? null : h('div', h('h3', 'Part 3 · Daily totals through ' + vis.throughDay), li(vis.totals)));
   };
 
   V.finalcase = function (vis, ctx) {

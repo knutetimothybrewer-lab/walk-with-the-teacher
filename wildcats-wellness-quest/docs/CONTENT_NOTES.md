@@ -41,7 +41,9 @@ The six source files (five decks and the worksheet) were **not available** to th
 - Neutral "Wildcats" branding is used because the decks name different schools. There is no gambling content.
 
 ## Other design choices to review
-- Adjacent credibility ratings (for example Questionable vs Not Credible) earn half credit, and evidence credit depends on the rating chosen (mismatched evidence gets 0).
-- Voluntarily "kept" scores can be reopened before final submission (attempt counts never reset).
+- Since v3.0 (Dec 2026) questions are answered one part at a time. Answers that used to earn half credit (an adjacent credibility rating, a true but weaker piece of evidence, a goal that is only partly SMART) are near misses: the student reads "You are close" and tries again. The evidence parts always follow the correct rating, which the student has just seen.
+- Question wording was changed only so each part makes sense alone (for example "Pick the 2 most reasonable" became "Which option is reasonable?" and then "Which other option is reasonable?"). Choices, keys, points and standards did not change.
+- The calculation question shows each list of numbers with its own part, because the list for part 3 contains the answer to part 2.
+- Students see version A of every question. Versions B and C, which used to appear on a retry, stay in the data files as spares.
 - The optional reflection is never graded, never required, and is only included in the exported report if the student ticks "include my reflections."
 - Optional practice (after submission) is unlimited, separate, and cannot change the grade.

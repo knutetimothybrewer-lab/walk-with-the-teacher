@@ -3,7 +3,7 @@
 **A static GitHub Pages site cannot be made cheat-proof.** Everything the browser can read, a determined student can read. This project adds reasonable layers and is honest about the limits.
 
 ## Layers
-1. **Questions locked behind the class code.** The whole question file is published only as `content/sealed.json`, encrypted with the class code. Inside it, answers are salted hashes and explanations appear only after the third wrong attempt. Readable questions and keys are in the private repository.
+1. **Questions locked behind the class code.** The whole question file is published only as `content/sealed.json`, encrypted with the class code. Inside it, answers are salted hashes and explanations appear only after the third wrong attempt or, for a question asked in parts, when its last part is done. Readable questions and keys are in the private repository.
 2. **Optional server grading** (`gradingMode: 'server'`). The build also makes `private/content.server.js`, which has no hashes, answers or explanations. Each "Check answer" is sent to your Apps Script, which compares against the key in `KeyData.gs` (inside your Google account), counts the attempt, and returns the explanation only after attempt 3. This removes offline answer-guessing from the page.
 3. **Attempts cannot be refreshed away.** An attempt is stored before it is graded; a tab closed mid-check counts as used; in server mode the server counts too.
 4. **Server re-scoring.** `submit` recomputes the score from the attempts using the hashed key (the client's own total is only a cross-check) and records `Client/server score mismatch`, `Local data modified` (a checksum on the saved session), or `Points possible != 100` in the *Integrity Check* column.

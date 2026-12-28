@@ -14,7 +14,7 @@ const OUT = process.argv[2] || '/tmp/claude-0/shots', WIDTH = +process.argv[3] |
     await page.evaluate(([m]) => { for (let k = 1; k < m; k++) __T.completeMission(k, 'best'); }, [m]);
     await page.evaluate(([m, s]) => __T.go(m, s), [m, s]); await page.waitForTimeout(150);
     if (!only || only.includes(s)) {
-      if (process.env.ITEM) { const el = page.locator(process.env.ITEM === '1' ? '.item, .board, .playgrid' : process.env.ITEM).first(); await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: `${OUT}/it_${s}.png` }); }
+      if (process.env.ITEM) { const el = page.locator(process.env.ITEM === '1' ? '.item, .playgrid' : process.env.ITEM).first(); await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: `${OUT}/it_${s}.png` }); }
       else await page.screenshot({ path: `${OUT}/st_${s}.png`, fullPage: process.env.FULL === '1' });
     }
   }

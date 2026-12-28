@@ -12,8 +12,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
-const W6 = require('../server/core.js');
+const { splitRefs, structureHash: hashStructure } = require('./lib/structure.js');
 
 const ROOT = path.join(__dirname, '..');
 const mdPath = process.argv[2] || path.join(ROOT, 'private/ANSWER_KEY.md');
@@ -80,12 +79,11 @@ pub.chapters.forEach((ch) => ch.units.forEach((u) => u.items.forEach((it) => {
     if (a.mode === 'classify' && Object.keys(map).length !== a.cards.length) fail(it.id, 'sorted ' + Object.keys(map).length + ' of ' + a.cards.length + ' cards');
     b.key = { map };
   }
+  if (it.split) b.split = splitRefs(it);
   bank.items[it.id] = b;
 })));
 
-const structure = {};
-Object.keys(bank.items).forEach((id) => { const b = bank.items[id]; structure[id] = { t: b.type, p: b.points, s: b.struct, u: b.unlockAfter || null, g: b.gate || null }; });
-const structureHash = crypto.createHash('sha256').update(W6.canon(structure)).digest('hex');
+const structureHash = hashStructure(bank.items);
 if (structureHash !== pub.structureHash) fail('bank', 'structure hash ' + structureHash.slice(0, 12) + ' does not match content/items.json ' + String(pub.structureHash).slice(0, 12));
 bank.meta = { contentSet: pub.meta.contentSet, structureHash, itemCount: order, points: pub.points, version: pub.meta.version };
 

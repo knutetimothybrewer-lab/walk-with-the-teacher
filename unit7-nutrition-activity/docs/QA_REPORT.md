@@ -38,3 +38,11 @@ Run on 2026-10-07 against content version 1.0.0.
 * Time estimate (about 58 minutes) is modelled, not measured.
 * Client-side security limits (README section 13, [SECURITY.md](SECURITY.md)).
 * The consolidation simulator is a deliberately simple model.
+
+## Dec 28, 2026: one question at a time (content version 1.1.0)
+
+| Check | Result |
+|---|---|
+| `tests/parts.test.js`: every question with several decisions is split and keeps every right choice; each part accepts only its authored answer; all right = full points, all wrong = 0, mixed = the exact share; 40 versions total exactly 100; tries rule; reload keeps the part, tries and points; the weekly plan meets all four recommendations; the food-system arrows match their text; public files hold no answers or codes; the sealed file opens only with the class code | 12 of 12 pass |
+| `tests/page.test.js` (the real page in jsdom): class code, wrong then right, a lost Yes/No part, reload halfway, all missions, results card | 1 of 1 pass |
+| Playwright suite (`tests/e2e/run.mjs`) | updated for the new cards, **not run yet** |

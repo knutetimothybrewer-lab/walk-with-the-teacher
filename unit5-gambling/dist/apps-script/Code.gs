@@ -360,13 +360,23 @@
  *   For single-answer items f is 0 or 1, giving exactly 100% / 85% / 75% / 0%.
  *   An item locks when it is fully correct, when attempt 3 is used, or when no later attempt could raise
  *   the credit already earned.
+ *
+ * RUNS (engine option `split`, used by the static build)
+ *   An item that asks for more than one decision is asked as a RUN of single questions ("parts"), one on screen at a
+ *   time, each checked at once.  runOf() makes the run from the item's own parts, so every new item gets one:
+ *     map -> one question per row     multi -> one Yes/No per option     number -> one per field
+ *     order -> "which comes next?"    choice -> one
+ *   Optional wording for a run (never sent to the browser as such): item.askPrompt, part.ask / field.ask (the question
+ *   line), part.lead (context line, true = the part's prompt), part.tip / field.tip (which hints fit: index, text or a list).
+ *   Tries per question = min(3, choices - 1), at least 1.  A question earns the attempt multiplier above; the questions of
+ *   an item share its points equally (w is not used).  An item with a single decision keeps the rule above.
  * ===================================================================================================== */
 (function (root) {
   'use strict';
   var U5 = (typeof module === 'object' && module && module.exports) ? require('../shared/core.js') : root.U5;
   var SEEDS = (typeof module === 'object' && module && module.exports) ? require('../shared/seeds.js') : root.U5_SEEDS;
 
-  var PRIVATE_KEYS = { key: 1, ans: 1, tol: 1, rel: 1, dec: 1, lvl: 1, lo: 1, hints: 1, explain: 1, skill: 1, why: 1, w: 1 };
+  var PRIVATE_KEYS = { key: 1, ans: 1, tol: 1, rel: 1, dec: 1, lvl: 1, lo: 1, hints: 1, explain: 1, skill: 1, why: 1, w: 1, ask: 1, askPrompt: 1, lead: 1, tip: 1 };
 
   // ---------------------------------------------------------------------------------------- build / index
   function buildIndex(bank) {
@@ -539,6 +549,100 @@
   }
   function earnedOf(item, rec) { return rec ? U5.round2(item.pts * rec.best) : 0; }
 
+  // ---------------------------------------------------------------------------------------- runs of single questions
+  var YES_NO = [{ id: 'yes', text: 'Yes' }, { id: 'no', text: 'No' }];
+  function triesFor(choices) { return Math.max(1, Math.min(U5.MAX_ATTEMPTS, choices - 1)); }
+  function hintsFor(item, tip) {
+    var all = item.hints || [];
+    if (tip == null) return all.slice();
+    return [].concat(tip).map(function (t) { return typeof t === 'number' ? all[t] : t; }).filter(Boolean);
+  }
+  // Returns the run (array of questions) or null when the item is already one decision.
+  // question = { id, q, lead, card, placed, tries, hints, lvl, shuffle, part } ; `part` is an ordinary choice or number part with its key.
+  function runOf(item, seed) {
+    var out = [];
+    function put(o) { o.lvl = o.src.lvl; o.hints = hintsFor(item, o.tip != null ? o.tip : o.src.tip); delete o.src; delete o.tip; out.push(o); }
+    item.parts.forEach(function (p) {
+      var where = seed + '|' + item.id + '|' + p.id, lead = p.lead === true ? p.prompt : p.lead || '';
+      if (p.type === 'choice') {
+        put({ src: p, id: p.id, q: p.ask || p.prompt, lead: lead, tries: triesFor(p.options.length), shuffle: p.fixed ? '' : where, part: { id: p.id, type: 'choice', options: p.options, key: p.key } });
+      } else if (p.type === 'map') {
+        p.rows.forEach(function (r) {
+          put({ src: p, id: p.id + '.' + r.id, q: p.ask || p.prompt, lead: lead, card: r.text, tries: triesFor(p.options.length), shuffle: p.fixed ? '' : where, part: { id: p.id, type: 'choice', options: p.options, key: p.key[r.id] } });
+        });
+      } else if (p.type === 'multi') {
+        seededOrder(p.options, where).forEach(function (o) {
+          put({ src: p, id: p.id + '.' + o.id, q: p.ask || 'Is this a right answer?', lead: lead, card: o.text, tries: 1, part: { id: p.id, type: 'choice', options: YES_NO, key: p.key.indexOf(o.id) >= 0 ? 'yes' : 'no' } });
+        });
+      } else if (p.type === 'number') {
+        p.fields.forEach(function (f) {
+          put({ src: p, tip: f.tip, id: p.id + '.' + f.id, q: f.ask || f.label, lead: lead, tries: U5.MAX_ATTEMPTS, part: { id: p.id, type: 'number', fields: [Object.assign({}, f, { label: 'Your answer' })] } });
+        });
+      } else if (p.type === 'order') {
+        // the last step left is placed without a question
+        p.key.slice(0, -1).forEach(function (k, i) {
+          var done = p.key.slice(0, i), left = p.options.filter(function (o) { return done.indexOf(o.id) < 0; });
+          put({ src: p, id: p.id + '.' + (i + 1), q: i ? 'Which comes next?' : 'Which step comes first?', lead: lead, placed: done.map(function (id) { return optText(p, id); }), tries: triesFor(left.length), shuffle: where + '|' + i, part: { id: p.id, type: 'choice', options: left, key: k } });
+        });
+      }
+    });
+    return out.length > 1 ? out : null;
+  }
+  function answerText(part) {
+    if (part.type === 'choice') return optText(part, Array.isArray(part.key) ? part.key[0] : part.key);
+    var f = part.fields[0], tol = f.tol || 0;
+    if (f.kind === 'ratio') return f.ans.join(' : ');
+    var dp = tol >= 0.5 ? 0 : tol >= 0.05 ? 1 : tol >= 0.005 ? 2 : 4;
+    var t = Math.abs(f.ans).toFixed(dp); if (dp) t = t.replace(/\.?0+$/, '');
+    t = t.replace(/^\d+/, U5.commas);
+    if (f.unit === '$') t = '$' + t; else if (f.kind === 'pct') t += '%'; else if (f.kind === 'prob') t += ' (' + U5.fmtNum(f.ans * 100, 2).replace(/\.?0+$/, '') + '%)'; else if (f.unit) t += ' ' + f.unit;
+    return (f.ans < 0 ? '\u2212' : '') + t;
+  }
+  function checkQuestion(q, resp) { var r = {}; r[q.part.id] = resp; return validateResponse({ parts: [q.part] }, { parts: r }); }
+  function gradeQuestion(q, resp) { return gradePart(q.part, resp).f >= 0.999999; }
+  // Record for a run: rec.q[i] = { n: tries used, st: open|right|missed, cr: credit 0..1, r: last answer, t: wrong answers so far }
+  function newRunRec(run) { var rec = newRec(); rec.q = run.map(function () { return { n: 0, st: 'open', cr: 0, r: null, t: [] }; }); return rec; }
+  function runAt(rec) { for (var i = 0; i < rec.q.length; i++) if (rec.q[i].st === 'open') return i; return -1; }
+  function runRight(rec) { return rec.q.filter(function (x) { return x.st === 'right'; }).length; }
+  function applyQuestion(rec, run, i, ok, nowMs, resp) {
+    var x = rec.q[i];
+    x.n += 1; x.r = resp; rec.n += 1;
+    rec.att.push({ n: x.n, t: nowMs, f: ok ? 1 : 0, ok: ok ? 1 : 0, p: run[i].id });
+    if (ok) { x.st = 'right'; x.cr = U5.creditFor(x.n); }
+    else { x.t.push(resp); if (x.n >= run[i].tries) x.st = 'missed'; }
+    rec.best = rec.q.reduce(function (a, y) { return a + y.cr; }, 0) / rec.q.length;      // never rounded here
+    if (runAt(rec) < 0) rec.st = runRight(rec) === rec.q.length ? 'correct' : 'locked';
+    return x.st;
+  }
+  function firstTry(rec) { return rec.st === 'correct' && (rec.q ? rec.q.every(function (x) { return x.n === 1; }) : rec.n === 1); }
+  // What the student may see: finished questions and the current one, never a later one.
+  function publicRun(item, run, rec) {
+    rec = rec || newRunRec(run);
+    var at = runAt(rec), last = at < 0 ? run.length - 1 : at;
+    return {
+      total: run.length, at: at, right: runRight(rec),
+      parts: run.slice(0, last + 1).map(function (q, i) {
+        var x = rec.q[i], pub = stripPrivate(q.part), o = { id: q.id, type: pub.type, q: q.q, lead: q.lead || '', card: q.card || '', placed: q.placed || [], tries: q.tries, n: x.n, st: x.st };
+        if (pub.options) o.options = q.shuffle ? seededOrder(pub.options, q.shuffle) : pub.options;
+        if (pub.fields) o.fields = pub.fields;
+        if (x.r) o.last = x.r;
+        if (x.st === 'open') {
+          o.worth = item.pts / run.length * U5.creditFor(x.n + 1);
+          o.tried = x.t;
+          if (x.n) o.hint = q.hints[Math.min(x.n, q.hints.length) - 1] || '';
+        } else if (x.st === 'missed') { o.answer = answerText(q.part); if (q.part.type === 'choice') o.answerId = Array.isArray(q.part.key) ? q.part.key[0] : q.part.key; }
+        return o;
+      })
+    };
+  }
+  // The item as sent to the browser when it is asked as a run: same left side, no parts, wording for one question at a time.
+  function publicRunItem(item, run, rec, seed) {
+    var out = publicItem(item, seed);
+    out.facts = item.parts.map(function (p) { return [p.prompt || ''].concat((p.fields || []).map(function (f) { return f.label; })).join('\n'); });   // read by the helpers for the numbers in the question
+    out.prompt = item.askPrompt || item.prompt; out.parts = []; out.run = publicRun(item, run, rec);
+    return out;
+  }
+
   // ---------------------------------------------------------------------------------------- helpers for tests / teacher
   function makeCorrect(item) {
     var parts = {};
@@ -598,6 +702,8 @@
     PRIVATE_KEYS: PRIVATE_KEYS, buildIndex: buildIndex, makeCtx: makeCtx, instantiate: instantiate,
     publicItem: publicItem, stripPrivate: stripPrivate, validateResponse: validateResponse, gradePart: gradePart, gradeItem: gradeItem,
     newRec: newRec, applyAttempt: applyAttempt, earnedOf: earnedOf,
+    runOf: runOf, triesFor: triesFor, answerText: answerText, checkQuestion: checkQuestion, gradeQuestion: gradeQuestion, newRunRec: newRunRec, runAt: runAt, runRight: runRight,
+    applyQuestion: applyQuestion, firstTry: firstTry, publicRun: publicRun, publicRunItem: publicRunItem,
     makeCorrect: makeCorrect, makeWrong: makeWrong, makePartial: makePartial, formatKey: formatKey, optText: optText
   };
   if (typeof module === 'object' && module && module.exports) module.exports = api;
@@ -634,6 +740,7 @@
     var LIMIT_MIN = opts.timeLimitMin != null ? opts.timeLimitMin : U5.TIME_LIMIT_MIN;
     var LIMIT_MS = LIMIT_MIN * 60000;
     var pwIter = opts.pwIter || PW_ITER;
+    var split = !!opts.split;                // true = items with several decisions are asked as runs of single questions (static build)
     var idx = G.buildIndex(bank);
     var chapMeta = {};
     bank.chapters.forEach(function (c) { chapMeta[c.id] = c; });
@@ -657,6 +764,9 @@
     function pwHash(salt, pw) { var h = salt + '|' + pw; for (var i = 0; i < pwIter; i++) h = env.sha256(h + salt); return h; }
     function settings() { var c = store.getConfig(); var s = {}; var cs = (c && c.settings) || {}; Object.keys(DEFAULT_SETTINGS).forEach(function (k) { s[k] = cs[k] != null ? cs[k] : DEFAULT_SETTINGS[k]; }); return s; }
     function instantiate(session, itemId) { return G.instantiate(idx.items[itemId], session); }
+    function runFor(it, s) { return split ? G.runOf(it, String(s.seed)) : null; }
+    // In split mode points are added up unrounded; only totals that are shown or stored are rounded.
+    function earnedOf(it, r) { return split ? (r ? it.pts * r.best : 0) : G.earnedOf(it, r); }
     function labSeeds(s) {
       return { coin: SEEDS.coin[U5.hashStr(String(s.seed) + '|coin') % SEEDS.coin.length], house: SEEDS.house[U5.hashStr(String(s.seed) + '|house') % SEEDS.house.length] };
     }
@@ -741,9 +851,9 @@
       for (var c = 1; c <= CHAPTER_COUNT; c++) chap[c] = { id: c, title: chapMeta[c].title, earned: 0, possible: chapPts[c] || 0 };
       idx.order.forEach(function (id) {
         var it = instantiate(s, id), r = s.items[id];
-        var e = r ? G.earnedOf(it, r) : 0;
+        var e = r ? earnedOf(it, r) : 0;
         earned += e; chap[it.ch].earned += e;
-        if (r) { attempts += r.n; if (r.st !== 'open') done++; if (r.st === 'correct' && r.n === 1) first++; if (r.st === 'locked') locked++; }
+        if (r) { attempts += r.n; if (r.st !== 'open') done++; if (G.firstTry(r)) first++; if (r.st === 'locked') locked++; }
       });
       Object.keys(chap).forEach(function (k) { chap[k].earned = U5.round2(chap[k].earned); });
       earned = U5.round2(earned);
@@ -756,8 +866,11 @@
       var items = {};
       idx.order.forEach(function (id) {
         var r = s.items[id], it = instantiate(s, id);
-        var o = { pts: it.pts, ch: it.ch, st: r ? r.st : 'open', n: r ? r.n : 0, earned: r ? G.earnedOf(it, r) : 0 };
-        if (o.st === 'open') {
+        var o = { pts: it.pts, ch: it.ch, st: r ? r.st : 'open', n: r ? r.n : 0, earned: r ? earnedOf(it, r) : 0 };
+        if (r && r.q) {
+          o.run = G.publicRun(it, runFor(it, s), r);
+          if (o.st !== 'open') o.explain = it.explain || '';
+        } else if (o.st === 'open') {
           var nextCredit = U5.creditFor(o.n + 1);
           o.next = { attempt: o.n + 1, maxCredit: U5.round2(Math.max(o.earned, it.pts * nextCredit)) };
           if (r && r.hint) o.hint = r.hint;
@@ -859,7 +972,10 @@
       if (ch > unlockedThrough(s)) return fail('LOCKED_CHAPTER', 'Finish the earlier chapters to unlock this one.');
       var c = bank.chapters[ch - 1];
       var steps = c.steps.map(function (st) {
-        if (st.kind === 'item') return { kind: 'item', id: st.id, item: G.publicItem(instantiate(s, st.id), s.seed) };
+        if (st.kind === 'item') {
+          var it = instantiate(s, st.id), run = runFor(it, s);
+          return { kind: 'item', id: st.id, item: run ? G.publicRunItem(it, run, s.items[st.id], s.seed) : G.publicItem(it, s.seed) };
+        }
         return stepPublic(s, st, ch);
       });
       return { ok: true, chapter: { id: c.id, title: c.title, subtitle: c.subtitle, theme: c.theme, minutes: c.minutes, points: chapPts[c.id], steps: steps } };
@@ -884,6 +1000,8 @@
         var entry = idx.items[p.itemId];
         if (!entry) return fail('BAD_ITEM', 'Unknown question.');
         if (entry.ch > unlockedThrough(s)) return fail('LOCKED_CHAPTER', 'That chapter is not unlocked yet.');
+        var one = split ? instantiate(s, p.itemId) : null, run = one && runFor(one, s);
+        if (run) return submitQuestion(p, s, entry, one, run);
         var rec = s.items[p.itemId] || (s.items[p.itemId] = G.newRec());
         if (rec.st !== 'open') return fail('ITEM_DONE', 'This question is already finished.', { state: publicState(s) });
         if (p.expectedAttempt != null && Number(p.expectedAttempt) !== rec.n + 1) return fail('STALE', 'This question changed in another window. Your screen was refreshed; no attempt was used.', { state: publicState(s) });
@@ -908,6 +1026,28 @@
         var out = copy(res); out.state = publicState(s);
         return out;
       });
+    }
+
+    // One question of a run: { itemId, part, response, expectedAttempt }.
+    function submitQuestion(p, s, entry, it, run) {
+      var rec = s.items[entry.id] || G.newRunRec(run);
+      if (rec.st !== 'open') return fail('ITEM_DONE', 'This question is already finished.', { state: publicState(s) });
+      var i = G.runAt(rec), q = run[i], x = rec.q[i];
+      if (p.part !== q.id || (p.expectedAttempt != null && Number(p.expectedAttempt) !== x.n + 1)) return fail('STALE', 'This question changed in another window. Your screen was refreshed; no try was used.', { state: publicState(s) });
+      var bad = G.checkQuestion(q, p.response);
+      if (bad) return fail('INVALID', bad);
+      var resp = q.part.type === 'choice' ? { c: p.response.c } : { v: copy(p.response.v) };
+      if (x.t.some(function (w) { return JSON.stringify(w) === JSON.stringify(resp); })) return fail('INVALID', 'You already tried that answer. Pick a different one.');
+      var ok = G.gradeQuestion(q, resp), st = G.applyQuestion(rec, run, i, ok, now(), resp);
+      s.items[entry.id] = rec;
+      // the place in the test is saved with the answer, so a reload opens this question again
+      s.position = { ch: entry.ch, step: entry.stepIndex };
+      var tk = store.getTouch(s.id); if (tk) { tk.pos = s.position; store.touch(s.id, tk); }
+      var res = { ok: true, itemId: entry.id, part: q.id, attempt: x.n, correct: ok, partStatus: st, status: rec.st, locked: rec.st !== 'open', earned: earnedOf(it, rec), max: it.pts, requestId: p.requestId };
+      remember(s, p.requestId, res);
+      persist(s);
+      var out = copy(res); out.state = publicState(s);
+      return out;
     }
 
     // Cheap keep-alive: records position/labs/time-in-chapter in the cache, not the sheet.
@@ -1089,7 +1229,7 @@
         var it = G.instantiate(idx.items[id], dummy), n = 0, first = 0, ok = 0, zero = 0, tries = 0, earned = 0;
         sess.forEach(function (s) {
           var r = s.items[id]; if (!r || !r.n) return;
-          n++; tries += r.n; if (r.st === 'correct') ok++; if (r.st === 'correct' && r.n === 1) first++; if (r.best === 0) zero++;
+          n++; tries += r.n; if (r.st === 'correct') ok++; if (G.firstTry(r)) first++; if (r.best === 0) zero++;
           earned += r.best;
         });
         return { id: id, ch: it.ch, title: it.title, pts: it.pts, attempted: n, firstTryPct: n ? U5.round1(100 * first / n) : null, eventuallyPct: n ? U5.round1(100 * ok / n) : null, missRate: n ? U5.round1(100 * (n - first) / n) : null, zeroCredit: zero, avgAttempts: n ? U5.round2(tries / n) : null, avgCreditPct: n ? U5.round1(100 * earned / n) : null };

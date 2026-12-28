@@ -84,7 +84,9 @@
   UI.keepFocus = function (fn) {
     var ae = document.activeElement, key = ae && ae.getAttribute && ae.getAttribute('data-fk'), y = root.scrollY, sel = null;
     if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && typeof ae.selectionStart === 'number') sel = [ae.selectionStart, ae.selectionEnd];
+    var open = {}; document.querySelectorAll('#main details').forEach(function (d) { var t = d.querySelector('summary'); if (t) open[t.textContent] = d.open; });   // keep panels the student opened or closed
     fn();
+    document.querySelectorAll('#main details').forEach(function (d) { var t = d.querySelector('summary'); if (t && t.textContent in open) d.open = open[t.textContent]; });
     if (key) { var n = document.querySelector('[data-fk="' + key.replace(/"/g, '\\"') + '"]'); if (n) { try { n.focus({ preventScroll: true }); if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) { /* ignore */ } } }
     root.scrollTo(0, y);
   };

@@ -19,7 +19,7 @@ Nothing a student's browser downloads contains a key. Grading happens only in th
 - **Read question wording before the test.** The wording is public (so the page loads fast and works offline). The answers are not.
 - **Sign in as a classmate.** Sign-in is first name + last name + block + class code, as requested. There is no proof of identity. One active sign-in per student: a second sign-in signs the first tab out, so a classmate who signs in as someone else is noticed when the real student is kicked out. Give each block its own code and watch **Monitor**.
 - **Skip a simulation by calling the server directly.** The simulation gate is enforced by the server against the chip list the page reports, but the chip list comes from the page. A student who writes their own requests could open a question without running the simulation. That only skips the learning, it reveals no answer.
-- **Guess.** Each question allows 3 attempts at 100%, 85% and 75%. After three misses it locks.
+- **Guess.** A question or part allows at most 3 tries at 100%, 85% and 75%, and never more tries than the number of choices minus one, so a Yes/No part has 1. After the last try it locks and shows the answer.
 
 ## Teacher access
 

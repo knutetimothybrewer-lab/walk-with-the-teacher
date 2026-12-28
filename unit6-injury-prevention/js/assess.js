@@ -2,6 +2,7 @@
 import { h, $, mount, announce, fmtClock, trapFocus, prefs, rich } from './util.js';
 import { renderBlocks } from './blocks.js';
 import { createItemView } from './item.js';
+import { createPartsView } from './parts.js';
 import { clock, onSaveState, call, bestEffort, submitAnswer } from './api.js';
 import { levelFor, remainingMs, crossed, announceText, MIN } from './timer.js';
 
@@ -23,6 +24,7 @@ export function startAssessment(rootEl, ctx) {
   /* ---------- state helpers ---------- */
   const st = (id) => S.items[id];
   const done = (id) => { const x = st(id); return !!(x && (x.ok || x.l)); };
+  const partsNote = (id) => { const p = (st(id) || {}).parts; return p && p.done && p.done < p.total ? ' (' + p.done + ' of ' + p.total + ' parts answered)' : ''; };
   const chapterProgress = (ch) => { const ids = ch.units.flatMap((u) => u.items.map((i) => i.id)); return { done: ids.filter(done).length, total: ids.length }; };
   const unitDone = (u) => u.items.every((i) => done(i.id));
   const allIds = S.itemIds;
@@ -150,9 +152,17 @@ export function startAssessment(rootEl, ctx) {
       onFatal: (res) => ctx.onFatal(res),
       keys: null
     };
+    // where "Next question" leads after a split question: the next open question on this page, or the next page
+    const nextFor = (it) => {
+      const later = () => u.items.slice(u.items.indexOf(it) + 1).find((x) => !done(x.id));
+      return {
+        label: () => (later() || pageIndex < pages.length - 2 ? 'Next question' : 'Review & submit'),
+        go: () => { const n = later(); if (!n) { go(pageIndex + 1); return; } const el = document.getElementById('item-' + n.id); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); views[n.id].focus(); }
+      };
+    };
     const itemEls = u.items.map((it) => {
-      const e = Object.assign({}, env, { number: number[it.id], keys: () => (showKeys && keysMap ? keysMap[it.id] : null) });
-      const v = createItemView(it, e);
+      const e = Object.assign({}, env, { number: number[it.id], keys: () => (showKeys && keysMap ? keysMap[it.id] : null), next: nextFor(it) });
+      const v = (st(it.id) || {}).parts ? createPartsView(it, e) : createItemView(it, e); // the content decides which questions run in parts
       views[it.id] = v;
       return v.el;
     });
@@ -173,7 +183,7 @@ export function startAssessment(rootEl, ctx) {
       h('article.unit',
         h('div.unit-head', h('h1', 'Review & submit')),
         h('p', un.length ? 'You have ' + un.length + ' question' + (un.length === 1 ? '' : 's') + ' that ' + (un.length === 1 ? 'is' : 'are') + ' not finished. You can go back to any of them before you submit.' : 'Every question is finished. When you submit, your work is locked and cannot be changed.'),
-        un.length ? h('div.review-list', un.map((x) => h('div.row', h('button.btn.secondary.small', { type: 'button', onclick: () => jumpTo(x.u.id, x.it.id) }, 'Go to question ' + number[x.it.id]), h('span', x.ch.title + ' · ' + x.u.title)))) : null,
+        un.length ? h('div.review-list', un.map((x) => h('div.row', h('button.btn.secondary.small', { type: 'button', onclick: () => jumpTo(x.u.id, x.it.id) }, 'Go to question ' + number[x.it.id]), h('span', x.ch.title + ' · ' + x.u.title + partsNote(x.it.id))))) : null,
         h('div.banner.warn', { style: { marginTop: '16px' } }, h('div', h('strong', 'Submitting is final. '), 'After you submit you cannot change any answer. Your teacher can reset your progress if something went wrong.')),
         h('div.row', { style: { marginTop: '16px' } }, h('button.btn.big', { type: 'button', onclick: confirmSubmit }, 'Submit assessment'))),
       pager());
@@ -198,8 +208,8 @@ export function startAssessment(rootEl, ctx) {
     const un = unanswered();
     const close = modal([
       h('h2', 'Submit your assessment?'),
-      un.length ? h('div', h('p', h('strong', 'These ' + un.length + ' question' + (un.length === 1 ? ' is' : 's are') + ' not finished and will score 0:')),
-        h('ul', un.map((x) => h('li', 'Question ' + number[x.it.id] + ' · ' + x.ch.title + ' · ' + x.u.title)))) : h('p', 'Every question is finished.'),
+      un.length ? h('div', h('p', h('strong', 'These ' + un.length + ' question' + (un.length === 1 ? ' is' : 's are') + ' not finished. Anything you have not answered scores 0:')),
+        h('ul', un.map((x) => h('li', 'Question ' + number[x.it.id] + ' · ' + x.ch.title + ' · ' + x.u.title + partsNote(x.it.id))))) : h('p', 'Every question is finished.'),
       h('p', 'After you submit, your answers are locked.'),
       h('div.modal-actions', h('button.btn.secondary', { type: 'button', onclick: () => close() }, 'Keep working'), h('button.btn', { type: 'button', id: 'confirm-submit', onclick: async (e) => { e.target.disabled = true; e.target.textContent = 'Submitting…'; const ok = await ctx.finish(); if (ok) close(); else { e.target.disabled = false; e.target.textContent = 'Submit now'; } } }, 'Submit now'))
     ], { label: 'Confirm submit' });

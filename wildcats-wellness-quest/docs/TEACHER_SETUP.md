@@ -24,9 +24,9 @@ Uncomment and change only what you need. Anything omitted keeps its default from
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `assessmentVersion` | `wwq-1.0` | Part of every browser-storage key. Changing it starts **fresh local records on every device** (old records are not deleted, just no longer found). Change only between class sets, as a deliberate decision. |
-| `attemptLimits` | `{ short: 2, complex: 3 }` | `complex` may be 2 or 3. `short` items have two authored equivalent variants, so 2 is the maximum. |
-| `caps` | `[1, 0.9, 0.75]` | Maximum share of an item's points on attempt 1, 2, 3 (a teacher-selected grading policy, not a research formula). |
+| `assessmentVersion` | `wwq-3.0` | Part of every browser-storage key. Changing it starts **fresh local records on every device** (old records are not deleted, just no longer found). Change only between class sets, as a deliberate decision. |
+| `attemptLimits` | `{ short: 2, complex: 3 }` | Most tries on one part. `complex` may be 2 or 3; `short` is 2. A part never has more tries than wrong choices (Yes/No = 1, three choices = 2). |
+| `caps` | `[1, 0.9, 0.75]` | Share of a part's points for a right answer on try 1, 2, 3 (a teacher-selected grading policy, not a research formula). The parts of a question share its points equally. |
 | `roster` | `auto` | Which form students get: `auto` = fresh starts get the short form (about 45 min), devices with an existing record keep the full form; `long` / `short` force one (README, "Two forms"). The short form sets its own pacing guide (target 45, range 40-50). |
 | `timeGuidance` | target 60, range 55-65, `extendedTime: false`, multiplier 1.5 | Pacing guidance only (never speed-scored). The enforced limit is the separate `timeLimitMinutes` setting (default 90). `extendedTime: true` shows a longer pacing guide (x1.5) in the optional pacing chip. |
 | `extendedExploration` | `false` | `true` shows optional, unscored extras (for example the best/worst-case week explorer). |
@@ -40,7 +40,7 @@ See the README, "Deploy on GitHub Pages." The student link is the folder's URL, 
 
 ## 4. Test it before students do
 
-1. Open the link in Chrome, enter an alias, and walk through a mission or two. Try a wrong answer, read the hint, retry.
+1. Open the link in Chrome, enter an alias, and walk through a mission or two. Try a wrong answer, read the hint, and try again. Each part gives feedback as soon as you press Check.
 2. Press **Teacher reset** in the page footer and enter your passcode. Confirm it opens teacher options.
 3. Reset the device (Teacher reset -> Reset this device) so your test data is cleared before class.
 4. Run your own pilot (docs/PILOT_CHECKLIST.md) with a few students on real Chromebooks.
@@ -58,7 +58,7 @@ Teacher mode runs only in that browser tab (session storage). It never reads or 
 - Share **one link**. Students enter the alias or ID you give them and an optional period.
 - Progress saves in each student's browser. A student who reloads or comes back later resumes automatically. A student whose assessment is submitted always sees the locked final report.
 - When finished, each student presses **Download results (JSON)** and gives you the file the way you prefer (upload to your LMS assignment, a shared folder, etc.). Nothing is sent automatically, and there is no cross-device sync.
-- The report records the alias, session ID, version, submission time, every response with attempt number and variant, raw and capped points, first-attempt evidence, final score, completion, and any teacher-authorized reset note. There are no manual-review points.
+- The report records the alias, session ID, version, submission time, every answer tried on every part, points, first-try evidence, final score, completion, and any teacher-authorized reset note. There are no manual-review points.
 
 ## 6. Shared devices and resets
 
@@ -68,7 +68,7 @@ A student cannot start another session through the normal interface after submis
 
 ## 7. Helping a student
 
-- **Lost progress** (cleared site data, new device): if they have a recovery file (Settings -> Download recovery file), Settings -> Load a recovery file restores it. A recovery file can never lower attempt counts or replace a locked submission.
+- **Lost progress** (cleared site data, new device): if they have a recovery file (Settings -> Download recovery file), Settings -> Load a recovery file restores it. A recovery file can never give tries back or replace a locked submission. Files saved by an older version of the quest cannot be loaded.
 - **Storage blocked** (private browsing, locked-down profile): the app says device-level save/lock protection is unavailable and still offers downloads. Ask the student to use a normal window and download recovery files.
 - **A student needs another attempt:** only a teacher reset starts a new session. This is by design.
 
@@ -103,7 +103,7 @@ Without this, students download a JSON file and hand it in. With it, each studen
 | Tab | Shows |
 |---|---|
 | **Summary** | One row per student: percent, points, letter (if enabled), completion, first-attempt points, attempts used, minutes, points per mission. **File -> Download -> CSV** to import into your gradebook. |
-| **Detail** | One row per student per question: points, first-attempt points, attempts. |
+| **Detail** | One row per student per question: points, first-try points, attempts (the most tries used on any one part). |
 | **Reteach** | Topics ranked by how many points the class missed, plus the 10 most-missed questions (flagged if the class averages under 50%). Start reteaching at the top. |
 | **Class - &lt;code&gt;** | One tab per class code on **ClassCodes** (for example `Class - QUEST1`): only that class's students, sorted by ID, with a class-average row. Rebuilt after every submission; **Wildcats Quest → Rebuild class tabs** rebuilds on demand. **Summary** stays the master list. |
 | **Resubmissions** | A second submission under an ID that already has a result (see below). |

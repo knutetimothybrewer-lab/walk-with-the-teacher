@@ -1,9 +1,9 @@
 # The Wildcat Wellness Trail — Mental Health Unit Summative Assessment
 
-An animated, game-like, **self-grading** assessment for a high school (grade 10) Health unit on mental health. Students enter a class code and their name, then "walk a trail from storm to sunrise" through 10 short stations. The sky gets brighter as they go. It grades itself (2 attempts per question, decreasing credit), shows a final score page, and (optionally) sends results to **your** Google Sheet, including a "Reteach" tab that tells you what to teach again.
+An animated, game-like, **self-grading** assessment for a high school (grade 10) Health unit on mental health. Students enter a class code and their name, then "walk a trail from storm to sunrise" through 10 short stations. The sky gets brighter as they go. It grades itself (questions with several parts are answered one part at a time with feedback right away; up to 2 attempts, decreasing credit), shows a final score page, and (optionally) sends results to **your** Google Sheet, including a "Reteach" tab that tells you what to teach again.
 
 * Static website: no accounts, no ads, no trackers. Works on Chromebooks (Chrome), phones and tablets.
-* About **47 minutes** for a typical student on the short form that ships by default (see `TIMING.md`; the full set is about 60 minutes, and you get it back by emptying `disabledItems` in `config.js`). A 90-minute limit is enforced (`timeLimitMinutes` in `config.js`; 0 turns it off); the work so far is submitted automatically at zero.
+* About **58 minutes** for a typical student on the short form that ships by default (an estimate, not a pilot; see `TIMING.md`; the full set is about 72 minutes, and you get it back by emptying `disabledItems` in `config.js`). A 90-minute limit is enforced (`timeLimitMinutes` in `config.js`; 0 turns it off); the work so far is submitted automatically at zero.
 * **86 questions (69 scored, 97 points, plus 17 unscored checkpoints)**, across 10 stations (+ a welcome screen and a final screen). Checkpoints are required for completion but worth 0 points, are practice with the same hints and retries, and are never sent to your Sheet. To make one count, give it `points:` and rebalance (see `GRADING.md`).
 * Safe-messaging approach for a sensitive topic; "Need help? / Take a break" button on every screen; skip any scenario for full credit.
 
@@ -19,7 +19,7 @@ An animated, game-like, **self-grading** assessment for a high school (grade 10)
 | 1 | Mental Health Basics | Place scenarios on the 4-zone continuum |
 | 2 | Risk, Protection & Resilience | Sort risk/protective factors, acute/chronic stressors, resilience building blocks |
 | 3 | Connectedness & the Data | CDC reading, interactive YRBS trend chart, "supports / doesn't support / can't tell" |
-| 4 | Stress & the Brain | Animated pathway explorer, gas/brake sort, Recovery Dial, stress-over-time chart, coping loop, 3 practice situations |
+| 4 | Stress & the Brain | Animated pathway explorer, gas/brake parts, Recovery Dial, stress-over-time chart, coping loop, 3 practice situations |
 | 5 | Patterns, Not Labels | D.I.I.S. match, Pattern Match vignettes, "most useful clue", two D.I.I.S. Detective cases |
 | 6 | Phones, Teens & Evidence | Timeline questions, Pew/CDC reading, correlation vs. causation, third-variable animation |
 | 7 | Red Flags & Safety | Red Flags Radar, safety overrides uncertainty, what to do (orange accents only here) |
@@ -63,7 +63,7 @@ The class code is not stored here. To change it, edit `private/static-codes.json
 
 * **Class code:** it opens the encrypted question file, so it is not in `config.js` (see “Static mode” above). Not case-sensitive.
 * **Names:** `appTitle`, `schoolName`, `mascot`, `unitName`, `teacherName`.
-* **Credit by attempt:** `attemptCredit: [1.0, 0.5]` and `maxAttempts: 2` (right on try 1 = 100%, right on try 2 = 50%). To go back to three tries use `[1.0, 0.9, 0.75]` and `maxAttempts: 3`.
+* **Credit by attempt:** `attemptCredit: [1.0, 0.5]` and `maxAttempts: 2` (right on try 1 = 100%, right on try 2 = 50%). A part with only two choices always gets 1 try. To go back to three tries use `[1.0, 0.9, 0.75]` and `maxAttempts: 3`.
 * **Points:** `pointsBySubparts`; **remove questions:** `disabledItems: ['s5-04']`.
 * **Accommodations and retakes:** `studentOverrides` (see below).
 
@@ -137,7 +137,7 @@ First name, last name or initial, class period, the class code, scores, per-ques
 * **No diagnosing language**: patterns and D.I.I.S. only; the only place condition names appear is the "Patterns, Not Labels" match, which is labeled as matching clues, not people.
 * **Help / Take a break** on every screen: 988 (call or text), Crisis Text Line (text HOME to 741741), 911, and "talk to a trusted adult at school or at home." It is static content and works offline.
 * **Skip** on sensitive questions and both conversation scenes (full credit, logged only as "skipped").
-* Keyboard operable everywhere (including sorting without drag), screen-reader live regions, visible focus, never color alone (every state has an icon and hidden text), text size and dyslexia-friendly font options, `prefers-reduced-motion` respected, optional read-aloud (browser voice, no network). Red and orange appear **only** on the Red Flags station and the Help dialog.
+* Keyboard operable everywhere (no dragging), screen-reader live regions, visible focus, never color alone (every state has an icon and hidden text), text size and dyslexia-friendly font options, `prefers-reduced-motion` respected, optional read-aloud (browser voice, no network). Red and orange appear **only** on the Red Flags station and the Help dialog.
 
 ## 10b. How the questions are protected (Dec 2026)
 
@@ -150,7 +150,8 @@ This repository is public, so no question, answer or answer key is stored here i
 ## 11. Testing and tools
 
 ```
-npm test             # 24 unit tests: scoring engine, grading, shuffling, completion code, Apps Script logic (mocked)
+npm test             # 41 unit tests: scoring, parts, saved progress, shuffling, completion code, Apps Script logic (mocked),
+                     # the sealed file, and the real page in jsdom (skipped without jsdom: JSDOM=/path/to/node_modules/jsdom npm test)
 npm run test:e2e     # real Chromium: wrong code, full mixed run vs. independently computed score, refresh-resume,
                      # offline retry, duplicate/reset, keyboard-only, reduced motion, 360x640 phone and Chromebook sizes
 npm run timing       # TIMING.md        npm run map   # CONTENT-MAP.md        npm run build  # content/sealed.json
