@@ -10,7 +10,7 @@ const progressChips = (items) => h('ul.explore', { 'aria-label': 'Exploration pr
 function countUp(el, to, fmt = (x) => String(Math.round(x))) {
   if (reducedMotion()) { el.textContent = fmt(to); return; }
   const from = parseFloat(el.dataset.v ?? to) || 0, t0 = performance.now(); el.dataset.v = to;
-  (function f(now) { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  (function f(now) { const k = Math.max(0, Math.min(1, (now - t0) / 380)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
 }
 
 // ================================================================================== Nutrition Label Simulator

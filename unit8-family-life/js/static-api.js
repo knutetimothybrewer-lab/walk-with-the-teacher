@@ -50,6 +50,9 @@ export async function create() {
     if (server && serverCode === code) return true;
     const bank = await Gate.openAny(sealed.blobs, code);
     if (!bank) return false;
+    // the ready screen shows how many questions this build really asks, not how many the bank holds
+    const off = (sealed.meta.disabledItems || []).filter((id) => bank.items && bank.items[id]).length;
+    if (off && bank.meta && bank.meta.itemCount) bank.meta = Object.assign({}, bank.meta, { itemCount: bank.meta.itemCount - off });
     const persist = {
       load() { try { return JSON.parse(ls.getItem(storeKey)); } catch (e) { return null; } },
       save(s) { try { ls.setItem(storeKey, JSON.stringify(s)); } catch (e) { /* storage blocked: still works for this page view */ } }

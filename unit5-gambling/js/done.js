@@ -11,7 +11,7 @@ function ring(pct) {
   const label = svg('text', { x: 80, y: 90, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 34, 'font-weight': 800 }, '0%');
   const root = svg('svg', { viewBox: '0 0 160 160', class: 'score-ring', role: 'img', 'aria-label': `Score ${fmt(pct, 1)} percent` }, svg('circle', { cx: 80, cy: 80, r: R, fill: 'none', stroke: 'var(--line)', 'stroke-width': 14 }), arc, label);
   const target = C * (1 - Math.min(100, pct) / 100), t0 = performance.now(), dur = reducedMotion() ? 1 : 1100;
-  (function step(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); arc.setAttribute('stroke-dashoffset', C + (target - C) * e); label.textContent = fmt(pct * e, 1) + '%'; if (k < 1) requestAnimationFrame(step); })(t0);
+  (function step(t) { const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3); arc.setAttribute('stroke-dashoffset', C + (target - C) * e); label.textContent = fmt(pct * e, 1) + '%'; if (k < 1) requestAnimationFrame(step); })(t0);
   return root;
 }
 

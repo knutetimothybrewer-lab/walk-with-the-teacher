@@ -169,3 +169,5 @@ html[data-motion="reduced"] .odds-bg { display: none; }
 .shot-score { font-size: 2.6rem; font-weight: 800; margin: .4rem 0; }
 .shot-score span { font-size: 1.1rem; font-weight: 600; color: var(--ink2); }
 @media print { .shot-banner { display: none; } }
+/* the shared Teacher reset button sat on top of Back in the bottom bar */
+#wtr-btn { left: 132px !important; bottom: 22px !important; }
